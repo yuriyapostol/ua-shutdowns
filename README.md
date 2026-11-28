@@ -54,10 +54,12 @@ Until the extension is published in the store, you can install it manually from 
 
 ### Add an address and get a schedule
 
-1. Open the extension and click **Add address**.
-2. Select a DTEK regional operator, enter your address and save it. The city is already selected for Kyiv.
-3. Click the saved address. The extension will open the DTEK website and fill in its address form.
-4. Wait for the schedule to appear on the website, then open the extension to view the received outage times.
+1. Open the extension and click **Add address**. If the active tab already shows a DTEK schedule, the form is prefilled from that page.
+2. Select a regional operator. If its website is not open, the extension offers to open it: another regional DTEK tab is reused, while an unrelated website stays open in its own tab.
+3. Enter the locality, street and building in Ukrainian. As you fill in the form, the address is also entered on the open website for that region.
+4. Save the address. The extension automatically opens its schedule and saves the retrieved data, which you can then view in the extension.
+
+Entered fields are kept as a draft while navigating to the website. Editing a saved address does not import values from the open page.
 
 You can add multiple addresses.
 

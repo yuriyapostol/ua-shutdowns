@@ -2,7 +2,7 @@
 
 **English** · [Українська](PRIVACY.uk.md)
 
-Last updated: 25 November 2026. Applies to UA Shutdowns 0.7.1 and its current data handling.
+Last updated: 28 November 2026. Applies to the current UA Shutdowns data handling.
 
 UA Shutdowns is an independent Chrome extension maintained by Yuriy Apostol. It is not an official DTEK product.
 
@@ -19,7 +19,7 @@ It checks the active tab URL to recognize a supported DTEK page and communicate 
 
 ## Local storage and access
 
-Addresses, preferences and schedule history are stored in Chrome's local extension storage on your device. Temporary tab selections use session storage. The extension does not use Chrome storage sync, a developer-operated backend, analytics, advertising trackers or telemetry. It does not send your saved addresses or schedules to the developer.
+Addresses, preferences and schedule history are stored in Chrome's local extension storage on your device. Temporary tab selections and unfinished new address drafts use session storage. Temporary technical identifiers for page coordination are also kept in the DTEK page’s session storage. The extension does not use Chrome storage sync, a developer-operated backend, analytics, advertising trackers or telemetry. It does not send your saved addresses or schedules to the developer.
 
 Local storage is managed by Chrome; UA Shutdowns does not add its own encryption layer. Access to your device or browser profile may expose locally stored information.
 

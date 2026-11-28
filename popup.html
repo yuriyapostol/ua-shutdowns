@@ -12,6 +12,7 @@
   <script src="address-identity.js" defer></script>
   <script src="address-settings.js" defer></script>
   <script src="address-navigation.js" defer></script>
+  <script src="address-setup.js" defer></script>
   <script src="popup.js" defer></script>
 </head>
 <body>
@@ -80,6 +81,10 @@
           <div class="select-field">
             <select id="region" name="region" aria-label="Регіональне представництво ДТЕК" autocomplete="off" required data-i18n-aria-label="address_form_regional_operator_label"><option value="" data-i18n="address_form_region_not_selected">Не задане</option></select>
             <span class="select-placeholder" aria-hidden="true" data-i18n="address_form_region_placeholder">Виберіть представництво</span>
+          </div>
+          <div id="address-site-offer" class="address-site-offer" hidden>
+            <p id="address-site-message" class="explanation" role="status" aria-live="polite"></p>
+            <button id="open-address-site" class="secondary" type="button" data-i18n="address_setup_open_action">Відкрити сайт ДТЕК</button>
           </div>
           <div class="field-title" data-i18n="address_form_city_label">Місто / населений пункт</div>
           <input id="city" name="city" aria-describedby="address-language-hint" type="text" aria-label="Місто / населений пункт" required autocomplete="off" placeholder="Введіть населений пункт" data-i18n-aria-label="address_form_city_label" data-i18n-placeholder="address_form_city_placeholder">

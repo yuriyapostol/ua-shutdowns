@@ -223,6 +223,36 @@
     "message": "Adresse gespeichert.",
     "description": "Bereich: Adressenverwaltung. Statusmeldung: „Adresse gespeichert.“."
   },
+  "address_setup_not_found": {
+    "message": "Die Adresse wurde auf der Website nicht gefunden. Prüfen Sie Ort, Straße und Hausnummer.",
+    "description": "New address form: an entered address component has no exact match on the DTEK website."
+  },
+  "address_setup_open_action": {
+    "message": "DTEK-Website öffnen",
+    "description": "Button confirming navigation to the DTEK schedule website while adding an address."
+  },
+  "address_setup_open_hint": {
+    "message": "Öffnen Sie die DTEK-Website für $REGION$, um den Zeitplan abzurufen.",
+    "description": "New address form: invitation to open the regional DTEK schedule page. REGION is the translated region name.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Speichern und Zeitplan abrufen",
+    "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
+  },
+  "address_setup_saved_retry": {
+    "message": "Die Adresse wurde gespeichert, aber der Zeitplan konnte nicht geöffnet werden. Klicken Sie auf die Adresse in der Liste, um es erneut zu versuchen.",
+    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry by clicking its card."
+  },
+  "address_setup_unavailable": {
+    "message": "Keine Verbindung zur DTEK-Website. Versuchen Sie, sie erneut zu öffnen.",
+    "description": "New address form: the regional website is unavailable or its content script could not be reached."
+  },
   "address_storage_record_invalid_error": {
     "message": "Der Adresseintrag ist beschädigt.",
     "description": "Bereich: Adressenverwaltung. Fehlermeldung: „Der Adresseintrag ist beschädigt.“."

@@ -223,6 +223,36 @@
     "message": "Dirección guardada.",
     "description": "Sección: Gestión de direcciones. Mensaje de estado: «Dirección guardada.»."
   },
+  "address_setup_not_found": {
+    "message": "No se encontró la dirección en el sitio. Compruebe la localidad, la calle y el edificio.",
+    "description": "New address form: an entered address component has no exact match on the DTEK website."
+  },
+  "address_setup_open_action": {
+    "message": "Abrir el sitio de DTEK",
+    "description": "Button confirming navigation to the DTEK schedule website while adding an address."
+  },
+  "address_setup_open_hint": {
+    "message": "Abra el sitio de DTEK para $REGION$ para obtener el horario.",
+    "description": "New address form: invitation to open the regional DTEK schedule page. REGION is the translated region name.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Guardar y obtener horario",
+    "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
+  },
+  "address_setup_saved_retry": {
+    "message": "La dirección se guardó, pero no se pudo abrir el horario. Pulse la dirección en la lista para volver a intentarlo.",
+    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry by clicking its card."
+  },
+  "address_setup_unavailable": {
+    "message": "No se pudo conectar con el sitio de DTEK. Intente abrirlo de nuevo.",
+    "description": "New address form: the regional website is unavailable or its content script could not be reached."
+  },
   "address_storage_record_invalid_error": {
     "message": "El registro de la dirección está dañado.",
     "description": "Sección: Gestión de direcciones. Mensaje de error: «El registro de la dirección está dañado.»."

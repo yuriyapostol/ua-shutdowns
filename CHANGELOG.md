@@ -2,6 +2,14 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 0.8.0 — 2026-11-28
+
+- Automatically open and retrieve the schedule after saving a new address.
+- Prefill the new address form from the active DTEK page. Editing a saved address does not import values from the page.
+- As a new address is entered, select its locality, street and building on the open website for the selected region.
+- Offer to open the regional website when needed. Reuse a tab showing another DTEK region, or open a new tab while preserving an unrelated website. Keep entered fields after navigation.
+- Prevent conflicting address selection between installed versions of UA Shutdowns, such as a Web Store version and a local development version. All installed versions must be updated for this fix to work.
+
 ## 0.7.3 — 2026-11-26
 
 - Fixed schedule display for new and re-added addresses in the same outage group: days with multiple versions are no longer skipped. Each date shows the version with the latest received timestamp, falling back to the last entry when timestamps are absent. Timestamp ties also use the last entry. Receiving an earlier version again makes it current for all linked addresses.

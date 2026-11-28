@@ -23,7 +23,8 @@ function page(tab, initial = {}) {
       async set(value) { Object.assign(session, structuredClone(value)); },
       async remove(name) { delete session[name]; }
     }
-  }, runtime: { async sendMessage(message) { calls.push(message); return { ok: true }; } }, tabs: {
+  }, runtime: { id: 'fixture', async sendMessage(message) { calls.push(message); return { ok: true }; } }, tabs: {
+    async sendMessage(id, message) { calls.push({ type: 'claim', id, message: structuredClone(message) }); return { ok: true, pageToken: 'old-document' }; },
     async query() { return tab ? [tab] : []; },
     async create(options) { calls.push({ type: 'create', ...options }); return { id: 9 }; },
     async update(id, options) {
@@ -36,7 +37,7 @@ function page(tab, initial = {}) {
     },
     async remove(id) { calls.push({ type: 'remove', id }); }
   } };
-  const api = vm.runInNewContext(i18nFixtureSource() + '\n' + source + '\nAddressNavigation;', { URL, chrome, console });
+  const api = vm.runInNewContext(i18nFixtureSource() + '\n' + source + '\nAddressNavigation;', { URL, URLSearchParams, chrome, console });
   return { api, calls, session, selected, chrome, addresses };
 }
 
@@ -47,7 +48,7 @@ test('opens a clean URL and stores the selection before a new page can read it',
     { type: 'create', url: 'about:blank' }, { type: 'update', id: 9, url: target }
   ]);
   assert.equal(p.selected[0].id, address.id);
-  assert.deepEqual(p.session[key(9)], { id: address.id, region: address.region });
+  assert.deepEqual(p.session[key(9)], { id: address.id, region: address.region, pending: true, previousPageToken: null });
   assert.equal(new URL(p.calls[1].url).hash, '');
   assert.equal(new URL(p.calls[1].url).search, '');
 });
@@ -62,7 +63,8 @@ test('reuses a current DTEK tab even for a different region', async () => {
 test('selecting another address on the same clean URL stores it before reloading', async () => {
   const p = page({ id: 4, url: target }, { [key(4)]: { id: first.id, region: first.region } });
   await p.api.navigate(address);
-  assert.deepEqual(p.calls, [{ type: 'reload', id: 4 }]);
+  assert.deepEqual(p.calls, [{ type: 'claim', id: 4, message: { type: 'claim-address-page' } },
+    { type: 'reload', id: 4 }]);
   assert.equal(p.selected[0].id, address.id);
   assert.equal((await p.api.forTab(4, target)).id, address.id);
 });
@@ -70,14 +72,16 @@ test('selecting another address on the same clean URL stores it before reloading
 test('clicking the same address again reloads the page with its selection', async () => {
   const p = page({ id: 4, url: target }, { [key(4)]: { id: address.id, region: address.region } });
   await p.api.navigate(address);
-  assert.deepEqual(p.calls, [{ type: 'reload', id: 4 }]);
+  assert.deepEqual(p.calls, [{ type: 'claim', id: 4, message: { type: 'claim-address-page' } },
+    { type: 'reload', id: 4 }]);
   assert.equal(p.selected[0].id, address.id);
 });
 
 test('old service fragments still trigger a reload rather than a fragment-only navigation', async () => {
   const p = page({ id: 4, url: target + '#ua-shutdowns-address=first' });
   await p.api.navigate(address);
-  assert.deepEqual(p.calls, [{ type: 'reload', id: 4 }]);
+  assert.deepEqual(p.calls, [{ type: 'claim', id: 4, message: { type: 'claim-address-page' } },
+    { type: 'reload', id: 4 }]);
   assert.equal(p.selected[0].id, address.id);
 });
 
@@ -160,4 +164,14 @@ test('popup delegates opening to the worker and reports its errors', async () =>
   assert.equal(p.calls[0].addressId, address.id);
   p.chrome.runtime.sendMessage = async () => ({ ok: false, error: 'Worker navigation failed' });
   await assert.rejects(p.api.open(address), /Worker navigation failed/);
+});
+
+test('navigation intent is consumed by the new document only and never returns on later reloads', async () => {
+  const p = page({ id: 4, url: target });
+  await p.api.navigate(address);
+  assert.equal(await p.api.takeOwnership(4, target, 'old-document'), false);
+  assert.equal(await p.api.takeOwnership(4, 'https://www.dtek-krem.com.ua/ua/shutdowns', 'new-document'), false);
+  assert.equal(await p.api.takeOwnership(4, target, 'new-document'), true);
+  assert.equal(await p.api.takeOwnership(4, target, 'later-document'), false);
+  assert.deepEqual(p.session[key(4)], { id: address.id, region: address.region });
 });

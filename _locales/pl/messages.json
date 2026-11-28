@@ -223,6 +223,36 @@
     "message": "Adres zapisany.",
     "description": "Sekcja: Zarządzanie adresami. Komunikat o stanie: „Adres zapisany.”."
   },
+  "address_setup_not_found": {
+    "message": "Nie znaleziono adresu na stronie. Sprawdź miejscowość, ulicę i budynek.",
+    "description": "New address form: an entered address component has no exact match on the DTEK website."
+  },
+  "address_setup_open_action": {
+    "message": "Otwórz stronę DTEK",
+    "description": "Button confirming navigation to the DTEK schedule website while adding an address."
+  },
+  "address_setup_open_hint": {
+    "message": "Otwórz stronę DTEK dla regionu $REGION$, aby pobrać harmonogram.",
+    "description": "New address form: invitation to open the regional DTEK schedule page. REGION is the translated region name.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Zapisz i pobierz harmonogram",
+    "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
+  },
+  "address_setup_saved_retry": {
+    "message": "Adres zapisano, ale nie udało się otworzyć harmonogramu. Kliknij adres na liście, aby spróbować ponownie.",
+    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry by clicking its card."
+  },
+  "address_setup_unavailable": {
+    "message": "Nie udało się połączyć ze stroną DTEK. Spróbuj otworzyć ją ponownie.",
+    "description": "New address form: the regional website is unavailable or its content script could not be reached."
+  },
   "address_storage_record_invalid_error": {
     "message": "Zapis adresu jest uszkodzony.",
     "description": "Sekcja: Zarządzanie adresami. Komunikat błędu: „Zapis adresu jest uszkodzony.”."

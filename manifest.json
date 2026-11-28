@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "127",
   "name": "__MSG_extension_name__",
-  "version": "0.7.3",
+  "version": "0.8.0",
   "description": "__MSG_extension_description__",
   "default_locale": "en",
   "permissions": [
@@ -32,6 +32,7 @@
         "address-identity.js",
         "address-settings.js",
         "dtek-popup-closer.js",
+        "page-ownership.js",
         "dtek-content-script.js"
       ],
       "matches": [

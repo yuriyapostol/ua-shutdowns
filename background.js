@@ -1,6 +1,6 @@
 'use strict';
 
-importScripts('i18n-catalogs.js', 'i18n.js', 'dtek-sites.js', 'dtek-schedule.js', 'address-identity.js', 'address-settings.js', 'address-navigation.js');
+importScripts('i18n-catalogs.js', 'i18n.js', 'dtek-sites.js', 'dtek-schedule.js', 'address-identity.js', 'address-settings.js', 'address-navigation.js', 'address-setup.js');
 
 // Serialize detections from multiple modals/tabs, including while openPopup waits.
 let offerQueue = Promise.resolve();
@@ -25,11 +25,19 @@ async function offerPopupClosing(sender) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.type === 'open-address-setup' && sender.url === chrome.runtime.getURL('popup.html')) {
+    navigationQueue = navigationQueue.then(async () => {
+      const tabId = await AddressSetup.open(message.fields);
+      sendResponse({ ok: true, tabId });
+    }).catch(error => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
   if (message?.type === 'open-address' && sender.url === chrome.runtime.getURL('popup.html')) {
     navigationQueue = navigationQueue.then(async () => {
       await I18n.init();
       const address = (await AddressSettings.list()).find(item => item.id === message.addressId);
       if (!address) throw new Error(I18n.t('address_save_already_deleted_error'));
+      await AddressSetup.clear();
       await AddressNavigation.navigate(address);
       sendResponse({ ok: true });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
@@ -38,11 +46,25 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (sender.frameId !== 0 || !sender.tab || !DtekSites.forUrl(sender.url) ||
       !new URL(sender.url).pathname.startsWith('/ua/shutdowns')) return;
 
+  if (message?.type === 'address-setup-ready') {
+    navigationQueue = navigationQueue.then(() => AddressSetup.ready(sender))
+      .then(() => sendResponse({ ok: true })).catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+
+  if (message?.type === 'page-owner-alive') {
+    sendResponse({ ok: true });
+    return;
+  }
+
   if (message?.type === 'get-page-address') {
     navigationQueue = navigationQueue.then(async () => {
       await I18n.init();
+      const draft = await AddressSetup.forPage(sender.tab.id, sender.url);
+      if (draft) { sendResponse({ ok: true, draft: draft.fields, takeOwnership: draft.reopen === true }); return; }
       const address = await AddressNavigation.forTab(sender.tab.id, sender.url, message.legacyAddressId);
-      sendResponse({ ok: true, address });
+      const takeOwnership = !!address && await AddressNavigation.takeOwnership(sender.tab.id, sender.url, message.pageToken);
+      sendResponse({ ok: true, address, takeOwnership });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
     return true;
   }

@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 
+const ownershipSource = readFileSync(require.resolve('../page-ownership.js'), 'utf8');
 const source = readFileSync(require.resolve('../dtek-content-script.js'), 'utf8');
 const sitesSource = readFileSync(require.resolve('../dtek-sites.js'), 'utf8');
 const scheduleSource = readFileSync(require.resolve('../dtek-schedule.js'), 'utf8');
@@ -14,7 +15,7 @@ const settingsSource = readFileSync(require.resolve('../address-identity.js'), '
 function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
   houses = ['17А'], delay = 0, readyAt = 0, limit = Infinity, storageDelay = 0, storageError = false,
   hostname = 'www.dtek-krem.com.ua', fragment = '', savedAddresses, selectedId = null, queue = 'GPV1.1',
-  watch = false, scheduleDays = [], rootReady = true, saveDelay = 0, failFirstSave = false,
+  preferredOwner = null, navigationIntent = false, watch = false, scheduleDays = [], rootReady = true, saveDelay = 0, failFirstSave = false,
   address = { city: 'Обухів', street: 'Миру', house: '17 А' } } = {}) {
   let now = watch ? Date.UTC(2026, 10, 15, 12) : 0;
   let timerId = 0;
@@ -70,8 +71,13 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       });
     }
   }));
+  const coordination = new EventTarget();
+  const attributes = new Map();
+  const session = new Map(preferredOwner ? [['ua-shutdowns:owner:/ua/shutdowns', preferredOwner]] : []);
   const document = {
     body,
+    documentElement: { getAttribute: name => attributes.get(name) ?? null, setAttribute: (name, value) => attributes.set(name, value) },
+    dispatchEvent: event => coordination.dispatchEvent(event),
     visibilityState: 'visible',
     getElementById(id) {
       if (id === 'discon-fact') return watch ? scheduleRoot : null;
@@ -80,13 +86,20 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       return inputs.find(input => input.id === id) || lists.get(id);
     },
     addEventListener(type, callback, options) {
-      if (options?.signal) {
-        listeners.set(type, callback);
-        options.signal.addEventListener('abort', () => listeners.delete(type), { once: true });
-      } else lifecycle.set(type, callback);
+      if (type.startsWith('ua-shutdowns-')) return coordination.addEventListener(type, callback, options);
+      const group = options?.signal ? listeners : lifecycle;
+      const handlers = group.get(type) || new Set();
+      handlers.add(callback); group.set(type, handlers);
+      options?.signal?.addEventListener('abort', () => {
+        handlers.delete(callback);
+        if (!handlers.size && group.get(type) === handlers) group.delete(type);
+      }, { once: true });
     },
     removeEventListener(type, callback) {
-      if (lifecycle.get(type) === callback) lifecycle.delete(type);
+      if (type.startsWith('ua-shutdowns-')) return coordination.removeEventListener(type, callback);
+      const handlers = lifecycle.get(type);
+      handlers?.delete(callback);
+      if (!handlers?.size) lifecycle.delete(type);
     }
   };
   const context = vm.createContext({
@@ -95,6 +108,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       getURL: path => 'chrome-extension://fixture/' + path,
       onMessage: { addListener: fn => receivers.add(fn), removeListener: fn => receivers.delete(fn) },
       async sendMessage(message) {
+      if (message.type === 'page-owner-alive') return { ok: true };
       messages.push(message);
       if (message.type === 'save-address-queue') {
         const failed = failFirstSave && ++saveCount === 1;
@@ -102,13 +116,16 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
         return failed ? { ok: false, error: 'Temporary storage failure' } : { ok: true };
       }
       assert.equal(message.type, 'get-page-address');
-      return { ok: true, address: await context.AddressSettings.forPage(location.href, selectedId ?? message.legacyAddressId) };
+      const takeOwnership = navigationIntent; navigationIntent = false;
+      return { ok: true, takeOwnership, address: await context.AddressSettings.forPage(location.href, selectedId ?? message.legacyAddressId) };
     } }, storage: { local: { async get() {
       if (storageDelay) await new Promise(resolve => schedule(resolve, storageDelay));
       if (storageError) throw new Error('Storage unavailable');
       const region = isKyiv && !['Київ', 'м. Київ'].includes(address?.city) ? 'krem' : hostname.match(/dtek-([^.]+)/)[1];
       return { scheduleData: fixtureState(savedAddresses || (address ? [{ id: 'fixture-address', region, ...address }] : [])) };
     } } } },
+    crypto: require('node:crypto').webcrypto, CustomEvent,
+    sessionStorage: { getItem: key => session.get(key) ?? null, setItem: (key, value) => session.set(key, value) },
     document, AbortController, Event, KeyboardEvent: Event, MouseEvent: Event,
     watchFixture: watch, readScheduleDays: () => scheduleDays,
     window: { addEventListener: (type, fn) => windowListeners.set(type, fn),
@@ -124,10 +141,43 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
     console: { warn: (...args) => warnings.push(args) }
   });
   vm.runInContext(i18nFixtureSource() + '\n' + sitesSource + '\n' + scheduleSource + '\n' + settingsSource + '\nglobalThis.AddressSettings = AddressSettings;\n' +
-    'if (watchFixture) { DtekSchedule.read = () => readScheduleDays().find(day => day.date === DtekSchedule.dateKey()) || null; DtekSchedule.readAll = readScheduleDays; }\n' + source, context);
+    'if (watchFixture) { DtekSchedule.read = () => readScheduleDays().find(day => day.date === DtekSchedule.dateKey()) || null; DtekSchedule.readAll = readScheduleDays; }\n' + ownershipSource + '\n' + source, context);
   return {
     inputs, clicks, searches, warnings, listeners, location, messages,
     schedule,
+    owner: () => JSON.parse(session.get('ua-shutdowns:owner:/ua/shutdowns') || 'null')?.id,
+    rememberedOwner: () => JSON.parse(session.get('ua-shutdowns:owner:/ua/shutdowns') || 'null')?.id,
+    addCopy(id, address) {
+      const copyMessages = [];
+      const copyReceivers = new Set();
+      let alive = true;
+      const copyChrome = { ...context.chrome, runtime: { ...context.chrome.runtime,
+        id, getURL: path => 'chrome-extension://' + id + '/' + path,
+        onMessage: { addListener: fn => copyReceivers.add(fn) },
+        async sendMessage(message) {
+          if (!alive) throw new Error('Extension context invalidated.');
+          if (message.type === 'page-owner-alive') return { ok: true };
+          copyMessages.push(message);
+          return message.type === 'get-page-address' ? { ok: true, address } : { ok: true };
+        }
+      } };
+      const globals = { ...context, chrome: copyChrome };
+      vm.runInNewContext(i18nFixtureSource() + '\n' + sitesSource + '\n' + scheduleSource + '\n' +
+        'if (watchFixture) { DtekSchedule.read = () => readScheduleDays()[0] || null; DtekSchedule.readAll = readScheduleDays; }\n' +
+        ownershipSource + '\n' + source, globals);
+      return {
+        messages: copyMessages,
+        disable() { alive = false; },
+        refresh() {
+          return new Promise(resolve => {
+            for (const receiver of copyReceivers) {
+              if (receiver({ type: 'refresh-address-schedule' }, { url: copyChrome.runtime.getURL('popup.html') }, resolve) === true) return;
+            }
+            resolve(null);
+          });
+        }
+      };
+    },
     invalidate(mode = 'missing-runtime') {
       const runtime = context.chrome.runtime;
       if (mode === 'missing-runtime') context.chrome.runtime = undefined;
@@ -151,6 +201,14 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
         observer.callback([{ target: body, addedNodes: [scheduleRoot], removedNodes: previous ? [previous] : [] }]);
       }
     },
+    send(message, sender = { url: 'chrome-extension://fixture/popup.html' }) {
+      return new Promise(resolve => {
+        for (const receiver of receivers) {
+          if (receiver(message, sender, resolve) === true) return;
+        }
+        resolve(null);
+      });
+    },
     refresh(sender = { url: 'chrome-extension://fixture/popup.html' }) {
       return new Promise(resolve => {
         for (const receiver of receivers) {
@@ -160,13 +218,13 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       });
     },
     get watching() { return observers.some(observer => observer.active); },
-    visible(value) { document.visibilityState = value ? 'visible' : 'hidden'; lifecycle.get('visibilitychange')?.(); },
+    visible(value) { document.visibilityState = value ? 'visible' : 'hidden'; lifecycle.get('visibilitychange')?.forEach(fn => fn()); },
     pageHide() { windowListeners.get('pagehide')?.({ persisted: false }); },
     interact(index, value, isTrusted = true, type = 'input') {
       inputs[index].value = value;
       const event = { isTrusted, target: { id: inputs[index].id, closest: () => inputs[index] } };
-      listeners.get(type)?.(event);
-      lifecycle.get(type)?.(event);
+      listeners.get(type)?.forEach(fn => fn(event));
+      lifecycle.get(type)?.forEach(fn => fn(event));
     },
     async finish() {
       for (let step = 0; step < 2000; step++) {
@@ -365,7 +423,7 @@ test('a deleted tab-specific ID does not fall back to a different house', async 
   assert.deepEqual(p.clicks, []);
 });
 
-test('migrates an old URL fragment and removes only the extension parameter', async () => {
+test('reads an old address fragment without changing the URL', async () => {
   const p = page({ fragment: '#ua-shutdowns-address=second&section=schedule', houses: ['17 А', '23'],
     savedAddresses: [
       { id: 'first', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' },
@@ -374,13 +432,13 @@ test('migrates an old URL fragment and removes only the extension parameter', as
   await p.finish();
   assert.equal(p.inputs[2].value, '23');
   assert.equal(p.messages[0].legacyAddressId, 'second');
-  assert.equal(p.location.href, 'https://www.dtek-krem.com.ua/ua/shutdowns#section=schedule');
+  assert.equal(p.location.href, 'https://www.dtek-krem.com.ua/ua/shutdowns#ua-shutdowns-address=second&section=schedule');
 });
 
-test('cleans an old fragment without overriding a newer internal choice', async () => {
+test('preserves an old fragment without overriding a newer internal choice', async () => {
   const p = page({ fragment: '#ua-shutdowns-address=deleted', selectedId: 'fixture-address' });
   await p.finish();
-  assert.equal(p.location.href, 'https://www.dtek-krem.com.ua/ua/shutdowns');
+  assert.equal(p.location.href, 'https://www.dtek-krem.com.ua/ua/shutdowns#ua-shutdowns-address=deleted');
   assert.equal(p.inputs[2].value, '17А');
 });
 
@@ -568,4 +626,103 @@ test('visibility and popup refresh safely stop a watcher when the runtime disapp
     assert.equal(p.warnings.length, 0);
     assert.equal(await p.refresh(), null);
   }
+});
+
+const otherAddress = { id: 'other-address', region: 'krem', city: 'Обухів', street: 'Садова', house: '23' };
+
+test('two isolated copies sharing the form select only one complete address', async () => {
+  const p = page({ streets: ['вул. Миру', 'вул. Садова'], houses: ['17 А', '23'] });
+  const other = p.addCopy('store', otherAddress);
+  await p.finish();
+  assert.equal(p.clicks.length, 3);
+  const owner = p.owner();
+  assert.ok(['fixture', 'store'].includes(owner));
+  assert.deepEqual(p.inputs.map(input => input.value), owner === 'fixture'
+    ? ['м. Обухів', 'вул. Миру', '17 А'] : ['м. Обухів', 'вул. Садова', '23']);
+  const inactiveMessages = owner === 'fixture' ? other.messages : p.messages;
+  assert.equal(inactiveMessages.some(m => m.type === 'save-address-queue'), false);
+});
+
+test('refresh from an inactive copy immediately takes ownership and stops old schedule saves', async () => {
+  const p = page({ preferredOwner: 'fixture', watch: true,
+    scheduleDays: [{ date: '2026-11-15', lines: [[]] }],
+    streets: ['вул. Миру', 'вул. Садова'], houses: ['17 А', '23'] });
+  const other = p.addCopy('store', otherAddress);
+  await p.finish();
+  assert.equal(p.owner(), 'fixture');
+  const firstCount = p.messages.filter(m => m.type === 'save-address-queue').length;
+  const takeover = other.refresh();
+  assert.equal(p.owner(), 'store'); // Must change before asynchronous address loading.
+  assert.equal(p.rememberedOwner(), 'store');
+  await p.finish();
+  assert.equal((await takeover)?.ok, true, JSON.stringify({ warnings: p.warnings.map(w => w.map(v => v?.message || v)), clicks: p.clicks, messages: other.messages }));
+  assert.deepEqual(p.inputs.map(input => input.value), ['м. Обухів', 'вул. Садова', '23']);
+  p.notifySchedule(); await p.finish();
+  assert.equal(p.messages.filter(m => m.type === 'save-address-queue').length, firstCount);
+  assert.ok(other.messages.some(m => m.type === 'save-address-queue'));
+  const back = p.refresh();
+  assert.equal(p.owner(), 'fixture');
+  await p.finish();
+  assert.equal((await back).ok, true);
+  assert.deepEqual(p.inputs.map(input => input.value), ['м. Обухів', 'вул. Миру', '17 А']);
+});
+
+test('takeover during dependent-field loading cancels the previous address selection', async () => {
+  const p = page({ preferredOwner: 'fixture', delay: 700,
+    streets: ['вул. Миру', 'вул. Садова'], houses: ['17 А', '23'] });
+  const other = p.addCopy('store', otherAddress);
+  let takeover;
+  p.schedule(() => { takeover = other.refresh(); assert.equal(p.owner(), 'store'); }, 100);
+  await p.finish();
+  assert.equal((await takeover)?.ok, true, JSON.stringify({ warnings: p.warnings.map(w => w.map(v => v?.message || v)), clicks: p.clicks, messages: other.messages }));
+  assert.equal(p.clicks.some(([id, value]) => id === 'street' && value === 'вул. Миру'), false);
+  assert.equal(p.clicks.some(([id, value]) => id === 'house_num' && value === '17 А'), false);
+  assert.equal(p.messages.some(m => m.type === 'save-address-queue'), false);
+  assert.deepEqual(p.inputs.map(input => input.value), ['м. Обухів', 'вул. Садова', '23']);
+});
+
+test('a worker navigation intent overrides the remembered owner without URL or DOM markers', async () => {
+  const p = page({ preferredOwner: 'store', navigationIntent: true,
+    streets: ['вул. Миру', 'вул. Садова'], houses: ['17 А', '23'] });
+  const other = p.addCopy('store', otherAddress);
+  await p.finish();
+  assert.equal(p.owner(), 'fixture');
+  assert.deepEqual(p.inputs.map(input => input.value), ['м. Обухів', 'вул. Миру', '17 А']);
+  assert.equal(other.messages.some(m => m.type === 'save-address-queue'), false);
+  assert.equal(p.location.href, 'https://www.dtek-krem.com.ua/ua/shutdowns');
+});
+
+test('reading the site form returns its values without selecting or claiming an address', async () => {
+  const p = page({ address: null }); await p.finish();
+  p.interact(0, 'м. Обухів');
+  p.inputs[1].disabled = false; p.interact(1, 'вул. Миру');
+  p.inputs[2].disabled = false; p.interact(2, '17А');
+  const result = await p.send({ type: 'read-address-page' });
+  assert.deepEqual(JSON.parse(JSON.stringify(result.fields)), { region: 'krem', city: 'м. Обухів', street: 'вул. Миру', house: '17А' });
+  assert.equal(p.clicks.length, 0);
+  assert.equal(p.owner(), undefined);
+});
+
+test('draft previews fill the available prefix and never save a queue for an unsaved address', async () => {
+  const p = page({ address: null }); await p.finish();
+  const value = { region: 'krem', city: 'Обухів', street: '', house: '' };
+  const city = p.send({ type: 'preview-address-draft', fields: value }); await p.finish();
+  assert.equal((await city).ok, true);
+  assert.deepEqual(p.clicks, [['city', 'м. Обухів']]);
+  const complete = p.send({ type: 'preview-address-draft', fields: { ...value, street: 'Миру', house: '17 А' } });
+  await p.finish();
+  assert.equal((await complete).complete, true);
+  assert.equal(p.inputs[2].value, '17А');
+  assert.equal(p.messages.some(m => m.type === 'save-address-queue'), false);
+});
+
+test('draft previews reject a different region and do not substitute a similar house', async () => {
+  const p = page({ address: null, houses: ['17 Б'] }); await p.finish();
+  const fields = { region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  assert.equal((await p.send({ type: 'preview-address-draft', fields: { ...fields, region: 'oem' } })).ok, false);
+  assert.equal(p.clicks.length, 0);
+  const preview = p.send({ type: 'preview-address-draft', fields }); await p.finish();
+  assert.equal((await preview).notFound, true);
+  assert.equal(p.clicks.some(([id]) => id === 'house_num'), false);
+  assert.equal(p.messages.some(m => m.type === 'save-address-queue'), false);
 });

@@ -17,6 +17,15 @@ const AddressNavigation = {
     }
     return AddressSettings.forPage(url, selection?.region === region.id ? selection.id : null);
   },
+  async takeOwnership(tabId, url, pageToken) {
+    const key = this.key(tabId);
+    const selection = (await chrome.storage.session.get(key))[key];
+    if (!selection?.pending || selection.region !== DtekSites.forUrl(url)?.id ||
+        selection.previousPageToken && selection.previousPageToken === pageToken) return false;
+    const { pending, previousPageToken, ...saved } = selection;
+    await chrome.storage.session.set({ [key]: saved });
+    return true;
+  },
   async forget(tabId) {
     await chrome.storage.session.remove(this.key(tabId));
   },
@@ -39,8 +48,18 @@ const AddressNavigation = {
       const target = new URL(region.url);
       const sameDocument = current && current.origin === target.origin &&
         current.pathname === target.pathname && current.search === target.search;
-      // Reload even when an old fragment is present: changing only a fragment
-      // would not restart selection. The content script cleans legacy markers.
+      let previousPageToken = null;
+      if (sameDocument) {
+        try {
+          const response = await chrome.tabs.sendMessage(tab.id, { type: 'claim-address-page' }, { frameId: 0 });
+          previousPageToken = response?.pageToken || null;
+        } catch { /* The next document receives the intent from the worker. */ }
+      }
+      // One-shot intent stays inside extension storage. The old document cannot
+      // consume an intent intended for the document loaded by this navigation.
+      await chrome.storage.session.set({ [key]: {
+        id: address.id, region: region.id, pending: true, previousPageToken
+      } });
       if (sameDocument) await chrome.tabs.reload(tab.id);
       else await chrome.tabs.update(targetTab.id, { url: region.url });
     } catch (error) {

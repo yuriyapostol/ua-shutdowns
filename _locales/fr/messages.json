@@ -223,6 +223,36 @@
     "message": "Adresse enregistrée.",
     "description": "Section : Gestion des adresses. Message d’état : « Adresse enregistrée. »."
   },
+  "address_setup_not_found": {
+    "message": "L’adresse est introuvable sur le site. Vérifiez la localité, la rue et le bâtiment.",
+    "description": "New address form: an entered address component has no exact match on the DTEK website."
+  },
+  "address_setup_open_action": {
+    "message": "Ouvrir le site DTEK",
+    "description": "Button confirming navigation to the DTEK schedule website while adding an address."
+  },
+  "address_setup_open_hint": {
+    "message": "Ouvrez le site DTEK pour $REGION$ afin d’obtenir les horaires.",
+    "description": "New address form: invitation to open the regional DTEK schedule page. REGION is the translated region name.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Enregistrer et obtenir les horaires",
+    "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
+  },
+  "address_setup_saved_retry": {
+    "message": "L’adresse a été enregistrée, mais les horaires n’ont pas pu être ouverts. Cliquez sur l’adresse dans la liste pour réessayer.",
+    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry by clicking its card."
+  },
+  "address_setup_unavailable": {
+    "message": "Impossible de se connecter au site DTEK. Essayez de l’ouvrir à nouveau.",
+    "description": "New address form: the regional website is unavailable or its content script could not be reached."
+  },
   "address_storage_record_invalid_error": {
     "message": "L’enregistrement de l’adresse est corrompu.",
     "description": "Section : Gestion des adresses. Message d’erreur : « L’enregistrement de l’adresse est corrompu. »."

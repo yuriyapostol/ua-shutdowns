@@ -8,6 +8,7 @@ const source = readFileSync(require.resolve('../background.js'), 'utf8');
 const sites = readFileSync(require.resolve('../dtek-sites.js'), 'utf8');
 const schedule = readFileSync(require.resolve('../dtek-schedule.js'), 'utf8');
 const settings = readFileSync(require.resolve('../address-identity.js'), 'utf8') + '\n' + readFileSync(require.resolve('../address-settings.js'), 'utf8');
+const setupSource = readFileSync(require.resolve('../address-setup.js'), 'utf8');
 const navigation = readFileSync(require.resolve('../address-navigation.js'), 'utf8');
 const url = 'https://www.dtek-krem.com.ua/ua/shutdowns';
 const sender = { frameId: 0, url, tab: { id: 7 } };
@@ -28,9 +29,9 @@ function setup(initial = {}, options = {}) {
       async set(value) { Object.assign(sessionData, structuredClone(value)); },
       async remove(key) { delete sessionData[key]; }
     } },
-    runtime: { getURL: path => 'chrome-extension://fixture/' + path,
+    runtime: { id: 'fixture', getURL: path => 'chrome-extension://fixture/' + path,
       onMessage: { addListener(fn) { listener = fn; } } },
-    tabs: { onRemoved: { addListener(fn) { chrome.onRemoved = fn; } },
+    tabs: { async sendMessage() { return { ok: true, pageToken: 'old-document' }; }, onRemoved: { addListener(fn) { chrome.onRemoved = fn; } },
       async get(id) { assert.equal(id, 7); return { id, windowId: 3, active: options.active !== false }; },
       async query() { return [{ id: 7, url }]; },
       async update(id, details) { calls.push({ id, ...details }); },
@@ -45,7 +46,7 @@ function setup(initial = {}, options = {}) {
   function startWorker() {
     const context = vm.createContext({ chrome, URL, URLSearchParams, crypto: require('node:crypto').webcrypto,
       console: { warn: (...args) => warnings.push(args) } });
-    context.importScripts = () => vm.runInContext(i18nFixtureSource() + '\n' + sites + '\n' + schedule + '\n' + settings + '\n' + navigation, context);
+    context.importScripts = () => vm.runInContext(i18nFixtureSource() + '\n' + sites + '\n' + schedule + '\n' + settings + '\n' + navigation + '\n' + setupSource, context);
     vm.runInContext(source, context);
   }
   startWorker();
@@ -140,7 +141,11 @@ test('opens the saved address from the popup and serves its selection after work
   assert.equal(response.ok, true);
   assert.deepEqual(p.calls, [{ reload: 7 }]);
   p.restart();
-  const selected = await p.send(sender, { type: 'get-page-address' });
+  const oldPage = await p.send(sender, { type: 'get-page-address', pageToken: 'old-document' });
+  assert.equal(oldPage.takeOwnership, false);
+  const selected = await p.send(sender, { type: 'get-page-address', pageToken: 'new-document' });
+  assert.equal(selected.takeOwnership, true);
+  assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'later-document' })).takeOwnership, false);
   assert.equal(selected.ok, true);
   assert.equal(selected.address.id, 'second');
   assert.equal(selected.address.house, '23');
@@ -203,4 +208,26 @@ test('background errors use the saved interface language even after a worker res
     assert.match(result.error, /already been deleted/);
     p.restart();
   }
+});
+
+test('regional setup serves an incomplete draft instead of a saved address and reopens its form once', async () => {
+  const p = setup({ addresses: savedAddresses });
+  const fields = { region: 'krem', city: '', street: '', house: '' };
+  const opened = await p.send(popupSender, { type: 'open-address-setup', fields });
+  assert.equal(opened.ok, true);
+  const response = await p.send(sender, { type: 'get-page-address', pageToken: 'new-document' });
+  assert.deepEqual(response.draft, fields);
+  assert.equal(response.address, undefined);
+  assert.equal(response.takeOwnership, true);
+  await p.send(sender, { type: 'address-setup-ready' });
+  await p.send(sender, { type: 'address-setup-ready' });
+  assert.deepEqual(p.calls, [{ reload: 7 }, 3]);
+});
+
+test('opening a saved address discards an unfinished addition so it cannot shadow the selection', async () => {
+  const p = setup({ addresses: savedAddresses });
+  p.sessionData['address-add-draft'] = { fields: { region: 'krem', city: '', street: '', house: '' }, tabId: 7, resume: true };
+  await p.send(popupSender, { type: 'open-address', addressId: 'second' });
+  assert.equal(p.sessionData['address-add-draft'], undefined);
+  assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'next' })).address.id, 'second');
 });

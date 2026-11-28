@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 
-async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavailable = false, uiLocale = 'uk', interfaceLanguage, failLanguageSave = false, house = '17' } = {}) {
+async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavailable = false, uiLocale = 'uk', interfaceLanguage, failLanguageSave = false, house = '17', pageFields = null, draft = null, navigationError = false } = {}) {
   class Element {
     constructor() { this.children = []; this.value = ''; this.dataset = {}; this.hidden = false; this.events = new Map(); this.attributes = new Map(); this.style = {}; this.scrollHeight = 200; }
     append(...children) { this.children.push(...children); }
@@ -32,6 +32,10 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
   const date = '2026-11-19';
   const data = { interfaceLanguage, scheduleData: fixtureState([{ id: 'fixture', region: 'krem', city: 'Обухів', street: 'Миру', house, queue: '5.2', schedules: { [date]: { date, lines: [[[60, 120]]], queue: '5.2' } } }]) };
   const calls = [];
+  const previews = [];
+  const navigation = [];
+  const session = draft ? { 'address-add-draft': structuredClone(draft) } : {};
+  let closed = false;
   let release;
   const pending = new Promise(resolve => { release = resolve; });
   const chrome = {
@@ -41,11 +45,22 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
           if (failLanguageSave && 'interfaceLanguage' in value) throw new Error('Storage unavailable');
           Object.assign(data, structuredClone(value));
         } },
+      session: {
+        async get() { return structuredClone(session); },
+        async set(value) { Object.assign(session, structuredClone(value)); },
+        async remove(key) { delete session[key]; }
+      },
       onChanged: { addListener() {} }
     },
+    runtime: { async sendMessage(message) {
+      navigation.push(structuredClone(message));
+      return navigationError ? { ok: false } : { ok: true, tabId: 7 };
+    } },
     tabs: {
       async query() { return [{ id: 7, url }]; },
       async sendMessage(id, message, options) {
+        if (message.type === 'read-address-page') return pageFields ? { ok: true, fields: structuredClone(pageFields) } : { ok: false };
+        if (message.type === 'preview-address-draft') { previews.push(structuredClone(message.fields)); return { ok: true }; }
         calls.push('refresh');
         assert.equal(id, 7);
         assert.equal(message.type, 'refresh-address-schedule');
@@ -57,13 +72,13 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
       }
     }
   };
-  const source = ['dtek-sites.js', 'dtek-schedule.js', 'address-identity.js', 'address-settings.js', 'popup.js']
+  const source = ['dtek-sites.js', 'dtek-schedule.js', 'address-identity.js', 'address-settings.js', 'address-navigation.js', 'address-setup.js', 'popup.js']
     .map(file => readFileSync(require.resolve('../' + file), 'utf8')).join('\n');
-  vm.runInNewContext(i18nFixtureSource(uiLocale) + '\n' + source, { chrome, document, URL, Intl, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
+  vm.runInNewContext(i18nFixtureSource(uiLocale) + '\n' + source, { chrome, document, URL, Intl, window: { close() { closed = true; } }, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
     Date: class extends Date { static now() { return Date.UTC(2026, 10, 19, 12); } } });
   const drain = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
   await drain();
-  return { calls, release, drain, elements, data, document, chrome };
+  return { calls, previews, navigation, session, get closed() { return closed; }, release, drain, elements, data, document, chrome };
 }
 
 function renderedText(p) {
@@ -296,4 +311,88 @@ test('retention changes validate input, save without toggling popup closing, and
   await el('nav-back').dispatch('click');
   await el('open-settings').dispatch('click');
   assert.equal(Number(input.value), 1);
+});
+
+const pageAddress = { region: 'krem', city: 'м. Обухів', street: 'вул. Садова', house: '23' };
+
+test('new address form is prefilled from the active page and previews it without saving', async () => {
+  const p = await popup({ unavailable: true, pageFields: pageAddress });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  for (const [key, value] of Object.entries(pageAddress)) assert.equal(p.elements.get(key).value, value);
+  assert.equal(p.elements.get('address-site-offer').hidden, true);
+  assert.deepEqual(p.previews.at(-1), pageAddress);
+  assert.equal(p.data.scheduleData.addresses.length, 1);
+  assert.deepEqual(p.session['address-add-draft'].fields, pageAddress);
+});
+
+test('editing a saved address ignores the active page and does not send previews', async () => {
+  const p = await popup({ unavailable: true, pageFields: pageAddress });
+  const section = p.elements.get('address-list').children[0];
+  const row = section.children[1];
+  await row.children[2].children[1].dispatch('click');
+  await p.drain();
+  assert.equal(p.elements.get('house').value, '17');
+  assert.equal(p.elements.get('street').value, 'Миру');
+  assert.deepEqual(p.previews, []);
+  assert.equal(p.session['address-add-draft'], undefined);
+});
+
+test('selecting a different region offers navigation but does not navigate before confirmation', async () => {
+  const p = await popup({ url: 'https://example.com/' });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  p.elements.get('region').value = 'oem';
+  await p.elements.get('region').dispatch('change');
+  await new Promise(resolve => setTimeout(resolve, 400)); await p.drain();
+  assert.equal(p.elements.get('address-site-offer').hidden, false);
+  assert.match(p.elements.get('address-site-message').textContent, /Одеська/);
+  assert.equal(p.navigation.length, 0);
+  await p.elements.get('open-address-site').dispatch('click'); await p.drain();
+  assert.equal(p.navigation[0].type, 'open-address-setup');
+  assert.equal(p.navigation[0].fields.region, 'oem');
+});
+
+test('returning from regional navigation restores the draft without importing another site address', async () => {
+  const fields = { ...pageAddress, house: '' };
+  const p = await popup({ pageFields: { ...pageAddress, house: '99' }, draft: { fields, resume: true, tabId: 7 } });
+  await p.drain();
+  assert.equal(p.elements.get('form-view').hidden, false);
+  assert.equal(p.elements.get('house').value, '');
+  assert.equal(p.elements.get('street').value, fields.street);
+  assert.equal(p.calls.includes('refresh'), false);
+});
+
+test('saving a new address starts schedule retrieval and closes the form', async () => {
+  const p = await popup({ unavailable: true, pageFields: pageAddress });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  assert.equal(p.data.scheduleData.addresses.length, 2);
+  assert.equal(p.navigation.at(-1).type, 'open-address');
+  assert.equal(p.navigation.at(-1).addressId, p.data.scheduleData.addresses[1].id);
+  assert.equal(p.closed, true);
+  assert.equal(p.session['address-add-draft'], undefined);
+});
+
+test('a navigation failure leaves the saved address available and explains how to retry', async () => {
+  const p = await popup({ unavailable: true, pageFields: pageAddress, navigationError: true });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  assert.equal(p.data.scheduleData.addresses.length, 2);
+  assert.equal(p.closed, false);
+  assert.equal(p.elements.get('home-view').hidden, false);
+  assert.match(p.elements.get('status').textContent, /Адресу збережено/);
+});
+
+test('a late page snapshot never replaces address text the user has already entered', async () => {
+  const p = await popup({ unavailable: true });
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  p.chrome.tabs.sendMessage = async () => pending;
+  await p.elements.get('add-address').dispatch('click');
+  p.elements.get('region').value = 'oem'; await p.elements.get('region').dispatch('change');
+  p.elements.get('city').value = 'Одеса'; await p.elements.get('city').dispatch('input');
+  release({ ok: true, fields: pageAddress }); await p.drain();
+  assert.equal(p.elements.get('region').value, 'oem');
+  assert.equal(p.elements.get('city').value, 'Одеса');
+  await p.elements.get('nav-back').dispatch('click'); await p.drain();
+  assert.equal(p.session['address-add-draft'], undefined);
 });
