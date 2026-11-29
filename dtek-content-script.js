@@ -3,17 +3,39 @@
 
   let attempt;
   let running;
+  let lastInteraction = -Infinity;
   const ownership = new PageOwnership(() => attempt?.cancel());
 
-  function start(force = false, draft = null) {
+  function start(force = false, draft = null, options = {}) {
     if (force && !ownership.claim()) return Promise.resolve({ ok: false });
     attempt?.cancel();
-    attempt = createAttempt(draft);
+    attempt = createAttempt(draft, options);
     const current = attempt.run().then(result => result || { ok: false });
     running = current;
     current.finally(() => { if (running === current) running = null; });
     return current;
   }
+
+  function pageFields() {
+    const region = DtekSites.forUrl(location.href);
+    const value = id => { const input = document.getElementById(id); return input && !input.disabled ? input.value.trim() : ''; };
+    return { region: region.id, city: region.city || value('city'), street: value('street'), house: value('house_num') };
+  }
+  function resumeAutomaticRefresh() {
+    if (document.visibilityState !== 'visible' || !chrome.runtime?.id) return;
+    try { chrome.runtime.sendMessage({ type: 'resume-auto-refresh' }).catch(() => {}); } catch { /* Disabled extension. */ }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') lastInteraction = -Infinity;
+    else resumeAutomaticRefresh();
+  });
+  for (const type of ['pointerdown', 'mousedown', 'touchstart', 'keydown', 'input', 'change']) document.addEventListener(type, event => {
+    if (event.isTrusted && event.target.closest?.('#city, #street, #house_num, .discon-input-wrapper, .autocomplete-items')) {
+      lastInteraction = Date.now();
+      if (attempt?.automatic()) attempt.cancel();
+      try { chrome.runtime.sendMessage({ type: 'cancel-auto-refresh' }).catch(() => {}); } catch { /* Disabled extension. */ }
+    }
+  }, true);
 
   // Keep this listener even while another copy owns the page, so opening this
   // copy's popup can explicitly take over without reinjecting content scripts.
@@ -22,13 +44,42 @@
     if (sender.url !== chrome.runtime.getURL('popup.html') &&
         sender.url !== chrome.runtime.getURL('background.js')) return;
     if (message?.type === 'read-address-page') {
-      const region = DtekSites.forUrl(location.href);
-      const value = id => {
-        const input = document.getElementById(id);
-        return input && !input.disabled ? input.value.trim() : '';
-      };
-      sendResponse({ ok: true, fields: { region: region.id, city: region.city || value('city'),
-        street: value('street'), house: value('house_num') } });
+      sendResponse({ ok: true, pageToken: ownership.token, fields: pageFields() });
+      return;
+    }
+    if (message?.type === 'auto-refresh-state') {
+      sendResponse({ owner: ownership.owns(), busy: !!running,
+        editing: Date.now() - lastInteraction < 30000, visible: document.visibilityState === 'visible',
+        fields: pageFields(), pageToken: ownership.token });
+      return;
+    }
+    if (message?.type === 'stop-auto-refresh') {
+      if (attempt?.automatic()) attempt.cancel();
+      sendResponse({ ok: true }); return;
+    }
+    if (message?.type === 'end-auto-refresh') {
+      if (message.pageToken === ownership.token && ownership.owns() && !running &&
+          Date.now() - lastInteraction >= 30000 && message.address) {
+        attempt?.capture(message.address, false);
+      }
+      attempt?.endBackground();
+      sendResponse({ ok: true }); return;
+    }
+    if (message?.type === 'auto-refresh-address') {
+      if (sender.url !== chrome.runtime.getURL('background.js') || !ownership.owns() || running ||
+          Date.now() - lastInteraction < 30000 || message.pageToken !== ownership.token ||
+          message.address?.region !== DtekSites.forUrl(location.href)?.id) {
+        sendResponse({ ok: false }); return;
+      }
+      start(false, message.restore ? message.address : null, { automatic: true, background: true, address: message.address, restore: message.restore === true }).then(sendResponse);
+      return true;
+    }
+    if (message?.type === 'capture-address-schedule') {
+      if (message.pageToken !== ownership.token) { sendResponse({ ok: false }); return; }
+      // The popup has already awaited its latest preview. Do not wait for an
+      // automatic run here: its worker request may be queued behind capture.
+      try { sendResponse(attempt?.capture(message.address) || { ok: false }); }
+      catch { sendResponse({ ok: false }); }
       return;
     }
     if (message?.type === 'preview-address-draft') {
@@ -57,14 +108,16 @@
     return true;
   });
 
-  function createAttempt(draft) {
+  function createAttempt(draft, options) {
     let notifyReady = false;
+    let attached = false;
     let watcher;
     let manuallyStopped = false;
     const controller = new AbortController();
     const { signal } = controller;
     const fieldTimeout = 10000;
     let selectedQueue = '';
+    let selectedFields;
 
     function contextInvalidated(error) {
       return !chrome.runtime?.id || error?.message?.includes('Extension context invalidated');
@@ -154,7 +207,7 @@
         // A similar spelling must never turn house 17 into house 1 or 117.
         if (house && wanted.match(/^\d+/)?.[0] !== candidate.match(/^\d+/)?.[0]) continue;
         const score = distance(wanted, candidate) / Math.max(wanted.length, candidate.length);
-        if (draft && score !== 0) continue;
+        if ((draft || options.automatic) && score !== 0) continue;
         const tie = distance(plain(target), plain(value));
         if (score <= 0.45 && (!best || score < best.score ||
             (score === best.score && tie < best.tie))) {
@@ -278,7 +331,7 @@
         saving = saving.then(async () => {
           if (stopped) return { ok: false };
           if (!chrome.runtime?.id) { stop(); return { ok: false }; }
-          if (document.visibilityState !== 'visible') return { ok: false };
+          if (document.visibilityState !== 'visible' && !options.background) return { ok: false };
           if (!matchesAddress()) { stop(); return { ok: false }; }
           const schedules = DtekSchedule.readAll(document);
           if (!schedules.length) return { ok: false };
@@ -299,7 +352,7 @@
         clearTimeout(timer);
         if (stopped) return;
         if (!chrome.runtime?.id) { stop(); return; }
-        if (document.visibilityState !== 'visible') return;
+        if (document.visibilityState !== 'visible' && !options.background) return;
         if (!matchesAddress()) { stop(); return; }
         observer.observe(root, { subtree: true, childList: true, attributes: true, characterData: true });
         void update();
@@ -313,7 +366,7 @@
       document.addEventListener('change', onManualInput, true);
       window.addEventListener('pagehide', onPageHide);
       onVisibility();
-      return { update, stop };
+      return { update, stop, visibility: onVisibility };
     }
 
     async function setAddress() {
@@ -322,7 +375,7 @@
         const url = new URL(location.href);
         const fragment = new URLSearchParams(url.hash.slice(1));
         const legacyAddressId = fragment.get('ua-shutdowns-address');
-        const response = draft ? { ok: true, draft } :
+        const response = options.address ? { ok: true, address: options.address } : draft ? { ok: true, draft } :
           await chrome.runtime.sendMessage({ type: 'get-page-address', legacyAddressId, pageToken: ownership.token });
         if (response?.draft) {
           notifyReady = !draft;
@@ -333,7 +386,7 @@
         if (!address) return { ok: false };
         // The preferred copy may have claimed while this worker reply was in
         // flight. A fresh explicit navigation still takes precedence.
-        if (response.takeOwnership && signal.aborted && !manuallyStopped) return start(true, draft);
+        if (response.takeOwnership && signal.aborted && !manuallyStopped && !attached) return start(true, draft);
         if (signal.aborted) return { ok: false };
         if (response.takeOwnership) ownership.claim();
         if (!await ownership.acquire(signal) || signal.aborted) return { ok: false };
@@ -346,18 +399,29 @@
           { id: 'street', value: address.street },
           { id: 'house_num', value: address.house, house: true }
         ];
+        if (options.restore) {
+          for (const field of fields) {
+            const input = document.getElementById(field.id);
+            if (input) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
+          }
+        }
         for (const field of fields) {
           if (draft && !field.value.trim()) return { ok: true, complete: false };
           if (signal.aborted || !await selectField(field)) return { ok: false, notFound: !signal.aborted };
         }
         if (!signal.aborted) {
+          selectedFields = fields.map(field => [field.id, document.getElementById(field.id)?.value]);
           if (draft) return { ok: true, complete: true };
           watcher = watchSchedule(address, fields);
           const schedule = await waitFor(() => DtekSchedule.read(document), Date.now() + 3000);
           if (signal.aborted || !ownership.owns()) return { ok: false };
           const schedules = DtekSchedule.readAll(document);
+          if (options.automatic && !schedules.length) return { ok: false };
           const saved = await chrome.runtime.sendMessage({ type: 'save-address-queue', address, queue: selectedQueue, schedule, schedules });
           if (!saved?.ok) throw new Error(saved?.error || I18n.t('schedule_group_save_error'));
+          if (response.showAddresses && ownership.owns()) {
+            await chrome.runtime.sendMessage({ type: 'address-schedule-ready', addressId: address.id });
+          }
           return { ok: true };
         }
       } catch (error) {
@@ -372,13 +436,45 @@
       }
     }
 
+    function capture(address, claim = true) {
+      const region = DtekSites.forUrl(location.href);
+      if (!address || region?.id !== address.region) return { ok: false };
+      const fields = [
+        ...(region.city ? [] : [{ id: 'city', value: address.city }]),
+        { id: 'street', value: address.street },
+        { id: 'house_num', value: address.house, house: true }
+      ];
+      if (region.city && normalize(address.city) !== normalize(region.city) ||
+          fields.some(field => {
+            const input = document.getElementById(field.id);
+            return !input || input.disabled || !input.value.trim() ||
+              normalize(input.value, field.house) !== normalize(field.value, field.house);
+          })) return { ok: false };
+      const raw = document.getElementById('house_num')?.getAttribute('data-key-group');
+      const previousSelection = selectedFields?.every(([id, value]) => document.getElementById(id)?.value === value);
+      const queue = raw == null ? (previousSelection ? selectedQueue : '') : queueFromRaw(raw);
+      const schedule = DtekSchedule.read(document);
+      const schedules = DtekSchedule.readAll(document);
+      if (claim ? !ownership.claim() : !ownership.owns()) return { ok: false };
+      attached = true;
+      controller.abort();
+      watcher?.stop();
+      manuallyStopped = false;
+      selectedQueue = queue;
+      watcher = watchSchedule(address, fields);
+      return { ok: true, queue, schedule, schedules };
+    }
+
     return {
       run: setAddress,
+      capture,
       cancel() { controller.abort(); watcher?.stop(); },
       manual: () => manuallyStopped,
+      automatic: () => options.automatic === true,
+      endBackground() { options.background = false; watcher?.visibility(); },
       refresh: () => watcher?.update()
     };
   }
 
-  void start();
+  void start().then(resumeAutomaticRefresh);
 })();

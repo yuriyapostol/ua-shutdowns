@@ -2,6 +2,15 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 0.8.1 — 2026-11-29
+
+- Added automatic refresh, enabled by default every 60 minutes from each address’s latest update. It prefers the address’s own tab, then the same region, then another DTEK region. Tabs are never activated; manual input is protected until switching away or for 30 seconds.
+- Added a refresh button with the latest update time, independent of the selected day. Earlier days include a compact localized date and, when needed, the year; addresses without updates show “Not updated”. This button opens the schedule instead of the address text.
+- Refined address cards: the group follows the locality, long names fit on one line with ellipses, and outage intervals are centered in their column. A gray border marks the current address; other cards respond to hover and focus.
+- Keep the address list open after adding an address. Prefilling the form leaves the DTEK page unchanged, and a ready schedule is read without reselecting the address or reloading. Form notices no longer jump between fields and use a light yellow background.
+- Updated settings text, all seven store translations and privacy materials for automatic refresh. Archive retention now uses the full settings width.
+- Release notes now include all versions since the preceding published stable GitHub release. Releases also include a separate archive of store descriptions, screenshots and privacy guidance; store metadata still requires a dashboard update.
+
 ## 0.8.0 — 2026-11-28
 
 - Automatically open and retrieve the schedule after saving a new address.

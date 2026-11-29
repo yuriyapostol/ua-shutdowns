@@ -2,7 +2,7 @@
 
 **English** · [Українська](privacy-practices.uk.md)
 
-Prepared for manifest 0.7.1 on 25 November 2026. These are submission notes, not a substitute for the dashboard fields or the [privacy policy](../PRIVACY.md). Copy the relevant answers into Chrome Web Store Developer Dashboard → Privacy practices. Verify against the actual form before submission.
+Updated for version 0.8.1 on 29 November 2026. These are submission notes, not a substitute for the dashboard fields or the [privacy policy](../PRIVACY.md). Copy the relevant answers into Chrome Web Store Developer Dashboard → Privacy practices. Verify against the actual form before submission.
 
 ## Single purpose description
 
@@ -14,8 +14,9 @@ Retrieve, view, archive and share DTEK power outage schedules for user-selected 
 | --- | --- |
 | storage | Store user-entered addresses, outage groups, schedule history and preferences locally. Session storage associates a DTEK tab with its selected address. Data is not synced to a developer backend. |
 | unlimitedStorage | Keep a user-controlled local archive of daily outage schedules and their versions with configurable retention (365 days by default). This prevents Chrome's normal local storage quota from interrupting archive retention. Users can delete archives in Settings. |
+| alarms | Run schedule refresh at the configured interval (60 minutes by default; users can disable it), including when the extension popup is closed. |
 | activeTab | When the user opens the extension, inspect the active tab URL to recognize a supported DTEK schedule page, refresh its displayed schedule and reuse the current DTEK tab when opening a saved address. No general browsing-history archive is created. |
-| Host access / content scripts, if shown | Content scripts run only on HTTPS /ua/shutdowns pages of dtek-kem.com.ua, dtek-krem.com.ua, dtek-dnem.com.ua, dtek-oem.com.ua and dtek-dem.com.ua, including subdomains. They fill the selected address, read outage groups and displayed schedules, and optionally dismiss obstructing popups. |
+| Host access / content scripts, if shown | Content scripts run only on HTTPS /ua/shutdowns pages of dtek-kem.com.ua, dtek-krem.com.ua, dtek-dnem.com.ua, dtek-oem.com.ua and dtek-dem.com.ua, including subdomains. They fill addresses, read outage groups and displayed schedules, and optionally dismiss obstructing popups. Host access also identifies already open supported tabs for configurable automatic refresh; no new tabs are opened or activated. |
 
 ## Remote code
 
@@ -33,7 +34,7 @@ Recommended categories to review against the dashboard's exact definitions:
 | Location | The selected postal location (region, locality, street, building); no GPS, IP geolocation or live device location is requested. |
 | Website content | Outage groups, dates and schedule intervals read from DTEK schedule pages. |
 
-Do not declare health information, financial/payment information, authentication information or personal communications: the extension does not collect them. It does not record clicks, mouse movement or keystrokes for analytics. It checks the active tab URL for its feature, but does not build or transmit a browsing-history archive; if the form's definition includes this necessary URL processing, disclose it under Web history as applicable. Review the live wording rather than treating this document as a completed declaration.
+Do not declare health information, financial/payment information, authentication information or personal communications: the extension does not collect them. It does not record clicks, mouse movement or keystrokes for analytics. It checks the active tab URL and identifies open supported DTEK tabs for its features, but does not build or transmit a browsing-history archive; if the form's definition includes this necessary URL processing, disclose it under Web history as applicable. Review the live wording rather than treating this document as a completed declaration.
 
 The three Limited Use certifications are consistent with the current implementation: no sale or transfer outside permitted use, no unrelated use or transfer, and no use for creditworthiness or lending. Check them only after reviewing the statements in the dashboard.
 
@@ -41,7 +42,7 @@ The three Limited Use certifications are consistent with the current implementat
 
 https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
 
-Use this URL after the policy is present on main. The policy links to the Ukrainian version. No extension version bump is needed just to publish these repository documents; the already published 0.7.1 ZIP is unchanged.
+Use the published policy URL and update the dashboard declarations for 0.8.1, including alarms and supported-site access for automatic refresh. The policy links to the Ukrainian version.
 
 ## References
 

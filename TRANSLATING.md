@@ -72,7 +72,7 @@ See [Google's listing localization guide](https://developer.chrome.com/docs/webs
 
 - English: `README.md`, `CHANGELOG.md`, `TRANSLATING.md`.
 - Ukrainian: `README.uk.md`, `CHANGELOG.uk.md`, `TRANSLATING.uk.md`.
-- Add each release version to both changelogs. GitHub Actions builds a single bilingual GitHub release description: Ukrainian first, English second. It stops if either version's entry is missing or empty.
+- Add each version to both changelogs. GitHub Actions combines all versions since the preceding published stable GitHub release into one description, Ukrainian first and English second. It stops if a required version, translation or nonempty entry is missing. Intermediate versions without a published release are included.
 - Additional interface languages do not require additional README files, changelogs or GitHub release translations.
 
 Run `python3 tests/release-notes.test.py` to check the release notes builder.

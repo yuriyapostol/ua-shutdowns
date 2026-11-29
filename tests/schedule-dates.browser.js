@@ -148,7 +148,7 @@ async () => {
   assert(readDate() === yesterday, 'Previous must select yesterday');
   assert(selectedShortcut() === 'date-other', 'Previous day must select the other-date shortcut');
   assert(card().querySelector('.outage-interval').textContent === '01:00 – 02:00', 'Yesterday must show its archived intervals');
-  assert(card().querySelector('.address-queue').textContent === 'Черга 4.2', 'Yesterday must show its historical queue');
+  assert(card().querySelector('.address-queue').textContent === ', черга 4.2', 'Yesterday must show its historical queue');
   const count = copiedSchedules.length;
   card().querySelector('.share-schedule').click();
   assert(!byId('share-view').hidden, 'Sharing must open for the selected historical day');
@@ -175,7 +175,7 @@ async () => {
   assert(JSON.stringify((await AddressSettings.list()).find(item => item.id === address.id).schedules[yesterday]) === JSON.stringify(original), 'Today updates must preserve yesterday');
   choose(today);
   await wait(() => card().querySelector('.outage-interval').textContent === '03:00 – 04:00');
-  assert(card().querySelector('.address-queue').textContent === 'Черга 6.1', 'Today must show its new queue');
+  assert(card().querySelector('.address-queue').textContent === ', черга 6.1', 'Today must show its new queue');
   picker.click();
   byId('calendar-year').value = '';
   byId('calendar-year').dispatchEvent(new Event('change', { bubbles: true }));

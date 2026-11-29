@@ -131,6 +131,20 @@
     "message": "Address change",
     "description": "Heading of the confirmation shown only after a substantive address edit."
   },
+  "address_last_updated": {
+    "message": "Updated: $TIME$",
+    "description": "Tooltip and accessible description for the latest loading time among the saved outage-group schedule records for this address, independent of the selected schedule date. TIME is a localized full date and time.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Not updated",
+    "description": "Visible refresh-button label, tooltip and accessible description when no saved schedule for the address has a known loading time."
+  },
   "address_list_edit_accessible_label": {
     "message": "Edit: $ADDRESS$",
     "description": "Accessible label for editing a particular saved address.",
@@ -203,6 +217,10 @@
     "message": "Could not open the schedule. Please try again.",
     "description": "Error shown after navigation to a saved address fails; invites the user to retry."
   },
+  "address_refresh_action": {
+    "message": "Refresh schedule",
+    "description": "Accessible name of the refresh icon and timestamp button on an address card. Opens the address on DTEK to retrieve its schedule."
+  },
   "address_save_already_deleted_error": {
     "message": "The address has already been deleted.",
     "description": "Error when trying to save or open an address that was deleted in another window."
@@ -246,8 +264,8 @@
     "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
   },
   "address_setup_saved_retry": {
-    "message": "The address was saved, but the schedule could not be opened. Click the address in the list to try again.",
-    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry by clicking its card."
+    "message": "The address was saved, but the schedule could not be opened. Use the refresh icon next to the address to try again.",
+    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry using the refresh icon beside the address."
   },
   "address_setup_unavailable": {
     "message": "Could not connect to the DTEK website. Try opening it again.",
@@ -774,8 +792,8 @@
     "description": "Validation error for a single received schedule."
   },
   "settings_archive_retention_hint": {
-    "message": "Older schedules are automatically removed from archives and address histories.",
-    "description": "Hint under the retention setting: expired schedule dates and linked histories are removed."
+    "message": "Older data is automatically deleted and cannot be recovered.",
+    "description": "Short retention hint: older schedule data is automatically deleted and cannot be recovered."
   },
   "settings_archive_retention_invalid": {
     "message": "Enter a whole number of days, at least 1.",
@@ -784,6 +802,22 @@
   "settings_archive_retention_label": {
     "message": "Archive retention (days)",
     "description": "Number input label. Archives default to 365 days; only positive whole numbers are accepted."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Each address’s interval starts at its last update.",
+    "description": "Short hint: each address’s automatic refresh interval starts at its last update."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Refresh interval (minutes)",
+    "description": "Label for automatic schedule refresh interval, in minutes."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Enter a whole number from 1 to 1440 minutes.",
+    "description": "Validation error for a non-integer refresh interval or a value outside 1–1440 minutes."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Automatically refresh schedules",
+    "description": "Settings checkbox enabling automatic refresh in existing DTEK tabs. Enabled by default with a 60-minute interval."
   },
   "settings_language_label": {
     "message": "Interface language",

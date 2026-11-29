@@ -14,9 +14,9 @@ async () => {
     if (!byId('identity-confirm-view').hidden) byId('confirm-address-correction').click();
   };
   assert(document.querySelectorAll('.address-group').length === 2, 'Addresses must be grouped by region');
-  const firstCard = document.querySelector('.address-open');
+  const firstCard = document.querySelector('.address-info');
   assert(firstCard.children[0].classList.contains('address-city') && firstCard.children[1].tagName==='STRONG' &&
-    firstCard.children[2].classList.contains('address-queue'), 'Cards must show city, address, then queue');
+    firstCard.children[0].querySelector('.address-queue'), 'Cards must show the city with its queue, then the address');
   assert(getComputedStyle(document.querySelector('.address-group h2')).fontWeight==='400', 'Region titles must be regular weight');
   assert(getComputedStyle(firstCard.querySelector('.address-city')).fontSize===
     getComputedStyle(firstCard.querySelector('.address-queue')).fontSize, 'City and queue must use the same font size');
@@ -51,7 +51,7 @@ async () => {
   byId('auto-close-popups').click();
   await wait(()=>window.previewData.autoClosePopups===false && !byId('nav-back').disabled);
   byId('nav-back').click();
-  findCard('46').querySelector('.address-open').click();
+  findCard('46').querySelector('.address-refresh').click();
   await wait(()=>window.navigationCalls.length>0);
   assert(window.navigationCalls[0].type==='open-address', 'Navigation must be delegated to the worker');
   assert(window.navigationCalls[0].addressId===saved.id, 'The worker must receive this exact address ID');

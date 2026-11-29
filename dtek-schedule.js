@@ -96,6 +96,16 @@ const DtekSchedule = (() => {
     return isValid(address.schedule) && address.schedule.date === date ? address.schedule : null;
   }
 
+  function lastUpdatedAt(address) {
+    let latest = null;
+    for (const schedule of [...Object.values(address?.schedules || {}), address?.schedule]) {
+      const observedAt = schedule?.observedAt;
+      if (isValid(schedule) && Number.isFinite(observedAt) && observedAt >= 0 &&
+          (latest === null || observedAt > latest)) latest = observedAt;
+    }
+    return latest;
+  }
+
   function isValid(value) {
     if (!value || !validDate(value.date) ||
         !Array.isArray(value.lines) || !value.lines.length || value.lines.length > 2) return false;
@@ -123,5 +133,5 @@ const DtekSchedule = (() => {
     return rows.join('\n');
   }
 
-  return { dateKey, validDate, shiftDate, intervals, read, readAll, forDate, isValid, format, toText };
+  return { dateKey, validDate, shiftDate, intervals, read, readAll, forDate, lastUpdatedAt, isValid, format, toText };
 })();

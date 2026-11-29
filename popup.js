@@ -14,6 +14,9 @@
   let archiveItems = [];
   let selectedArchiveId = null;
   let addresses = [];
+  let currentPage = null;
+  let currentPageRead = 0;
+  const addressRows = new Map();
   let editingId = null;
   let initialFields = {};
   let busy = true;
@@ -29,6 +32,10 @@
   let additionOpen = false;
   let setupEpoch = 0;
   let setupTimer;
+  let setupDirty = false;
+  let setupWork;
+  let setupWorkEpoch = -1;
+  let setupFields = '';
   let draftWrites = Promise.resolve();
 
   for (const select of document.querySelectorAll('select')) {
@@ -107,6 +114,7 @@
     }
     const container = byId('address-list');
     container.replaceChildren();
+    addressRows.clear();
     const groups = [...DtekSites.regions, { id: '', name: I18n.t('address_list_unassigned_region_heading') }];
     for (const region of groups) {
       const items = addresses.filter(address => address.region === region.id);
@@ -118,15 +126,39 @@
         const schedule = DtekSchedule.forDate(address, selectedDate);
         const queue = schedule ? (schedule.queue ?? address.queue) : address.queue;
         const row = make('article', 'address-card');
-        const open = make('button', 'address-open');
-        open.type = 'button';
-        open.append(
-          make('span', 'address-city', address.city),
-          make('strong', '', `${address.street}, ${address.house}`),
-          make('span', 'address-queue', I18n.t('address_list_outage_group_label', [queue || '—']))
-        );
-        open.setAttribute('aria-label', `${region.id ? I18n.t('address_list_open_schedule_action') : I18n.t('address_list_select_region_action')}: ${address.city}, ${address.street}, ${address.house}`);
-        open.addEventListener('click', () => region.id ? openAddress(address) : edit(address));
+        const info = make('div', 'address-info');
+        const city = make('span', 'address-city');
+        city.append(make('span', 'address-city-name', address.city));
+        const queueLabel = I18n.t('address_list_outage_group_label', [queue || '—'])
+          .replace(/^./u, letter => letter.toLocaleLowerCase(I18n.locale));
+        city.append(make('span', 'address-queue', `, ${queueLabel}`));
+        const street = make('strong', 'address-street');
+        street.append(make('span', 'address-street-name', address.street), make('span', 'address-building', `, ${address.house}`));
+        info.append(city, street);
+        const meta = make('div', 'address-meta');
+        const refresh = make('button', 'address-refresh');
+        refresh.type = 'button';
+        const updatedAt = DtekSchedule.lastUpdatedAt(address);
+        const label = I18n.formatUpdatedAt(updatedAt);
+        const lastUpdated = label ? I18n.t('address_last_updated', [new Intl.DateTimeFormat(I18n.locale, {
+          dateStyle: 'long', timeStyle: 'short'
+        }).format(new Date(updatedAt))]) : I18n.t('address_last_updated_unknown');
+        refresh.title = lastUpdated;
+        refresh.setAttribute('aria-label', `${I18n.t(region.id ? 'address_refresh_action' : 'address_list_select_region_action')}: ${address.city}, ${address.street}, ${address.house}. ${lastUpdated}`);
+        const refreshIcon = make('span', 'address-refresh-icon');
+        const refreshImage = make('img');
+        refreshImage.src = 'images/refresh.svg';
+        refreshImage.alt = '';
+        refreshImage.width = 20;
+        refreshImage.height = 20;
+        refreshImage.setAttribute('aria-hidden', 'true');
+        refreshIcon.append(refreshImage);
+        const timestamp = make(label ? 'time' : 'span', 'address-refresh-time', label || I18n.t('address_last_updated_unknown'));
+        if (label) timestamp.dateTime = new Date(updatedAt).toISOString();
+        refresh.append(refreshIcon, timestamp);
+        refresh.addEventListener('click', () => region.id ? openAddress(address) : edit(address));
+        meta.append(refresh);
+        info.append(meta);
         const button = make('button', 'edit-address');
         button.type = 'button';
         button.title = I18n.t('address_list_edit_address_tooltip');
@@ -168,12 +200,30 @@
         share.append(shareIcon);
         share.addEventListener('click', () => { void shareSchedule(address, region, schedule); });
         actions.append(share, button);
-        row.append(open, outages, actions);
+        row.append(info, outages, actions);
+        addressRows.set(address.id, { row, address });
         section.append(row);
       }
       container.append(section);
     }
+    updateCurrentRows();
     byId('empty-state').hidden = addresses.length > 0;
+  }
+  function updateCurrentRows() {
+    for (const { row, address } of addressRows.values()) {
+      const current = AddressIdentity.matchesPage(address, currentPage);
+      row.dataset.current = String(current);
+      if (current) row.setAttribute('aria-current', 'location');
+      else row.removeAttribute('aria-current');
+    }
+  }
+  async function refreshCurrentAddress() {
+    const request = ++currentPageRead;
+    let page = null;
+    try { page = (await activeAddressPage()).page; } catch { /* No readable DTEK page. */ }
+    if (request !== currentPageRead) return;
+    currentPage = page;
+    updateCurrentRows();
   }
   function shareSchedule(address, region, schedule) {
     if (busy) return;
@@ -529,9 +579,12 @@
   const formFields = () => Object.fromEntries(Object.entries(fields).map(([key, input]) => [key, input.value]));
   const adding = () => additionOpen && editingId === null && !byId('form-view').hidden;
   function siteNotice(message = '', canOpen = false) {
-    byId('address-site-offer').hidden = !message;
-    byId('address-site-message').textContent = message;
-    byId('open-address-site').hidden = !canOpen;
+    const offer = byId('address-site-offer');
+    const text = byId('address-site-message');
+    const button = byId('open-address-site');
+    if (text.textContent !== message) text.textContent = message;
+    if (button.hidden !== !canOpen) button.hidden = !canOpen;
+    if (offer.hidden !== !message) offer.hidden = !message;
   }
   function persistDraft(tabId) {
     const epoch = setupEpoch;
@@ -551,10 +604,16 @@
     if (tab?.id == null) return { tab, page: null };
     try {
       const page = await chrome.tabs.sendMessage(tab.id, { type: 'read-address-page' }, { frameId: 0 });
-      return { tab, page: page?.ok ? page.fields : null };
+      return { tab, page: page?.ok ? page.fields : null, pageToken: page?.pageToken };
     } catch { return { tab, page: null }; }
   }
-  async function synchronizeDraft(epoch = setupEpoch) {
+  function synchronizeDraft(epoch = setupEpoch) {
+    if (setupWorkEpoch === epoch) return setupWork;
+    setupWorkEpoch = epoch;
+    setupWork = applyDraft(epoch);
+    return setupWork;
+  }
+  async function applyDraft(epoch) {
     if (!adding() || epoch !== setupEpoch) return;
     const value = formFields();
     if (!value.region) { siteNotice(); return; }
@@ -565,12 +624,13 @@
         siteNotice(I18n.t('address_setup_open_hint', [I18n.t('dtek_region_' + value.region + '_name')]), true);
         return;
       }
-      siteNotice();
       await persistDraft(tab.id);
       if (!adding() || epoch !== setupEpoch || JSON.stringify(value) !== JSON.stringify(formFields())) return;
+      if (JSON.stringify(value) === JSON.stringify(page)) { setupDirty = false; siteNotice(); return; }
       const result = await chrome.tabs.sendMessage(tab.id, { type: 'preview-address-draft', fields: value }, { frameId: 0 });
-      if (adding() && epoch === setupEpoch && JSON.stringify(value) === JSON.stringify(formFields()) && !result?.ok) {
-        siteNotice(I18n.t(result?.notFound ? 'address_setup_not_found' : 'address_setup_unavailable'));
+      if (adding() && epoch === setupEpoch && JSON.stringify(value) === JSON.stringify(formFields())) {
+        setupDirty = !result?.ok;
+        siteNotice(result?.ok ? '' : I18n.t(result?.notFound ? 'address_setup_not_found' : 'address_setup_unavailable'));
       }
     } catch {
       if (adding() && epoch === setupEpoch) siteNotice(I18n.t('address_setup_unavailable'), true);
@@ -579,9 +639,14 @@
   function draftChanged() {
     updateSaveButton();
     if (!adding()) return;
-    setupEpoch++;
-    siteNotice();
-    void persistDraft().catch(() => siteNotice(I18n.t('address_setup_unavailable')));
+    const value = JSON.stringify(formFields());
+    if (value === setupFields) return;
+    setupFields = value;
+    const epoch = ++setupEpoch;
+    setupDirty = true;
+    void persistDraft().catch(() => {
+      if (adding() && epoch === setupEpoch) siteNotice(I18n.t('address_setup_unavailable'));
+    });
     clearTimeout(setupTimer);
     setupTimer = setTimeout(() => { void synchronizeDraft(); }, 350);
   }
@@ -594,10 +659,14 @@
         for (const [name, input] of Object.entries(fields)) input.value = page[name] || '';
         cityBeforeKyiv = fields.city.value;
         regionChanged();
+        setupFields = JSON.stringify(formFields());
         updateSaveButton();
       }
       await persistDraft(page?.region === fields.region.value ? tab.id : undefined);
-      await synchronizeDraft(epoch);
+      // Opening the form only reads the site. Only user edits start a preview.
+      if (fields.region.value && page?.region !== fields.region.value) {
+        siteNotice(I18n.t('address_setup_open_hint', [I18n.t('dtek_region_' + fields.region.value + '_name')]), true);
+      }
     } catch {
       if (adding() && epoch === setupEpoch) siteNotice(I18n.t('address_setup_unavailable'), true);
     }
@@ -616,6 +685,9 @@
   function edit(address = null, seed = null) {
     if (busy) return;
     setupEpoch++;
+    setupDirty = false;
+    setupWork = null;
+    setupWorkEpoch = -1;
     clearTimeout(setupTimer);
     siteNotice();
     if (address) void discardDraft().catch(() => {});
@@ -626,6 +698,7 @@
     for (const field of Object.keys(fields)) fields[field].value = address?.[field] || seed?.[field] || '';
     cityBeforeKyiv = fields.city.value;
     regionChanged();
+    setupFields = JSON.stringify(formFields());
     initialFields = Object.fromEntries(Object.entries(fields).map(([name, input]) => [name, input.value]));
     updateSaveButton();
     byId('delete-address').hidden = !editingId;
@@ -697,15 +770,31 @@
     setBusy(true);
     status(I18n.t('address_save_pending'));
     try {
+      if (!draft.id) {
+        clearTimeout(setupTimer);
+        if (setupDirty) await synchronizeDraft();
+        else if (setupWorkEpoch === setupEpoch) await setupWork;
+      }
       const saved = await AddressSettings.upsert(draft.fields, draft.id, { newIdentity, expectedRevision: draft.revision });
       addresses = await AddressSettings.list();
+      if (!draft.id) await refreshCurrentAddress();
       home();
       status(I18n.t('address_save_success'));
       if (!draft.id) {
         try {
           await discardDraft();
-          await AddressNavigation.open(saved);
-          window.close();
+          const { tab, page, pageToken } = await activeAddressPage();
+          let captured = false;
+          if (page?.region === saved.region) {
+            const response = await chrome.runtime.sendMessage({ type: 'capture-new-address',
+              addressId: saved.id, tabId: tab.id, pageToken });
+            if (!response?.ok) throw new Error();
+            captured = response.captured;
+          }
+          if (!captured) await AddressNavigation.open(saved, { showAddresses: true });
+          addresses = await AddressSettings.list();
+          await refreshCurrentAddress();
+          render();
         } catch { status(I18n.t('address_setup_saved_retry'), true); }
       }
     } catch (error) {
@@ -798,6 +887,34 @@
     } finally { setBusy(false); }
   });
 
+
+  async function saveAutoRefresh() {
+    if (busy) return;
+    const checkbox = byId('auto-refresh-enabled');
+    const input = byId('auto-refresh-minutes');
+    const minutes = checkbox.checked ? Number(input.value) : 0;
+    if (!Number.isInteger(minutes) || checkbox.checked && (minutes < 1 || minutes > 1440)) {
+      byId('auto-refresh-settings').hidden = !checkbox.checked;
+      input.setAttribute('aria-invalid', 'true');
+      status(I18n.t('settings_auto_refresh_invalid'), true);
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    setBusy(true);
+    try {
+      await AddressSettings.savePreferences({ autoRefreshMinutes: minutes });
+      byId('auto-refresh-settings').hidden = !checkbox.checked;
+      status(I18n.t('settings_save_success'));
+    } catch {
+      const preferences = await AddressSettings.loadPreferences();
+      checkbox.checked = preferences.autoRefreshMinutes > 0;
+      input.value = preferences.autoRefreshMinutes || 60;
+      byId('auto-refresh-settings').hidden = !checkbox.checked;
+      status(I18n.t('settings_save_error'), true);
+    } finally { setBusy(false); }
+  }
+  byId('auto-refresh-enabled').addEventListener('change', saveAutoRefresh);
+  byId('auto-refresh-minutes').addEventListener('change', saveAutoRefresh);
 
   byId('archive-retention-days').addEventListener('change', async event => {
     if (busy) return;
@@ -893,8 +1010,15 @@
 
   async function load() {
     let resume;
+    let showAddressList = false;
     try {
       resume = await AddressSetup.read();
+      const { addressListAfterAdd } = await chrome.storage.session.get('addressListAfterAdd');
+      if (addressListAfterAdd != null) {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        showAddressList = tab?.id === addressListAfterAdd;
+        if (showAddressList) await chrome.storage.session.remove('addressListAfterAdd');
+      }
       // Re-read the visible table before loading the archive, even if its DOM
       // update was missed while the popup was closed.
       try {
@@ -910,21 +1034,28 @@
         AddressSettings.list(), AddressSettings.loadPreferences(), AddressSettings.shouldOfferPopupClosing()
       ]);
       addresses = saved;
+      await refreshCurrentAddress();
       byId('auto-close-popups').checked = preferences.autoClosePopups;
+      byId('auto-refresh-enabled').checked = preferences.autoRefreshMinutes > 0;
+      byId('auto-refresh-settings').hidden = !byId('auto-refresh-enabled').checked;
+      byId('auto-refresh-minutes').value = preferences.autoRefreshMinutes || 60;
       byId('archive-retention-days').value = preferences.archiveRetentionDays;
       home();
       if (resume?.resume) {
         setBusy(false);
         edit(null, resume.fields);
-      } else if (offer) show('popup-offer', I18n.t('popup_offer_screen_title'));
+      } else if (offer && !showAddressList) show('popup-offer', I18n.t('popup_offer_screen_title'));
     } catch (error) { status(error.message || I18n.t('address_list_load_error'), true); }
     finally { setBusy(false); }
   }
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local' || !changes.scheduleData) return;
-    AddressSettings.list().then(saved => {
+    AddressSettings.list().then(async saved => {
       addresses = saved;
-      if (!busy && !byId('home-view').hidden) render();
+      if (!busy && !byId('home-view').hidden) {
+        await refreshCurrentAddress();
+        if (!busy && !byId('home-view').hidden) render();
+      }
       if (!busy && !byId('archives-view').hidden) {
         void AddressSettings.archives().then(items => {
           archiveItems = items;
@@ -932,6 +1063,10 @@
         }).catch(() => status(I18n.t('schedule_refresh_error'), true));
       }
     }).catch(() => { status(I18n.t('schedule_refresh_error'), true); });
+  });
+  chrome.tabs.onActivated?.addListener(() => { void refreshCurrentAddress(); });
+  chrome.tabs.onUpdated?.addListener((_id, changes, tab) => {
+    if (tab.active && (changes.status || changes.url)) void refreshCurrentAddress();
   });
   load();
 })();

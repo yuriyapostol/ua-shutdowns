@@ -15,7 +15,7 @@ const settingsSource = readFileSync(require.resolve('../address-identity.js'), '
 function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
   houses = ['17А'], delay = 0, readyAt = 0, limit = Infinity, storageDelay = 0, storageError = false,
   hostname = 'www.dtek-krem.com.ua', fragment = '', savedAddresses, selectedId = null, queue = 'GPV1.1',
-  preferredOwner = null, navigationIntent = false, watch = false, scheduleDays = [], rootReady = true, saveDelay = 0, failFirstSave = false,
+  preferredOwner = null, navigationIntent = false, showAddresses = false, watch = false, scheduleDays = [], rootReady = true, saveDelay = 0, failFirstSave = false,
   address = { city: 'Обухів', street: 'Миру', house: '17 А' } } = {}) {
   let now = watch ? Date.UTC(2026, 10, 15, 12) : 0;
   let timerId = 0;
@@ -26,6 +26,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
   const searches = [];
   const warnings = [];
   const messages = [];
+  const controls = [];
   const lifecycle = new Map();
   const windowListeners = new Map();
   const observers = [];
@@ -108,8 +109,9 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       getURL: path => 'chrome-extension://fixture/' + path,
       onMessage: { addListener: fn => receivers.add(fn), removeListener: fn => receivers.delete(fn) },
       async sendMessage(message) {
-      if (message.type === 'page-owner-alive') return { ok: true };
+      if (['page-owner-alive', 'resume-auto-refresh', 'cancel-auto-refresh'].includes(message.type)) { controls.push(message); return { ok: true }; }
       messages.push(message);
+      if (message.type === 'address-schedule-ready') return { ok: true };
       if (message.type === 'save-address-queue') {
         const failed = failFirstSave && ++saveCount === 1;
         if (saveDelay) await new Promise(resolve => schedule(resolve, saveDelay));
@@ -117,7 +119,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       }
       assert.equal(message.type, 'get-page-address');
       const takeOwnership = navigationIntent; navigationIntent = false;
-      return { ok: true, takeOwnership, address: await context.AddressSettings.forPage(location.href, selectedId ?? message.legacyAddressId) };
+      return { ok: true, takeOwnership, showAddresses, address: await context.AddressSettings.forPage(location.href, selectedId ?? message.legacyAddressId) };
     } }, storage: { local: { async get() {
       if (storageDelay) await new Promise(resolve => schedule(resolve, storageDelay));
       if (storageError) throw new Error('Storage unavailable');
@@ -143,7 +145,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
   vm.runInContext(i18nFixtureSource() + '\n' + sitesSource + '\n' + scheduleSource + '\n' + settingsSource + '\nglobalThis.AddressSettings = AddressSettings;\n' +
     'if (watchFixture) { DtekSchedule.read = () => readScheduleDays().find(day => day.date === DtekSchedule.dateKey()) || null; DtekSchedule.readAll = readScheduleDays; }\n' + ownershipSource + '\n' + source, context);
   return {
-    inputs, clicks, searches, warnings, listeners, location, messages,
+    inputs, clicks, searches, warnings, listeners, location, messages, controls,
     schedule,
     owner: () => JSON.parse(session.get('ua-shutdowns:owner:/ua/shutdowns') || 'null')?.id,
     rememberedOwner: () => JSON.parse(session.get('ua-shutdowns:owner:/ua/shutdowns') || 'null')?.id,
@@ -156,7 +158,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
         onMessage: { addListener: fn => copyReceivers.add(fn) },
         async sendMessage(message) {
           if (!alive) throw new Error('Extension context invalidated.');
-          if (message.type === 'page-owner-alive') return { ok: true };
+          if (['page-owner-alive', 'resume-auto-refresh', 'cancel-auto-refresh'].includes(message.type)) return { ok: true };
           copyMessages.push(message);
           return message.type === 'get-page-address' ? { ok: true, address } : { ok: true };
         }
@@ -218,6 +220,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       });
     },
     get watching() { return observers.some(observer => observer.active); },
+    advance(ms) { now += ms; },
     visible(value) { document.visibilityState = value ? 'visible' : 'hidden'; lifecycle.get('visibilitychange')?.forEach(fn => fn()); },
     pageHide() { windowListeners.get('pagehide')?.({ persisted: false }); },
     interact(index, value, isTrusted = true, type = 'input') {
@@ -725,4 +728,184 @@ test('draft previews reject a different region and do not substitute a similar h
   assert.equal((await preview).notFound, true);
   assert.equal(p.clicks.some(([id]) => id === 'house_num'), false);
   assert.equal(p.messages.some(m => m.type === 'save-address-queue'), false);
+});
+
+async function capture(p, address) {
+  const snapshot = await p.send({ type: 'read-address-page' });
+  const result = p.send({ type: 'capture-address-schedule', pageToken: snapshot.pageToken, address });
+  await p.finish();
+  return result;
+}
+
+test('capturing a manually selected address parses the page and watches updates without changing any fields', async () => {
+  const today = { date: '2026-11-15', lines: [[[60, 120]]] };
+  const p = page({ address: null, watch: true, scheduleDays: [today] }); await p.finish();
+  const address = { id: 'new', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  for (const [index, value] of ['м. Обухів', 'вул. Миру', '17А'].entries()) {
+    p.inputs[index].disabled = false; p.interact(index, value);
+  }
+  const result = await capture(p, address);
+  assert.equal(result.ok, true);
+  assert.equal(result.queue, '1.1');
+  assert.deepEqual(result.schedules, [today]);
+  assert.equal(p.clicks.length, 0);
+  assert.equal(p.searches.length, 0);
+  assert.equal(p.watching, true);
+  const changed = { ...today, lines: [[[180, 240]]] };
+  p.replaceSchedules([changed]); p.notifySchedule(); await p.finish();
+  assert.deepEqual(p.messages.at(-1).schedules, [changed]);
+  assert.equal(p.messages.at(-1).address.id, address.id);
+});
+
+test('capturing an already previewed address preserves its queue without replaying autocomplete', async () => {
+  const p = page({ address: null, queue: 'GPV4.2' }); await p.finish();
+  const address = { id: 'new', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  const preview = p.send({ type: 'preview-address-draft', fields: address }); await p.finish();
+  assert.equal((await preview).ok, true);
+  p.inputs[2].getAttribute = () => null;
+  const clicks = p.clicks.length;
+  const result = await capture(p, address);
+  assert.equal(result.ok, true);
+  assert.equal(result.queue, '4.2');
+  assert.equal(p.clicks.length, clicks);
+});
+
+test('capture refuses another house or a changed document without modifying the page', async () => {
+  const p = page(); await p.finish();
+  const clicks = p.clicks.length;
+  const address = { id: 'new', region: 'krem', city: 'Обухів', street: 'Миру', house: '99' };
+  assert.equal((await capture(p, address)).ok, false);
+  assert.equal((await p.send({ type: 'capture-address-schedule', address, pageToken: 'previous-page' })).ok, false);
+  assert.equal(p.clicks.length, clicks);
+});
+
+test('capture does not wait for or restart an automatic selection still loading from the worker', async () => {
+  const p = page({ storageDelay: 700, navigationIntent: true });
+  for (const [index, value] of ['м. Обухів', 'вул. Миру', '17А'].entries()) {
+    p.inputs[index].disabled = false; p.inputs[index].value = value;
+  }
+  const address = { id: 'new', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  const snapshot = await p.send({ type: 'read-address-page' });
+  const result = await p.send({ type: 'capture-address-schedule', address, pageToken: snapshot.pageToken });
+  assert.equal(result.ok, true);
+  await p.finish();
+  assert.equal(p.clicks.length, 0);
+  assert.equal(p.searches.length, 0);
+});
+
+test('returning to the address list is requested only after the new address schedule is saved', async () => {
+  const p = page({ showAddresses: true }); await p.finish();
+  const save = p.messages.findIndex(message => message.type === 'save-address-queue');
+  const ready = p.messages.findIndex(message => message.type === 'address-schedule-ready');
+  assert.ok(save >= 0);
+  assert.ok(ready > save);
+  assert.equal(p.messages[ready].addressId, 'fixture-address');
+});
+
+const automaticSender = { url: 'chrome-extension://fixture/background.js' };
+async function scheduled(p, address, extra = {}) {
+  const state = await p.send({ type: 'auto-refresh-state' }, automaticSender);
+  const result = p.send({ type: 'auto-refresh-address', address, pageToken: state.pageToken, ...extra }, automaticSender);
+  await p.finish();
+  return result;
+}
+
+test('scheduled address selection can read and save schedules in a hidden existing page without focusing it', async () => {
+  const day = { date: '2026-11-15', lines: [[[60, 120]]] };
+  const p = page({ houses: ['17А', '18'], watch: true, scheduleDays: [day] }); await p.finish();
+  p.visible(false);
+  const address = { id: 'second', region: 'krem', city: 'Обухів', street: 'Миру', house: '18' };
+  const result = await scheduled(p, address);
+  assert.equal(result.ok, true);
+  assert.equal(p.inputs[2].value, '18');
+  assert.equal(p.messages.at(-1).address.id, 'second');
+  assert.deepEqual(p.messages.at(-1).schedules, [day]);
+  assert.equal(p.watching, true);
+  await p.send({ type: 'end-auto-refresh' }, automaticSender);
+  assert.equal(p.watching, false);
+  p.visible(true); await p.finish();
+  assert.equal(p.controls.at(-1).type, 'resume-auto-refresh');
+});
+
+test('scheduled selection requires exact address matches and an available schedule', async () => {
+  const p = page({ watch: true, scheduleDays: [] }); await p.finish();
+  const count = p.messages.filter(message => message.type === 'save-address-queue').length;
+  const address = { id: 'second', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  assert.equal((await scheduled(p, { ...address, house: '17 Б' })).ok, false);
+  assert.equal((await scheduled(p, address)).ok, false);
+  assert.equal(p.messages.filter(message => message.type === 'save-address-queue').length, count);
+});
+
+test('scheduled selection respects ownership, document identity and recent manual changes', async () => {
+  const p = page(); await p.finish();
+  const address = { id: 'second', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  assert.equal((await p.send({ type: 'auto-refresh-address', address, pageToken: 'old-document' }, automaticSender)).ok, false);
+  const state = await p.send({ type: 'auto-refresh-state' }, automaticSender);
+  assert.equal((await p.send({ type: 'auto-refresh-address', address, pageToken: state.pageToken })).ok, false, 'Popup cannot invoke scheduled processing');
+  assert.equal((await scheduled(p, { ...address, region: 'oem' })).ok, false);
+  const copy = p.addCopy('other', { ...address, house: '17 А' });
+  await p.finish(); const takeover = copy.refresh(); await p.finish(); await takeover;
+  const clicks = p.clicks.length;
+  assert.equal((await scheduled(p, address)).ok, false);
+  assert.equal(p.clicks.length, clicks);
+});
+
+test('manual interaction cancels pending scheduled work and prevents further scheduled selection', async () => {
+  const p = page({ watch: true, scheduleDays: [{ date: '2026-11-15', lines: [[]] }] }); await p.finish();
+  const address = { id: 'second', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  assert.equal((await scheduled(p, address)).ok, true);
+  p.interact(1, 'Інша вулиця'); await p.finish();
+  assert.equal(p.controls.at(-1).type, 'cancel-auto-refresh');
+  assert.equal(p.watching, false);
+  assert.equal((await scheduled(p, address)).ok, false);
+});
+
+test('restoring the original unsaved page fields does not save their graph as another address', async () => {
+  const p = page({ watch: true, scheduleDays: [{ date: '2026-11-15', lines: [[]] }] }); await p.finish();
+  const saves = p.messages.filter(message => message.type === 'save-address-queue').length;
+  const address = { region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  assert.equal((await scheduled(p, address, { restore: true })).ok, true);
+  assert.equal(p.messages.filter(message => message.type === 'save-address-queue').length, saves);
+  assert.equal(p.watching, false);
+});
+
+test('manual-input protection expires after 30 seconds without further input', async () => {
+  const p = page({ watch: true, scheduleDays: [{ date: '2026-11-15', lines: [[]] }] }); await p.finish();
+  p.interact(1, 'Миру');
+  assert.equal((await p.send({ type: 'auto-refresh-state' }, automaticSender)).editing, true);
+  p.advance(29999);
+  assert.equal((await p.send({ type: 'auto-refresh-state' }, automaticSender)).editing, true);
+  p.advance(1);
+  assert.equal((await p.send({ type: 'auto-refresh-state' }, automaticSender)).editing, false);
+  const address = { id: 'second', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  const result = p.send({ type: 'auto-refresh-address', address,
+    pageToken: (await p.send({ type: 'auto-refresh-state' }, automaticSender)).pageToken }, automaticSender);
+  await p.finish(); await result;
+  assert.ok(p.messages.some(message => message.type === 'save-address-queue' && message.address.id === 'second'));
+});
+
+test('switching away from a tab clears its recent manual-input protection immediately', async () => {
+  const p = page(); await p.finish();
+  p.interact(1, 'Миру');
+  assert.equal((await p.send({ type: 'auto-refresh-state' }, automaticSender)).editing, true);
+  p.visible(false);
+  assert.equal((await p.send({ type: 'auto-refresh-state' }, automaticSender)).editing, false);
+  p.visible(true);
+  assert.equal((await p.send({ type: 'auto-refresh-state' }, automaticSender)).editing, false);
+});
+
+test('finishing a batch watches the restored saved address without reselecting it', async () => {
+  const day = { date: '2026-11-15', lines: [[[60, 120]]] };
+  const p = page({ watch: true, scheduleDays: [day] }); await p.finish();
+  const address = { id: 'restored', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  await scheduled(p, address, { restore: true });
+  assert.equal(p.watching, false);
+  const clicks = p.clicks.length;
+  const state = await p.send({ type: 'auto-refresh-state' }, automaticSender);
+  await p.send({ type: 'end-auto-refresh', address, pageToken: state.pageToken }, automaticSender); await p.finish();
+  assert.equal(p.clicks.length, clicks);
+  assert.equal(p.watching, true);
+  p.replaceSchedules([{ ...day, lines: [[[180, 240]]] }]); p.notifySchedule(); await p.finish();
+  assert.equal(p.messages.at(-1).address.id, 'restored');
+  assert.deepEqual(p.messages.at(-1).schedules[0].lines, [[[180, 240]]]);
 });

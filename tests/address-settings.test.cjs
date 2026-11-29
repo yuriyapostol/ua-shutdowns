@@ -86,7 +86,7 @@ test('saving schedules keeps full address exclusively in the profile', async () 
   assert.ok(!nonProfiles.includes(address.street));
   assert.ok(!nonProfiles.includes('"house"')); assert.ok(!nonProfiles.includes('"street"'));
   assert.equal(Object.keys(state.archives).length, 1);
-  assert.deepEqual(plain((await api.list())[0].schedules[today]), { ...day(), queue: '4.2' });
+  assert.deepEqual(plain((await api.list())[0].schedules[today]), { ...day(), queue: '4.2', observedAt: Date.UTC(2026, 10, 25, 12) });
 });
 test('corrections retain ID/history and revision rejects even edit-away-and-back responses', async () => {
   const { api } = setup(); const original = await api.upsert(address);
@@ -94,7 +94,7 @@ test('corrections retain ID/history and revision rejects even edit-away-and-back
   const corrected = await api.upsert({ ...address, city: 'м. Обухів', street: 'вул. Миру' }, original.id);
   assert.equal(corrected.id, original.id); assert.equal(corrected.localityId, original.localityId);
   assert.equal(corrected.queueVerified, true); assert.equal(corrected.queue, '4.2');
-  assert.deepEqual(plain(corrected.schedules[today]), { ...day(), queue: '4.2' });
+  assert.deepEqual(plain(corrected.schedules[today]), { ...day(), queue: '4.2', observedAt: Date.UTC(2026, 10, 25, 12) });
   const back = await api.upsert(address, original.id);
   await api.saveQueue(original, '9.1', day(today, [[]]));
   assert.equal((await api.list())[0].queue, '4.2');
@@ -126,7 +126,7 @@ test('deleting an address removes identifying data and keeps archives after rest
   const fresh = await restarted.api.upsert(address);
   assert.equal(fresh.schedules, undefined);
   await restarted.api.saveQueue(fresh, '4.2');
-  assert.deepEqual(plain((await restarted.api.list())[0].schedules[today]), { ...day(), queue: '4.2' });
+  assert.deepEqual(plain((await restarted.api.list())[0].schedules[today]), { ...day(), queue: '4.2', observedAt: Date.UTC(2026, 10, 25, 12) });
 });
 test('two addresses share snapshots and display the latest version without rewriting history links', async () => {
   const { api, data } = setup(); const first = await api.upsert(address); const second = await api.upsert({ ...address, house: '23' });
@@ -331,7 +331,7 @@ test('changing only building case keeps the confirmed queue and history but reje
   const edited = await api.upsert({ ...address, house: '17 а' }, original.id);
   assert.equal(edited.queueVerified, true); assert.equal(edited.queue, '4.2');
   assert.equal(edited.id, original.id); assert.equal(edited.revision, original.revision + 1);
-  assert.deepEqual(plain(edited.schedules[today]), { ...day(), queue: '4.2' });
+  assert.deepEqual(plain(edited.schedules[today]), { ...day(), queue: '4.2', observedAt: Date.UTC(2026, 10, 25, 12) });
   await api.saveQueue(original, '9.1', day(today, [[]]));
   assert.equal((await api.list())[0].queue, '4.2');
   const changed = await api.upsert({ ...address, house: '17 Б' }, original.id);
@@ -409,4 +409,60 @@ test('existing Kyiv archives get the canonical city name without changing schedu
   local.set = async () => { throw Error('Unexpected repeated write'); };
   assert.equal((await api.archives()).find(item => item.locality.region === 'kem').locality.name, 'Київ');
   assert.equal((await api.list())[0].schedules[today].date, today);
+});
+
+
+test('existing queue records supply their loading time to all linked addresses without a website refresh', async () => {
+  const observedAt = Date.UTC(2026, 10, 25, 10);
+  const state = fixtureState([{ id: 'first', ...address, queue: '4.2', schedule: day() },
+    { id: 'second', ...address, house: '23', queue: '4.2' }]);
+  Object.values(state.archives)[0].days[today][0].observedAt = observedAt;
+  const { api, data } = setup({ scheduleData: state });
+  const items = await api.list();
+  for (const item of items) {
+    assert.equal(item.schedules[today].observedAt, observedAt);
+    assert.equal(Object.hasOwn(item, 'updatedAt'), false);
+  }
+  const laterTime = Date.UTC(2026, 10, 25, 14);
+  const later = setup(data, laterTime);
+  await later.api.saveQueue(items[0], '4.2', day());
+  for (const item of await later.api.list()) assert.equal(item.schedules[today].observedAt, laterTime);
+  assert.ok(later.data.scheduleData.addresses.every(item => !Object.hasOwn(item, 'updatedAt')));
+});
+
+test('each displayed schedule retains the loading time of its own date and outage group', async () => {
+  const first = setup({}, Date.UTC(2026, 10, 25, 10));
+  const a = await first.api.upsert(address);
+  await first.api.saveQueue(a, '4.2', day('2026-11-24'));
+  const later = setup(first.data, Date.UTC(2026, 10, 25, 14));
+  await later.api.saveQueue(a, '5.2', day());
+  const item = (await later.api.list())[0];
+  assert.equal(item.schedules['2026-11-24'].observedAt, Date.UTC(2026, 10, 25, 10));
+  assert.equal(item.schedules[today].observedAt, Date.UTC(2026, 10, 25, 14));
+  assert.equal(item.schedules['2026-11-24'].queue, '4.2');
+  assert.equal(item.schedules[today].queue, '5.2');
+});
+
+test('obsolete address timestamps are removed and do not override the queue loading time', async () => {
+  const state = fixtureState([{ id: 'one', ...address, queue: '4.2', schedule: day() }]);
+  state.addresses[0].updatedAt = Date.UTC(2026, 10, 25, 14);
+  const archive = Object.values(state.archives)[0];
+  archive.days[today][0].observedAt = Date.UTC(2026, 10, 25, 10);
+  const { api, data } = setup({ scheduleData: state });
+  assert.equal((await api.list())[0].schedules[today].observedAt, archive.days[today][0].observedAt);
+  assert.equal(Object.hasOwn(data.scheduleData.addresses[0], 'updatedAt'), false);
+});
+
+test('automatic refresh defaults to 60 minutes and retains explicit disabled preferences', async () => {
+  const { api, data } = setup({ autoClosePopups: true, archiveRetentionDays: 90 });
+  assert.equal((await api.loadPreferences()).autoRefreshMinutes, 60);
+  for (const minutes of [-1, 0.5, 1441, '15', null, NaN]) {
+    await assert.rejects(api.savePreferences({ autoRefreshMinutes: minutes }));
+  }
+  for (const minutes of [1, 15, 1440, 0]) {
+    await api.savePreferences({ autoRefreshMinutes: minutes });
+    assert.equal((await setup(data).api.loadPreferences()).autoRefreshMinutes, minutes);
+  }
+  assert.equal(data.autoClosePopups, true);
+  assert.equal(data.archiveRetentionDays, 90);
 });

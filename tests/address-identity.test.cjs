@@ -56,3 +56,14 @@ test('name edits, unknown types and region changes are never guessed', () => {
   assert.equal(asks({ street: "Мар'янівська" }, { street: 'Мар’янівська' }), false);
   assert.equal(asks({ street: 'Героїв проспекту' }, { street: 'Героїв' }), true);
 });
+
+test('page matching accepts site labels and equivalent building letters without weakening edit confirmation', () => {
+  assert.equal(api.matchesPage(address, { region: 'krem', city: 'м. Обухів', street: 'вул.Миру', house: '17A' }), true);
+  assert.equal(asks({ house: '17А' }, { house: '17A' }), true);
+  for (const different of [{ region: 'oem' }, { city: 'Українка' }, { street: 'Садова' }, { house: '17Б' },
+    { house: '17/1' }, { city: '' }]) {
+    assert.equal(api.matchesPage(address, { ...address, ...different }), false);
+  }
+  assert.equal(api.matchesPage({ ...address, street: 'вул. Миру' }, { ...address, street: 'пров. Миру' }), false);
+  assert.equal(api.matchesPage(address, null), false);
+});

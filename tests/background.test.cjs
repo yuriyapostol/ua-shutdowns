@@ -20,6 +20,9 @@ function setup(initial = {}, options = {}) {
   const calls = [];
   const warnings = [];
   let listener;
+  let workerContext;
+  const pageState = { owner: true, busy: false, editing: false, visible: false,
+    fields: options.automatic?.address, pageToken: 'initial-page' };
   const chrome = {
     storage: { local: {
       async get() { return structuredClone(data); },
@@ -31,11 +34,26 @@ function setup(initial = {}, options = {}) {
     } },
     runtime: { id: 'fixture', getURL: path => 'chrome-extension://fixture/' + path,
       onMessage: { addListener(fn) { listener = fn; } } },
-    tabs: { async sendMessage() { return { ok: true, pageToken: 'old-document' }; }, onRemoved: { addListener(fn) { chrome.onRemoved = fn; } },
-      async get(id) { assert.equal(id, 7); return { id, windowId: 3, active: options.active !== false }; },
+    tabs: { async sendMessage(id, message) {
+      if (options.automatic && message.type === 'auto-refresh-state') return structuredClone(pageState);
+      if (options.automatic && message.type === 'auto-refresh-address') {
+        if (message.restore) { pageState.fields = structuredClone(message.address); return { ok: true }; }
+        calls.push({ automatic: message.address.id });
+        const saved = await new Promise(resolve => listener({ type: 'save-address-queue', address: message.address,
+          queue: '4.2', schedules: [{ date: '2026-11-29', lines: [[[60, 120]]] }] }, sender, resolve));
+        if (saved.ok) pageState.fields = structuredClone(message.address);
+        return saved;
+      }
+      if (message.type === 'capture-address-schedule') {
+        calls.push({ capture: id, addressId: message.address.id, pageToken: message.pageToken });
+        return options.capture || { ok: true, queue: '4.2', schedules: [{ date: '2026-11-15', lines: [[]] }] };
+      }
+      return { ok: true, pageToken: 'old-document' };
+    }, onRemoved: { addListener(fn) { chrome.onRemoved = fn; } },
+      async get(id) { assert.equal(id, 7); return { id, windowId: 3, url, active: options.active !== false }; },
       async query() { return [{ id: 7, url }]; },
       async update(id, details) { calls.push({ id, ...details }); },
-      async reload(id) { calls.push({ reload: id }); }
+      async reload(id) { calls.push({ reload: id }); if (options.automatic) pageState.pageToken += ':reloaded'; }
     },
     windows: { async get(id) { assert.equal(id, 3); return { focused: options.focused !== false }; } },
     action: { async openPopup(details) {
@@ -43,16 +61,27 @@ function setup(initial = {}, options = {}) {
       calls.push(details.windowId);
     } }
   };
+  if (options.automatic) {
+    const alarms = new Map();
+    chrome.alarms = { onAlarm: { addListener() {} },
+      async get(name) { return alarms.get(name); }, async clear(name) { alarms.delete(name); },
+      async create(name, details) { alarms.set(name, { name, ...details }); } };
+    chrome.storage.onChanged = { addListener() {} };
+    chrome.runtime.onStartup = chrome.runtime.onInstalled = { addListener() {} };
+    chrome.tabs.onActivated = chrome.tabs.onUpdated = { addListener() {} };
+  }
   function startWorker() {
-    const context = vm.createContext({ chrome, URL, URLSearchParams, crypto: require('node:crypto').webcrypto,
+    const context = vm.createContext({ chrome, URL, URLSearchParams, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
       console: { warn: (...args) => warnings.push(args) } });
-    context.importScripts = () => vm.runInContext(i18nFixtureSource() + '\n' + sites + '\n' + schedule + '\n' + settings + '\n' + navigation + '\n' + setupSource, context);
+    context.importScripts = () => vm.runInContext(i18nFixtureSource() + '\n' + sites + '\n' + schedule + '\n' + settings + '\n' + navigation + '\n' + setupSource + '\n' + readFileSync(require.resolve('../auto-refresh.js'), 'utf8'), context);
     vm.runInContext(source, context);
+    workerContext = context;
   }
   startWorker();
   return { data, sessionData, calls, warnings, options,
     removeTab: tabId => chrome.onRemoved(tabId),
     restart: startWorker,
+    refresh: () => vm.runInContext('AutoRefresh.run()', workerContext),
     send(from = sender, message = { type: 'popup-detected' }) {
       return new Promise(resolve => {
         if (listener(message, from, resolve) !== true) resolve(null);
@@ -194,7 +223,8 @@ test('saves the detected queue only for the selected unchanged address', async (
   assert.equal((await p.send(sender, { type: 'save-address-queue', address: savedAddresses[1], queue: '4.2', schedule })).ok, true);
   const updated = (await p.send(sender, { type: 'get-page-address' })).address;
   assert.equal(updated.queue, '4.2');
-  assert.deepEqual(JSON.parse(JSON.stringify(updated.schedules[schedule.date])), { ...schedule, queue: '4.2' });
+  const archived = Object.values(p.data.scheduleData.archives).find(item => item.queue === '4.2');
+  assert.deepEqual(JSON.parse(JSON.stringify(updated.schedules[schedule.date])), { ...schedule, queue: '4.2', observedAt: archived.days[schedule.date][0].observedAt });
   assert.equal(p.data.scheduleData.addresses[1].schedules, undefined);
   assert.equal(p.data.scheduleData.addresses[0].queue, '');
 });
@@ -230,4 +260,57 @@ test('opening a saved address discards an unfinished addition so it cannot shado
   await p.send(popupSender, { type: 'open-address', addressId: 'second' });
   assert.equal(p.sessionData['address-add-draft'], undefined);
   assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'next' })).address.id, 'second');
+});
+
+test('capturing a new address binds the existing document and stores its schedule without navigation', async () => {
+  const p = setup({ addresses: savedAddresses });
+  p.sessionData['address-for-tab:7'] = { id: 'first', region: 'krem' };
+  const result = await p.send(popupSender, { type: 'capture-new-address', addressId: 'second', tabId: 7, pageToken: 'same-document' });
+  assert.equal(result.ok, true); assert.equal(result.captured, true);
+  assert.deepEqual(p.calls, [{ capture: 7, addressId: 'second', pageToken: 'same-document' }]);
+  assert.equal(p.sessionData['address-for-tab:7'].id, 'second');
+  const selected = await p.send(sender, { type: 'get-page-address' });
+  assert.equal(selected.address.queue, '4.2');
+  assert.deepEqual(selected.address.schedules['2026-11-15'].lines, [[]]);
+});
+
+test('a failed capture restores the tab selection and stores no schedule', async () => {
+  const p = setup({ addresses: savedAddresses }, { capture: { ok: false } });
+  p.sessionData['address-for-tab:7'] = { id: 'first', region: 'krem' };
+  const result = await p.send(popupSender, { type: 'capture-new-address', addressId: 'second', tabId: 7, pageToken: 'changed-document' });
+  assert.equal(result.captured, false);
+  assert.equal(p.sessionData['address-for-tab:7'].id, 'first');
+  assert.equal(p.data.scheduleData.addresses[1].queue, '');
+});
+
+test('schedule readiness after adding an address reopens the list once, including after worker restart', async () => {
+  const p = setup({ addresses: savedAddresses });
+  await p.send(popupSender, { type: 'open-address', addressId: 'second', showAddresses: true });
+  p.restart();
+  const selected = await p.send(sender, { type: 'get-page-address', pageToken: 'new-document' });
+  assert.equal(selected.showAddresses, true);
+  assert.equal((await p.send(sender, { type: 'address-schedule-ready', addressId: 'first' })).ok, false);
+  assert.equal((await p.send(sender, { type: 'address-schedule-ready', addressId: 'second' })).ok, true);
+  assert.equal((await p.send(sender, { type: 'address-schedule-ready', addressId: 'second' })).ok, false);
+  assert.deepEqual(p.calls, [{ reload: 7 }, 3]);
+});
+
+test('returning to the list does not interrupt a background tab', async () => {
+  const p = setup({ addresses: savedAddresses }, { active: false });
+  await p.send(popupSender, { type: 'open-address', addressId: 'second', showAddresses: true });
+  await p.send(sender, { type: 'address-schedule-ready', addressId: 'second' });
+  assert.deepEqual(p.calls, [{ reload: 7 }]);
+});
+
+test('automatic refresh can await schedule saves through the worker without blocking its navigation queue', async () => {
+  const p = setup({ addresses: savedAddresses, autoRefreshMinutes: 15 }, { automatic: { address: savedAddresses[0] } });
+  let timer;
+  try {
+    await Promise.race([p.refresh(), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Worker deadlock')), 1000); })]);
+  } finally { clearTimeout(timer); }
+  assert.deepEqual(p.calls, [{ reload: 7 }, { automatic: 'first' }, { automatic: 'second' }]);
+  assert.equal(p.sessionData['automatic-refresh:7'], undefined);
+  assert.equal(p.sessionData['address-for-tab:7'].id, 'first');
+  assert.ok(p.data.scheduleData.addresses.every(address => address.queue === '4.2'));
+  assert.deepEqual(p.warnings, []);
 });

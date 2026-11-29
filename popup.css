@@ -13,6 +13,8 @@
   font-display: swap;
 }
 :root {
+  --field-border-hover: #899096;
+  --field-border-active: #0068a6;
   --dropdown-shadow: 0 6px 18px rgb(0 16 24 / 16%);
   --field-font: 400 16px/24px Roboto, Arial, sans-serif;
   color-scheme: light;
@@ -213,16 +215,31 @@ button:disabled { opacity: .6; cursor: wait; }
 .address-group { margin-bottom: 22px; }
 .address-group h2 { margin: 0 0 10px; color: #5a636b; font-size: 14px; font-weight: 400; }
 .address-card { display: flex; align-items: stretch; margin-bottom: 8px; border: 1px solid #cfcfcf; border-radius: 10px; overflow: hidden; }
-.address-open { flex: 1; min-width: 0; text-align: left; border-radius: 0; padding: 12px; color: #001018; background: #fff; font-weight: 400; }
-.address-open:hover { color: #001018; background: #fffbe0; }
-.address-open strong { display: block; margin-top: 4px; font-size: 16px; overflow-wrap: anywhere; }
-.address-open span { display: block; font-size: 14px; line-height: 18px; color: #5a636b; overflow-wrap: anywhere; }
-.address-open .address-city, .address-open .address-queue { color: #001018; }
-.address-queue { margin-top: 4px; }
+#address-list .address-card[data-current='true'] { border-color: var(--field-border-hover); }
+#address-list .address-card:not([data-current='true']):is(:hover, :focus-within, :active) { border-color: var(--field-border-hover); }
+.address-info { flex: 1; min-width: 0; padding: 12px; color: #001018; background: #fff; }
+.address-info strong { display: block; margin-top: 4px; font-size: 16px; overflow-wrap: anywhere; }
+.address-info > span { display: block; font-size: 14px; line-height: 18px; color: #001018; overflow-wrap: anywhere; }
+.address-info > .address-city, .address-info .address-street { display: flex; align-items: baseline; min-width: 0; }
+.address-city-name, .address-street-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.address-city .address-queue, .address-building { flex: 0 0 auto; white-space: pre; }
+.address-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 4px; }
+.address-info .address-queue { color: #737b82; }
+.address-queue, .address-refresh { font: 400 14px/18px Roboto, Arial, sans-serif; }
+.address-refresh { display: inline-flex; align-items: center; gap: 2px; margin-inline-start: calc(-4px - 20px / 6); max-width: 100%; min-height: 18px; padding: 0; border-radius: 4px; color: #737b82; background: transparent; text-align: start; transition: none; }
+.address-refresh-icon { display: inline-flex; flex: 0 0 28px; align-items: center; justify-content: center; width: 28px; height: 28px; margin-block: -5px; border-radius: 50%; }
+.address-refresh-icon img { opacity: .65; }
+.address-refresh-time { font: inherit; min-width: 0; overflow-wrap: anywhere; }
+.address-refresh:not(:disabled):is(:hover, :focus-visible, :active) { color: #001018; background: transparent; }
+.address-refresh:not(:disabled):is(:hover, :focus-visible, :active) .address-refresh-icon { background: #ebebec; }
+.address-refresh:not(:disabled):is(:hover, :focus-visible, :active) img { opacity: 1; }
 .address-outages { flex: 0 0 126px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 8px; border-left: 1px solid #eee; color: #5a636b; font-size: 12px; line-height: 18px; }
+#address-list .address-outages { flex-basis: 112px; min-width: 0; padding-inline: 1px; align-items: center; text-align: center; }
+#address-list .address-outages > * { max-width: 100%; }
 .outage-interval { color: #000; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .outage-line { font-weight: 700; }
 .address-actions { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex: 0 0 48px; padding: 5px; border-left: 1px solid #eee; }
+#address-list .address-actions { flex-basis: 54px; min-width: 0; padding-inline-start: 10px; }
 .date-step, .share-schedule, .share-copy, .edit-address, .header-settings, .home-action { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 38px; width: 38px; height: 38px; min-height: 38px; padding: 7px; border-radius: 50%; background: #ebebec; }
 .header-settings { flex-basis: 32px; width: 32px; height: 32px; min-height: 32px; padding: 4px; background: transparent; }
 .header-settings img { width: 24px; height: 24px; }
@@ -255,11 +272,11 @@ button:disabled { opacity: .6; cursor: wait; }
 h1:focus { outline: none; }
 
 :is(input[type='text'], input[type='number'], select, #schedule-date-control, .share-message):not(:disabled):hover {
-  border-color: #899096;
+  border-color: var(--field-border-hover);
 }
 :is(input[type='text'], input[type='number'], select, #schedule-date-control, .share-message):is(:focus-within, :active),
 #schedule-date-control:has([aria-expanded='true']) {
-  border-color: #0068a6;
+  border-color: var(--field-border-active);
   outline: none;
 }
 
@@ -270,7 +287,7 @@ h1:focus { outline: none; }
 .neutral-button:not(:disabled):active { background: #ffe500; color: #001018; }
 .settings-archives { min-height: 28px; margin-top: 4px; padding: 2px 0; border-radius: 4px; background: transparent; color: #5a636b; font: 400 14px/20px Roboto, Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; }
 .settings-archives:not(:disabled):is(:hover, :active) { background: transparent; color: #001018; }
-#archive-retention-days { width: 120px; margin-bottom: 8px; }
+#archive-retention-days { width: 100%; margin-bottom: 8px; }
 #archive-retention-days[aria-invalid='true'] { border-color: #c62828; }
 #archive-retention-hint { margin: 0 0 8px; color: #5a636b; }
 .archive-info { flex: 1; min-width: 0; padding: 12px; font-size: 14px; line-height: 18px; overflow-wrap: anywhere; }
@@ -288,6 +305,7 @@ h1:focus { outline: none; }
 
 #identity-confirm-view > .home-actions { justify-content: flex-start; }
 
-.address-site-offer { margin: 0 0 16px; padding: 12px; border-radius: 10px; background: #f6f6f6; }
+.address-site-offer { margin: 0 0 16px; padding: 12px; border-radius: 10px; background: #fff8cc; }
 .address-site-offer p { margin: 0 0 10px; }
-.address-site-offer button { width: 100%; }
+.address-site-offer p:last-of-type { margin-bottom: 0; }
+.address-site-offer button { width: 100%; margin-top: 10px; }

@@ -79,14 +79,14 @@ const ScheduleStorage = (() => {
     const schedules = {};
     for (const [date, ref] of Object.entries(state.histories[item.id] || {})) {
       const saved = latest(state.archives[ref.archiveId]?.days[date]);
-      if (saved) schedules[date] = { date, lines: saved.lines, queue: saved.queue };
+      if (saved) schedules[date] = { date, lines: saved.lines, queue: saved.queue, observedAt: saved.observedAt };
     }
     // Existing installations can have missing links for days with multiple versions.
     const current = item.queueVerified && Object.values(state.archives).find(archive =>
       archive.localityId === item.localityId && archive.queue === item.queue);
     if (current) for (const [date, versions] of Object.entries(current.days)) {
       const saved = latest(versions);
-      if (!schedules[date] && saved) schedules[date] = { date, lines: saved.lines, queue: saved.queue };
+      if (!schedules[date] && saved) schedules[date] = { date, lines: saved.lines, queue: saved.queue, observedAt: saved.observedAt };
     }
     return { ...item, ...(Object.keys(schedules).length ? { schedules } : {}) };
   }
@@ -98,7 +98,8 @@ const ScheduleStorage = (() => {
     for (const a of state.addresses) {
       if (!safeId(a.id) || ids.has(a.id) || !Number.isSafeInteger(a.revision) || a.revision < 1 ||
           !validQueue(a.queue) || typeof a.queueVerified !== 'boolean' ||
-          Object.keys(a).some(key => !['id', 'revision', 'region', 'city', 'street', 'house', 'localityId', 'queue', 'queueVerified'].includes(key))) fail();
+          (a.updatedAt !== undefined && (!Number.isFinite(a.updatedAt) || a.updatedAt < 0)) ||
+          Object.keys(a).some(key => !['id', 'revision', 'region', 'city', 'street', 'house', 'localityId', 'queue', 'queueVerified', 'updatedAt'].includes(key))) fail();
       profile(a, true); ids.add(a.id);
       if (!state.localities[a.localityId] || state.localities[a.localityId].region !== a.region) fail();
     }
@@ -135,6 +136,13 @@ const ScheduleStorage = (() => {
 const AddressSettings = (() => {
   const validRetention = days => Number.isSafeInteger(days) && days >= 1;
   const retentionDays = days => validRetention(days) ? days : 365;
+  function removeAddressTimestamps(state) {
+    let changed = false;
+    for (const address of state.addresses) {
+      if (Object.hasOwn(address, 'updatedAt')) { delete address.updatedAt; changed = true; }
+    }
+    return changed;
+  }
   function normalizeLocalities(state) {
     let changed = false;
     for (const place of Object.values(state.localities)) {
@@ -175,13 +183,15 @@ const AddressSettings = (() => {
     if (hasLegacy) throw new Error(I18n.t('storage_format_unsupported'));
     const state = data.scheduleData === undefined ? ScheduleStorage.empty() : ScheduleStorage.validate(data.scheduleData);
     if (cleanup) {
+      const removed = removeAddressTimestamps(state);
       const renamed = normalizeLocalities(state);
       const expired = prune(state, retentionDays(data.archiveRetentionDays));
-      if (renamed || expired) await writeState(state);
+      if (removed || renamed || expired) await writeState(state);
     }
     return state;
   }
   async function writeState(state) {
+    removeAddressTimestamps(state);
     const { archiveRetentionDays } = await chrome.storage.local.get('archiveRetentionDays');
     normalizeLocalities(state);
     prune(state, retentionDays(archiveRetentionDays));
@@ -301,15 +311,22 @@ const AddressSettings = (() => {
         addresses.find(item => item.region === region.id) || null;
     },
     async loadPreferences() {
-      const { autoClosePopups, archiveRetentionDays } = await chrome.storage.local.get(['autoClosePopups', 'archiveRetentionDays']);
-      return { autoClosePopups: autoClosePopups === true, archiveRetentionDays: retentionDays(archiveRetentionDays) };
+      const { autoClosePopups, archiveRetentionDays, autoRefreshMinutes } = await chrome.storage.local.get(['autoClosePopups', 'archiveRetentionDays', 'autoRefreshMinutes']);
+      return { autoClosePopups: autoClosePopups === true, archiveRetentionDays: retentionDays(archiveRetentionDays),
+        autoRefreshMinutes: autoRefreshMinutes === undefined ? 60 :
+          Number.isInteger(autoRefreshMinutes) && autoRefreshMinutes >= 0 && autoRefreshMinutes <= 1440 ? autoRefreshMinutes : 60 };
     },
     async savePreferences(preferences) {
+      if ('autoRefreshMinutes' in preferences && (!Number.isInteger(preferences.autoRefreshMinutes) ||
+          preferences.autoRefreshMinutes < 0 || preferences.autoRefreshMinutes > 1440)) {
+        throw new Error(I18n.t('settings_auto_refresh_invalid'));
+      }
       if ('archiveRetentionDays' in preferences && !validRetention(preferences.archiveRetentionDays)) {
         throw new Error(I18n.t('settings_archive_retention_invalid'));
       }
       return locked(async () => {
         const updates = {};
+        if ('autoRefreshMinutes' in preferences) updates.autoRefreshMinutes = preferences.autoRefreshMinutes;
         if ('autoClosePopups' in preferences) {
           updates.autoClosePopups = preferences.autoClosePopups === true;
           if (updates.autoClosePopups) updates.popupOfferPending = false;

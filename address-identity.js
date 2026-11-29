@@ -1,7 +1,7 @@
 'use strict';
 
-// Conservative comparison for the edit confirmation. It never changes stored addresses
-// or matches website suggestions. Unknown types/spelling changes require a decision.
+// Read-only comparisons for edit confirmation and the current page indicator.
+// These comparisons never choose website suggestions or change saved addresses.
 const AddressIdentity = (() => {
   const normalize = value => value.normalize('NFC').toLocaleLowerCase('uk')
     .replace(/[’'`ʼ]/g, "'").trim().replace(/\s+/g, ' ');
@@ -48,5 +48,14 @@ const AddressIdentity = (() => {
     return before.region !== after.region || house(before.house) !== house(after.house) ||
       !sameName(before.city, after.city, settlementAliases) || !sameName(before.street, after.street, streetAliases);
   }
-  return Object.freeze({ requiresConfirmation });
+  function matchesPage(address, page) {
+    if (!address || !page || ['region', 'city', 'street', 'house'].some(key =>
+      typeof page[key] !== 'string' || !page[key].trim())) return false;
+    const house = value => value.normalize('NFKC').toLocaleLowerCase('uk').replace(/\s+/g, '')
+      .replace(/[abcehikmoptx]/g, letter => ({ a: 'а', b: 'в', c: 'с', e: 'е', h: 'н', i: 'і',
+        k: 'к', m: 'м', o: 'о', p: 'р', t: 'т', x: 'х' })[letter]);
+    return address.region === page.region && house(address.house) === house(page.house) &&
+      sameName(address.city, page.city, settlementAliases) && sameName(address.street, page.street, streetAliases);
+  }
+  return Object.freeze({ requiresConfirmation, matchesPage });
 })();

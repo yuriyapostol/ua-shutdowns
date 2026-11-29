@@ -2,13 +2,14 @@
   "manifest_version": 3,
   "minimum_chrome_version": "127",
   "name": "__MSG_extension_name__",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "__MSG_extension_description__",
   "default_locale": "en",
   "permissions": [
     "storage",
     "unlimitedStorage",
-    "activeTab"
+    "activeTab",
+    "alarms"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -43,5 +44,12 @@
         "https://*.dtek-dem.com.ua/ua/shutdowns*"
       ]
     }
+  ],
+  "host_permissions": [
+    "https://*.dtek-kem.com.ua/ua/shutdowns*",
+    "https://*.dtek-krem.com.ua/ua/shutdowns*",
+    "https://*.dtek-dnem.com.ua/ua/shutdowns*",
+    "https://*.dtek-oem.com.ua/ua/shutdowns*",
+    "https://*.dtek-dem.com.ua/ua/shutdowns*"
   ]
 }

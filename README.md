@@ -8,6 +8,7 @@ Power outage schedules for your addresses. A Google Chrome extension that makes 
 
 - Save multiple addresses and view the outage group and outage times for each one.
 - Open the relevant DTEK website and fill in your address automatically.
+- Automatically refresh schedules through existing DTEK tabs, every 60 minutes by default.
 - Keep a history of received schedules and view them by date, including offline.
 - Copy a schedule or transfer it to your phone using a QR code.
 - Optionally close popups on DTEK websites that obstruct the schedule.
@@ -30,9 +31,9 @@ Power outage schedules from other companies are not currently supported. We are 
 
 Requires **Google Chrome 127 or later**.
 
-### From the Chrome Web Store — after publication
+### From the Chrome Web Store
 
-The extension has not been published in the Chrome Web Store yet. Once it is published, this will be the recommended installation method:
+Install the extension from the Chrome Web Store:
 
 1. Open the [Chrome Web Store](https://chromewebstore.google.com/) in Google Chrome and search for **UA Shutdowns**.
 2. Open the extension page and click **Add to Chrome**.
@@ -41,11 +42,11 @@ The extension has not been published in the Chrome Web Store yet. Once it is pub
 
 This method does not require downloading an archive or enabling Developer mode. See [Google's extension installation guide](https://support.google.com/chrome_webstore/answer/2664769?hl=en).
 
-### From an archive — available now
+### From an archive
 
-Until the extension is published in the store, you can install it manually from GitHub. After publication, this method will remain an alternative for manual installation and testing:
+For manual installation and testing, use the GitHub release archive:
 
-1. Download the ZIP from the [latest release](https://github.com/yuriyapostol/ua-shutdowns/releases/latest) and extract it to a separate folder.
+1. Download the extension ZIP `ua-shutdowns-<version>.zip` from the [latest release](https://github.com/yuriyapostol/ua-shutdowns/releases/latest) and extract it to a separate folder.
 2. Open `chrome://extensions` and enable **Developer mode**.
 3. Click **Load unpacked** and select the folder containing `manifest.json`.
 4. Pin UA Shutdowns to the Chrome extensions toolbar for easy access.
@@ -57,7 +58,7 @@ Until the extension is published in the store, you can install it manually from 
 1. Open the extension and click **Add address**. If the active tab already shows a DTEK schedule, the form is prefilled from that page.
 2. Select a regional operator. If its website is not open, the extension offers to open it: another regional DTEK tab is reused, while an unrelated website stays open in its own tab.
 3. Enter the locality, street and building in Ukrainian. As you fill in the form, the address is also entered on the open website for that region.
-4. Save the address. The extension automatically opens its schedule and saves the retrieved data, which you can then view in the extension.
+4. Save the address. The extension reads the outage group and schedule from the ready page without reloading it. If the address is not yet selected on the page, the extension opens its schedule automatically. After saving, the address list stays open; a gray border marks the address shown in the active tab.
 
 Entered fields are kept as a draft while navigating to the website. Editing a saved address does not import values from the open page.
 
@@ -84,9 +85,17 @@ On the home screen, choose today, tomorrow or another date using the arrows or c
 
 In Settings, choose Ukrainian, English, German, French, Spanish, Italian, Polish, or **Same as browser** (the default). The automatic option follows Chrome's interface language and uses English for unsupported languages. Changes are saved and applied immediately, including shared schedule text. Date formats and calendar weeks follow the user’s locale, including its regional settings: date component order and separators, month and weekday names, and the first day of the week. For example, US English uses `MM/DD/YYYY` and weeks starting on Sunday; British English uses `DD/MM/YYYY` and weeks starting on Monday. When Chrome’s language matches the chosen translation, its regional settings are preserved; otherwise the translation’s default locale is used. Outage dates always refer to the time in Kyiv.
 
-The extension receives data from the active DTEK tab. To update the schedule for an address, click it and wait for the website to load its data. Only previously saved schedules are available offline.
+The extension receives data from open DTEK schedule pages. To update an address’s schedule, click the refresh icon or timestamp at the bottom of its card and wait for the website to load the data. This shows the latest loading time from the saved outage-group records, independent of the selected day, with a date for earlier days and a year when different from the current year. If no update time is known, the button shows “Not updated”. Only previously saved schedules are available offline.
 
 **Schedule not received** or **Schedule not saved** means there is no data for the selected date. It does not mean there will be no outages.
+
+### Automatic refresh
+
+Automatic refresh is enabled after installation with a **60-minute** interval. Change the interval (1–1440 minutes) or disable it in **Settings**. Each address’s interval starts at its latest update, including a manual update.
+
+An open tab showing the exact address is used first, then another address’s page in the same DTEK region. Only when neither exists is a tab for another DTEK region reused. No new tabs are opened, unrelated websites and tab focus are left alone, and the original address and region are restored afterwards.
+
+If the site cannot work in the background, refreshing waits until you open its tab. Manual address input stops the current refresh; another refresh is allowed after 30 seconds without input or after switching away from that tab. Chrome must be running; computer sleep or suspended tabs may delay updates.
 
 ### Archives and deletion
 
@@ -151,6 +160,6 @@ npm test
 
 Commit `package.json`, `package-lock.json` and `vendor/` changes together. CI verifies that the local modules match the locked dependency.
 
-To prepare a new release, update the version in `manifest.json`, add matching entries to both changelogs and publish the tag `v<version>`. GitHub Actions will run the checks and create a Release with an installation ZIP and bilingual release notes, Ukrainian first and English second.
+To prepare a new release, update the version in `manifest.json`, add matching entries to both changelogs and publish the tag `v<version>`. GitHub Actions runs the checks and creates a Release with an extension ZIP, a separate store-materials ZIP and bilingual release notes (Ukrainian first). Notes include every changelog version after the preceding published stable GitHub release, even if intermediate versions were committed without being released. For example, 0.8.1 after 0.7.3 includes both 0.8.1 and 0.8.0. Store descriptions, screenshots and Privacy practices must be updated separately in the Chrome Web Store dashboard; this workflow does not publish to the store. See [store instructions](store/README.md).
 
 To add interface or Chrome Web Store languages, see the [translation guide](TRANSLATING.md). Catalogs include translator context and named placeholders; checks automatically discover all locales. Ready-to-use detailed store descriptions are in `store/<locale>/description.txt`. Documentation stays bilingual.

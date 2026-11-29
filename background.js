@@ -1,6 +1,6 @@
 'use strict';
 
-importScripts('i18n-catalogs.js', 'i18n.js', 'dtek-sites.js', 'dtek-schedule.js', 'address-identity.js', 'address-settings.js', 'address-navigation.js', 'address-setup.js');
+importScripts('i18n-catalogs.js', 'i18n.js', 'dtek-sites.js', 'dtek-schedule.js', 'address-identity.js', 'address-settings.js', 'address-navigation.js', 'address-setup.js', 'auto-refresh.js');
 
 // Serialize detections from multiple modals/tabs, including while openPopup waits.
 let offerQueue = Promise.resolve();
@@ -25,8 +25,22 @@ async function offerPopupClosing(sender) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.type === 'capture-new-address' && sender.url === chrome.runtime.getURL('popup.html')) {
+    navigationQueue = navigationQueue.then(async () => {
+      await I18n.init();
+      const address = (await AddressSettings.list()).find(item => item.id === message.addressId);
+      if (!address) throw new Error(I18n.t('address_save_already_deleted_error'));
+      if (Number.isInteger(message.tabId)) await AutoRefresh.cancel(message.tabId);
+      const captured = Number.isInteger(message.tabId) && typeof message.pageToken === 'string' &&
+        await AddressSetup.capture(address, message.tabId, message.pageToken);
+      sendResponse({ ok: true, captured });
+    }).catch(error => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
   if (message?.type === 'open-address-setup' && sender.url === chrome.runtime.getURL('popup.html')) {
     navigationQueue = navigationQueue.then(async () => {
+      const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (active?.id != null) await AutoRefresh.cancel(active.id);
       const tabId = await AddressSetup.open(message.fields);
       sendResponse({ ok: true, tabId });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
@@ -37,14 +51,41 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       await I18n.init();
       const address = (await AddressSettings.list()).find(item => item.id === message.addressId);
       if (!address) throw new Error(I18n.t('address_save_already_deleted_error'));
+      const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (active?.id != null) await AutoRefresh.cancel(active.id);
       await AddressSetup.clear();
-      await AddressNavigation.navigate(address);
+      await AddressNavigation.navigate(address, { showAddresses: message.showAddresses === true });
       sendResponse({ ok: true });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
     return true;
   }
   if (sender.frameId !== 0 || !sender.tab || !DtekSites.forUrl(sender.url) ||
       !new URL(sender.url).pathname.startsWith('/ua/shutdowns')) return;
+
+  if (message?.type === 'resume-auto-refresh' || message?.type === 'cancel-auto-refresh') {
+    const operation = message.type === 'resume-auto-refresh' ? AutoRefresh.resume(sender.tab.id) : AutoRefresh.cancel(sender.tab.id);
+    operation.then(() => sendResponse({ ok: true })).catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+
+  if (message?.type === 'address-schedule-ready') {
+    navigationQueue = navigationQueue.then(async () => {
+      const key = AddressNavigation.key(sender.tab.id);
+      const selection = (await chrome.storage.session.get(key))[key];
+      if (!selection?.showAddresses || selection.id !== message.addressId ||
+          selection.region !== DtekSites.forUrl(sender.url)?.id) { sendResponse({ ok: false }); return; }
+      const { showAddresses, ...saved } = selection;
+      await chrome.storage.session.set({ [key]: saved });
+      const tab = await chrome.tabs.get(sender.tab.id);
+      const window = await chrome.windows.get(tab.windowId);
+      if (tab.active && window.focused) {
+        await chrome.storage.session.set({ addressListAfterAdd: tab.id });
+        await chrome.action.openPopup({ windowId: tab.windowId });
+      }
+      sendResponse({ ok: true });
+    }).catch(() => sendResponse({ ok: false }));
+    return true;
+  }
 
   if (message?.type === 'address-setup-ready') {
     navigationQueue = navigationQueue.then(() => AddressSetup.ready(sender))
@@ -64,7 +105,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       if (draft) { sendResponse({ ok: true, draft: draft.fields, takeOwnership: draft.reopen === true }); return; }
       const address = await AddressNavigation.forTab(sender.tab.id, sender.url, message.legacyAddressId);
       const takeOwnership = !!address && await AddressNavigation.takeOwnership(sender.tab.id, sender.url, message.pageToken);
-      sendResponse({ ok: true, address, takeOwnership });
+      const key = AddressNavigation.key(sender.tab.id);
+      const selection = (await chrome.storage.session.get(key))[key];
+      sendResponse({ ok: true, address, takeOwnership, showAddresses: selection?.showAddresses === true });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
     return true;
   }
@@ -91,7 +134,26 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 chrome.tabs.onRemoved.addListener(tabId => {
+  void AutoRefresh.cancel(tabId).catch(() => {});
   AddressNavigation.forget(tabId).catch(error => {
     console.warn('UA Shutdowns: closed tab state could not be removed.', error);
   });
 });
+
+if (chrome.alarms) {
+  chrome.alarms.onAlarm.addListener(alarm => {
+    if (alarm.name === AutoRefresh.alarmName) void AutoRefresh.run().catch(error => console.warn('UA Shutdowns: automatic refresh failed.', error));
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && (changes.autoRefreshMinutes || changes.scheduleData)) void AutoRefresh.configure().catch(() => {});
+    const tabId = area === 'session' && changes[AddressSetup.key]?.newValue?.tabId;
+    if (Number.isInteger(tabId)) void AutoRefresh.cancel(tabId).catch(() => {});
+  });
+  chrome.runtime.onStartup.addListener(() => { void AutoRefresh.configure().catch(() => {}); });
+  chrome.runtime.onInstalled.addListener(() => { void AutoRefresh.configure().catch(() => {}); });
+  chrome.tabs.onActivated.addListener(({ tabId }) => { void AutoRefresh.resume(tabId).catch(() => {}); });
+  chrome.tabs.onUpdated.addListener((tabId, change) => {
+    void AutoRefresh.updated(tabId, change).catch(() => {});
+  });
+  void AutoRefresh.configure().catch(() => {});
+}

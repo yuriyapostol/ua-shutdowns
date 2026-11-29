@@ -97,7 +97,18 @@ const I18n = (() => {
       input.placeholder = datePlaceholder;
       input.setAttribute('aria-label', `${t('date_input_accessible_label')}, ${datePlaceholder}`);
     }
-    Object.assign(api, { language, locale, firstWeekday, direction, datePlaceholder, formatDate, parseDate, sharedDate, localizeDocument });
+    function formatUpdatedAt(value, now = Date.now()) {
+      if (!Number.isFinite(value) || value < 0) return '';
+      const date = new Date(value), today = new Date(now);
+      if (!Number.isFinite(date.valueOf())) return '';
+      const sameYear = date.getFullYear() === today.getFullYear();
+      const sameDay = sameYear && date.getMonth() === today.getMonth() && date.getDate() === today.getDate();
+      return new Intl.DateTimeFormat(locale, {
+        hour: '2-digit', minute: '2-digit',
+        ...(!sameDay ? { day: 'numeric', month: 'short', ...(!sameYear ? { year: 'numeric' } : {}) } : {})
+      }).format(date);
+    }
+    Object.assign(api, { language, locale, firstWeekday, direction, datePlaceholder, formatDate, parseDate, sharedDate, formatUpdatedAt, localizeDocument });
   }
   configure();
   return api;

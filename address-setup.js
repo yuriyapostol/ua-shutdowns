@@ -51,6 +51,30 @@ const AddressSetup = {
       throw error;
     }
   },
+  async capture(address, tabId, pageToken) {
+    const key = AddressNavigation.key(tabId);
+    const previous = (await chrome.storage.session.get(key))[key];
+    const restore = async () => {
+      if (previous) await chrome.storage.session.set({ [key]: previous });
+      else await chrome.storage.session.remove(key);
+    };
+    await chrome.storage.session.set({ [key]: { id: address.id, region: address.region } });
+    let result;
+    try {
+      result = await chrome.tabs.sendMessage(tabId, {
+        type: 'capture-address-schedule', address, pageToken
+      }, { frameId: 0 });
+    } catch {
+      await restore();
+      return false;
+    }
+    if (!result?.ok) { await restore(); return false; }
+    // Once attached, keep the selection even if a storage write fails: the
+    // page watcher can retry later without selecting the address again.
+    await AddressSettings.saveQueue(address, result.queue, result.schedule, result.schedules);
+    await this.clear();
+    return true;
+  },
   async ready(sender) {
     const draft = await this.forPage(sender.tab.id, sender.url);
     if (!draft?.reopen) return;

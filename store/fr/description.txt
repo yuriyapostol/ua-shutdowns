@@ -7,6 +7,7 @@ Projet indépendant. Cette extension n’est pas une extension officielle de DTE
 Fonctionnalités :
 • Enregistrer plusieurs adresses et consulter leurs groupes de coupure et horaires respectifs.
 • Ouvrir le site régional correspondant et remplir automatiquement l’adresse.
+• Actualisation automatique dans les onglets DTEK déjà ouverts, toutes les 60 minutes par défaut.
 • Consulter les horaires déjà récupérés par date, même hors connexion.
 • Copier les horaires sous forme de texte ou les transférer sur votre téléphone avec un code QR.
 • Fermer, si vous le souhaitez, les fenêtres qui masquent les horaires.
@@ -14,8 +15,15 @@ Fonctionnalités :
 Zones couvertes :
 L’extension prend en charge les horaires DTEK pour Kyiv ainsi que les régions de Kyiv, Dnipropetrovsk, Odesa et Donetsk. Les horaires des autres fournisseurs ne sont pas pris en charge actuellement.
 
+Nouveautés de la version 0.8.1 — changements depuis la version 0.7.3 :
+• L’ajout d’une adresse charge automatiquement ses horaires. Le formulaire peut reprendre l’adresse de la page ouverte et remplir le site pendant la saisie ; la modification d’une adresse existante conserve ses valeurs enregistrées.
+• L’intervalle part de la dernière mise à jour de chaque adresse. Son propre onglet est utilisé en premier, puis une page de la même région et enfin d’une autre région DTEK. Aucun onglet n’est ouvert ni activé ; si nécessaire, l’extension attend que vous ouvriez la page.
+• Les cartes affichent un bouton d’actualisation avec l’heure du dernier chargement et, si nécessaire, sa date. Le groupe figure à côté de la localité ; les noms longs sont abrégés par des points de suspension. L’adresse actuelle est mise en évidence.
+• Après l’enregistrement, la liste des adresses reste ouverte. Les données d’une adresse déjà sélectionnée sur le site sont lues sans rechargement. Les messages ne sautent plus lors du passage entre les champs.
+• Les conflits de sélection d’adresses sur les pages DTEK ont été corrigés.
+
 Mise à jour des horaires :
-Ouvrez une adresse enregistrée et attendez le chargement des horaires sur le site. L’extension récupère les données depuis l’onglet actif du site. L’absence de données ne signifie pas qu’il n’y aura pas de coupures. Seuls les horaires déjà enregistrés sont disponibles hors connexion.
+Enregistrez une nouvelle adresse pour charger ses horaires, ou utilisez l’icône d’actualisation ou l’heure sur la carte d’une adresse existante. L’actualisation automatique est activée avec un intervalle de 60 minutes ; dans les paramètres, choisissez de 1 à 1440 minutes ou désactivez-la. L’adresse et la région d’origine sont ensuite rétablies. La saisie manuelle suspend l’automatisation jusqu’à 30 secondes sans nouvelle saisie ou jusqu’au changement d’onglet. Chrome doit être ouvert ; la mise en veille de l’ordinateur ou la suspension d’un onglet peut retarder les mises à jour. L’absence de données ne signifie pas qu’il n’y aura pas de coupures. Seuls les horaires déjà enregistrés sont disponibles hors connexion.
 
 Saisissez les adresses en ukrainien, comme sur le site DTEK, même si vous utilisez une autre langue pour l’interface.
 

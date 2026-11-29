@@ -1,8 +1,8 @@
 'use strict';
 
 const AddressNavigation = {
-  async open(address) {
-    const response = await chrome.runtime.sendMessage({ type: 'open-address', addressId: address.id });
+  async open(address, { showAddresses = false } = {}) {
+    const response = await chrome.runtime.sendMessage({ type: 'open-address', addressId: address.id, ...(showAddresses ? { showAddresses: true } : {}) });
     if (!response?.ok) throw new Error(response?.error || I18n.t('address_navigation_open_error'));
   },
   key: tabId => `address-for-tab:${tabId}`,
@@ -29,7 +29,7 @@ const AddressNavigation = {
   async forget(tabId) {
     await chrome.storage.session.remove(this.key(tabId));
   },
-  async navigate(address) {
+  async navigate(address, { showAddresses = false } = {}) {
     const region = DtekSites.get(address.region);
     if (!region) throw new Error(I18n.t('address_navigation_region_required_error'));
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -58,7 +58,8 @@ const AddressNavigation = {
       // One-shot intent stays inside extension storage. The old document cannot
       // consume an intent intended for the document loaded by this navigation.
       await chrome.storage.session.set({ [key]: {
-        id: address.id, region: region.id, pending: true, previousPageToken
+        id: address.id, region: region.id, pending: true, previousPageToken,
+        ...(showAddresses ? { showAddresses: true } : {})
       } });
       if (sameDocument) await chrome.tabs.reload(tab.id);
       else await chrome.tabs.update(targetTab.id, { url: region.url });

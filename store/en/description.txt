@@ -7,6 +7,7 @@ An independent project. This is not an official DTEK extension.
 Features:
 • Save multiple addresses and view outage groups and times for each one.
 • Open the relevant regional website with your address filled in automatically.
+• Automatically refresh schedules in existing DTEK tabs, every 60 minutes by default.
 • Browse previously received schedules by date, including offline.
 • Copy schedule text or transfer it to your phone using a QR code.
 • Optionally close popups that obstruct schedules.
@@ -14,8 +15,15 @@ Features:
 Coverage:
 The extension supports DTEK schedules for Kyiv, Kyiv region, Dnipropetrovsk region, Odesa region and Donetsk region. Power outage schedules from other companies are not currently supported. We are considering adding them in the future.
 
+New in 0.8.1 — changes since 0.7.3:
+• Adding an address loads its schedule automatically. The new-address form can use the address from the open page and fill in the website as you type; editing an existing address keeps its saved values.
+• Automatic refresh counts the interval from each address’s latest update. It uses that address’s tab first, then a page in the same region, and only then another DTEK region. It never opens or activates tabs; if needed, it waits for you to open the page.
+• Address cards show a refresh button with the latest update time and, when needed, a date. The group sits beside the locality; long names use ellipses. The current address is highlighted.
+• After saving an address, the address list stays open. A page already showing the selected address is read without reloading. Form notices no longer jump when moving between fields.
+• Fixed conflicting address selection on DTEK pages.
+
 How schedules are updated:
-Open a saved address and wait for its schedule to load on the website. The extension receives data from the active website tab. Missing data does not mean there will be no outages. Only previously saved schedules are available offline.
+Save a new address to load its schedule, or use the refresh icon or timestamp in an existing address’s card. Automatic refresh starts enabled at 60 minutes and can be changed to 1–1440 minutes or disabled in Settings. The original address and region are restored afterwards. Manual input pauses automation for 30 seconds without further input or until you switch away from the tab. Chrome must be running; a sleeping computer or suspended tab can delay updates. Missing data does not mean there will be no outages. Only previously saved schedules are available offline.
 
 Enter addresses in Ukrainian, exactly as on the DTEK website, even when using another interface language.
 

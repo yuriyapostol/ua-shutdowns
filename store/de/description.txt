@@ -7,6 +7,7 @@ Ein unabhängiges Projekt. Keine offizielle DTEK-Erweiterung.
 Funktionen:
 • Mehrere Adressen speichern und die jeweiligen Abschaltungsgruppen und Zeiten anzeigen.
 • Die passende regionale Website öffnen und die Adresse automatisch ausfüllen.
+• Pläne automatisch in bereits geöffneten DTEK-Tabs aktualisieren, standardmäßig alle 60 Minuten.
 • Bereits abgerufene Pläne nach Datum ansehen, auch offline.
 • Den Plan als Text kopieren oder per QR-Code auf Ihr Smartphone übertragen.
 • Auf Wunsch Pop-ups schließen, die den Plan verdecken.
@@ -14,8 +15,15 @@ Funktionen:
 Unterstützte Regionen:
 Die Erweiterung unterstützt DTEK-Pläne für Kyjiw sowie die Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Pläne anderer Stromversorger werden derzeit nicht unterstützt.
 
+Neu in 0.8.1 — Änderungen seit 0.7.3:
+• Beim Hinzufügen einer Adresse wird ihr Plan automatisch geladen. Das Formular kann die Adresse der geöffneten Seite übernehmen und die Website während der Eingabe ausfüllen; beim Bearbeiten bleiben die gespeicherten Werte erhalten.
+• Das Aktualisierungsintervall beginnt für jede Adresse mit ihrer letzten Aktualisierung. Zuerst wird ihr eigener Tab verwendet, dann eine Seite derselben Region und zuletzt einer anderen DTEK-Region. Es werden keine Tabs geöffnet oder aktiviert; bei Bedarf wird gewartet, bis Sie die Seite öffnen.
+• Adresskarten zeigen eine Aktualisierungsschaltfläche mit der letzten Ladezeit und bei Bedarf dem Datum. Die Abschaltgruppe steht neben dem Ort; lange Namen werden mit Auslassungspunkten gekürzt. Die aktuelle Adresse wird hervorgehoben.
+• Nach dem Speichern bleibt die Adressliste geöffnet. Eine bereits auf der Website ausgewählte Adresse wird ohne erneutes Laden ausgelesen. Hinweise springen beim Wechsel zwischen Formularfeldern nicht mehr.
+• Konflikte bei der Adressauswahl auf DTEK-Seiten wurden behoben.
+
 Aktualisierung der Pläne:
-Öffnen Sie eine gespeicherte Adresse und warten Sie, bis der Plan auf der Website geladen ist. Die Erweiterung übernimmt die Daten aus dem aktiven Website-Tab. Fehlende Daten bedeuten nicht, dass es keine Abschaltungen geben wird. Offline sind nur zuvor gespeicherte Pläne verfügbar.
+Speichern Sie eine neue Adresse, um ihren Plan zu laden, oder klicken Sie auf das Aktualisierungssymbol oder den Zeitstempel einer vorhandenen Adresse. Die automatische Aktualisierung ist mit 60 Minuten aktiviert; in den Einstellungen können Sie 1–1440 Minuten wählen oder sie deaktivieren. Die ursprüngliche Adresse und Region werden danach wiederhergestellt. Manuelle Eingaben pausieren die Automatik bis zu 30 Sekunden ohne weitere Eingabe oder bis Sie den Tab verlassen. Chrome muss laufen; Ruhezustand oder angehaltene Tabs können Aktualisierungen verzögern. Fehlende Daten bedeuten nicht, dass es keine Abschaltungen geben wird. Offline sind nur zuvor gespeicherte Pläne verfügbar.
 
 Geben Sie Adressen auf Ukrainisch ein, genau wie auf der DTEK-Website, auch wenn Sie eine andere Sprache für die Oberfläche wählen.
 

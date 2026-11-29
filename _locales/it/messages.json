@@ -131,6 +131,20 @@
     "message": "Cambio di indirizzo",
     "description": "Sezione: Gestione degli indirizzi. Titolo della schermata: «Cambio di indirizzo»."
   },
+  "address_last_updated": {
+    "message": "Aggiornato: $TIME$",
+    "description": "Tooltip and accessible description for the latest loading time among the saved outage-group schedule records for this address, independent of the selected schedule date. TIME is a localized full date and time.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Mai aggiornato",
+    "description": "Visible refresh-button label, tooltip and accessible description when no saved schedule for the address has a known loading time."
+  },
   "address_list_edit_accessible_label": {
     "message": "Modifica: $ADDRESS$",
     "description": "Sezione: Gestione degli indirizzi. Etichetta accessibile: «Modifica: $ADDRESS$».",
@@ -203,6 +217,10 @@
     "message": "Impossibile aprire il programma. Riprova.",
     "description": "Sezione: Gestione degli indirizzi. Messaggio di errore: «Impossibile aprire il programma. Riprova.»."
   },
+  "address_refresh_action": {
+    "message": "Aggiorna gli orari",
+    "description": "Accessible name of the refresh icon and timestamp button on an address card. Opens the address on DTEK to retrieve its schedule."
+  },
   "address_save_already_deleted_error": {
     "message": "L’indirizzo è già stato eliminato.",
     "description": "Sezione: Gestione degli indirizzi. Messaggio di errore: «L’indirizzo è già stato eliminato.»."
@@ -246,8 +264,8 @@
     "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
   },
   "address_setup_saved_retry": {
-    "message": "L’indirizzo è stato salvato, ma non è stato possibile aprire gli orari. Fai clic sull’indirizzo nell’elenco per riprovare.",
-    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry by clicking its card."
+    "message": "L’indirizzo è stato salvato, ma non è stato possibile aprire gli orari. Fai clic sull’icona di aggiornamento accanto all’indirizzo per riprovare.",
+    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry using the refresh icon beside the address."
   },
   "address_setup_unavailable": {
     "message": "Impossibile collegarsi al sito DTEK. Prova ad aprirlo di nuovo.",
@@ -774,8 +792,8 @@
     "description": "Sezione: Programmi delle interruzioni e condivisione. Messaggio di errore: «Programma non valido.»."
   },
   "settings_archive_retention_hint": {
-    "message": "Gli orari meno recenti vengono rimossi automaticamente dagli archivi e dalla cronologia degli indirizzi.",
-    "description": "Hint under the retention setting: expired schedule dates and linked histories are removed."
+    "message": "I dati più vecchi vengono eliminati automaticamente e non possono essere recuperati.",
+    "description": "Short retention hint: older schedule data is automatically deleted and cannot be recovered."
   },
   "settings_archive_retention_invalid": {
     "message": "Inserisci un numero intero di giorni, almeno 1.",
@@ -784,6 +802,22 @@
   "settings_archive_retention_label": {
     "message": "Conservazione degli archivi (giorni)",
     "description": "Number input label. Archives default to 365 days; only positive whole numbers are accepted."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "L’intervallo di ogni indirizzo parte dal suo ultimo aggiornamento.",
+    "description": "Short hint: each address’s automatic refresh interval starts at its last update."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Intervallo di aggiornamento (minuti)",
+    "description": "Label for automatic schedule refresh interval, in minutes."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Inserisci un numero intero tra 1 e 1440 minuti.",
+    "description": "Validation error for a non-integer refresh interval or a value outside 1–1440 minutes."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Aggiorna automaticamente gli orari",
+    "description": "Settings checkbox enabling automatic refresh in existing DTEK tabs. Enabled by default with a 60-minute interval."
   },
   "settings_language_label": {
     "message": "Lingua dell’interfaccia",

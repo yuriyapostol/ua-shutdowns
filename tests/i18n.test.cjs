@@ -234,3 +234,21 @@ test('matching browser regions override European catalog defaults', async () => 
     assert.equal(i18n.firstWeekday, week.firstDay % 7);
   }
 });
+
+test('address update times use the current locale and show a date and year only when needed', () => {
+  const now = new Date(2026, 10, 29, 16, 45).valueOf();
+  for (const language of ['uk', 'en-US', 'en-GB', 'de', 'es', 'fr', 'it', 'pl']) {
+    const { i18n } = setup(language);
+    for (const [date, options] of [
+      [new Date(2026, 10, 29, 9, 7), {}],
+      [new Date(2026, 10, 12, 9, 7), { day: 'numeric', month: 'short' }],
+      [new Date(2025, 10, 12, 9, 7), { day: 'numeric', month: 'short', year: 'numeric' }]
+    ]) {
+      const expected = new Intl.DateTimeFormat(i18n.locale, { hour: '2-digit', minute: '2-digit', ...options }).format(date);
+      assert.equal(i18n.formatUpdatedAt(date.valueOf(), now), expected, language);
+    }
+    for (const invalid of [undefined, null, NaN, -1, Infinity, 9e15]) assert.equal(i18n.formatUpdatedAt(invalid, now), '');
+    const newYear = new Date(2027, 0, 1, 0, 1).valueOf();
+    assert.match(i18n.formatUpdatedAt(new Date(2026, 11, 31, 23, 59).valueOf(), newYear), /2026/);
+  }
+});

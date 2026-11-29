@@ -131,6 +131,20 @@
     "message": "Зміна адреси",
     "description": "Heading of the confirmation shown only after a substantive address edit."
   },
+  "address_last_updated": {
+    "message": "Оновлено: $TIME$",
+    "description": "Tooltip and accessible description for the latest loading time among the saved outage-group schedule records for this address, independent of the selected schedule date. TIME is a localized full date and time.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Не оновлювалось",
+    "description": "Visible refresh-button label, tooltip and accessible description when no saved schedule for the address has a known loading time."
+  },
   "address_list_edit_accessible_label": {
     "message": "Редагувати: $ADDRESS$",
     "description": "Назва для читачів екрана на кнопці редагування конкретної збереженої адреси.",
@@ -203,6 +217,10 @@
     "message": "Не вдалося відкрити графік. Спробуйте ще раз.",
     "description": "Помилка відкриття збереженої адреси з пропозицією повторити спробу."
   },
+  "address_refresh_action": {
+    "message": "Оновити графік",
+    "description": "Accessible name of the refresh icon and timestamp button on an address card. Opens the address on DTEK to retrieve its schedule."
+  },
   "address_save_already_deleted_error": {
     "message": "Адресу вже видалено.",
     "description": "Помилка спроби зберегти або відкрити адресу, яку вже видалили в іншому вікні."
@@ -246,8 +264,8 @@
     "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
   },
   "address_setup_saved_retry": {
-    "message": "Адресу збережено, але не вдалося відкрити графік. Натисніть адресу у списку, щоб спробувати ще раз.",
-    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry by clicking its card."
+    "message": "Адресу збережено, але не вдалося відкрити графік. Натисніть іконку оновлення біля адреси, щоб спробувати ще раз.",
+    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry using the refresh icon beside the address."
   },
   "address_setup_unavailable": {
     "message": "Не вдалося зв’язатися із сайтом ДТЕК. Спробуйте відкрити його ще раз.",
@@ -774,8 +792,8 @@
     "description": "Помилка перевірки одного отриманого графіка."
   },
   "settings_archive_retention_hint": {
-    "message": "Старіші графіки автоматично видаляються з архівів та історії адрес.",
-    "description": "Hint under the retention setting: expired schedule dates and linked histories are removed."
+    "message": "Старіші дані автоматично видаляються без можливості відновити.",
+    "description": "Short retention hint: older schedule data is automatically deleted and cannot be recovered."
   },
   "settings_archive_retention_invalid": {
     "message": "Введіть цілу кількість днів, не меншу за 1.",
@@ -784,6 +802,22 @@
   "settings_archive_retention_label": {
     "message": "Тривалість зберігання архівів (днів)",
     "description": "Number input label. Archives default to 365 days; only positive whole numbers are accepted."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Відлік для кожної адреси — від останнього оновлення.",
+    "description": "Short hint: each address’s automatic refresh interval starts at its last update."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Інтервал оновлення (хвилин)",
+    "description": "Label for automatic schedule refresh interval, in minutes."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Вкажіть ціле число від 1 до 1440 хвилин.",
+    "description": "Validation error for a non-integer refresh interval or a value outside 1–1440 minutes."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Автоматично оновлювати графіки",
+    "description": "Settings checkbox enabling automatic refresh in existing DTEK tabs. Enabled by default with a 60-minute interval."
   },
   "settings_language_label": {
     "message": "Мова інтерфейсу",

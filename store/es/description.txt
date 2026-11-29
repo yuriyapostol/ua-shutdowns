@@ -7,6 +7,7 @@ Proyecto independiente. No es una extensión oficial de DTEK.
 Funciones:
 • Guardar varias direcciones y consultar sus respectivos grupos y horarios de corte.
 • Abrir el sitio regional correspondiente y rellenar la dirección automáticamente.
+• Actualización automática en pestañas de DTEK ya abiertas, cada 60 minutos de forma predeterminada.
 • Consultar por fecha los horarios obtenidos anteriormente, incluso sin conexión.
 • Copiar el horario como texto o transferirlo al teléfono mediante un código QR.
 • Cerrar, si lo deseas, las ventanas emergentes que ocultan los horarios.
@@ -14,8 +15,15 @@ Funciones:
 Cobertura:
 La extensión admite los horarios de DTEK para Kyiv y las regiones de Kyiv, Dnipropetrovsk, Odesa y Donetsk. Actualmente no admite horarios de otras compañías eléctricas.
 
+Novedades de 0.8.1 — cambios desde 0.7.3:
+• Al añadir una dirección, su horario se carga automáticamente. El formulario puede tomar la dirección de la página abierta y rellenar el sitio mientras escribes; al editar una dirección existente se conservan sus valores guardados.
+• El intervalo se cuenta desde la última actualización de cada dirección. Se usa primero su pestaña, después una de la misma región y por último otra región de DTEK. No se abren ni activan pestañas; si es necesario, se espera a que abras la página.
+• Las tarjetas muestran un botón de actualización con la última hora de carga y, cuando corresponde, la fecha. El grupo aparece junto a la localidad; los nombres largos se acortan con puntos suspensivos. Se resalta la dirección actual.
+• Tras guardar, la lista de direcciones permanece abierta. Los datos de una dirección ya seleccionada en el sitio se leen sin recargarlo. Los avisos ya no saltan al pasar entre campos.
+• Se corrigieron conflictos de selección de direcciones en páginas de DTEK.
+
 Actualización de los horarios:
-Abre una dirección guardada y espera a que se cargue su horario en el sitio web. La extensión obtiene los datos de la pestaña activa del sitio. La ausencia de datos no significa que no vaya a haber cortes. Sin conexión solo están disponibles los horarios guardados anteriormente.
+Guarda una dirección nueva para cargar su horario o pulsa el icono de actualización o la hora en la tarjeta de una dirección existente. La actualización automática está activada con un intervalo de 60 minutos; en Ajustes puedes elegir entre 1 y 1440 minutos o desactivarla. Después se restauran la dirección y la región originales. La entrada manual pausa la automatización hasta que pasen 30 segundos sin escribir o cambies de pestaña. Chrome debe estar abierto; la suspensión del equipo o de la pestaña puede retrasar las actualizaciones. La ausencia de datos no significa que no vaya a haber cortes. Sin conexión solo están disponibles los horarios guardados anteriormente.
 
 Introduce las direcciones en ucraniano, tal como aparecen en el sitio de DTEK, aunque utilices otro idioma en la interfaz.
 

@@ -7,6 +7,7 @@ Niezależny projekt. Nie jest to oficjalne rozszerzenie DTEK.
 Funkcje:
 • Zapisywanie wielu adresów i przeglądanie przypisanych im grup oraz godzin wyłączeń.
 • Otwieranie odpowiedniej strony regionalnej i automatyczne wypełnianie adresu.
+• Automatyczne odświeżanie w już otwartych kartach DTEK, domyślnie co 60 minut.
 • Przeglądanie wcześniej pobranych harmonogramów według daty, również bez internetu.
 • Kopiowanie harmonogramu jako tekstu lub przenoszenie go na telefon za pomocą kodu QR.
 • Opcjonalne zamykanie wyskakujących okien zasłaniających harmonogramy.
@@ -14,8 +15,15 @@ Funkcje:
 Obsługiwane regiony:
 Rozszerzenie obsługuje harmonogramy DTEK dla Kijowa oraz obwodów kijowskiego, dniepropetrowskiego, odeskiego i donieckiego. Harmonogramy innych dostawców energii nie są obecnie obsługiwane.
 
+Nowości w wersji 0.8.1 — zmiany od wersji 0.7.3:
+• Dodanie adresu automatycznie wczytuje jego harmonogram. Formularz może pobrać adres z otwartej strony i uzupełniać witrynę podczas wpisywania; edycja istniejącego adresu zachowuje jego zapisane wartości.
+• Odstęp liczy się od ostatniej aktualizacji każdego adresu. Najpierw używana jest jego karta, potem strona tego samego regionu, a na końcu innego regionu DTEK. Karty nie są otwierane ani aktywowane; w razie potrzeby rozszerzenie czeka na otwarcie strony.
+• Karty adresów pokazują przycisk odświeżania z czasem ostatniego wczytania i w razie potrzeby datą. Grupa znajduje się obok miejscowości; długie nazwy są skracane wielokropkiem. Bieżący adres jest wyróżniony.
+• Po zapisaniu adresu lista pozostaje otwarta. Dane adresu już wybranego na stronie są odczytywane bez ponownego ładowania. Komunikaty nie przeskakują przy przechodzeniu między polami.
+• Naprawiono konflikty wyboru adresów na stronach DTEK.
+
 Aktualizacja harmonogramów:
-Otwórz zapisany adres i poczekaj, aż strona wczyta jego harmonogram. Rozszerzenie odczytuje dane z aktywnej karty strony. Brak danych nie oznacza, że nie będzie wyłączeń. Bez internetu dostępne są tylko wcześniej zapisane harmonogramy.
+Zapisz nowy adres, aby wczytać harmonogram, albo kliknij ikonę odświeżania lub czas na karcie istniejącego adresu. Automatyczne odświeżanie jest włączone z odstępem 60 minut; w ustawieniach można wybrać od 1 do 1440 minut lub je wyłączyć. Na końcu przywracane są pierwotny adres i region. Ręczne wpisywanie wstrzymuje automatyzację do upływu 30 sekund bez dalszego wpisywania lub do przełączenia karty. Chrome musi być uruchomiony; uśpienie komputera lub wstrzymanie karty może opóźnić aktualizacje. Brak danych nie oznacza, że nie będzie wyłączeń. Bez internetu dostępne są tylko wcześniej zapisane harmonogramy.
 
 Wpisuj adresy po ukraińsku, tak jak na stronie DTEK, nawet jeśli używasz innego języka interfejsu.
 

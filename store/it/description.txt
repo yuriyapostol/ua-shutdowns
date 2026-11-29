@@ -7,6 +7,7 @@ Progetto indipendente. Non è un’estensione ufficiale di DTEK.
 Funzioni:
 • Salvare più indirizzi e visualizzare i rispettivi gruppi e orari delle interruzioni.
 • Aprire il sito regionale corrispondente e compilare automaticamente l’indirizzo.
+• Aggiornamento automatico nelle schede DTEK già aperte, ogni 60 minuti per impostazione predefinita.
 • Consultare per data gli orari già acquisiti, anche senza connessione.
 • Copiare gli orari come testo o trasferirli sul telefono tramite un codice QR.
 • Chiudere, se lo desideri, le finestre popup che coprono gli orari.
@@ -14,8 +15,15 @@ Funzioni:
 Copertura:
 L’estensione supporta gli orari DTEK per Kyiv e le regioni di Kyiv, Dnipropetrovsk, Odesa e Donetsk. Gli orari di altri fornitori di energia elettrica non sono attualmente supportati.
 
+Novità della versione 0.8.1 — modifiche dalla versione 0.7.3:
+• Aggiungendo un indirizzo, i suoi orari vengono caricati automaticamente. Il modulo può riprendere l’indirizzo dalla pagina aperta e compilare il sito mentre scrivi; modificando un indirizzo esistente si conservano i valori salvati.
+• L’intervallo parte dall’ultimo aggiornamento di ogni indirizzo. Viene usata prima la sua scheda, poi una pagina della stessa regione e infine di un’altra regione DTEK. Non vengono aperte o attivate schede; se necessario, si attende che tu apra la pagina.
+• Le schede degli indirizzi mostrano un pulsante di aggiornamento con l’ora dell’ultimo caricamento e, se necessario, la data. Il gruppo è accanto alla località; i nomi lunghi vengono abbreviati con puntini di sospensione. L’indirizzo corrente è evidenziato.
+• Dopo il salvataggio, l’elenco degli indirizzi resta aperto. I dati di un indirizzo già selezionato sul sito vengono letti senza ricaricare la pagina. Gli avvisi non si spostano più passando da un campo all’altro.
+• Sono stati risolti i conflitti di selezione degli indirizzi sulle pagine DTEK.
+
 Aggiornamento degli orari:
-Apri un indirizzo salvato e attendi che il sito carichi gli orari. L’estensione acquisisce i dati dalla scheda attiva del sito. L’assenza di dati non significa che non ci saranno interruzioni. Senza connessione sono disponibili solo gli orari salvati in precedenza.
+Salva un nuovo indirizzo per caricare gli orari oppure usa l’icona di aggiornamento o l’ora nella scheda di un indirizzo esistente. L’aggiornamento automatico è attivo con un intervallo di 60 minuti; nelle impostazioni puoi scegliere da 1 a 1440 minuti o disattivarlo. Al termine vengono ripristinati l’indirizzo e la regione originali. L’inserimento manuale sospende l’automazione fino a 30 secondi senza altre modifiche o fino al cambio di scheda. Chrome deve essere aperto; la sospensione del computer o di una scheda può ritardare gli aggiornamenti. L’assenza di dati non significa che non ci saranno interruzioni. Senza connessione sono disponibili solo gli orari salvati in precedenza.
 
 Inserisci gli indirizzi in ucraino, come sul sito DTEK, anche se usi un’altra lingua per l’interfaccia.
 

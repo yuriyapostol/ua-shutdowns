@@ -142,3 +142,17 @@ test('historical copying uses that day and queue instead of the current queue', 
     'Відключення світла в середу, 11 листопада 2026 (Київська обл., Обухів, черга 4.2):\n02:30 – 13:00');
   assert.equal(api.forDate(address, '2026-11-12'), null);
 });
+
+test('last update comes from the newest saved record, regardless of the displayed day', () => {
+  const older = { date: '2026-11-28', lines: [[]], observedAt: 1000 };
+  const latest = { date: '2026-11-29', lines: [[]], observedAt: 3000 };
+  const future = { date: '2026-11-30', lines: [[]], observedAt: 2000 };
+  const address = { schedules: { [older.date]: older, [latest.date]: latest, [future.date]: future } };
+  assert.equal(api.forDate(address, older.date).observedAt, 1000);
+  assert.equal(api.lastUpdatedAt(address), 3000);
+  assert.equal(api.lastUpdatedAt({ schedules: address.schedules, schedule: { ...older, observedAt: 4000 } }), 4000);
+  assert.equal(api.lastUpdatedAt({ schedules: { [older.date]: { ...older, observedAt: null } } }), null);
+  assert.equal(api.lastUpdatedAt({ schedules: { [older.date]: { ...older, observedAt: -1 } } }), null);
+  assert.equal(api.lastUpdatedAt({}), null);
+  assert.equal(api.lastUpdatedAt(null), null);
+});
