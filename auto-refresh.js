@@ -86,6 +86,21 @@ const AutoRefresh = (() => {
       if (!current()) { await chrome.storage.session.remove(key(tab.id)); return false; }
       return true;
     };
+    const latestTab = await chrome.tabs.get(tab.id);
+    if (latestTab.discarded) {
+      if (!validPage(latestTab.url, job.region) || !await preferences() ||
+          await AddressSetup.forPage(tab.id, latestTab.url)) return;
+      // Reload an unloaded page without activating its tab or window. There is
+      // no content script to message until Chrome has loaded a new document.
+      job.loading = true;
+      if (!await persist()) return;
+      await chrome.tabs.reload(tab.id);
+      if (!await ready(tab.id, job.region, current, null) || !current()) return;
+      job.loading = false;
+      job.waiting = false;
+      job.reload = false;
+      if (!await persist()) return;
+    }
     let state = await probe(tab.id);
     let restoredAddress = null;
     if (!current() || job.waiting && state?.visible !== true || !idle(state) || await AddressSetup.forPage(tab.id, tab.url)) return;
@@ -250,7 +265,7 @@ const AutoRefresh = (() => {
         remaining: candidate.ids, reload: true, changed: false,
         deferred: !!candidate.unavailable, waiting: !!(tab.discarded || tab.frozen) };
       await chrome.storage.session.set({ [key(tab.id)]: job });
-      if (candidate.unavailable) continue;
+      if (candidate.unavailable && !tab.discarded) continue;
       try { await refreshTab(tab, job); }
       catch (error) { console.warn('UA Shutdowns: automatic refresh stopped for a tab.', error); }
     }

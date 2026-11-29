@@ -1,34 +1,28 @@
 UA Shutdowns — DTEK power outage schedules
 
-Easily load power outage schedules for your addresses from DTEK websites, view them in a clear format, build an archive of past days and share schedules with others.
-
-An independent project. This is not an official DTEK extension.
+Save your addresses, check outage times and share schedules with family and friends.
 
 Features:
-• Save multiple addresses and view outage groups and times for each one.
-• Open the relevant regional website with your address filled in automatically.
-• Automatically refresh schedules in existing DTEK tabs, every 60 minutes by default.
-• Browse previously received schedules by date, including offline.
-• Copy schedule text or transfer it to your phone using a QR code.
-• Optionally close popups that obstruct schedules.
+• Multiple addresses with outage groups and times.
+• Automatic address entry on the DTEK website.
+• Manual or automatic refresh, every 60 minutes by default. Change the interval or turn automatic refresh off in Settings.
+• Schedule archives by date, available offline too.
+• Copy schedules as text or transfer them to your phone with a QR code.
+• Optionally close DTEK popups.
 
-Coverage:
-The extension supports DTEK schedules for Kyiv, Kyiv region, Dnipropetrovsk region, Odesa region and Donetsk region. Power outage schedules from other companies are not currently supported. We are considering adding them in the future.
+New in 0.8.2:
+• Opening the extension no longer changes the last update time or postpones automatic refresh.
+• Manual refresh uses an existing DTEK tab without switching to it, even when you are browsing another website.
+• The popup stays open during manual refresh; new data and the update time appear automatically.
+• DTEK tabs unloaded from memory are reloaded in the background for automatic refresh.
 
-New in 0.8.1 — changes since 0.7.3:
-• Adding an address loads its schedule automatically. The new-address form can use the address from the open page and fill in the website as you type; editing an existing address keeps its saved values.
-• Automatic refresh counts the interval from each address’s latest update. It uses that address’s tab first, then a page in the same region, and only then another DTEK region. It never opens or activates tabs; if needed, it waits for you to open the page.
-• Address cards show a refresh button with the latest update time and, when needed, a date. The group sits beside the locality; long names use ellipses. The current address is highlighted.
-• After saving an address, the address list stays open. A page already showing the selected address is read without reloading. Form notices no longer jump when moving between fields.
-• Fixed conflicting address selection on DTEK pages.
+Supports DTEK in Kyiv and the Kyiv, Dnipropetrovsk, Odesa and Donetsk regions. Enter addresses in Ukrainian, as on the DTEK website.
 
-How schedules are updated:
-Save a new address to load its schedule, or use the refresh icon or timestamp in an existing address’s card. Automatic refresh starts enabled at 60 minutes and can be changed to 1–1440 minutes or disabled in Settings. The original address and region are restored afterwards. Manual input pauses automation for 30 seconds without further input or until you switch away from the tab. Chrome must be running; a sleeping computer or suspended tab can delay updates. Missing data does not mean there will be no outages. Only previously saved schedules are available offline.
+Fresh schedules require internet access. Automatic refresh works through open DTEK tabs while the browser is running. Only saved schedules are available offline. Missing data does not mean there will be no outages.
 
-Enter addresses in Ukrainian, exactly as on the DTEK website, even when using another interface language.
+Addresses, settings and schedules stay in your browser. The extension does not send them to the developer or use analytics or tracking. The DTEK website processes your address to retrieve a schedule. QR codes are generated locally, and you choose when to share. Archives are kept for 365 days by default; delete them or change the retention period in Settings.
 
-Privacy:
-Addresses, settings and schedule history are stored only locally in your browser. The extension does not send this data to the developer and does not use analytics or tracking. To retrieve a schedule, the selected address is entered into and processed by the corresponding regional website. QR codes are generated locally; schedules are shared only when you choose to do so. Correcting an address keeps its identifier and history. Deleting an address retains locality/group archives without the street or building. View or delete these in Settings; archive retention is configurable and defaults to 365 days.
+An independent project, not an official DTEK extension.
 
 Privacy policy (English, with Ukrainian translation):
 https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md

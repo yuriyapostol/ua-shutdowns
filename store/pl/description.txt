@@ -1,34 +1,28 @@
 UA Shutdowns — harmonogramy wyłączeń DTEK
 
-Wygodnie pobieraj harmonogramy wyłączeń prądu dla swoich adresów ze stron DTEK, przeglądaj je w czytelnej formie, zachowuj archiwum poprzednich dni i udostępniaj je innym.
-
-Niezależny projekt. Nie jest to oficjalne rozszerzenie DTEK.
+Zapisuj swoje adresy, sprawdzaj godziny wyłączeń i udostępniaj harmonogramy bliskim.
 
 Funkcje:
-• Zapisywanie wielu adresów i przeglądanie przypisanych im grup oraz godzin wyłączeń.
-• Otwieranie odpowiedniej strony regionalnej i automatyczne wypełnianie adresu.
-• Automatyczne odświeżanie w już otwartych kartach DTEK, domyślnie co 60 minut.
-• Przeglądanie wcześniej pobranych harmonogramów według daty, również bez internetu.
-• Kopiowanie harmonogramu jako tekstu lub przenoszenie go na telefon za pomocą kodu QR.
-• Opcjonalne zamykanie wyskakujących okien zasłaniających harmonogramy.
+• Wiele adresów z grupami i godzinami wyłączeń.
+• Automatyczne wpisywanie adresu na stronie DTEK.
+• Odświeżanie ręczne lub automatyczne, domyślnie co 60 minut. Zmień odstęp lub wyłącz automatyczne odświeżanie w ustawieniach.
+• Archiwum według dat, dostępne również bez internetu.
+• Kopiowanie harmonogramów jako tekstu lub przesyłanie na telefon za pomocą kodu QR.
+• Opcjonalne zamykanie wyskakujących okien DTEK.
 
-Obsługiwane regiony:
-Rozszerzenie obsługuje harmonogramy DTEK dla Kijowa oraz obwodów kijowskiego, dniepropetrowskiego, odeskiego i donieckiego. Harmonogramy innych dostawców energii nie są obecnie obsługiwane.
+Nowości w wersji 0.8.2:
+• Otwarcie rozszerzenia nie zmienia już czasu ostatniej aktualizacji ani nie opóźnia automatycznego odświeżania.
+• Ręczne odświeżanie korzysta z już otwartej karty DTEK bez przełączania na nią, nawet gdy przeglądasz inną stronę.
+• Okno rozszerzenia pozostaje otwarte podczas ręcznego odświeżania; nowe dane i czas aktualizacji pojawiają się automatycznie.
+• Karty DTEK usunięte z pamięci są ponownie ładowane w tle na potrzeby automatycznego odświeżania.
 
-Nowości w wersji 0.8.1 — zmiany od wersji 0.7.3:
-• Dodanie adresu automatycznie wczytuje jego harmonogram. Formularz może pobrać adres z otwartej strony i uzupełniać witrynę podczas wpisywania; edycja istniejącego adresu zachowuje jego zapisane wartości.
-• Odstęp liczy się od ostatniej aktualizacji każdego adresu. Najpierw używana jest jego karta, potem strona tego samego regionu, a na końcu innego regionu DTEK. Karty nie są otwierane ani aktywowane; w razie potrzeby rozszerzenie czeka na otwarcie strony.
-• Karty adresów pokazują przycisk odświeżania z czasem ostatniego wczytania i w razie potrzeby datą. Grupa znajduje się obok miejscowości; długie nazwy są skracane wielokropkiem. Bieżący adres jest wyróżniony.
-• Po zapisaniu adresu lista pozostaje otwarta. Dane adresu już wybranego na stronie są odczytywane bez ponownego ładowania. Komunikaty nie przeskakują przy przechodzeniu między polami.
-• Naprawiono konflikty wyboru adresów na stronach DTEK.
+Obsługuje DTEK w Kijowie oraz obwodach kijowskim, dniepropetrowskim, odeskim i donieckim. Wpisuj adresy po ukraińsku, tak jak na stronie DTEK.
 
-Aktualizacja harmonogramów:
-Zapisz nowy adres, aby wczytać harmonogram, albo kliknij ikonę odświeżania lub czas na karcie istniejącego adresu. Automatyczne odświeżanie jest włączone z odstępem 60 minut; w ustawieniach można wybrać od 1 do 1440 minut lub je wyłączyć. Na końcu przywracane są pierwotny adres i region. Ręczne wpisywanie wstrzymuje automatyzację do upływu 30 sekund bez dalszego wpisywania lub do przełączenia karty. Chrome musi być uruchomiony; uśpienie komputera lub wstrzymanie karty może opóźnić aktualizacje. Brak danych nie oznacza, że nie będzie wyłączeń. Bez internetu dostępne są tylko wcześniej zapisane harmonogramy.
+Do pobrania nowych harmonogramów potrzebny jest internet. Automatyczne odświeżanie korzysta z otwartych kart DTEK, gdy przeglądarka jest uruchomiona. Bez internetu dostępne są tylko zapisane harmonogramy. Brak danych nie oznacza braku wyłączeń.
 
-Wpisuj adresy po ukraińsku, tak jak na stronie DTEK, nawet jeśli używasz innego języka interfejsu.
+Adresy, ustawienia i harmonogramy pozostają w Twojej przeglądarce. Rozszerzenie nie wysyła ich twórcy i nie używa narzędzi analitycznych ani śledzenia. Strona DTEK przetwarza Twój adres, aby pobrać harmonogram. Kody QR powstają lokalnie, a Ty decydujesz, kiedy udostępniać. Archiwa są domyślnie przechowywane przez 365 dni; możesz je usunąć lub zmienić ten okres w ustawieniach.
 
-Prywatność:
-Adresy, ustawienia i historia harmonogramów są przechowywane wyłącznie lokalnie w przeglądarce. Rozszerzenie nie wysyła tych danych do twórcy i nie korzysta z narzędzi analitycznych ani śledzenia. Aby pobrać harmonogram, wybrany adres jest wprowadzany do formularza odpowiedniej strony regionalnej i przez nią przetwarzany. Kody QR powstają lokalnie; harmonogramy są udostępniane tylko z Twojej inicjatywy. Poprawienie adresu zachowuje jego identyfikator i historię. Po usunięciu adresu pozostają archiwa miejscowości i grup bez ulicy i numeru budynku. Można je przeglądać lub usuwać w ustawieniach; czas przechowywania archiwów można ustawić; domyślnie wynosi 365 dni.
+Niezależny projekt, nie jest to oficjalne rozszerzenie DTEK.
 
 Polityka prywatności (po angielsku, z ukraińskim tłumaczeniem):
 https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md

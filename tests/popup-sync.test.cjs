@@ -41,8 +41,7 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
   if (returnToList) session.addressListAfterAdd = 7;
   let closed = false;
   let activated;
-  let release;
-  const pending = new Promise(resolve => { release = resolve; });
+  let storageChanged;
   const chrome = {
     storage: {
       local: { async get(key) { if (key !== 'interfaceLanguage') calls.push('read'); return structuredClone(data); },
@@ -55,7 +54,7 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
         async set(value) { Object.assign(session, structuredClone(value)); },
         async remove(key) { delete session[key]; }
       },
-      onChanged: { addListener() {} }
+      onChanged: { addListener(fn) { storageChanged = fn; } }
     },
     runtime: { async sendMessage(message) {
       navigation.push(structuredClone(message));
@@ -74,7 +73,6 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
         assert.equal(message.type, 'refresh-address-schedule');
         assert.equal(options.frameId, 0);
         if (unavailable) throw new Error('Receiving end does not exist');
-        await pending;
         Object.values(data.scheduleData.archives)[0].days[date][0].lines = [[[180, 810]]];
         return { ok: true };
       }
@@ -86,7 +84,7 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
     Date: class extends Date { static now() { return Date.UTC(2026, 10, 19, 12); } } });
   const drain = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
   await drain();
-  return { calls, previews, navigation, session, activatePage(value) { pageFields = value; activated?.(); }, get closed() { return closed; }, release, drain, elements, data, document, chrome };
+  return { calls, previews, navigation, session, activatePage(value) { pageFields = value; activated?.(); }, storageChanged: (...args) => storageChanged(...args), get closed() { return closed; }, drain, elements, data, document, chrome };
 }
 
 function renderedText(p) {
@@ -94,13 +92,20 @@ function renderedText(p) {
   return visit(p.elements.get('address-list'));
 }
 
-test('opening the popup waits for the visible table to be saved before displaying intervals', async () => {
-  const p = await popup();
-  assert.deepEqual(p.calls, ['refresh']);
-  p.release();
-  await p.drain();
-  assert.match(renderedText(p), /03:00 – 13:30/);
-  assert.doesNotMatch(renderedText(p), /01:00 – 02:00/);
+test('opening the popup on a DTEK page preserves saved intervals and their update time', async () => {
+  const observedAt = Date.UTC(2026, 10, 19, 10);
+  for (const autoRefreshMinutes of [0, 60]) {
+    for (let opening = 0; opening < 2; opening++) {
+      const p = await popup({ observedAt, autoRefreshMinutes });
+      assert.equal(p.calls.includes('refresh'), false);
+      assert.match(renderedText(p), /01:00 – 02:00/);
+      assert.doesNotMatch(renderedText(p), /03:00 – 13:30/);
+      const saved = Object.values(p.data.scheduleData.archives)[0].days['2026-11-19'][0];
+      assert.equal(saved.observedAt, observedAt);
+      const timestamp = addressCards(p)[0].children[0].children[2].children[0].children[1];
+      assert.equal(timestamp.dateTime, new Date(observedAt).toISOString());
+    }
+  }
 });
 
 test('the archive remains available when the active tab has no content script', async () => {
@@ -562,6 +567,19 @@ test('address text is not clickable and the refresh timestamp performs the previ
   assert.equal(p.navigation.length, 1);
   assert.equal(p.navigation[0].type, 'open-address');
   assert.equal(p.navigation[0].addressId, 'fixture');
+  assert.equal(p.closed, false);
+  assert.equal(p.elements.get('home-view').hidden, false);
+  assert.equal(p.elements.get('status').textContent, '');
+
+  const saved = Object.values(p.data.scheduleData.archives)[0].days['2026-11-19'][0];
+  saved.lines = [[[180, 810]]];
+  saved.observedAt = observedAt + 60000;
+  p.storageChanged({ scheduleData: { newValue: structuredClone(p.data.scheduleData) } }, 'local');
+  await p.drain();
+  assert.match(renderedText(p), /03:00 – 13:30/);
+  const timestamp = addressCards(p)[0].children[0].children[2].children[0].children[1];
+  assert.equal(timestamp.dateTime, new Date(saved.observedAt).toISOString());
+  assert.equal(p.closed, false);
 });
 
 test('queue records without a retrieval timestamp keep an available refresh action', async () => {

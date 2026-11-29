@@ -2,6 +2,14 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 0.8.2 — 2026-11-30
+
+- The popup stays open after manual schedule refresh; received data and the update time appear in the address card automatically.
+- Opening the extension popup no longer changes schedule update times or postpones the next automatic refresh. The popup shows saved data; schedules refresh at the configured interval or manually.
+- Manual refresh from an address card uses an existing DTEK tab without changing focus, including from another website or browser window. The requested region is preferred; a new tab is created only when no DTEK tabs are open.
+- For automatic refresh, DTEK tabs unloaded from memory (`discarded`) are reloaded in the background. Frozen tabs still wait for the user to return. Manual refresh immediately attempts to reload a sleeping tab without waiting for its scripts to respond; when no DTEK tabs exist, it creates a new background tab.
+- Simplified the store descriptions in all seven languages with shorter explanations of features, refresh requirements and privacy. The “New in 0.8.2” section covers the latest fixes.
+
 ## 0.8.1 — 2026-11-29
 
 - Added automatic refresh, enabled by default every 60 minutes from each address’s latest update. It prefers the address’s own tab, then the same region, then another DTEK region. Tabs are never activated; manual input is protected until switching away or for 30 seconds.

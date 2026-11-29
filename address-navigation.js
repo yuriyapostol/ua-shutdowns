@@ -32,11 +32,18 @@ const AddressNavigation = {
   async navigate(address, { showAddresses = false } = {}) {
     const region = DtekSites.get(address.region);
     if (!region) throw new Error(I18n.t('address_navigation_region_required_error'));
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    let tab = activeTab;
+    if (!DtekSites.forUrl(tab?.url)) {
+      const candidates = (await chrome.tabs.query({})).filter(item => item.id != null && DtekSites.forUrl(item.url));
+      const inCurrentWindow = item => item.windowId === activeTab?.windowId;
+      const sameRegion = candidates.filter(item => DtekSites.forUrl(item.url).id === region.id);
+      tab = sameRegion.find(inCurrentWindow) || sameRegion[0] || candidates.find(inCurrentWindow) || candidates[0];
+    }
     const reuse = tab?.id != null && DtekSites.forUrl(tab.url);
     // Initialize state before loading DTEK, so the content script cannot read
     // a default address while a newly created tab's selection is still saving.
-    const targetTab = reuse ? tab : await chrome.tabs.create({ url: 'about:blank' });
+    const targetTab = reuse ? tab : await chrome.tabs.create({ url: 'about:blank', active: showAddresses });
     const key = this.key(targetTab.id);
     let previous;
     let stored = false;
@@ -49,7 +56,7 @@ const AddressNavigation = {
       const sameDocument = current && current.origin === target.origin &&
         current.pathname === target.pathname && current.search === target.search;
       let previousPageToken = null;
-      if (sameDocument) {
+      if (sameDocument && !tab.discarded && !tab.frozen) {
         try {
           const response = await chrome.tabs.sendMessage(tab.id, { type: 'claim-address-page' }, { frameId: 0 });
           previousPageToken = response?.pageToken || null;

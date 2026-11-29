@@ -95,7 +95,7 @@ Automatic refresh is enabled after installation with a **60-minute** interval. C
 
 An open tab showing the exact address is used first, then another address’s page in the same DTEK region. Only when neither exists is a tab for another DTEK region reused. No new tabs are opened, unrelated websites and tab focus are left alone, and the original address and region are restored afterwards.
 
-If the site cannot work in the background, refreshing waits until you open its tab. Manual address input stops the current refresh; another refresh is allowed after 30 seconds without input or after switching away from that tab. Chrome must be running; computer sleep or suspended tabs may delay updates.
+Tabs unloaded from memory (`discarded`) are reloaded in the background without changing focus. Frozen tabs wait for the user to return. If the site cannot work in the background, refreshing also waits until you open its tab. Manual address input stops the current refresh; another refresh is allowed after 30 seconds without input or after switching away from that tab. Chrome must be running; computer sleep or suspended tabs may delay updates.
 
 ### Archives and deletion
 

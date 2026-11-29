@@ -21,6 +21,8 @@ function fixture({ minutes = 60, addresses = [address('1'), address('2')], tabs,
   const preferences = { autoRefreshMinutes: minutes };
   const alarms = new Map();
   function loaded(id) {
+    const currentTab = open.find(tab => tab.id === id);
+    currentTab.discarded = false;
     const current = state.get(id);
     current.pageToken += ':loaded';
     if (bootstrap) {
@@ -196,17 +198,17 @@ test('hidden-site failure persists its cursor without retrying until visible, in
   assert.equal(f.data[f.api.key(7)], undefined);
 });
 
-test('discarded exact-address tabs wait for the user rather than borrowing another page', async () => {
+test('discarded exact-address tabs reload in the background without borrowing another page', async () => {
   const items = [address('1'), address('2', 'krem', now)];
   const f = fixture({ addresses: items, tabs: [tab(7), tab(8)], states: { 8: { fields: items[1] } },
     session: { 'address-for-tab:7': { id: '1', region: 'krem' } } });
   f.open[0].discarded = true;
   await f.api.run();
-  assert.equal(f.data[f.api.key(7)].deferred, true);
-  assert.deepEqual(f.refreshed(), []);
-  f.open[0].discarded = false; f.state.get(7).visible = true;
-  await f.api.run(true);
   assert.deepEqual(f.refreshed(), [[7, '1']]);
+  assert.deepEqual(f.calls.filter(([type]) => type === 'reload'), [['reload', 7]]);
+  assert.equal(f.open[0].active, false);
+  assert.equal(f.data[f.api.key(7)], undefined);
+  assert.deepEqual(f.warnings, []);
 });
 
 test('manual cancellation during a batch prevents subsequent selections and does not recreate the job', async () => {

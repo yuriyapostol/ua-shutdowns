@@ -711,10 +711,13 @@
     status(I18n.t('address_open_schedule_pending'));
     try {
       await AddressNavigation.open(address);
-      window.close();
+      status('');
     } catch {
       status(I18n.t('address_open_schedule_retry_error'), true);
-    } finally { setBusy(false); }
+    } finally {
+      setBusy(false);
+      if (!byId('home-view').hidden) render();
+    }
   }
 
   for (const region of DtekSites.regions) {
@@ -1019,17 +1022,8 @@
         showAddressList = tab?.id === addressListAfterAdd;
         if (showAddressList) await chrome.storage.session.remove('addressListAfterAdd');
       }
-      // Re-read the visible table before loading the archive, even if its DOM
-      // update was missed while the popup was closed.
-      try {
-        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-        if (!resume?.resume && tab?.id != null && DtekSites.forUrl(tab.url) &&
-            new URL(tab.url).pathname.startsWith('/ua/shutdowns')) {
-          await chrome.tabs.sendMessage(tab.id, { type: 'refresh-address-schedule' }, { frameId: 0 });
-        }
-      } catch {
-        // An absent content script or a closed tab must not block the archive.
-      }
+      // Opening the popup only reads saved data. Re-saving the page's existing
+      // table would advance observedAt and postpone the automatic refresh.
       const [saved, preferences, offer] = await Promise.all([
         AddressSettings.list(), AddressSettings.loadPreferences(), AddressSettings.shouldOfferPopupClosing()
       ]);

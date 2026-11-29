@@ -11,7 +11,7 @@ const first = { ...address, id: 'first', house: '1' };
 const target = 'https://www.dtek-oem.com.ua/ua/shutdowns';
 const key = id => `address-for-tab:${id}`;
 
-function page(tab, initial = {}) {
+function page(tab, initial = {}, otherTabs = []) {
   const calls = [];
   const session = structuredClone(initial);
   const addresses = [first, address];
@@ -23,17 +23,18 @@ function page(tab, initial = {}) {
       async set(value) { Object.assign(session, structuredClone(value)); },
       async remove(name) { delete session[name]; }
     }
-  }, runtime: { id: 'fixture', async sendMessage(message) { calls.push(message); return { ok: true }; } }, tabs: {
+  }, runtime: { id: 'fixture', async sendMessage(message) { calls.push(message); return { ok: true }; } },
+  windows: { async update(id, options) { calls.push({ type: 'focus-window', id, ...options }); } }, tabs: {
     async sendMessage(id, message) { calls.push({ type: 'claim', id, message: structuredClone(message) }); return { ok: true, pageToken: 'old-document' }; },
-    async query() { return tab ? [tab] : []; },
+    async query(options) { return [...(tab ? [tab] : []), ...(options.active ? [] : otherTabs)]; },
     async create(options) { calls.push({ type: 'create', ...options }); return { id: 9 }; },
     async update(id, options) {
       calls.push({ type: 'update', id, ...options });
-      selected.push(await api.forTab(id, options.url));
+      if (options.url) selected.push(await api.forTab(id, options.url));
     },
     async reload(id) {
       calls.push({ type: 'reload', id });
-      selected.push(await api.forTab(id, tab.url));
+      selected.push(await api.forTab(id, [tab, ...otherTabs].find(item => item?.id === id).url));
     },
     async remove(id) { calls.push({ type: 'remove', id }); }
   } };
@@ -45,7 +46,7 @@ test('opens a clean URL and stores the selection before a new page can read it',
   const p = page({ id: 1, url: 'https://example.com' });
   await p.api.navigate(address);
   assert.deepEqual(p.calls, [
-    { type: 'create', url: 'about:blank' }, { type: 'update', id: 9, url: target }
+    { type: 'create', url: 'about:blank', active: false }, { type: 'update', id: 9, url: target }
   ]);
   assert.equal(p.selected[0].id, address.id);
   assert.deepEqual(p.session[key(9)], { id: address.id, region: address.region, pending: true, previousPageToken: null });
@@ -57,6 +58,50 @@ test('reuses a current DTEK tab even for a different region', async () => {
   const p = page({ id: 4, url: 'https://www.dtek-krem.com.ua/ua/shutdowns' });
   await p.api.navigate(address);
   assert.deepEqual(p.calls, [{ type: 'update', id: 4, url: target }]);
+  assert.equal(p.selected[0].id, address.id);
+});
+
+test('refreshing from an unrelated page reloads an existing DTEK tab without activating it', async () => {
+  const p = page({ id: 1, windowId: 2, url: 'https://example.com' }, {},
+    [{ id: 4, windowId: 2, url: target, active: false }]);
+  await p.api.navigate(address);
+  assert.deepEqual(p.calls, [
+    { type: 'claim', id: 4, message: { type: 'claim-address-page' } },
+    { type: 'reload', id: 4 }
+  ]);
+  assert.equal(p.selected[0].id, address.id);
+  assert.equal(p.session[key(1)], undefined);
+});
+
+test('prefers an existing tab of the requested region without focusing its window', async () => {
+  const p = page({ id: 1, windowId: 2, url: 'https://example.com' }, {}, [
+    { id: 3, windowId: 2, url: 'https://www.dtek-krem.com.ua/ua/shutdowns' },
+    { id: 4, windowId: 5, url: target }
+  ]);
+  await p.api.navigate(address);
+  assert.deepEqual(p.calls, [
+    { type: 'claim', id: 4, message: { type: 'claim-address-page' } },
+    { type: 'reload', id: 4 }
+  ]);
+});
+
+test('prefers a matching tab in the current window when several windows have DTEK open', async () => {
+  const p = page({ id: 1, windowId: 2, url: 'https://example.com' }, {}, [
+    { id: 3, windowId: 5, url: target }, { id: 4, windowId: 2, url: target }
+  ]);
+  await p.api.navigate(address);
+  assert.equal(p.calls[0].id, 4);
+  assert.equal(p.calls.some(call => call.active === true), false);
+  assert.equal(p.calls.some(call => call.type === 'create' || call.type === 'focus-window'), false);
+});
+
+test('reuses an inactive DTEK tab of another region when there is no matching regional tab', async () => {
+  const p = page({ id: 1, windowId: 2, url: 'https://example.com' }, {},
+    [{ id: 4, windowId: 2, url: 'https://www.dtek-krem.com.ua/ua/shutdowns' }]);
+  await p.api.navigate(address);
+  assert.deepEqual(p.calls, [
+    { type: 'update', id: 4, url: target }
+  ]);
   assert.equal(p.selected[0].id, address.id);
 });
 
@@ -174,4 +219,22 @@ test('navigation intent is consumed by the new document only and never returns o
   assert.equal(await p.api.takeOwnership(4, target, 'new-document'), true);
   assert.equal(await p.api.takeOwnership(4, target, 'later-document'), false);
   assert.deepEqual(p.session[key(4)], { id: address.id, region: address.region });
+});
+
+test('manual refresh reloads sleeping tabs without messaging or activating them', async () => {
+  for (const sleep of [{ discarded: true }, { frozen: true }]) {
+    const p = page({ id: 1, windowId: 2, url: 'https://example.com' }, {},
+      [{ id: 4, windowId: 5, url: target, active: false, ...sleep }]);
+    p.chrome.tabs.sendMessage = async () => { assert.fail('A sleeping document cannot answer messages'); };
+    await p.api.navigate(address);
+    assert.deepEqual(p.calls, [{ type: 'reload', id: 4 }]);
+    assert.equal(p.selected[0].id, address.id);
+    assert.equal(p.session[key(4)].pending, true);
+  }
+});
+
+test('new-address setup can still open its form in a foreground tab', async () => {
+  const p = page({ id: 1, url: 'https://example.com' });
+  await p.api.navigate(address, { showAddresses: true });
+  assert.equal(p.calls[0].active, true);
 });
