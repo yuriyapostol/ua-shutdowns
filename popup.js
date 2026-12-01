@@ -37,6 +37,62 @@
   let setupWorkEpoch = -1;
   let setupFields = '';
   let draftWrites = Promise.resolve();
+  let popupNoticeOpen = false;
+  let popupNoticeRead = 0;
+  function placePopupNotice() {
+    const notice = byId('popup-notice');
+    const home = !byId('home-view').hidden;
+    const parent = home ? byId('home-view') : document.querySelector?.('main');
+    const before = home ? byId('address-list') : byId('home-view');
+    parent?.insertBefore(notice, before);
+    notice.hidden = !popupNoticeOpen || !byId('popup-offer-view').hidden;
+  }
+  async function refreshPopupNotice() {
+    const read = ++popupNoticeRead;
+    let open = false;
+    let offerAllowed = false;
+    try {
+      offerAllowed = await AddressSettings.canOfferPopupClosing();
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (tab?.id != null && DtekSites.forUrl(tab.url)) {
+        const state = await chrome.tabs.sendMessage(tab.id, { type: 'read-popup-state' }, { frameId: 0 });
+        open = state?.ok === true && state.open === true;
+      }
+    } catch { /* The page may still be loading. */ }
+    if (read !== popupNoticeRead) return;
+    popupNoticeOpen = open;
+    byId('popup-notice-auto-close-option').hidden = !offerAllowed;
+    placePopupNotice();
+  }
+  chrome.runtime.onMessage?.addListener((message, _sender, respond) => {
+    if (message?.type !== 'refresh-popup-notice') return;
+    respond({ ok: true });
+    void refreshPopupNotice();
+  });
+  byId('popup-notice-auto-close').addEventListener('change', async event => {
+    if (busy) return;
+    const checked = event.target.checked;
+    setBusy(true);
+    try {
+      await AddressSettings.savePreferences({ autoClosePopups: checked });
+      byId('auto-close-popups').checked = checked;
+      await refreshPopupNotice();
+    } catch {
+      event.target.checked = !checked;
+      status(I18n.t('settings_save_error'), true);
+    } finally { setBusy(false); }
+  });
+  byId('close-site-popup').addEventListener('click', async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      const result = await chrome.tabs.sendMessage(tab.id, { type: 'close-site-popup' }, { frameId: 0 });
+      if (!result?.ok) throw new Error();
+      await refreshPopupNotice();
+    } catch { status(I18n.t('popup_notice_close_error'), true); }
+    finally { setBusy(false); }
+  });
 
   for (const select of document.querySelectorAll('select')) {
     select.addEventListener('pointermove', event => {
@@ -80,6 +136,7 @@
     if (view !== 'identity-confirm') pendingAddress = null;
     if (view !== 'share') { sharingText = ''; shareRequest++; clearTimeout(shareQrTimer); }
     for (const name of views) byId(name + '-view').hidden = name !== view;
+    placePopupNotice();
     byId('nav-back').hidden = view === 'home';
     const backLabel = view.startsWith('archive') ? I18n.t('archive_back') : ['delete', 'identity-confirm'].includes(view) ? I18n.t('navigation_back_to_address_edit') : I18n.t('navigation_back_to_home');
     byId('nav-back').setAttribute('aria-label', backLabel);
@@ -599,6 +656,11 @@
     draftWrites = draftWrites.catch(() => {}).then(() => AddressSetup.clear());
     return draftWrites;
   }
+  function addressSiteLoading(tab, region) {
+    const url = tab?.pendingUrl || tab?.url;
+    return tab?.status === 'loading' && DtekSites.forUrl(url)?.id === region &&
+      new URL(url).pathname.startsWith('/ua/shutdowns');
+  }
   async function activeAddressPage() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (tab?.id == null) return { tab, page: null };
@@ -621,6 +683,7 @@
       const { tab, page } = await activeAddressPage();
       if (!adding() || epoch !== setupEpoch || JSON.stringify(value) !== JSON.stringify(formFields())) return;
       if (page?.region !== value.region) {
+        if (addressSiteLoading(tab, value.region)) { siteNotice(); return; }
         siteNotice(I18n.t('address_setup_open_hint', [I18n.t('dtek_region_' + value.region + '_name')]), true);
         return;
       }
@@ -662,9 +725,11 @@
         setupFields = JSON.stringify(formFields());
         updateSaveButton();
       }
-      await persistDraft(page?.region === fields.region.value ? tab.id : undefined);
+      const initialized = JSON.stringify(formFields());
+      await persistDraft(page?.region === fields.region.value || addressSiteLoading(tab, fields.region.value) ? tab.id : undefined);
+      if (!adding() || epoch !== setupEpoch || initialized !== JSON.stringify(formFields())) return;
       // Opening the form only reads the site. Only user edits start a preview.
-      if (fields.region.value && page?.region !== fields.region.value) {
+      if (fields.region.value && page?.region !== fields.region.value && !addressSiteLoading(tab, fields.region.value)) {
         siteNotice(I18n.t('address_setup_open_hint', [I18n.t('dtek_region_' + fields.region.value + '_name')]), true);
       }
     } catch {
@@ -674,11 +739,14 @@
   byId('open-address-site').addEventListener('click', async () => {
     if (busy || !adding() || !fields.region.value) return;
     clearTimeout(setupTimer);
+    setupEpoch++;
+    siteNotice();
     setBusy(true);
     try {
       await persistDraft();
       const response = await chrome.runtime.sendMessage({ type: 'open-address-setup', fields: formFields() });
       if (!response?.ok) throw new Error();
+      siteNotice();
     } catch { siteNotice(I18n.t('address_setup_unavailable'), true); }
     finally { setBusy(false); }
   });
@@ -730,6 +798,7 @@
     setBusy(true);
     try {
       await AddressSettings.dismissPopupOffer();
+      await refreshPopupNotice();
       home();
     } catch {
       status(I18n.t('popup_offer_response_save_error'), true);
@@ -1030,6 +1099,7 @@
       addresses = saved;
       await refreshCurrentAddress();
       byId('auto-close-popups').checked = preferences.autoClosePopups;
+      byId('popup-notice-auto-close').checked = preferences.autoClosePopups;
       byId('auto-refresh-enabled').checked = preferences.autoRefreshMinutes > 0;
       byId('auto-refresh-settings').hidden = !byId('auto-refresh-enabled').checked;
       byId('auto-refresh-minutes').value = preferences.autoRefreshMinutes || 60;
@@ -1040,9 +1110,15 @@
         edit(null, resume.fields);
       } else if (offer && !showAddressList) show('popup-offer', I18n.t('popup_offer_screen_title'));
     } catch (error) { status(error.message || I18n.t('address_list_load_error'), true); }
-    finally { setBusy(false); }
+    finally { setBusy(false); void refreshPopupNotice(); }
   }
   chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.autoClosePopups) {
+      byId('popup-notice-auto-close').checked = changes.autoClosePopups.newValue === true;
+      void refreshPopupNotice();
+    } else if (area === 'local' && changes.popupOfferDismissedAt) {
+      void refreshPopupNotice();
+    }
     if (area !== 'local' || !changes.scheduleData) return;
     AddressSettings.list().then(async saved => {
       addresses = saved;
@@ -1058,9 +1134,14 @@
       }
     }).catch(() => { status(I18n.t('schedule_refresh_error'), true); });
   });
-  chrome.tabs.onActivated?.addListener(() => { void refreshCurrentAddress(); });
+  function activePageChanged() {
+    void refreshCurrentAddress();
+    void refreshPopupNotice();
+    if (adding()) void synchronizeDraft(++setupEpoch);
+  }
+  chrome.tabs.onActivated?.addListener(activePageChanged);
   chrome.tabs.onUpdated?.addListener((_id, changes, tab) => {
-    if (tab.active && (changes.status || changes.url)) void refreshCurrentAddress();
+    if (tab.active && (changes.status || changes.url)) activePageChanged();
   });
   load();
 })();

@@ -246,7 +246,7 @@
     "description": "New address form: an entered address component has no exact match on the DTEK website."
   },
   "address_setup_open_action": {
-    "message": "Abrir el sitio de DTEK",
+    "message": "Abrir",
     "description": "Button confirming navigation to the DTEK schedule website while adding an address."
   },
   "address_setup_open_hint": {
@@ -574,7 +574,7 @@
     "description": "Sección: Cierre automático de ventanas emergentes. Control o indicación: «Una ventana emergente tapa la página del sitio web de DTEK. ¿Activar el cierre automático de estas ventanas?»."
   },
   "popup_offer_dismiss_action": {
-    "message": "Ahora no",
+    "message": "No activar",
     "description": "Sección: Cierre automático de ventanas emergentes. Control o indicación: «Ahora no»."
   },
   "popup_offer_enable_action": {
@@ -850,5 +850,21 @@
   "storage_format_unsupported": {
     "message": "El formato de los datos guardados no es compatible. Sus datos no se han modificado.",
     "description": "Sección: Almacenamiento de datos. Control o indicación: «El formato de los datos guardados no es compatible. Sus datos no se han modificado.»."
+  },
+  "popup_notice_description": {
+    "message": "Una ventana emergente cubre la página de DTEK. ¿Cerrarla?",
+    "description": "Inline notice when a DTEK popup is blocking the page."
+  },
+  "popup_notice_checkbox": {
+    "message": "Cerrar todas las ventanas emergentes al consultar los horarios",
+    "description": "Checkbox enabling automatic closing of all DTEK popups while viewing schedules."
+  },
+  "popup_notice_close_action": {
+    "message": "Cerrar ventana",
+    "description": "Close the currently open DTEK popup without changing preferences."
+  },
+  "popup_notice_close_error": {
+    "message": "No se pudo cerrar la ventana. Inténtalo de nuevo.",
+    "description": "Error shown when closing a DTEK popup fails."
   }
 }

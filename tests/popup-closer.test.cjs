@@ -23,14 +23,19 @@ async function page({ enabled = false, modals = [], loading, loadError = false, 
   let timerId = 0;
   const timers = new Map();
   let listener;
+  let messageListener;
+  let closures = 0;
   let onHide;
   let onVisibility;
   const warnings = [];
   let detections = 0;
   let scans = 0;
+  let contextValid = true;
+  let messageFailure;
+  let cleanupThrows = false;
   const document = { documentElement: {}, visibilityState: visible ? 'visible' : 'hidden',
     querySelectorAll() { scans++; return modals; },
-    addEventListener: (_type, fn) => { onVisibility = fn; } };
+    addEventListener: (_type, fn) => { onVisibility = fn; }, removeEventListener() {} };
   vm.runInNewContext(source, {
     Date: class extends Date { static now() { return now; } },
     setTimeout(callback, delay) { timers.set(++timerId, { callback, at: now + delay }); return timerId; },
@@ -42,12 +47,16 @@ async function page({ enabled = false, modals = [], loading, loadError = false, 
       observe() { this.active = true; }
       disconnect() { this.active = false; }
     },
-    chrome: { runtime: { async sendMessage(message) {
+    chrome: { runtime: { get id() { return contextValid ? 'fixture' : undefined; }, onMessage: { addListener(fn) { messageListener = fn; }, removeListener() { if (cleanupThrows) throw new Error('Extension context invalidated.'); messageListener = null; } }, sendMessage(message) {
+      if (messageFailure === 'sync') throw new Error('Extension context invalidated.');
+      if (messageFailure === 'async') return Promise.reject(new Error('Extension context invalidated.'));
+      if (messageFailure === 'other') return Promise.reject(new Error('Connection failed'));
+      if (message.type === 'popup-closed') { closures++; return Promise.resolve({ ok: true }); }
       assert.equal(message.type, 'popup-detected');
       detections++;
-      return { ok: true };
+      return Promise.resolve({ ok: true });
     } }, storage: { onChanged: {
-      addListener(fn) { listener = fn; }, removeListener() { listener = null; }
+      addListener(fn) { listener = fn; }, removeListener() { if (cleanupThrows) throw new Error('Extension context invalidated.'); listener = null; }
     } } },
     AddressSettings: { async loadPreferences() {
       if (loading) return loading;
@@ -57,7 +66,10 @@ async function page({ enabled = false, modals = [], loading, loadError = false, 
     console: { warn: (...args) => warnings.push(args) }
   });
   const p = {
-    modals, warnings, get detections() { return detections; },
+    invalidate(mode = 'missing', throwOnCleanup = false) { contextValid = mode !== 'missing'; messageFailure = mode; cleanupThrows = throwOnCleanup; },
+    modals, warnings, get closures() { return closures; },
+    message(type) { let response; messageListener?.({ type }, {}, value => { response = value; }); return response; },
+    get detections() { return detections; },
     get scans() { return scans; },
     get observing() { return observers.some(observer => observer.active); },
     tick(ms) {
@@ -265,5 +277,83 @@ test('a settings read failure leaves popups alone', async () => {
   const item = modal();
   const p = await page({ loadError: true, modals: [item] });
   assert.equal(item.clicks, 0);
+  assert.equal(p.warnings.length, 1);
+});
+
+
+test('one-time closing works with defaults, retries late handlers and leaves future popups alone', async () => {
+  const item = modal({ completes: false });
+  const p = await page({ modals: [item] });
+  assert.equal(p.message('read-popup-state').open, true);
+  assert.equal(p.message('close-site-popup').ok, true);
+  assert.equal(item.clicks, 1);
+  item.completes = true;
+  p.tick(300);
+  assert.equal(p.message('read-popup-state').open, false);
+  assert.equal(p.closures, 1);
+  item.open = true;
+  p.notify();
+  assert.equal(item.open, true);
+  assert.equal(item.clicks, 2);
+  assert.equal(p.detections, 2);
+});
+
+test('closing a detected popup on the website reports its removal to the extension', async () => {
+  const item = modal();
+  const p = await page({ modals: [item] });
+  item.open = false;
+  p.notify();
+  p.notify();
+  assert.equal(p.closures, 1);
+});
+
+
+test('stops quietly when detection throws synchronously or rejects after extension reload', async () => {
+  for (const failure of ['missing', 'sync', 'async']) {
+    const item = modal({ open: false });
+    const p = await page({ modals: [item] });
+    p.invalidate(failure, true);
+    item.open = true;
+    assert.doesNotThrow(() => p.notify());
+    await p.ready();
+    assert.equal(p.observing, false);
+    const scans = p.scans;
+    p.notify(); p.tick(1000); p.visible(); p.hide();
+    assert.equal(p.scans, scans);
+    assert.equal(item.clicks, 0);
+    assert.equal(p.warnings.length, 0);
+  }
+});
+
+test('invalidation cancels automatic closing retries before another click', async () => {
+  const item = modal({ completes: false });
+  const p = await page({ enabled: true, modals: [item] });
+  assert.equal(item.clicks, 1);
+  p.invalidate();
+  p.tick(300);
+  assert.equal(p.observing, false);
+  p.tick(1500);
+  assert.equal(item.clicks, 1);
+  assert.equal(p.warnings.length, 0);
+});
+
+test('a closed-popup notification also catches a synchronous context invalidation', async () => {
+  const item = modal();
+  const p = await page({ modals: [item] });
+  p.invalidate('sync', true);
+  item.open = false;
+  assert.doesNotThrow(() => p.notify());
+  await p.ready();
+  assert.equal(p.observing, false);
+  assert.equal(p.warnings.length, 0);
+});
+
+test('ordinary messaging errors remain visible and do not dispose the observer', async () => {
+  const item = modal({ open: false });
+  const p = await page({ modals: [item] });
+  p.invalidate('other');
+  item.open = true;
+  p.notify(); await p.ready();
+  assert.equal(p.observing, true);
   assert.equal(p.warnings.length, 1);
 });

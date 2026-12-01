@@ -246,7 +246,7 @@
     "description": "New address form: an entered address component has no exact match on the DTEK website."
   },
   "address_setup_open_action": {
-    "message": "Відкрити сайт ДТЕК",
+    "message": "Відкрити",
     "description": "Button confirming navigation to the DTEK schedule website while adding an address."
   },
   "address_setup_open_hint": {
@@ -574,7 +574,7 @@
     "description": "Пропозиція, що відображається, коли спливаюче вікно на сайті ДТЕК перекриває сторінку."
   },
   "popup_offer_dismiss_action": {
-    "message": "Не зараз",
+    "message": "Не вмикати",
     "description": "Кнопка відкладення пропозиції автоматичного закриття спливаючих вікон."
   },
   "popup_offer_enable_action": {
@@ -850,5 +850,21 @@
   "storage_format_unsupported": {
     "message": "Формат збережених даних не підтримується. Дані залишено без змін.",
     "description": "Unknown or mixed storage schema: refuse access without overwriting any data."
+  },
+  "popup_notice_description": {
+    "message": "На сайті ДТЕК спливаюче вікно перекриває сторінку. Закрити його?",
+    "description": "Inline notice when a DTEK popup is blocking the page."
+  },
+  "popup_notice_checkbox": {
+    "message": "Закривати всі спливаючі вікна при перегляді графіків",
+    "description": "Checkbox enabling automatic closing of all DTEK popups while viewing schedules."
+  },
+  "popup_notice_close_action": {
+    "message": "Закрити вікно",
+    "description": "Close the currently open DTEK popup without changing preferences."
+  },
+  "popup_notice_close_error": {
+    "message": "Не вдалося закрити вікно. Спробуйте ще раз.",
+    "description": "Error shown when closing a DTEK popup fails."
   }
 }

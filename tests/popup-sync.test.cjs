@@ -5,9 +5,10 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 
-async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavailable = false, uiLocale = 'uk', interfaceLanguage, failLanguageSave = false, house = '17', pageFields = null, draft = null, navigationError = false, captureResult = true, returnToList = false, popupOffer = false, observedAt, autoRefreshMinutes, scheduleLines = [[[60, 120]]] } = {}) {
+async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl, modalOpen = false, url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavailable = false, uiLocale = 'uk', interfaceLanguage, failLanguageSave = false, house = '17', pageFields = null, draft = null, navigationError = false, captureResult = true, returnToList = false, popupOffer = false, observedAt, autoRefreshMinutes, scheduleLines = [[[60, 120]]] } = {}) {
   class Element {
     constructor() { this.children = []; this.value = ''; this.dataset = {}; this.hidden = false; this.events = new Map(); this.attributes = new Map(); this.style = {}; this.scrollHeight = 200; }
+    insertBefore(child, before) { this.children = this.children.filter(item => item !== child); const index = this.children.indexOf(before); this.children.splice(index < 0 ? this.children.length : index, 0, child); }
     append(...children) { this.children.push(...children); }
     replaceChildren(...children) { this.children = children; }
     setAttribute(name, value) { this.attributes.set(name, String(value)); }
@@ -33,6 +34,7 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
   const data = { interfaceLanguage, scheduleData: fixtureState([{ id: 'fixture', region: 'krem', city: 'Обухів', street: 'Миру', house, queue: '5.2', schedules: { [date]: { date, lines: scheduleLines, queue: '5.2' } } }]) };
   if (observedAt !== undefined) Object.values(data.scheduleData.archives)[0].days[date][0].observedAt = observedAt;
   data.popupOfferPending = popupOffer;
+  if (popupOfferDismissedAt !== undefined) data.popupOfferDismissedAt = popupOfferDismissedAt;
   if (autoRefreshMinutes !== undefined) data.autoRefreshMinutes = autoRefreshMinutes;
   const calls = [];
   const previews = [];
@@ -42,6 +44,7 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
   let closed = false;
   let activated;
   let storageChanged;
+  let messageListener;
   const chrome = {
     storage: {
       local: { async get(key) { if (key !== 'interfaceLanguage') calls.push('read'); return structuredClone(data); },
@@ -56,7 +59,7 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
       },
       onChanged: { addListener(fn) { storageChanged = fn; } }
     },
-    runtime: { async sendMessage(message) {
+    runtime: { onMessage: { addListener(fn) { messageListener = fn; } }, async sendMessage(message) {
       navigation.push(structuredClone(message));
       if (navigationError) return { ok: false };
       if (message.type === 'capture-new-address') return { ok: true, captured: captureResult };
@@ -64,8 +67,10 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
     } },
     tabs: {
       onActivated: { addListener(fn) { activated = fn; } },
-      async query() { return [{ id: 7, url }]; },
+      async query() { return [{ id: 7, url, status: tabStatus, pendingUrl }]; },
       async sendMessage(id, message, options) {
+        if (message.type === 'read-popup-state') return { ok: true, open: modalOpen };
+        if (message.type === 'close-site-popup') { modalOpen = false; return { ok: true, open: false }; }
         if (message.type === 'read-address-page') return pageFields ? { ok: true, pageToken: 'test-document', fields: structuredClone(pageFields) } : { ok: false };
         if (message.type === 'preview-address-draft') { previews.push(structuredClone(message.fields)); pageFields = structuredClone(message.fields); return { ok: true }; }
         calls.push('refresh');
@@ -84,7 +89,7 @@ async function popup({ url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavai
     Date: class extends Date { static now() { return Date.UTC(2026, 10, 19, 12); } } });
   const drain = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
   await drain();
-  return { calls, previews, navigation, session, activatePage(value) { pageFields = value; activated?.(); }, storageChanged: (...args) => storageChanged(...args), get closed() { return closed; }, drain, elements, data, document, chrome };
+  return { calls, previews, navigation, session, modal(value) { modalOpen = value; messageListener({ type: 'refresh-popup-notice' }, {}, () => {}); }, activatePage(value) { pageFields = value; activated?.(); }, storageChanged: (...args) => storageChanged(...args), get closed() { return closed; }, drain, elements, data, document, chrome };
 }
 
 function renderedText(p) {
@@ -362,6 +367,7 @@ test('selecting a different region offers navigation but does not navigate befor
   await p.elements.get('open-address-site').dispatch('click'); await p.drain();
   assert.equal(p.navigation[0].type, 'open-address-setup');
   assert.equal(p.navigation[0].fields.region, 'oem');
+  assert.equal(p.elements.get('address-site-offer').hidden, true);
 });
 
 test('returning from regional navigation restores the draft without importing another site address', async () => {
@@ -653,4 +659,83 @@ test('an explicitly disabled automatic refresh stays disabled and reenables at 6
   assert.equal(p.elements.get('auto-refresh-minutes').value, 60);
   checkbox.checked = true; await checkbox.dispatch('change');
   assert.equal(p.data.autoRefreshMinutes, 60);
+});
+
+
+test('a delayed DTEK popup shows an inline offer without interrupting address entry', async () => {
+  const p = await popup({ pageFields: pageAddress });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  p.elements.get('house').value = '42';
+  p.modal(true); await p.drain();
+  assert.equal(p.elements.get('popup-notice').hidden, false);
+  assert.equal(p.elements.get('form-view').hidden, false);
+  assert.equal(p.elements.get('house').value, '42');
+  assert.equal(p.elements.get('popup-offer-view').hidden, true);
+  await p.elements.get('close-site-popup').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('popup-notice').hidden, true);
+  assert.equal(p.data.autoClosePopups, undefined);
+  p.modal(true); await p.drain();
+  assert.equal(p.elements.get('popup-notice').hidden, false);
+  p.modal(false); await p.drain();
+  assert.equal(p.elements.get('popup-notice').hidden, true);
+});
+
+test('the inline offer saves automatic popup closing and updates settings', async () => {
+  const p = await popup({ modalOpen: true });
+  assert.equal(p.elements.get('popup-notice').hidden, false);
+  const checkbox = p.elements.get('popup-notice-auto-close');
+  checkbox.checked = true;
+  await checkbox.dispatch('change'); await p.drain();
+  assert.equal(p.data.autoClosePopups, true);
+  assert.equal(p.elements.get('auto-close-popups').checked, true);
+});
+
+
+test('reopening the address form while its DTEK site loads keeps the opening offer hidden', async () => {
+  for (const loading of [
+    { url: 'https://www.dtek-krem.com.ua/ua/shutdowns', tabStatus: 'loading' },
+    { url: 'about:blank', pendingUrl: 'https://www.dtek-krem.com.ua/ua/shutdowns', tabStatus: 'loading' }
+  ]) {
+    const fields = { ...pageAddress, house: '' };
+    const p = await popup({ ...loading, draft: { fields, resume: true, reopen: true, tabId: 7 } });
+    assert.equal(p.elements.get('form-view').hidden, false);
+    assert.equal(p.elements.get('address-site-offer').hidden, true);
+    p.elements.get('house').value = '42';
+    await p.elements.get('house').dispatch('input');
+    await new Promise(resolve => setTimeout(resolve, 400)); await p.drain();
+    assert.equal(p.elements.get('address-site-offer').hidden, true);
+    assert.equal(p.navigation.length, 0);
+    p.activatePage({ ...fields, house: '' }); await p.drain();
+    assert.equal(p.elements.get('house').value, '42');
+    assert.deepEqual(p.previews.at(-1), { ...fields, house: '42' });
+    assert.equal(p.elements.get('address-site-offer').hidden, true);
+  }
+});
+
+test('an unrelated loading website does not suppress the DTEK opening offer', async () => {
+  const p = await popup({ url: 'https://example.com/', tabStatus: 'loading',
+    draft: { fields: pageAddress, resume: true, tabId: 7 } });
+  assert.equal(p.elements.get('address-site-offer').hidden, false);
+});
+
+
+test('refusing automatic closing hides only its checkbox and preserves one-time closing', async () => {
+  const p = await popup({ modalOpen: true, popupOffer: true });
+  assert.equal(p.elements.get('popup-offer-view').hidden, false);
+  await p.elements.get('dismiss-popup-offer').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('popup-notice').hidden, false);
+  assert.equal(p.elements.get('popup-notice-auto-close-option').hidden, true);
+  await p.elements.get('close-site-popup').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('popup-notice').hidden, true);
+  assert.equal(p.data.autoClosePopups, undefined);
+});
+
+test('the inline checkbox respects refusal across reopening and returns after 31 days', async () => {
+  const now = Date.UTC(2026, 10, 19, 12);
+  const day = 24 * 60 * 60 * 1000;
+  for (const elapsed of [0, 30 * day, 31 * day - 1, 31 * day]) {
+    const p = await popup({ modalOpen: true, popupOfferDismissedAt: now - elapsed });
+    assert.equal(p.elements.get('popup-notice').hidden, false);
+    assert.equal(p.elements.get('popup-notice-auto-close-option').hidden, elapsed < 31 * day);
+  }
 });

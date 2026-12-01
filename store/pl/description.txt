@@ -10,11 +10,10 @@ Funkcje:
 • Kopiowanie harmonogramów jako tekstu lub przesyłanie na telefon za pomocą kodu QR.
 • Opcjonalne zamykanie wyskakujących okien DTEK.
 
-Nowości w wersji 0.8.2:
-• Otwarcie rozszerzenia nie zmienia już czasu ostatniej aktualizacji ani nie opóźnia automatycznego odświeżania.
-• Ręczne odświeżanie korzysta z już otwartej karty DTEK bez przełączania na nią, nawet gdy przeglądasz inną stronę.
-• Okno rozszerzenia pozostaje otwarte podczas ręcznego odświeżania; nowe dane i czas aktualizacji pojawiają się automatycznie.
-• Karty DTEK usunięte z pamięci są ponownie ładowane w tle na potrzeby automatycznego odświeżania.
+Nowości w wersji 0.8.3:
+• Zamykaj wyskakujące okna DTEK na bieżącym ekranie rozszerzenia bez przerywania wpisywania adresu. Zamknij jednorazowo lub włącz automatyczne zamykanie; po odmowie pole wyboru pozostaje ukryte przez miesiąc.
+• Propozycja otwarcia DTEK nie pojawia się ponownie podczas ładowania wymaganej karty.
+• Poprawiono przyciski i wyrównanie oraz naprawiono błąd zamykania okien po aktualizacji rozszerzenia.
 
 Obsługuje DTEK w Kijowie oraz obwodach kijowskim, dniepropetrowskim, odeskim i donieckim. Wpisuj adresy po ukraińsku, tak jak na stronie DTEK.
 

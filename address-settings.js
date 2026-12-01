@@ -134,6 +134,8 @@ const ScheduleStorage = (() => {
 })();
 
 const AddressSettings = (() => {
+  const popupOfferAllowed = data => data.autoClosePopups !== true &&
+    (!data.popupOfferDismissedAt || Date.now() >= data.popupOfferDismissedAt + 31 * 24 * 60 * 60 * 1000);
   const validRetention = days => Number.isSafeInteger(days) && days >= 1;
   const retentionDays = days => validRetention(days) ? days : 365;
   function removeAddressTimestamps(state) {
@@ -341,14 +343,15 @@ const AddressSettings = (() => {
     },
     async recordPopupDetection() {
       const data = await chrome.storage.local.get(['autoClosePopups', 'popupOfferPending', 'popupOfferDismissedAt']);
-      if (data.autoClosePopups === true || data.popupOfferPending === true ||
-          (data.popupOfferDismissedAt && Date.now() < data.popupOfferDismissedAt + 31 * 24 * 60 * 60 * 1000)) return;
+      if (!popupOfferAllowed(data) || data.popupOfferPending === true) return;
       await chrome.storage.local.set({ popupOfferPending: true, popupOfferAutoOpened: false });
+    },
+    async canOfferPopupClosing() {
+      return popupOfferAllowed(await chrome.storage.local.get(['autoClosePopups', 'popupOfferDismissedAt']));
     },
     async shouldOfferPopupClosing() {
       const data = await chrome.storage.local.get(['autoClosePopups', 'popupOfferPending', 'popupOfferDismissedAt']);
-      return data.autoClosePopups !== true && data.popupOfferPending === true &&
-        (!data.popupOfferDismissedAt || Date.now() >= data.popupOfferDismissedAt + 31 * 24 * 60 * 60 * 1000);
+      return popupOfferAllowed(data) && data.popupOfferPending === true;
     },
     async dismissPopupOffer() {
       await chrome.storage.local.set({ popupOfferPending: false, popupOfferDismissedAt: Date.now() });

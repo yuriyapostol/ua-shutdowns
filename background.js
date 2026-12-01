@@ -12,6 +12,11 @@ async function offerPopupClosing(sender) {
   const window = await chrome.windows.get(tab.windowId);
   if (!tab.active || !window.focused) return;
   await AddressSettings.recordPopupDetection();
+  // An already open extension shows the offer on its current screen.
+  try {
+    const response = await chrome.runtime.sendMessage?.({ type: 'refresh-popup-notice' });
+    if (response?.ok) return;
+  } catch { /* No extension popup is open. */ }
   if (!await AddressSettings.shouldOfferPopupClosing()) return;
   const { popupOfferAutoOpened } = await chrome.storage.local.get('popupOfferAutoOpened');
   if (popupOfferAutoOpened === true) return;
@@ -120,6 +125,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       sendResponse({ ok: true });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
     return true;
+  }
+  if (message?.type === 'popup-closed') {
+    void chrome.runtime.sendMessage?.({ type: 'refresh-popup-notice' })?.catch(() => {});
+    sendResponse({ ok: true });
+    return;
   }
   if (message?.type !== 'popup-detected') return;
 

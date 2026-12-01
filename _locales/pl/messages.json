@@ -246,7 +246,7 @@
     "description": "New address form: an entered address component has no exact match on the DTEK website."
   },
   "address_setup_open_action": {
-    "message": "Otwórz stronę DTEK",
+    "message": "Otwórz",
     "description": "Button confirming navigation to the DTEK schedule website while adding an address."
   },
   "address_setup_open_hint": {
@@ -574,7 +574,7 @@
     "description": "Sekcja: Automatyczne zamykanie okien wyskakujących. Element sterujący lub wskazówka: „Okno wyskakujące zasłania stronę DTEK. Włączyć automatyczne zamykanie takich okien?”."
   },
   "popup_offer_dismiss_action": {
-    "message": "Nie teraz",
+    "message": "Nie włączaj",
     "description": "Sekcja: Automatyczne zamykanie okien wyskakujących. Element sterujący lub wskazówka: „Nie teraz”."
   },
   "popup_offer_enable_action": {
@@ -850,5 +850,21 @@
   "storage_format_unsupported": {
     "message": "Format zapisanych danych nie jest obsługiwany. Twoje dane nie zostały zmienione.",
     "description": "Sekcja: Przechowywanie danych. Element sterujący lub wskazówka: „Format zapisanych danych nie jest obsługiwany. Twoje dane nie zostały zmienione.”."
+  },
+  "popup_notice_description": {
+    "message": "Wyskakujące okno zasłania stronę DTEK. Zamknąć je?",
+    "description": "Inline notice when a DTEK popup is blocking the page."
+  },
+  "popup_notice_checkbox": {
+    "message": "Zamykaj wszystkie wyskakujące okna podczas przeglądania harmonogramów",
+    "description": "Checkbox enabling automatic closing of all DTEK popups while viewing schedules."
+  },
+  "popup_notice_close_action": {
+    "message": "Zamknij okno",
+    "description": "Close the currently open DTEK popup without changing preferences."
+  },
+  "popup_notice_close_error": {
+    "message": "Nie udało się zamknąć okna. Spróbuj ponownie.",
+    "description": "Error shown when closing a DTEK popup fails."
   }
 }

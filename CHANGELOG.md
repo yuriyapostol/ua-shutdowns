@@ -2,6 +2,14 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 0.8.3 — 2026-12-01
+
+- When a DTEK popup appears while the extension is open, an inline offer on the current screen lets users close it without interrupting address entry. On the address list, the notice appears below the date controls. Users can close the popup once or enable automatic closing; after declining, the automatic closing checkbox stays hidden for a month.
+- The offer to open the DTEK website disappears after navigation and stays hidden while the requested tab loads, including when reopening the extension. Entered address fields are preserved.
+- Standardized button styling: default buttons are gray without borders and turn yellow on hover; buttons in yellow notices are yellow and fit their text. Refined the automatic popup-closing offer screen and vertically centered the text in address cards.
+- Fixed an uncaught `Extension context invalidated` error in the DTEK popup-closing script after reloading or updating the extension. The old script stops observing and retrying popup closure when its extension context becomes unavailable.
+- Updated extension icons and store materials, with localized banners and screenshots for all seven languages and commands to prepare them.
+
 ## 0.8.2 — 2026-11-30
 
 - The popup stays open after manual schedule refresh; received data and the update time appear in the address card automatically.

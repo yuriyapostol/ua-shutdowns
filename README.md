@@ -115,7 +115,7 @@ You can edit the text before copying it. The QR code will also contain the edite
 
 ### Close popups
 
-In **Settings**, enable automatic closing of popups on DTEK websites. The extension may also offer to enable this when it detects a popup.
+In **Settings**, enable automatic closing of popups on DTEK websites. If a popup appears while the extension is open, a yellow notice on the current screen lets you **Close window** once or select the checkbox for automatic closing. After choosing **Do not enable**, the checkbox stays hidden for a month; the setting remains available at any time.
 
 ## Privacy and stored data
 

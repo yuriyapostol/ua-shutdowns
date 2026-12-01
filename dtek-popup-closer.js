@@ -6,6 +6,50 @@
   let revision = 0;
   let disposed = false;
   let autoClosePopups;
+  let closeRequested = false;
+  let reportedOpen = false;
+  function stop() {
+    if (disposed) return;
+    disposed = true;
+    observer?.disconnect();
+    observer = null;
+    clearTimeout(retryTimer);
+    retryTimer = null;
+    document.removeEventListener('visibilitychange', onVisibility);
+    // Chrome may already reject listener cleanup in an invalidated context.
+    try { chrome.storage.onChanged.removeListener(onChanged); } catch {}
+    try { chrome.runtime.onMessage?.removeListener(onMessage); } catch {}
+  }
+  function contextAvailable() {
+    if (disposed) return false;
+    if (chrome.runtime?.id) return true;
+    stop();
+    return false;
+  }
+  async function notify(type) {
+    if (!contextAvailable()) return null;
+    try {
+      // sendMessage can throw synchronously, before returning a promise.
+      return await chrome.runtime.sendMessage({ type });
+    } catch (error) {
+      if (!chrome.runtime?.id || error?.message?.includes('Extension context invalidated')) {
+        stop();
+        return null;
+      }
+      throw error;
+    }
+  }
+  const openModals = () => [...document.querySelectorAll('.micromodal-slide')].filter(modal =>
+    modal.classList.contains('is-open') || modal.getAttribute('aria-hidden') === 'false');
+  function onMessage(message, _sender, respond) {
+    if (!contextAvailable() || !['read-popup-state', 'close-site-popup'].includes(message?.type)) return;
+    if (message.type === 'close-site-popup') {
+      closeRequested = true;
+      configure(autoClosePopups === true);
+    }
+    respond({ ok: true, open: openModals().length > 0 });
+  }
+  chrome.runtime.onMessage?.addListener(onMessage);
 
   function configure(enabled) {
     autoClosePopups = enabled;
@@ -13,24 +57,25 @@
     observer = null;
     clearTimeout(retryTimer);
     retryTimer = null;
-    if (disposed || document.visibilityState !== 'visible') return;
+    if (!contextAvailable() || document.visibilityState !== 'visible') return;
 
     const attempted = new WeakMap();
     const detected = new WeakSet();
     function closePopups() {
-      if (disposed || document.visibilityState !== 'visible') return;
+      if (!contextAvailable() || document.visibilityState !== 'visible') return;
       let retry = false;
-      for (const modal of document.querySelectorAll('.micromodal-slide')) {
+      const modals = document.querySelectorAll('.micromodal-slide');
+      for (const modal of modals) {
         const open = modal.classList.contains('is-open') || modal.getAttribute('aria-hidden') === 'false';
         if (!open) {
           attempted.delete(modal);
           detected.delete(modal);
           continue;
         }
-        if (!enabled) {
+        if (!enabled && !closeRequested) {
           if (!detected.has(modal)) {
             detected.add(modal);
-            chrome.runtime.sendMessage({ type: 'popup-detected' }).then(response => {
+            notify('popup-detected').then(response => {
               if (!response?.ok) detected.delete(modal);
             }).catch(error => {
               detected.delete(modal);
@@ -58,6 +103,13 @@
         }
         if (modal.classList.contains('is-open') || modal.getAttribute('aria-hidden') === 'false') retry = true;
       }
+      if (disposed) return;
+      const open = [...modals].some(modal => modal.classList.contains('is-open') || modal.getAttribute('aria-hidden') === 'false');
+      if (!open) closeRequested = false;
+      if (reportedOpen && !open) {
+        void notify('popup-closed').catch(() => {});
+      }
+      reportedOpen = open;
       if (retry && !retryTimer) {
         retryTimer = setTimeout(() => {
           retryTimer = null;
@@ -84,21 +136,20 @@
   }
 
   chrome.storage.onChanged.addListener(onChanged);
-  document.addEventListener('visibilitychange', () => {
+  function onVisibility() {
     // Disconnect entirely in background tabs; scan immediately on returning.
-    if (!disposed && autoClosePopups !== undefined) configure(autoClosePopups);
-  });
+    if (contextAvailable() && autoClosePopups !== undefined) configure(autoClosePopups);
+  }
+  document.addEventListener('visibilitychange', onVisibility);
   AddressSettings.loadPreferences().then(preferences => {
     if (revision === 0) configure(preferences.autoClosePopups);
   }).catch(error => {
+    if (!contextAvailable() || error?.message?.includes('Extension context invalidated')) { stop(); return; }
     console.warn('UA Shutdowns: popup settings could not be loaded.', error);
   });
 
   window.addEventListener('pagehide', event => {
     if (event.persisted) return;
-    disposed = true;
-    observer?.disconnect();
-    clearTimeout(retryTimer);
-    chrome.storage.onChanged.removeListener(onChanged);
+    stop();
   });
 })();

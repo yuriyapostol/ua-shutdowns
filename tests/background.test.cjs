@@ -32,7 +32,7 @@ function setup(initial = {}, options = {}) {
       async set(value) { Object.assign(sessionData, structuredClone(value)); },
       async remove(key) { delete sessionData[key]; }
     } },
-    runtime: { id: 'fixture', getURL: path => 'chrome-extension://fixture/' + path,
+    runtime: { async sendMessage(message) { assert.equal(message.type, 'refresh-popup-notice'); if (options.popupOpen) return { ok: true }; throw new Error('Popup is not open'); }, id: 'fixture', getURL: path => 'chrome-extension://fixture/' + path,
       onMessage: { addListener(fn) { listener = fn; } } },
     tabs: { async sendMessage(id, message) {
       if (options.automatic && message.type === 'auto-refresh-state') return structuredClone(pageState);
@@ -313,4 +313,13 @@ test('automatic refresh can await schedule saves through the worker without bloc
   assert.equal(p.sessionData['address-for-tab:7'].id, 'first');
   assert.ok(p.data.scheduleData.addresses.every(address => address.queue === '4.2'));
   assert.deepEqual(p.warnings, []);
+});
+
+
+test('a detection updates an open extension without reopening or replacing its screen', async () => {
+  const p = setup({}, { popupOpen: true });
+  assert.equal((await p.send()).ok, true);
+  assert.deepEqual(p.calls, []);
+  assert.equal(p.data.popupOfferPending, true);
+  assert.equal(p.data.popupOfferAutoOpened, false);
 });

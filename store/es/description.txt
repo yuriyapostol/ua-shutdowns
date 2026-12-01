@@ -10,11 +10,10 @@ Funciones:
 • Copia los horarios como texto o pásalos al teléfono con un código QR.
 • Cierre opcional de ventanas emergentes de DTEK.
 
-Novedades de la versión 0.8.2:
-• Abrir la extensión ya no cambia la hora de la última actualización ni retrasa la actualización automática.
-• La actualización manual utiliza una pestaña de DTEK ya abierta sin cambiar a ella, aunque estés en otro sitio.
-• La ventana de la extensión permanece abierta durante la actualización manual; los datos nuevos y la hora de actualización aparecen automáticamente.
-• Las pestañas de DTEK descargadas de la memoria se vuelven a cargar en segundo plano para la actualización automática.
+Novedades de la versión 0.8.3:
+• Cierra las ventanas emergentes de DTEK desde la pantalla actual de la extensión sin interrumpir la entrada de direcciones. Ciérralas una vez o activa el cierre automático; tras rechazarlo, la casilla se oculta durante un mes.
+• La invitación a abrir DTEK ya no reaparece mientras se carga la pestaña solicitada.
+• Mejoras en botones y alineación, y corrección de un error al cerrar ventanas tras actualizar la extensión.
 
 Compatible con DTEK en Kyiv y las regiones de Kyiv, Dnipropetrovsk, Odesa y Donetsk. Introduce las direcciones en ucraniano, como en el sitio de DTEK.
 

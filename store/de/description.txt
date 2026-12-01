@@ -10,11 +10,10 @@ Funktionen:
 • Pläne als Text kopieren oder per QR-Code aufs Smartphone übertragen.
 • Auf Wunsch DTEK-Pop-ups schließen.
 
-Neu in 0.8.2:
-• Das Öffnen der Erweiterung ändert nicht mehr die letzte Aktualisierungszeit und verschiebt keine automatische Aktualisierung.
-• Die manuelle Aktualisierung nutzt einen vorhandenen DTEK-Tab, ohne zu ihm zu wechseln, auch wenn Sie gerade eine andere Website ansehen.
-• Das Erweiterungsfenster bleibt beim manuellen Aktualisieren geöffnet; neue Daten und die Aktualisierungszeit erscheinen automatisch.
-• Aus dem Speicher entladene DTEK-Tabs werden für die automatische Aktualisierung im Hintergrund neu geladen.
+Neu in 0.8.3:
+• DTEK-Popups lassen sich direkt im aktuellen Erweiterungsbildschirm schließen, ohne die Adresseingabe zu unterbrechen. Einmalig oder automatisch schließen; nach einer Ablehnung bleibt das Kontrollkästchen einen Monat ausgeblendet.
+• Die Aufforderung, DTEK zu öffnen, erscheint während des Ladens des gewünschten Tabs nicht erneut.
+• Schaltflächen und Ausrichtung verbessert und einen Fehler beim Schließen von Popups nach Erweiterungsupdates behoben.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 

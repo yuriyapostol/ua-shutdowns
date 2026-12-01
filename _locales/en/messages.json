@@ -246,7 +246,7 @@
     "description": "New address form: an entered address component has no exact match on the DTEK website."
   },
   "address_setup_open_action": {
-    "message": "Open DTEK website",
+    "message": "Open",
     "description": "Button confirming navigation to the DTEK schedule website while adding an address."
   },
   "address_setup_open_hint": {
@@ -574,7 +574,7 @@
     "description": "Offer displayed when a DTEK website popup obscures the page."
   },
   "popup_offer_dismiss_action": {
-    "message": "Not now",
+    "message": "Do not enable",
     "description": "Button declining the popup closing offer for now."
   },
   "popup_offer_enable_action": {
@@ -850,5 +850,21 @@
   "storage_format_unsupported": {
     "message": "The saved data format is not supported. Your data has not been changed.",
     "description": "Unknown or mixed storage schema: refuse access without overwriting any data."
+  },
+  "popup_notice_description": {
+    "message": "A popup is covering the DTEK page. Close it?",
+    "description": "Inline notice when a DTEK popup is blocking the page."
+  },
+  "popup_notice_checkbox": {
+    "message": "Close all popups when viewing schedules",
+    "description": "Checkbox enabling automatic closing of all DTEK popups while viewing schedules."
+  },
+  "popup_notice_close_action": {
+    "message": "Close window",
+    "description": "Close the currently open DTEK popup without changing preferences."
+  },
+  "popup_notice_close_error": {
+    "message": "Could not close the window. Try again.",
+    "description": "Error shown when closing a DTEK popup fails."
   }
 }

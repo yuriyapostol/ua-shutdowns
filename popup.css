@@ -105,14 +105,14 @@ button {
   padding: 12px 20px;
   border: 0;
   border-radius: 60px;
-  background: #ffe300;
+  background: #ebebec;
   color: #001018;
-  font: 700 16px/24px Roboto, Arial, sans-serif;
+  font: 400 16px/24px Roboto, Arial, sans-serif;
   cursor: pointer;
   transition: background-color .2s, color .2s;
 }
-button:where(:not(:disabled)):hover { background: #001018; color: #fff; }
-button:where(:not(:disabled)):active { background: #343e43; }
+button:where(:not(:disabled)):hover { background: #ffe300; color: #001018; }
+button:where(:not(:disabled)):active { background: #ffe500; }
 .checkbox-row {
   display: flex;
   align-items: center;
@@ -171,7 +171,6 @@ fieldset:disabled button, fieldset:disabled input { cursor: wait; }
 [hidden] { display: none !important; }
 input[readonly] { background: #f6f6f6; }
 button:disabled { opacity: .6; cursor: wait; }
-.secondary { background: #f6f6f6; border: 1px solid #cfcfcf; font-weight: 400; }
 .back { position: relative; display: inline-flex; align-items: center; justify-content: flex-start; flex: 0 0 16px; width: 16px; height: 26px; min-height: 26px; padding: 0; border-radius: 0; background: transparent; }
 .back::before { content: ''; position: absolute; left: -14px; top: -7px; width: 40px; height: 40px; border-radius: 50%; background: transparent; }
 .back img { position: relative; flex-shrink: 0; }
@@ -217,7 +216,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .address-card { display: flex; align-items: stretch; margin-bottom: 8px; border: 1px solid #cfcfcf; border-radius: 10px; overflow: hidden; }
 #address-list .address-card[data-current='true'] { border-color: var(--field-border-hover); }
 #address-list .address-card:not([data-current='true']):is(:hover, :focus-within, :active) { border-color: var(--field-border-hover); }
-.address-info { flex: 1; min-width: 0; padding: 12px; color: #001018; background: #fff; }
+.address-info { display: flex; flex-direction: column; justify-content: center; flex: 1; min-width: 0; padding: 12px; color: #001018; background: #fff; }
 .address-info strong { display: block; margin-top: 4px; font-size: 16px; overflow-wrap: anywhere; }
 .address-info > span { display: block; font-size: 14px; line-height: 18px; color: #001018; overflow-wrap: anywhere; }
 .address-info > .address-city, .address-info .address-street { display: flex; align-items: baseline; min-width: 0; }
@@ -308,4 +307,13 @@ h1:focus { outline: none; }
 .address-site-offer { margin: 0 0 16px; padding: 12px; border-radius: 10px; background: #fff8cc; }
 .address-site-offer p { margin: 0 0 10px; }
 .address-site-offer p:last-of-type { margin-bottom: 0; }
-.address-site-offer button { width: 100%; margin-top: 10px; }
+.address-site-offer button { margin-top: 10px; background: #ffe300; }
+.address-site-offer button:not(:disabled):hover { background: #ffe500; }
+.address-site-offer button:not(:disabled):active { background: #f0d500; }
+
+#popup-offer-view { text-align: start; }
+#popup-offer-view > p:first-child { font-size: 16px; line-height: 24px; color: #001018; }
+#popup-offer-view > .hint { border: 0; padding-top: 0; }
+.popup-notice .checkbox-row { margin: 12px 0; text-align: start; }
+
+#popup-notice > .explanation { text-align: start; }

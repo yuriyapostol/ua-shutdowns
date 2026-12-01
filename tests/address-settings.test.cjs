@@ -242,12 +242,14 @@ test('read-only calls never write or migrate storage', async () => {
 test('offers closing only after a detected popup and stops after enabling', async () => {
   const { api, data, local } = setup();
   assert.equal(await api.shouldOfferPopupClosing(), false);
+  assert.equal(await api.canOfferPopupClosing(), true);
   await api.recordPopupDetection();
   assert.equal(await api.shouldOfferPopupClosing(), true);
   local.set = async () => { throw new Error('Duplicate detection write'); };
   await api.recordPopupDetection();
   local.set = async value => Object.assign(data, value);
   await api.savePreferences({ autoClosePopups: true });
+  assert.equal(await api.canOfferPopupClosing(), false);
   assert.equal(await api.shouldOfferPopupClosing(), false);
   await api.recordPopupDetection();
   assert.equal(data.popupOfferPending, false);
@@ -266,9 +268,11 @@ test('refusing an offer suppresses detections for 31 days and requires a new det
     const { api, data } = setup(first.data, now + elapsed);
     await api.recordPopupDetection();
     assert.equal(data.popupOfferPending, false);
+    assert.equal(await api.canOfferPopupClosing(), false);
     assert.equal(await api.shouldOfferPopupClosing(), false);
   }
   const later = setup(first.data, now + 31 * day);
+  assert.equal(await later.api.canOfferPopupClosing(), true);
   assert.equal(await later.api.shouldOfferPopupClosing(), false);
   await later.api.recordPopupDetection();
   assert.equal(await later.api.shouldOfferPopupClosing(), true);

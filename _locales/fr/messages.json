@@ -246,7 +246,7 @@
     "description": "New address form: an entered address component has no exact match on the DTEK website."
   },
   "address_setup_open_action": {
-    "message": "Ouvrir le site DTEK",
+    "message": "Ouvrir",
     "description": "Button confirming navigation to the DTEK schedule website while adding an address."
   },
   "address_setup_open_hint": {
@@ -574,7 +574,7 @@
     "description": "Section : Fermeture automatique des fenêtres surgissantes. Commande ou indication : « Une fenêtre surgissante masque la page du site DTEK. Activer la fermeture automatique de ces fenêtres ? »."
   },
   "popup_offer_dismiss_action": {
-    "message": "Pas maintenant",
+    "message": "Ne pas activer",
     "description": "Section : Fermeture automatique des fenêtres surgissantes. Commande ou indication : « Pas maintenant »."
   },
   "popup_offer_enable_action": {
@@ -850,5 +850,21 @@
   "storage_format_unsupported": {
     "message": "Le format des données enregistrées n’est pas pris en charge. Vos données n’ont pas été modifiées.",
     "description": "Section : Stockage des données. Commande ou indication : « Le format des données enregistrées n’est pas pris en charge. Vos données n’ont pas été modifiées. »."
+  },
+  "popup_notice_description": {
+    "message": "Une fenêtre contextuelle masque la page DTEK. La fermer ?",
+    "description": "Inline notice when a DTEK popup is blocking the page."
+  },
+  "popup_notice_checkbox": {
+    "message": "Fermer toutes les fenêtres contextuelles lors de la consultation des horaires",
+    "description": "Checkbox enabling automatic closing of all DTEK popups while viewing schedules."
+  },
+  "popup_notice_close_action": {
+    "message": "Fermer la fenêtre",
+    "description": "Close the currently open DTEK popup without changing preferences."
+  },
+  "popup_notice_close_error": {
+    "message": "Impossible de fermer la fenêtre. Réessayez.",
+    "description": "Error shown when closing a DTEK popup fails."
   }
 }

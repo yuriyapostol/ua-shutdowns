@@ -10,11 +10,10 @@ Funzioni:
 • Copia degli orari come testo o trasferimento sul telefono tramite codice QR.
 • Chiusura facoltativa dei popup DTEK.
 
-Novità della versione 0.8.2:
-• Aprire l’estensione non cambia più l’ora dell’ultimo aggiornamento e non rinvia l’aggiornamento automatico.
-• L’aggiornamento manuale usa una scheda DTEK già aperta senza passarci, anche quando stai visitando un altro sito.
-• La finestra dell’estensione resta aperta durante l’aggiornamento manuale; i nuovi dati e l’ora di aggiornamento compaiono automaticamente.
-• Le schede DTEK scaricate dalla memoria vengono ricaricate in background per l’aggiornamento automatico.
+Novità della versione 0.8.3:
+• Chiudi i popup DTEK dalla schermata corrente dell’estensione senza interrompere l’inserimento dell’indirizzo. Chiudili una volta o attiva la chiusura automatica; dopo un rifiuto, la casella resta nascosta per un mese.
+• L’invito ad aprire DTEK non riappare più durante il caricamento della scheda richiesta.
+• Migliorati pulsanti e allineamento e corretto un errore di chiusura dei popup dopo gli aggiornamenti dell’estensione.
 
 Supporta DTEK a Kyiv e nelle regioni di Kyiv, Dnipropetrovsk, Odesa e Donetsk. Inserisci gli indirizzi in ucraino, come sul sito DTEK.
 
