@@ -145,8 +145,8 @@
       <button id="confirm-archive-delete" class="delete-confirm-action" type="button"><img src="images/delete.svg" width="24" height="24" alt="" aria-hidden="true"><span data-i18n="address_delete_confirm_action">Видалити</span></button>
     </section>
     <section id="settings-view" aria-labelledby="screen-title" hidden>
-      <label for="interface-language" data-i18n="settings_language_label">Мова інтерфейсу</label>
-      <select id="interface-language" name="interfaceLanguage" disabled>
+      <div id="interface-language-title" class="field-title" data-i18n="settings_language_label">Мова інтерфейсу</div>
+      <select id="interface-language" name="interfaceLanguage" aria-labelledby="interface-language-title" disabled>
         <option value="system" data-i18n="settings_language_system_option">Як у браузері</option>
       </select>
       <label class="checkbox-row" for="auto-close-popups">
@@ -158,13 +158,13 @@
         <span data-i18n="settings_auto_refresh_label">Автоматично оновлювати графіки</span>
       </label>
       <div id="auto-refresh-settings" hidden>
-        <label for="auto-refresh-minutes" data-i18n="settings_auto_refresh_interval_label">Інтервал оновлення (хвилин)</label>
-        <input id="auto-refresh-minutes" type="number" min="1" max="1440" step="1" value="60" required aria-describedby="auto-refresh-hint">
-        <p id="auto-refresh-hint" class="explanation" data-i18n="settings_auto_refresh_hint">Відлік для кожної адреси — від останнього оновлення.</p>
+        <div id="auto-refresh-minutes-title" class="field-title" data-i18n="settings_auto_refresh_interval_label">Інтервал оновлення (хвилин)</div>
+        <input id="auto-refresh-minutes" type="number" min="1" max="1440" step="1" value="60" required aria-labelledby="auto-refresh-minutes-title" aria-describedby="auto-refresh-hint">
+        <p id="auto-refresh-hint" class="explanation field-hint" data-i18n="settings_auto_refresh_hint">Відлік для кожної адреси — від останнього оновлення.</p>
       </div>
-      <label for="archive-retention-days" data-i18n="settings_archive_retention_label">Тривалість зберігання архівів (днів)</label>
-      <input id="archive-retention-days" name="archiveRetentionDays" type="number" min="1" step="1" value="365" required aria-describedby="archive-retention-hint" disabled>
-      <p id="archive-retention-hint" class="explanation" data-i18n="settings_archive_retention_hint">Старіші дані автоматично видаляються без можливості відновити.</p>
+      <div id="archive-retention-days-title" class="field-title" data-i18n="settings_archive_retention_label">Тривалість зберігання архівів (днів)</div>
+      <input id="archive-retention-days" name="archiveRetentionDays" type="number" min="1" step="1" value="365" required aria-labelledby="archive-retention-days-title" aria-describedby="archive-retention-hint" disabled>
+      <p id="archive-retention-hint" class="explanation field-hint" data-i18n="settings_archive_retention_hint">Старіші дані автоматично видаляються без можливості відновити.</p>
       <button id="open-archives" class="settings-archives" type="button" data-i18n="archives_title">Архіви графіків</button>
     </section>
     <p id="status" role="status" aria-live="polite" data-i18n="application_loading_status">Завантаження…</p>

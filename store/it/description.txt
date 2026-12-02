@@ -1,4 +1,4 @@
-UA Shutdowns — orari delle interruzioni DTEK
+UA Shutdowns — programmi delle interruzioni DTEK
 
 Salva i tuoi indirizzi, consulta gli orari delle interruzioni e condividili con familiari e amici.
 
@@ -7,19 +7,19 @@ Funzioni:
 • Inserimento automatico dell’indirizzo sul sito DTEK.
 • Aggiornamento manuale o automatico, ogni 60 minuti per impostazione predefinita. Puoi cambiare l’intervallo o disattivare l’aggiornamento automatico nelle impostazioni.
 • Archivio per data, disponibile anche offline.
-• Copia degli orari come testo o trasferimento sul telefono tramite codice QR.
+• Copia dei programmi come testo o trasferimento sul telefono tramite codice QR.
 • Chiusura facoltativa dei popup DTEK.
 
-Novità della versione 0.8.3:
-• Chiudi i popup DTEK dalla schermata corrente dell’estensione senza interrompere l’inserimento dell’indirizzo. Chiudili una volta o attiva la chiusura automatica; dopo un rifiuto, la casella resta nascosta per un mese.
-• L’invito ad aprire DTEK non riappare più durante il caricamento della scheda richiesta.
-• Migliorati pulsanti e allineamento e corretto un errore di chiusura dei popup dopo gli aggiornamenti dell’estensione.
+Novità della versione 0.8.4:
+• Aggiunti ceco, rumeno, slovacco e olandese. L’interfaccia, il calendario e i programmi condivisi sono ora disponibili in undici lingue.
+• Migliorate le traduzioni dei messaggi, delle etichette delle varianti dei programmi e degli archivi.
+• Migliorati i campi e i suggerimenti nelle impostazioni e il ritorno a capo dei messaggi lunghi nelle schede dei programmi.
 
 Supporta DTEK a Kyiv e nelle regioni di Kyiv, Dnipropetrovsk, Odesa e Donetsk. Inserisci gli indirizzi in ucraino, come sul sito DTEK.
 
-Per ottenere nuovi orari serve internet. L’aggiornamento automatico usa le schede DTEK aperte mentre il browser è in esecuzione. Offline sono disponibili solo gli orari salvati. L’assenza di dati non significa che non ci saranno interruzioni.
+Per ottenere nuovi programmi serve internet. L’aggiornamento automatico usa le schede DTEK aperte mentre il browser è in esecuzione. Offline sono disponibili solo i programmi salvati. L’assenza di dati non significa che non ci saranno interruzioni.
 
-Indirizzi, impostazioni e orari restano nel tuo browser. L’estensione non li invia allo sviluppatore e non usa strumenti di analisi o tracciamento. Il sito DTEK elabora il tuo indirizzo per fornire gli orari. I codici QR vengono generati localmente e decidi tu quando condividere. Gli archivi vengono conservati per 365 giorni per impostazione predefinita; puoi eliminarli o cambiare la durata nelle impostazioni.
+Indirizzi, impostazioni e programmi restano nel tuo browser. L’estensione non li invia allo sviluppatore e non usa strumenti di analisi o tracciamento. Il sito DTEK elabora il tuo indirizzo per fornire i programmi. I codici QR vengono generati localmente e decidi tu quando condividere. Gli archivi vengono conservati per 365 giorni per impostazione predefinita; puoi eliminarli o cambiare la durata nelle impostazioni.
 
 Progetto indipendente, non è un’estensione ufficiale di DTEK.
 

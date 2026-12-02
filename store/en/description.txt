@@ -10,10 +10,10 @@ Features:
 • Copy schedules as text or transfer them to your phone with a QR code.
 • Optionally close DTEK popups.
 
-New in 0.8.3:
-• Close DTEK popups from the current extension screen without interrupting address entry. Close once or enable automatic closing; after declining, the checkbox stays hidden for a month.
-• The offer to open DTEK no longer reappears while the requested tab is loading.
-• Refined buttons and alignment, and fixed a popup-closing error after extension updates.
+New in 0.8.4:
+• Added Czech, Romanian, Slovak and Dutch. The interface, calendar and shared schedules are now available in eleven languages.
+• Refined translations of messages, schedule variant labels and archives.
+• Improved fields and hints in Settings and wrapping of long notices in schedule cards.
 
 Supports DTEK in Kyiv and the Kyiv, Dnipropetrovsk, Odesa and Donetsk regions. Enter addresses in Ukrainian, as on the DTEK website.
 

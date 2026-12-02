@@ -202,7 +202,11 @@ test('European catalogs use regional dates, Mondays and localized sharing', asyn
     ['fr', 'fr-FR', '23/11/2026', 'JJ/MM/AAAA', 'lundi'],
     ['es', 'es-ES', '23/11/2026', 'DD/MM/AAAA', 'lunes'],
     ['it', 'it-IT', '23/11/2026', 'GG/MM/AAAA', 'lunedì'],
-    ['pl', 'pl-PL', '23.11.2026', 'DD.MM.RRRR', 'poniedziałek']
+    ['pl', 'pl-PL', '23.11.2026', 'DD.MM.RRRR', 'poniedziałek'],
+    ['cs', 'cs-CZ', '23. 11. 2026', 'DD. MM. RRRR', 'pondělí'],
+    ['ro', 'ro-RO', '23.11.2026', 'ZZ.LL.AAAA', 'luni'],
+    ['sk', 'sk-SK', '23. 11. 2026', 'DD. MM. RRRR', 'pondelok'],
+    ['nl', 'nl-NL', '23-11-2026', 'DD-MM-JJJJ', 'maandag']
   ]) {
     const automatic = setup(language).i18n;
     assert.equal(automatic.language, language);
@@ -220,7 +224,8 @@ test('European catalogs use regional dates, Mondays and localized sharing', asyn
 });
 
 test('matching browser regions override European catalog defaults', async () => {
-  for (const [language, browser] of [['de', 'de-CH'], ['fr', 'fr-CA'], ['es', 'es-MX'], ['it', 'it-CH'], ['pl', 'pl-PL']]) {
+  for (const [language, browser] of [['de', 'de-CH'], ['fr', 'fr-CA'], ['es', 'es-MX'], ['it', 'it-CH'], ['pl', 'pl-PL'],
+    ['cs', 'cs-CZ'], ['ro', 'ro-MD'], ['sk', 'sk-SK'], ['nl', 'nl-BE']]) {
     const { i18n } = storedLanguage(browser);
     await i18n.setLanguage(language);
     assert.equal(i18n.locale, browser);
@@ -237,7 +242,7 @@ test('matching browser regions override European catalog defaults', async () => 
 
 test('address update times use the current locale and show a date and year only when needed', () => {
   const now = new Date(2026, 10, 29, 16, 45).valueOf();
-  for (const language of ['uk', 'en-US', 'en-GB', 'de', 'es', 'fr', 'it', 'pl']) {
+  for (const language of ['uk', 'en-US', 'en-GB', 'de', 'es', 'fr', 'it', 'pl', 'cs', 'ro', 'sk', 'nl']) {
     const { i18n } = setup(language);
     for (const [date, options] of [
       [new Date(2026, 10, 29, 9, 7), {}],

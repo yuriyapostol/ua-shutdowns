@@ -1,0 +1,33 @@
+UA Shutdowns — rozvrhy výpadků proudu DTEK
+
+Ukládejte si adresy, sledujte časy výpadků a sdílejte rozvrhy se svými blízkými.
+
+Funkce:
+• Více adres se skupinami a časy výpadků.
+• Automatické vyplnění adresy na webu DTEK.
+• Ruční nebo automatická aktualizace, ve výchozím nastavení každých 60 minut. Interval můžete změnit nebo automatické aktualizace vypnout v nastavení.
+• Archiv rozvrhů podle data, dostupný i bez internetu.
+• Kopírování rozvrhu jako textu a přenos do telefonu pomocí QR kódu.
+• Volitelné zavírání vyskakovacích oken DTEK.
+
+Novinky ve verzi 0.8.4:
+• Přidána čeština, rumunština, slovenština a nizozemština. Rozhraní, kalendář a sdílené rozvrhy jsou nyní dostupné v jedenácti jazycích.
+• Upraveny překlady zpráv, označení variant rozvrhů a archivů.
+• Vylepšena pole a nápovědy v nastavení i zalamování dlouhých zpráv na kartách rozvrhů.
+
+Podporuje DTEK v Kyjevě a v Kyjevské, Dněpropetrovské, Oděské a Doněcké oblasti. Adresy zadávejte ukrajinsky, stejně jako na webu DTEK.
+
+K získání aktuálních rozvrhů je potřeba internet. Automatické aktualizace probíhají přes otevřené karty DTEK, když je prohlížeč spuštěný. Bez internetu lze prohlížet pouze uložené rozvrhy. Chybějící data neznamenají, že nebudou výpadky.
+
+Adresy, nastavení a rozvrhy se ukládají ve vašem prohlížeči. Rozšíření je neposílá vývojáři a nepoužívá analytiku ani sledování. Pro získání rozvrhu zpracovává adresu web DTEK. QR kódy se vytvářejí místně a o sdílení rozhodujete vy. Archivy se ve výchozím nastavení uchovávají 365 dnů; v nastavení je můžete smazat nebo změnit dobu uchování.
+
+Nezávislý projekt, nejde o oficiální rozšíření DTEK.
+
+Zásady ochrany soukromí (anglicky, s ukrajinským překladem):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Dokumentace (anglicky):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Historie změn (anglicky):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

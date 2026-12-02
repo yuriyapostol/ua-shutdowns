@@ -10,10 +10,10 @@ Funkcje:
 • Kopiowanie harmonogramów jako tekstu lub przesyłanie na telefon za pomocą kodu QR.
 • Opcjonalne zamykanie wyskakujących okien DTEK.
 
-Nowości w wersji 0.8.3:
-• Zamykaj wyskakujące okna DTEK na bieżącym ekranie rozszerzenia bez przerywania wpisywania adresu. Zamknij jednorazowo lub włącz automatyczne zamykanie; po odmowie pole wyboru pozostaje ukryte przez miesiąc.
-• Propozycja otwarcia DTEK nie pojawia się ponownie podczas ładowania wymaganej karty.
-• Poprawiono przyciski i wyrównanie oraz naprawiono błąd zamykania okien po aktualizacji rozszerzenia.
+Nowości w wersji 0.8.4:
+• Dodano języki czeski, rumuński, słowacki i niderlandzki. Interfejs, kalendarz i udostępniane harmonogramy są teraz dostępne w jedenastu językach.
+• Ujednolicono tłumaczenia komunikatów, oznaczeń wariantów harmonogramów i archiwów.
+• Poprawiono pola i podpowiedzi w ustawieniach oraz zawijanie długich komunikatów na kartach harmonogramów.
 
 Obsługuje DTEK w Kijowie oraz obwodach kijowskim, dniepropetrowskim, odeskim i donieckim. Wpisuj adresy po ukraińsku, tak jak na stronie DTEK.
 

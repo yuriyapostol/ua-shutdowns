@@ -8,8 +8,8 @@
     "description": "Sezione: Gestione degli indirizzi. Titolo della schermata: «Aggiungi indirizzo»."
   },
   "address_delete_archive_retention_hint": {
-    "message": "L’archivio degli orari del gruppo $GROUP$ verrà conservato senza collegamento all’indirizzo. Puoi gestire gli archivi nelle impostazioni.",
-    "description": "Address deletion confirmation: the schedule archive is retained without a link to the deleted address. GROUP is the outage group number or list of groups.",
+    "message": "L’archivio dei programmi del gruppo $GROUP$ verrà conservato senza collegamento all’indirizzo. Puoi gestire gli archivi nelle impostazioni.",
+    "description": "Avviso durante l’eliminazione di un indirizzo: l’archivio dei programmi rimane senza collegamento all’indirizzo. GROUP è il numero o l’elenco dei gruppi di interruzione.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -18,8 +18,8 @@
     }
   },
   "address_delete_archive_retention_unknown_hint": {
-    "message": "Gli archivi degli orari verranno conservati senza collegamento all’indirizzo. Puoi gestire gli archivi nelle impostazioni.",
-    "description": "Address deletion confirmation when no outage group is known: schedule archives are retained without a link to the deleted address."
+    "message": "Gli archivi dei programmi verranno conservati senza collegamento all’indirizzo. Puoi gestire gli archivi nelle impostazioni.",
+    "description": "Avviso durante l’eliminazione di un indirizzo senza gruppo noto: gli archivi rimangono senza collegamento all’indirizzo."
   },
   "address_delete_confirm_action": {
     "message": "Elimina",
@@ -133,7 +133,7 @@
   },
   "address_last_updated": {
     "message": "Aggiornato: $TIME$",
-    "description": "Tooltip and accessible description for the latest loading time among the saved outage-group schedule records for this address, independent of the selected schedule date. TIME is a localized full date and time.",
+    "description": "Suggerimento e descrizione accessibile dell’ultimo caricamento dei programmi di gruppo salvati per questo indirizzo, indipendentemente dalla data scelta. TIME è la data e l’ora complete localizzate.",
     "placeholders": {
       "time": {
         "content": "$1",
@@ -143,7 +143,7 @@
   },
   "address_last_updated_unknown": {
     "message": "Mai aggiornato",
-    "description": "Visible refresh-button label, tooltip and accessible description when no saved schedule for the address has a known loading time."
+    "description": "Testo, suggerimento e descrizione accessibile del pulsante di aggiornamento quando l’ora di caricamento dei programmi salvati è sconosciuta."
   },
   "address_list_edit_accessible_label": {
     "message": "Modifica: $ADDRESS$",
@@ -218,8 +218,8 @@
     "description": "Sezione: Gestione degli indirizzi. Messaggio di errore: «Impossibile aprire il programma. Riprova.»."
   },
   "address_refresh_action": {
-    "message": "Aggiorna gli orari",
-    "description": "Accessible name of the refresh icon and timestamp button on an address card. Opens the address on DTEK to retrieve its schedule."
+    "message": "Aggiorna il programma",
+    "description": "Nome accessibile dell’icona di aggiornamento e del pulsante con l’ora nella scheda dell’indirizzo; apre DTEK per ottenere il programma."
   },
   "address_save_already_deleted_error": {
     "message": "L’indirizzo è già stato eliminato.",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "Indirizzo non trovato sul sito. Controlla la località, la via e l’edificio.",
-    "description": "New address form: an entered address component has no exact match on the DTEK website."
+    "description": "Modulo del nuovo indirizzo: un elemento inserito non ha una corrispondenza esatta su DTEK."
   },
   "address_setup_open_action": {
     "message": "Apri",
-    "description": "Button confirming navigation to the DTEK schedule website while adding an address."
+    "description": "Pulsante per aprire il sito dei programmi DTEK durante l’aggiunta di un indirizzo."
   },
   "address_setup_open_hint": {
-    "message": "Apri il sito DTEK per $REGION$ per ottenere gli orari.",
-    "description": "New address form: invitation to open the regional DTEK schedule page. REGION is the translated region name.",
+    "message": "Apri il sito DTEK per $REGION$ per ottenere il programma.",
+    "description": "Invito ad aprire il sito regionale nel modulo del nuovo indirizzo. REGION è il nome tradotto della regione.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -260,16 +260,16 @@
     }
   },
   "address_setup_save_action": {
-    "message": "Salva e ottieni gli orari",
-    "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
+    "message": "Salva e ottieni il programma",
+    "description": "Suggerimento e nome accessibile per salvare un nuovo indirizzo; l’azione apre e recupera anche il programma."
   },
   "address_setup_saved_retry": {
-    "message": "L’indirizzo è stato salvato, ma non è stato possibile aprire gli orari. Fai clic sull’icona di aggiornamento accanto all’indirizzo per riprovare.",
-    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry using the refresh icon beside the address."
+    "message": "L’indirizzo è stato salvato, ma non è stato possibile aprire il programma. Fai clic sull’icona di aggiornamento accanto all’indirizzo per riprovare.",
+    "description": "L’indirizzo è stato salvato, ma il programma non è stato aperto; suggerisce di riprovare con l’icona di aggiornamento accanto all’indirizzo."
   },
   "address_setup_unavailable": {
     "message": "Impossibile collegarsi al sito DTEK. Prova ad aprirlo di nuovo.",
-    "description": "New address form: the regional website is unavailable or its content script could not be reached."
+    "description": "Modulo del nuovo indirizzo: il sito regionale o il suo script di pagina non è raggiungibile."
   },
   "address_storage_record_invalid_error": {
     "message": "Il record dell’indirizzo è danneggiato.",
@@ -297,7 +297,7 @@
   },
   "archive_counts": {
     "message": "Giorni: $DAYS$ (voci: $RECORDS$)",
-    "description": "Archive summary: distinct saved schedule dates, followed by the total number of saved versions in parentheses.",
+    "description": "Riepilogo dell’archivio: numero di date distinte dei programmi, seguito dal totale delle versioni salvate tra parentesi.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -310,8 +310,8 @@
     }
   },
   "archive_delete_action": {
-    "message": "Elimina archivio degli orari",
-    "description": "Delete action and accessible label for a schedule archive."
+    "message": "Elimina archivio dei programmi",
+    "description": "Azione per eliminare un archivio dei programmi e relativo nome accessibile."
   },
   "archive_delete_error": {
     "message": "Impossibile eliminare l’archivio. Riprova.",
@@ -322,8 +322,8 @@
     "description": "Sezione: Archivi dei gruppi. Comando o indicazione: «I programmi verranno rimossi anche dalla cronologia di tutti gli indirizzi collegati. L’azione non può essere annullata.»."
   },
   "archive_deleted": {
-    "message": "Archivio degli orari eliminato.",
-    "description": "Status after a schedule archive is deleted."
+    "message": "Archivio dei programmi eliminato.",
+    "description": "Messaggio dopo l’eliminazione di un archivio dei programmi."
   },
   "archive_linked_addresses": {
     "message": "Indirizzi collegati: $COUNT$",
@@ -356,7 +356,7 @@
     }
   },
   "archives_description": {
-    "message": "Programmi per località e gruppo di interruzione. Qui non vengono salvati vie o edifici. Più gruppi possono condividere un programma con più linee di alimentazione.",
+    "message": "Programmi per località e gruppo di interruzione. Qui non vengono salvati né vie né edifici. Più gruppi possono condividere un programma con più linee di alimentazione.",
     "description": "Sezione: Archivi dei gruppi. Comando o indicazione: «Programmi per località e gruppo di interruzione. Qui non vengono salvati vie o edifici. Più gruppi possono condividere un programma con più linee di alimentazione.»."
   },
   "archives_empty": {
@@ -364,8 +364,8 @@
     "description": "Sezione: Archivi dei gruppi. Comando o indicazione: «Nessun programma salvato.»."
   },
   "archives_title": {
-    "message": "Archivi degli orari",
-    "description": "Title of the schedule archive management screen."
+    "message": "Archivi dei programmi",
+    "description": "Titolo della schermata di gestione degli archivi dei programmi."
   },
   "date_calendar_accessible_label": {
     "message": "Scegli la data del programma",
@@ -793,31 +793,31 @@
   },
   "settings_archive_retention_hint": {
     "message": "I dati più vecchi vengono eliminati automaticamente e non possono essere recuperati.",
-    "description": "Short retention hint: older schedule data is automatically deleted and cannot be recovered."
+    "description": "Breve avviso: i dati meno recenti vengono eliminati automaticamente senza possibilità di recupero."
   },
   "settings_archive_retention_invalid": {
     "message": "Inserisci un numero intero di giorni, almeno 1.",
-    "description": "Validation error for an empty, fractional, negative or zero retention period."
+    "description": "Errore per un periodo di conservazione vuoto, frazionario, negativo o nullo."
   },
   "settings_archive_retention_label": {
     "message": "Conservazione degli archivi (giorni)",
-    "description": "Number input label. Archives default to 365 days; only positive whole numbers are accepted."
+    "description": "Etichetta del periodo di conservazione: 365 giorni per impostazione predefinita; solo interi positivi."
   },
   "settings_auto_refresh_hint": {
     "message": "L’intervallo di ogni indirizzo parte dal suo ultimo aggiornamento.",
-    "description": "Short hint: each address’s automatic refresh interval starts at its last update."
+    "description": "Breve indicazione: l’intervallo automatico di ogni indirizzo parte dal suo ultimo aggiornamento."
   },
   "settings_auto_refresh_interval_label": {
     "message": "Intervallo di aggiornamento (minuti)",
-    "description": "Label for automatic schedule refresh interval, in minutes."
+    "description": "Etichetta dell’intervallo di aggiornamento automatico dei programmi, in minuti."
   },
   "settings_auto_refresh_invalid": {
     "message": "Inserisci un numero intero tra 1 e 1440 minuti.",
-    "description": "Validation error for a non-integer refresh interval or a value outside 1–1440 minutes."
+    "description": "Errore per un intervallo non intero o fuori dai limiti di 1–1440 minuti."
   },
   "settings_auto_refresh_label": {
-    "message": "Aggiorna automaticamente gli orari",
-    "description": "Settings checkbox enabling automatic refresh in existing DTEK tabs. Enabled by default with a 60-minute interval."
+    "message": "Aggiorna automaticamente i programmi",
+    "description": "Casella di aggiornamento automatico tramite schede DTEK aperte; attiva per impostazione predefinita ogni 60 minuti."
   },
   "settings_language_label": {
     "message": "Lingua dell’interfaccia",
@@ -853,18 +853,18 @@
   },
   "popup_notice_description": {
     "message": "Una finestra popup copre la pagina DTEK. Chiuderla?",
-    "description": "Inline notice when a DTEK popup is blocking the page."
+    "description": "Avviso nella schermata corrente quando una finestra DTEK copre la pagina."
   },
   "popup_notice_checkbox": {
     "message": "Chiudi tutti i popup durante la visualizzazione dei programmi",
-    "description": "Checkbox enabling automatic closing of all DTEK popups while viewing schedules."
+    "description": "Casella per chiudere automaticamente tutte le finestre DTEK durante la consultazione dei programmi."
   },
   "popup_notice_close_action": {
     "message": "Chiudi finestra",
-    "description": "Close the currently open DTEK popup without changing preferences."
+    "description": "Azione per chiudere una volta la finestra DTEK corrente senza modificare le preferenze."
   },
   "popup_notice_close_error": {
     "message": "Impossibile chiudere la finestra. Riprova.",
-    "description": "Error shown when closing a DTEK popup fails."
+    "description": "Messaggio di errore se la chiusura di una finestra DTEK non riesce."
   }
 }

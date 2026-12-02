@@ -7,6 +7,8 @@ test('screenshot CLI validates dates, local endpoint and locale paths', async ()
   assert.deepEqual(options(['--languages', 'uk,en,uk']).languages, ['uk', 'en']);
   assert.equal(options(['--date', '2024-02-29']).date, '2024-02-29');
   assert.equal(options([]).tabStripHeight, 40);
+  assert.deepEqual(options([]).languages, require('../scripts/check-locales.cjs').checkLocales().languages);
+  assert.deepEqual(options(['--languages', 'cs,ro,sk,nl']).languages, ['cs', 'ro', 'sk', 'nl']);
   assert.throws(() => options(['--tab-strip-height', '-1']));
   for (const args of [
     ['--languages', '../uk'], ['--languages', ''], ['--date', '2026-02-29'],

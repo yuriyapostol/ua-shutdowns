@@ -1,0 +1,33 @@
+UA Shutdowns — rozvrhy výpadkov prúdu DTEK
+
+Ukladajte si adresy, sledujte časy výpadkov a zdieľajte rozvrhy so svojimi blízkymi.
+
+Funkcie:
+• Viacero adries so skupinami a časmi výpadkov.
+• Automatické vyplnenie adresy na webe DTEK.
+• Ručná alebo automatická aktualizácia, predvolene každých 60 minút. Interval môžete zmeniť alebo automatické aktualizácie vypnúť v nastaveniach.
+• Archív rozvrhov podľa dátumu, dostupný aj bez internetu.
+• Kopírovanie rozvrhu ako textu a prenos do telefónu pomocou QR kódu.
+• Voliteľné zatváranie vyskakovacích okien DTEK.
+
+Novinky vo verzii 0.8.4:
+• Pridaná čeština, rumunčina, slovenčina a holandčina. Rozhranie, kalendár a zdieľané rozvrhy sú teraz dostupné v jedenástich jazykoch.
+• Upravené preklady správ, označení variantov rozvrhov a archívov.
+• Vylepšené polia a pomocné texty v nastaveniach aj zalamovanie dlhých správ na kartách rozvrhov.
+
+Podporuje DTEK v Kyjeve a v Kyjevskej, Dnepropetrovskej, Odeskej a Doneckej oblasti. Adresy zadávajte v ukrajinčine, rovnako ako na webe DTEK.
+
+Na získanie aktuálnych rozvrhov je potrebný internet. Automatické aktualizácie prebiehajú cez otvorené karty DTEK, keď je prehliadač spustený. Bez internetu možno prezerať iba uložené rozvrhy. Chýbajúce údaje neznamenajú, že nebudú výpadky.
+
+Adresy, nastavenia a rozvrhy sa ukladajú vo vašom prehliadači. Rozšírenie ich neposiela vývojárovi a nepoužíva analytiku ani sledovanie. Na získanie rozvrhu spracúva adresu web DTEK. QR kódy sa vytvárajú lokálne a o zdieľaní rozhodujete vy. Archívy sa predvolene uchovávajú 365 dní; v nastaveniach ich môžete odstrániť alebo zmeniť dobu uchovávania.
+
+Nezávislý projekt, nejde o oficiálne rozšírenie DTEK.
+
+Zásady ochrany súkromia (v angličtine, s ukrajinským prekladom):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Dokumentácia (v angličtine):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+História zmien (v angličtine):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

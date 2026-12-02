@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="440"
+   height="280"
+   viewBox="0 0 440 280.00002"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1">
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:10.103;stroke-miterlimit:22.926"
+       id="rect29"
+       width="440"
+       height="280.00003"
+       x="0"
+       y="0" />
+    <path
+       id="path39"
+       style="opacity:1;fill:#e5edf8;fill-opacity:1;stroke:none;stroke-width:10.103;stroke-miterlimit:22.926"
+       d="M 337.99609 91.923828 A 130.10765 130.10765 0 0 0 207.88867 222.03125 A 130.10765 130.10765 0 0 0 221.51758 280 L 440 280 L 440 141.26367 A 130.10765 130.10765 0 0 0 337.99609 91.923828 z " />
+    <path
+       id="path12"
+       style="fill:none;fill-opacity:1;stroke:#ffe300;stroke-width:49.1339;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:22.926;stroke-dasharray:none;stroke-opacity:1"
+       d="M 55.926949,79.08057 C 59.446075,65.94705 72.945706,58.15303 86.079225,61.67214 99.212755,65.19119 107.00678,78.69083 103.48766,91.82439 99.968555,104.9579 86.468905,112.75193 73.335375,109.23282" />
+    <path
+       id="path10"
+       style="fill:none;stroke:#000000;stroke-width:12.0038;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:22.926;stroke-dasharray:none;stroke-opacity:1;-inkscape-stroke:none"
+       d="m 59.500383,140.79614 32.564142,-8.72553 C 108.19787,127.77801 121.65321,115.21585 126.2842,97.93271 133.17683,72.20898 117.91125,45.76823 92.187545,38.87558 66.463846,31.98293 40.023077,47.24848 33.13042,72.97221" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:12.0038;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:22.926;stroke-dasharray:none;stroke-opacity:1;-inkscape-stroke:none"
+       d="M 59.500383,161.99536 99.914215,151.16653"
+       id="path13" />
+    <path
+       id="path14"
+       style="fill:none;stroke:#000000;stroke-width:12.9358;stroke-linejoin:round;stroke-miterlimit:22.926"
+       d="m 85.921825,169.70549 c 0.91788,3.42554 -1.11497,6.94651 -4.54052,7.8644 -3.42554,0.9179 -6.946548,-1.115 -7.864399,-4.5405" />
+    <text
+       xml:space="preserve"
+       style="font-size:48.2389px;line-height:0.9;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;fill:#000000;stroke:none;stroke-width:32.1694;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none"
+       x="156.22272"
+       y="109.9341"
+       id="text19"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;line-height:0.9;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Medium';fill:#000000;stroke-width:32.1693"
+         x="156.22272"
+         y="109.9341"
+         id="tspan2"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Light';fill:#000000;stroke-width:32.1693"
+           id="tspan1">UA</tspan></tspan><tspan
+         style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;line-height:0.9;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Medium';fill:#000000;stroke-width:32.1693"
+         x="156.22272"
+         y="154.8801"
+         id="tspan10">Shutdowns</tspan><tspan
+         style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;line-height:0.9;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Medium';fill:#000000;stroke-width:32.1693"
+         x="156.22272"
+         y="154.8801"
+         id="tspan19"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Light';fill:#000000;stroke-width:32.1693"
+           id="tspan18" /></tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:26.6381px;line-height:1;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;fill:#000000;stroke:none;stroke-width:17.7644;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none"
+       x="157.41071"
+       y="186.17186"
+       id="text25"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;line-height:1;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Light';fill:#000000;stroke-width:17.7643"
+         x="157.41071"
+         y="186.17186"
+         id="tspan25">Rozvrhy</tspan><tspan
+         style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;line-height:1;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Light';fill:#000000;stroke-width:17.7643"
+         x="157.41071"
+         y="213.6554"
+         id="tspan26">výpadků proudu</tspan><tspan
+         style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;line-height:1;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu Light';fill:#000000;stroke-width:17.7643"
+         x="157.41071"
+         y="241.13893"
+         id="tspan28"></tspan></text>
+  </g>
+</svg>

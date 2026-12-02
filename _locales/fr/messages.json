@@ -8,8 +8,8 @@
     "description": "Section : Gestion des adresses. Titre de l’écran : « Ajouter une adresse »."
   },
   "address_delete_archive_retention_hint": {
-    "message": "L’archive des horaires du groupe $GROUP$ sera conservée sans lien avec l’adresse. Vous pouvez gérer les archives dans les paramètres.",
-    "description": "Address deletion confirmation: the schedule archive is retained without a link to the deleted address. GROUP is the outage group number or list of groups.",
+    "message": "L’archive des plannings du groupe $GROUP$ sera conservée sans lien avec l’adresse. Vous pouvez gérer les archives dans les paramètres.",
+    "description": "Indication lors de la suppression d’une adresse : l’archive des plannings est conservée sans lien avec elle. GROUP est le numéro ou la liste des groupes de coupure.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -18,8 +18,8 @@
     }
   },
   "address_delete_archive_retention_unknown_hint": {
-    "message": "Les archives des horaires seront conservées sans lien avec l’adresse. Vous pouvez gérer les archives dans les paramètres.",
-    "description": "Address deletion confirmation when no outage group is known: schedule archives are retained without a link to the deleted address."
+    "message": "Les archives des plannings seront conservées sans lien avec l’adresse. Vous pouvez gérer les archives dans les paramètres.",
+    "description": "Indication lors de la suppression d’une adresse sans groupe connu : les archives sont conservées sans lien avec elle."
   },
   "address_delete_confirm_action": {
     "message": "Supprimer",
@@ -133,7 +133,7 @@
   },
   "address_last_updated": {
     "message": "Mis à jour : $TIME$",
-    "description": "Tooltip and accessible description for the latest loading time among the saved outage-group schedule records for this address, independent of the selected schedule date. TIME is a localized full date and time.",
+    "description": "Infobulle et description accessible de l’heure de chargement la plus récente parmi les plannings de groupes enregistrés pour cette adresse, quelle que soit la date choisie. TIME est la date et l’heure complètes localisées.",
     "placeholders": {
       "time": {
         "content": "$1",
@@ -143,7 +143,7 @@
   },
   "address_last_updated_unknown": {
     "message": "Jamais actualisé",
-    "description": "Visible refresh-button label, tooltip and accessible description when no saved schedule for the address has a known loading time."
+    "description": "Texte, infobulle et description accessible du bouton d’actualisation lorsque l’heure de chargement des plannings enregistrés est inconnue."
   },
   "address_list_edit_accessible_label": {
     "message": "Modifier : $ADDRESS$",
@@ -218,8 +218,8 @@
     "description": "Section : Gestion des adresses. Message d’erreur : « Impossible d’ouvrir le planning. Réessayez. »."
   },
   "address_refresh_action": {
-    "message": "Actualiser les horaires",
-    "description": "Accessible name of the refresh icon and timestamp button on an address card. Opens the address on DTEK to retrieve its schedule."
+    "message": "Actualiser le planning",
+    "description": "Nom accessible de l’icône d’actualisation et du bouton horodaté de la fiche d’adresse ; ouvre DTEK pour obtenir le planning."
   },
   "address_save_already_deleted_error": {
     "message": "L’adresse a déjà été supprimée.",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "L’adresse est introuvable sur le site. Vérifiez la localité, la rue et le bâtiment.",
-    "description": "New address form: an entered address component has no exact match on the DTEK website."
+    "description": "Formulaire de nouvelle adresse : un élément saisi ne correspond exactement à aucune valeur sur DTEK."
   },
   "address_setup_open_action": {
     "message": "Ouvrir",
-    "description": "Button confirming navigation to the DTEK schedule website while adding an address."
+    "description": "Bouton ouvrant le site des plannings DTEK lors de l’ajout d’une adresse."
   },
   "address_setup_open_hint": {
-    "message": "Ouvrez le site DTEK pour $REGION$ afin d’obtenir les horaires.",
-    "description": "New address form: invitation to open the regional DTEK schedule page. REGION is the translated region name.",
+    "message": "Ouvrez le site DTEK pour $REGION$ afin d’obtenir le planning.",
+    "description": "Invitation à ouvrir le site régional dans le formulaire de nouvelle adresse. REGION est le nom traduit de la région.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -260,16 +260,16 @@
     }
   },
   "address_setup_save_action": {
-    "message": "Enregistrer et obtenir les horaires",
-    "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
+    "message": "Enregistrer et obtenir le planning",
+    "description": "Infobulle et nom accessible de l’enregistrement d’une nouvelle adresse ; cette action ouvre et récupère aussi son planning."
   },
   "address_setup_saved_retry": {
-    "message": "L’adresse a été enregistrée, mais les horaires n’ont pas pu être ouverts. Cliquez sur l’icône d’actualisation à côté de l’adresse pour réessayer.",
-    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry using the refresh icon beside the address."
+    "message": "L’adresse a été enregistrée, mais le planning n’a pas pu être ouvert. Cliquez sur l’icône d’actualisation à côté de l’adresse pour réessayer.",
+    "description": "L’adresse a été enregistrée, mais le planning n’a pas pu être ouvert ; propose de réessayer avec l’icône d’actualisation voisine."
   },
   "address_setup_unavailable": {
     "message": "Impossible de se connecter au site DTEK. Essayez de l’ouvrir à nouveau.",
-    "description": "New address form: the regional website is unavailable or its content script could not be reached."
+    "description": "Formulaire de nouvelle adresse : le site régional ou son script de page est inaccessible."
   },
   "address_storage_record_invalid_error": {
     "message": "L’enregistrement de l’adresse est corrompu.",
@@ -297,7 +297,7 @@
   },
   "archive_counts": {
     "message": "Jours : $DAYS$ (entrées : $RECORDS$)",
-    "description": "Archive summary: distinct saved schedule dates, followed by the total number of saved versions in parentheses.",
+    "description": "Résumé de l’archive : nombre de dates distinctes de plannings, suivi du nombre total de versions enregistrées entre parenthèses.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -310,8 +310,8 @@
     }
   },
   "archive_delete_action": {
-    "message": "Supprimer les archives des horaires",
-    "description": "Delete action and accessible label for a schedule archive."
+    "message": "Supprimer l’archive des plannings",
+    "description": "Action de suppression d’une archive de plannings et son nom accessible."
   },
   "archive_delete_error": {
     "message": "Impossible de supprimer les archives. Réessayez.",
@@ -322,8 +322,8 @@
     "description": "Section : Archives des groupes. Commande ou indication : « Les plannings seront également supprimés de l’historique de toutes les adresses liées. Cette action est irréversible. »."
   },
   "archive_deleted": {
-    "message": "Archives des horaires supprimées.",
-    "description": "Status after a schedule archive is deleted."
+    "message": "Archive des plannings supprimée.",
+    "description": "Message après la suppression réussie d’une archive de plannings."
   },
   "archive_linked_addresses": {
     "message": "Adresses liées : $COUNT$",
@@ -364,8 +364,8 @@
     "description": "Section : Archives des groupes. Commande ou indication : « Aucun planning enregistré. »."
   },
   "archives_title": {
-    "message": "Archives des horaires",
-    "description": "Title of the schedule archive management screen."
+    "message": "Archives des plannings",
+    "description": "Titre de l’écran de gestion des archives de plannings."
   },
   "date_calendar_accessible_label": {
     "message": "Choisir la date du planning",
@@ -793,31 +793,31 @@
   },
   "settings_archive_retention_hint": {
     "message": "Les données plus anciennes sont automatiquement supprimées sans possibilité de récupération.",
-    "description": "Short retention hint: older schedule data is automatically deleted and cannot be recovered."
+    "description": "Indication brève : les données anciennes sont supprimées automatiquement et ne peuvent pas être récupérées."
   },
   "settings_archive_retention_invalid": {
     "message": "Saisissez un nombre entier de jours, au moins 1.",
-    "description": "Validation error for an empty, fractional, negative or zero retention period."
+    "description": "Erreur pour une durée de conservation vide, fractionnaire, négative ou nulle."
   },
   "settings_archive_retention_label": {
     "message": "Durée de conservation des archives (jours)",
-    "description": "Number input label. Archives default to 365 days; only positive whole numbers are accepted."
+    "description": "Libellé de la durée de conservation : 365 jours par défaut ; seuls les entiers positifs sont acceptés."
   },
   "settings_auto_refresh_hint": {
     "message": "L’intervalle de chaque adresse commence à sa dernière mise à jour.",
-    "description": "Short hint: each address’s automatic refresh interval starts at its last update."
+    "description": "Indication brève : l’intervalle automatique de chaque adresse commence à sa dernière actualisation."
   },
   "settings_auto_refresh_interval_label": {
     "message": "Intervalle d’actualisation (minutes)",
-    "description": "Label for automatic schedule refresh interval, in minutes."
+    "description": "Libellé de l’intervalle d’actualisation automatique des plannings, en minutes."
   },
   "settings_auto_refresh_invalid": {
     "message": "Saisissez un nombre entier entre 1 et 1440 minutes.",
-    "description": "Validation error for a non-integer refresh interval or a value outside 1–1440 minutes."
+    "description": "Erreur pour un intervalle non entier ou hors des limites de 1 à 1440 minutes."
   },
   "settings_auto_refresh_label": {
-    "message": "Actualiser automatiquement les horaires",
-    "description": "Settings checkbox enabling automatic refresh in existing DTEK tabs. Enabled by default with a 60-minute interval."
+    "message": "Actualiser automatiquement les plannings",
+    "description": "Case d’actualisation automatique via les onglets DTEK ouverts ; activée par défaut toutes les 60 minutes."
   },
   "settings_language_label": {
     "message": "Langue de l’interface",
@@ -852,19 +852,19 @@
     "description": "Section : Stockage des données. Commande ou indication : « Le format des données enregistrées n’est pas pris en charge. Vos données n’ont pas été modifiées. »."
   },
   "popup_notice_description": {
-    "message": "Une fenêtre contextuelle masque la page DTEK. La fermer ?",
-    "description": "Inline notice when a DTEK popup is blocking the page."
+    "message": "Une fenêtre surgissante masque la page DTEK. La fermer ?",
+    "description": "Message sur l’écran actuel lorsqu’une fenêtre surgissante DTEK masque la page."
   },
   "popup_notice_checkbox": {
-    "message": "Fermer toutes les fenêtres contextuelles lors de la consultation des horaires",
-    "description": "Checkbox enabling automatic closing of all DTEK popups while viewing schedules."
+    "message": "Fermer toutes les fenêtres surgissantes lors de la consultation des plannings",
+    "description": "Case pour fermer automatiquement toutes les fenêtres surgissantes DTEK pendant la consultation des plannings."
   },
   "popup_notice_close_action": {
     "message": "Fermer la fenêtre",
-    "description": "Close the currently open DTEK popup without changing preferences."
+    "description": "Action pour fermer une fois la fenêtre surgissante DTEK actuelle sans modifier les préférences."
   },
   "popup_notice_close_error": {
     "message": "Impossible de fermer la fenêtre. Réessayez.",
-    "description": "Error shown when closing a DTEK popup fails."
+    "description": "Message d’erreur si la fermeture d’une fenêtre surgissante DTEK échoue."
   }
 }

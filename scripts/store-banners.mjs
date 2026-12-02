@@ -11,6 +11,10 @@ const execFile = promisify(execFileCallback);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const text = {
   uk: ['Графіки', 'відключення', 'світла'],
+  cs: ['Rozvrhy', 'výpadků proudu'],
+  ro: ['Programele', 'întreruperilor', 'de curent'],
+  sk: ['Rozvrhy', 'výpadkov prúdu'],
+  nl: ['Schema’s voor', 'stroom-', 'onderbrekingen'],
   de: ['Zeitpläne für', 'Stromausfälle'],
   en: ['Power outage', 'schedules'],
   es: ['Horarios de', 'cortes de luz'],
@@ -21,7 +25,7 @@ const text = {
 
 try {
   const { values } = parseArgs({ options: {
-    languages: { type: 'string', default: 'uk,de,en,es,fr,it,pl' },
+    languages: { type: 'string', default: Object.keys(text).join(',') },
     output: { type: 'string', default: join(root, 'store') },
     help: { type: 'boolean', short: 'h' }
   } });
@@ -29,7 +33,7 @@ try {
     console.log(`Usage: npm run store:banners -- [--languages uk,en,de] [--output PATH]
 Source: store/uk/banner-440x280.svg
 Output: <PATH>/<language>/banner-440x280.svg and banner-440x280.png
-Default: all seven languages in store/. Existing outputs are replaced.
+Default: all supported languages in store/. Existing outputs are replaced.
 Requires Inkscape and the Ubuntu Light / Medium fonts used by the source SVG.`);
   } else {
     const languages = [...new Set(values.languages.split(',').map(value => value.trim()))];

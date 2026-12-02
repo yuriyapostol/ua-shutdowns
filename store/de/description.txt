@@ -10,10 +10,10 @@ Funktionen:
 • Pläne als Text kopieren oder per QR-Code aufs Smartphone übertragen.
 • Auf Wunsch DTEK-Pop-ups schließen.
 
-Neu in 0.8.3:
-• DTEK-Popups lassen sich direkt im aktuellen Erweiterungsbildschirm schließen, ohne die Adresseingabe zu unterbrechen. Einmalig oder automatisch schließen; nach einer Ablehnung bleibt das Kontrollkästchen einen Monat ausgeblendet.
-• Die Aufforderung, DTEK zu öffnen, erscheint während des Ladens des gewünschten Tabs nicht erneut.
-• Schaltflächen und Ausrichtung verbessert und einen Fehler beim Schließen von Popups nach Erweiterungsupdates behoben.
+Neu in 0.8.4:
+• Tschechisch, Rumänisch, Slowakisch und Niederländisch hinzugefügt. Oberfläche, Kalender und geteilte Pläne sind jetzt in elf Sprachen verfügbar.
+• Übersetzungen von Meldungen, Bezeichnungen für Planvarianten und Archiven überarbeitet.
+• Felder und Hinweise in den Einstellungen sowie den Umbruch langer Meldungen in Plankarten verbessert.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 

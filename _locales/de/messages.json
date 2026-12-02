@@ -9,7 +9,7 @@
   },
   "address_delete_archive_retention_hint": {
     "message": "Das Zeitplanarchiv für Gruppe $GROUP$ bleibt ohne Verknüpfung mit der Adresse erhalten. Archive können in den Einstellungen verwaltet werden.",
-    "description": "Address deletion confirmation: the schedule archive is retained without a link to the deleted address. GROUP is the outage group number or list of groups.",
+    "description": "Hinweis beim Löschen einer Adresse: Das Zeitplanarchiv bleibt ohne Adressverknüpfung erhalten. GROUP ist die Nummer oder Liste der Abschaltgruppen.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -19,7 +19,7 @@
   },
   "address_delete_archive_retention_unknown_hint": {
     "message": "Die Zeitplanarchive bleiben ohne Verknüpfung mit der Adresse erhalten. Archive können in den Einstellungen verwaltet werden.",
-    "description": "Address deletion confirmation when no outage group is known: schedule archives are retained without a link to the deleted address."
+    "description": "Hinweis beim Löschen einer Adresse mit unbekannter Abschaltgruppe: Archive bleiben ohne Adressverknüpfung erhalten."
   },
   "address_delete_confirm_action": {
     "message": "Löschen",
@@ -133,7 +133,7 @@
   },
   "address_last_updated": {
     "message": "Aktualisiert: $TIME$",
-    "description": "Tooltip and accessible description for the latest loading time among the saved outage-group schedule records for this address, independent of the selected schedule date. TIME is a localized full date and time.",
+    "description": "Kurzinfo und barrierefreie Beschreibung der letzten Ladezeit gespeicherter Gruppenzeitpläne dieser Adresse, unabhängig vom gewählten Datum. TIME ist das lokalisierte vollständige Datum mit Uhrzeit.",
     "placeholders": {
       "time": {
         "content": "$1",
@@ -143,7 +143,7 @@
   },
   "address_last_updated_unknown": {
     "message": "Nicht aktualisiert",
-    "description": "Visible refresh-button label, tooltip and accessible description when no saved schedule for the address has a known loading time."
+    "description": "Beschriftung, Kurzinfo und barrierefreie Beschreibung der Aktualisierungsschaltfläche bei unbekannter Ladezeit gespeicherter Zeitpläne."
   },
   "address_list_edit_accessible_label": {
     "message": "Bearbeiten: $ADDRESS$",
@@ -219,7 +219,7 @@
   },
   "address_refresh_action": {
     "message": "Zeitplan aktualisieren",
-    "description": "Accessible name of the refresh icon and timestamp button on an address card. Opens the address on DTEK to retrieve its schedule."
+    "description": "Barrierefreier Name des Aktualisierungssymbols und der Schaltfläche mit Zeitangabe in der Adresskarte; öffnet die Adresse auf DTEK zum Laden des Zeitplans."
   },
   "address_save_already_deleted_error": {
     "message": "Die Adresse wurde bereits gelöscht.",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "Die Adresse wurde auf der Website nicht gefunden. Prüfen Sie Ort, Straße und Hausnummer.",
-    "description": "New address form: an entered address component has no exact match on the DTEK website."
+    "description": "Formular für neue Adressen: Ein eingegebener Adressteil hat keine genaue Entsprechung auf der DTEK-Website."
   },
   "address_setup_open_action": {
     "message": "Öffnen",
-    "description": "Button confirming navigation to the DTEK schedule website while adding an address."
+    "description": "Schaltfläche zum Öffnen der DTEK-Zeitplanseite beim Hinzufügen einer Adresse."
   },
   "address_setup_open_hint": {
     "message": "Öffnen Sie die DTEK-Website für $REGION$, um den Zeitplan abzurufen.",
-    "description": "New address form: invitation to open the regional DTEK schedule page. REGION is the translated region name.",
+    "description": "Aufforderung zum Öffnen der regionalen Website im Adressformular. REGION ist der übersetzte Regionsname.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -261,15 +261,15 @@
   },
   "address_setup_save_action": {
     "message": "Speichern und Zeitplan abrufen",
-    "description": "Save button tooltip and accessible name for a new address; saving also opens and retrieves its schedule."
+    "description": "Kurzinfo und barrierefreier Name zum Speichern einer neuen Adresse; dabei wird auch ihr Zeitplan geöffnet und geladen."
   },
   "address_setup_saved_retry": {
     "message": "Die Adresse wurde gespeichert, aber der Zeitplan konnte nicht geöffnet werden. Klicken Sie auf das Aktualisierungssymbol neben der Adresse, um es erneut zu versuchen.",
-    "description": "The new address was saved successfully, but automatic schedule navigation failed; retry using the refresh icon beside the address."
+    "description": "Die Adresse wurde gespeichert, der Zeitplan aber nicht geöffnet; empfiehlt einen neuen Versuch über das Aktualisierungssymbol neben der Adresse."
   },
   "address_setup_unavailable": {
     "message": "Keine Verbindung zur DTEK-Website. Versuchen Sie, sie erneut zu öffnen.",
-    "description": "New address form: the regional website is unavailable or its content script could not be reached."
+    "description": "Formular für neue Adressen: Die regionale Website oder ihr Seitenskript ist nicht erreichbar."
   },
   "address_storage_record_invalid_error": {
     "message": "Der Adresseintrag ist beschädigt.",
@@ -297,7 +297,7 @@
   },
   "archive_counts": {
     "message": "Tage: $DAYS$ (Einträge: $RECORDS$)",
-    "description": "Archive summary: distinct saved schedule dates, followed by the total number of saved versions in parentheses.",
+    "description": "Archivübersicht: Anzahl verschiedener Tage mit gespeicherten Zeitplänen, gefolgt von der Gesamtzahl gespeicherter Versionen in Klammern.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -311,7 +311,7 @@
   },
   "archive_delete_action": {
     "message": "Zeitplanarchiv löschen",
-    "description": "Delete action and accessible label for a schedule archive."
+    "description": "Aktion zum Löschen eines Zeitplanarchivs und ihr barrierefreier Name."
   },
   "archive_delete_error": {
     "message": "Das Archiv konnte nicht gelöscht werden. Versuchen Sie es erneut.",
@@ -323,7 +323,7 @@
   },
   "archive_deleted": {
     "message": "Zeitplanarchiv gelöscht.",
-    "description": "Status after a schedule archive is deleted."
+    "description": "Statusmeldung nach erfolgreichem Löschen eines Zeitplanarchivs."
   },
   "archive_linked_addresses": {
     "message": "Verknüpfte Adressen: $COUNT$",
@@ -365,7 +365,7 @@
   },
   "archives_title": {
     "message": "Zeitplanarchive",
-    "description": "Title of the schedule archive management screen."
+    "description": "Überschrift der Verwaltungsseite für Zeitplanarchive."
   },
   "date_calendar_accessible_label": {
     "message": "Datum des Zeitplans auswählen",
@@ -793,31 +793,31 @@
   },
   "settings_archive_retention_hint": {
     "message": "Ältere Daten werden automatisch gelöscht und können nicht wiederhergestellt werden.",
-    "description": "Short retention hint: older schedule data is automatically deleted and cannot be recovered."
+    "description": "Kurzer Hinweis: Ältere Daten werden automatisch und unwiederbringlich gelöscht."
   },
   "settings_archive_retention_invalid": {
     "message": "Geben Sie eine ganze Anzahl von Tagen ein, mindestens 1.",
-    "description": "Validation error for an empty, fractional, negative or zero retention period."
+    "description": "Fehlermeldung bei leerer, gebrochener, negativer oder nullwertiger Aufbewahrungsdauer."
   },
   "settings_archive_retention_label": {
     "message": "Archivaufbewahrung (Tage)",
-    "description": "Number input label. Archives default to 365 days; only positive whole numbers are accepted."
+    "description": "Beschriftung der Aufbewahrungsdauer: Standard 365 Tage; nur positive ganze Zahlen."
   },
   "settings_auto_refresh_hint": {
     "message": "Das Intervall jeder Adresse beginnt mit ihrer letzten Aktualisierung.",
-    "description": "Short hint: each address’s automatic refresh interval starts at its last update."
+    "description": "Kurzer Hinweis: Das automatische Aktualisierungsintervall jeder Adresse beginnt bei ihrer letzten Aktualisierung."
   },
   "settings_auto_refresh_interval_label": {
     "message": "Aktualisierungsintervall (Minuten)",
-    "description": "Label for automatic schedule refresh interval, in minutes."
+    "description": "Beschriftung des automatischen Aktualisierungsintervalls für Zeitpläne in Minuten."
   },
   "settings_auto_refresh_invalid": {
     "message": "Geben Sie eine ganze Zahl zwischen 1 und 1440 Minuten ein.",
-    "description": "Validation error for a non-integer refresh interval or a value outside 1–1440 minutes."
+    "description": "Fehlermeldung bei einem nicht ganzzahligen Intervall oder einem Wert außerhalb von 1–1440 Minuten."
   },
   "settings_auto_refresh_label": {
     "message": "Zeitpläne automatisch aktualisieren",
-    "description": "Settings checkbox enabling automatic refresh in existing DTEK tabs. Enabled by default with a 60-minute interval."
+    "description": "Kontrollkästchen für automatische Aktualisierung über offene DTEK-Tabs; standardmäßig aktiv mit 60 Minuten Intervall."
   },
   "settings_language_label": {
     "message": "Sprache der Oberfläche",
@@ -853,18 +853,18 @@
   },
   "popup_notice_description": {
     "message": "Ein Popup verdeckt die DTEK-Seite. Schließen?",
-    "description": "Inline notice when a DTEK popup is blocking the page."
+    "description": "Hinweis auf dem aktuellen Bildschirm, wenn ein DTEK-Popup die Website verdeckt."
   },
   "popup_notice_checkbox": {
     "message": "Alle Popups beim Anzeigen von Zeitplänen schließen",
-    "description": "Checkbox enabling automatic closing of all DTEK popups while viewing schedules."
+    "description": "Kontrollkästchen zum automatischen Schließen aller DTEK-Popups beim Betrachten der Zeitpläne."
   },
   "popup_notice_close_action": {
     "message": "Fenster schließen",
-    "description": "Close the currently open DTEK popup without changing preferences."
+    "description": "Einmaliges Schließen des aktuellen DTEK-Popups ohne Änderung der Einstellungen."
   },
   "popup_notice_close_error": {
     "message": "Das Fenster konnte nicht geschlossen werden. Versuchen Sie es erneut.",
-    "description": "Error shown when closing a DTEK popup fails."
+    "description": "Fehlermeldung, wenn das Schließen eines DTEK-Popups fehlschlägt."
   }
 }

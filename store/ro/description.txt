@@ -1,0 +1,33 @@
+UA Shutdowns — programele întreruperilor de curent DTEK
+
+Salvează adresele, consultă orele întreruperilor și distribuie programele celor apropiați.
+
+Funcții:
+• Mai multe adrese cu grupe și ore de întrerupere.
+• Completarea automată a adresei pe site-ul DTEK.
+• Actualizare manuală sau automată, implicit la fiecare 60 de minute. Poți modifica intervalul sau dezactiva actualizarea automată în setări.
+• Arhiva programelor pe date, disponibilă și fără internet.
+• Copierea programului ca text și transferul pe telefon prin cod QR.
+• Închiderea ferestrelor pop-up DTEK, dacă dorești.
+
+Noutăți în versiunea 0.8.4:
+• Au fost adăugate limbile cehă, română, slovacă și neerlandeză. Interfața, calendarul și programele distribuite sunt acum disponibile în unsprezece limbi.
+• Au fost îmbunătățite traducerile mesajelor, etichetelor variantelor de program și arhivelor.
+• Au fost îmbunătățite câmpurile și indicațiile din setări, precum și încadrarea mesajelor lungi în cardurile programelor.
+
+Funcționează cu DTEK în Kiev și în regiunile Kiev, Dnipropetrovsk, Odesa și Donețk. Introdu adresele în ucraineană, ca pe site-ul DTEK.
+
+Pentru programe actualizate ai nevoie de internet. Actualizarea automată funcționează prin filele DTEK deschise, cât timp browserul este pornit. Fără internet poți consulta doar programele salvate. Lipsa datelor nu înseamnă că nu vor exista întreruperi.
+
+Adresele, setările și programele sunt stocate în browserul tău. Extensia nu le trimite dezvoltatorului și nu folosește instrumente de analiză sau urmărire. Site-ul DTEK prelucrează adresa pentru a obține programul. Codurile QR sunt generate local, iar tu decizi când distribui programul. Arhivele sunt păstrate implicit 365 de zile; le poți șterge sau modifica perioada de păstrare în setări.
+
+Proiect independent, nu este o extensie oficială DTEK.
+
+Politica de confidențialitate (în engleză, cu traducere în ucraineană):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Documentație (în engleză):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Istoricul modificărilor (în engleză):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

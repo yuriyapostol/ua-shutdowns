@@ -2,6 +2,14 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 0.8.4 — 2026-12-02
+
+- Added Czech, Romanian, Slovak and Dutch translations for the interface, calendar, date formats, shared schedules and store descriptions, bringing the total to eleven languages.
+- Refined the English summary and labels for conflicting archived schedule variants, aligned French and Italian schedule and archive terminology, and standardized forms of address in Spanish messages. Translator descriptions in every catalog now use that catalog's language, preserving usage context and placeholder meanings. The Ukrainian catalog is now the primary translation reference.
+- Improved language, refresh-interval and archive-retention fields in Settings while preserving accessible names for screen readers. Aligned hints and validation styling; disabled fields no longer receive active borders. Long schedule notices wrap within their column.
+- Refreshed localized screenshots and prepared materials for all eleven languages. The screenshot generator discovers languages from the catalogs; the banner generator supports the four new translations.
+- Added browser automation for Chrome Web Store descriptions and screenshots using the screenshot browser profile: automatic dashboard control detection, previews without edits, backups, persisted-draft verification and retries after failures. Missing package locales are checked before editing; review submission remains a separate action.
+
 ## 0.8.3 — 2026-12-01
 
 - When a DTEK popup appears while the extension is open, an inline offer on the current screen lets users close it without interrupting address entry. On the address list, the notice appears below the date controls. Users can close the popup once or enable automatic closing; after declining, the automatic closing checkbox stays hidden for a month.

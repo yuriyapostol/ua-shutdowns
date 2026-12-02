@@ -293,7 +293,7 @@
   },
   "archive_back": {
     "message": "Back",
-    "description": "Group archive management or address identity interface: archive_back."
+    "description": "Button returning from the archive screen."
   },
   "archive_counts": {
     "message": "Days: $DAYS$ (records: $RECORDS$)",
@@ -315,11 +315,11 @@
   },
   "archive_delete_error": {
     "message": "Could not delete the archive. Please try again.",
-    "description": "Group archive management or address identity interface: archive_delete_error."
+    "description": "Error when deleting a schedule archive fails."
   },
   "archive_delete_warning": {
     "message": "Schedules will also be removed from the history of every linked address. This cannot be undone.",
-    "description": "Group archive management or address identity interface: archive_delete_warning."
+    "description": "Warning that deleting an archive permanently removes its schedules from the history of all linked addresses too."
   },
   "archive_deleted": {
     "message": "Schedule archive deleted.",
@@ -346,7 +346,7 @@
     }
   },
   "archive_variant": {
-    "message": "Version $NUMBER$",
+    "message": "Variant $NUMBER$",
     "description": "Label distinguishing conflicting schedules for the same date.",
     "placeholders": {
       "number": {
@@ -357,11 +357,11 @@
   },
   "archives_description": {
     "message": "Schedules by locality and outage group. No streets or buildings are stored here. Multiple groups may share a schedule with multiple supply lines.",
-    "description": "Group archive management or address identity interface: archives_description."
+    "description": "Explains archives by locality and outage group: no streets or buildings are stored; several groups may share a schedule with multiple supply lines."
   },
   "archives_empty": {
     "message": "No saved schedules.",
-    "description": "Group archive management or address identity interface: archives_empty."
+    "description": "Message shown when no saved schedules exist."
   },
   "archives_title": {
     "message": "Schedule archives",
@@ -514,7 +514,7 @@
     "description": "Region name in shared plain text schedules. May be abbreviated to keep the heading short."
   },
   "extension_description": {
-    "message": "Power outage information for your addresses. Easily get, view and share schedules from DTEK websites.",
+    "message": "Easily get, view and share DTEK power outage schedules for your addresses.",
     "description": "Short extension summary in Chrome Web Store and the extension manager. Maximum 132 characters."
   },
   "extension_name": {

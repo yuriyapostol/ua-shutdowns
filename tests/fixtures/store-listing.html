@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Listing fixture</title>
+<label>Language <select id="locale"><option value="en">English</option><option value="uk">Українська</option></select></label>
+<button id="customLocale"><span id="selectedLocale">en</span></button>
+<div id="localeOptions" hidden><button role="option" data-code="en">English</button><button role="option" data-code="uk">Українська</button></div>
+<main hidden>
+  <label>Description <textarea id="description"></textarea></label>
+  <section id="screenshots"><div id="gallery"></div><input id="upload" type="file" accept="image/png"></section>
+  <button id="save">Save draft</button><span id="saved" hidden>Draft saved</span>
+</main>
+<script>
+const control = document.querySelector('#locale');
+const main = document.querySelector('main');
+const description = document.querySelector('#description');
+const gallery = document.querySelector('#gallery');
+const saved = document.querySelector('#saved');
+let draft;
+function render() {
+  gallery.replaceChildren();
+  for (const [index, src] of draft.images.entries()) {
+    const tile = document.createElement('div');
+    const image = document.createElement('img'); image.src = src;
+    const remove = document.createElement('button'); remove.textContent = 'Remove';
+    remove.onclick = () => { draft.images.splice(index, 1); saved.hidden = true; render(); };
+    tile.append(image, remove); gallery.append(tile);
+  }
+}
+function load() {
+  document.querySelector('#selectedLocale').textContent = control.value;
+  main.hidden = true; main.removeAttribute('data-locale'); saved.hidden = true;
+  setTimeout(() => {
+    draft = JSON.parse(localStorage.getItem(control.value) || '{"description":"Previous description","images":[]}');
+    description.value = draft.description; render();
+    main.dataset.locale = control.value; main.hidden = false;
+  }, 40);
+}
+control.onchange = load;
+document.querySelector('#customLocale').onclick = () => { document.querySelector('#localeOptions').hidden = false; };
+for (const option of document.querySelectorAll('[role=option]')) option.onclick = () => {
+  control.value = option.dataset.code; document.querySelector('#localeOptions').hidden = true; load();
+};
+description.oninput = () => { saved.hidden = true; };
+document.querySelector('#upload').onchange = async event => {
+  saved.hidden = true;
+  const file = event.target.files[0];
+  const reader = new FileReader();
+  reader.onload = () => { draft.images.push(reader.result); render(); event.target.value = ''; };
+  reader.readAsDataURL(file);
+};
+document.querySelector('#save').onclick = () => {
+  setTimeout(() => {
+    draft.description = description.value;
+    const persisted = structuredClone(draft);
+    if (localStorage.getItem('loseImages')) persisted.images = [];
+    localStorage.setItem(control.value, JSON.stringify(persisted));
+    saved.hidden = false;
+  }, 80);
+};
+load();
+</script></html>

@@ -1,0 +1,33 @@
+UA Shutdowns — stroomonderbrekingsschema’s van DTEK
+
+Sla je adressen op, bekijk de tijden van stroomonderbrekingen en deel schema’s met familie en vrienden.
+
+Functies:
+• Meerdere adressen met afschakelgroepen en onderbrekingstijden.
+• Automatisch invullen van het adres op de DTEK-website.
+• Handmatig of automatisch vernieuwen, standaard elke 60 minuten. Je kunt het interval wijzigen of automatisch vernieuwen uitschakelen in de instellingen.
+• Schema-archieven per datum, ook zonder internet beschikbaar.
+• Schema’s als tekst kopiëren en via een QR-code overzetten naar je telefoon.
+• Naar wens pop-ups van DTEK sluiten.
+
+Nieuw in versie 0.8.4:
+• Tsjechisch, Roemeens, Slowaaks en Nederlands toegevoegd. De interface, kalender en gedeelde schema’s zijn nu beschikbaar in elf talen.
+• Vertalingen van meldingen, labels voor schemavarianten en archieven verbeterd.
+• Velden en toelichtingen in de instellingen verbeterd, evenals de tekstterugloop van lange meldingen in schemakaarten.
+
+Ondersteunt DTEK in Kyiv en de oblasten Kyiv, Dnipropetrovsk, Odesa en Donetsk. Voer adressen in het Oekraïens in, zoals op de DTEK-website.
+
+Voor actuele schema’s is internet nodig. Automatisch vernieuwen werkt via geopende DTEK-tabbladen terwijl de browser actief is. Zonder internet kun je alleen opgeslagen schema’s bekijken. Ontbrekende gegevens betekenen niet dat er geen stroomonderbrekingen zijn.
+
+Adressen, instellingen en schema’s worden in je browser opgeslagen. De extensie stuurt ze niet naar de ontwikkelaar en gebruikt geen analyses of tracking. De DTEK-website verwerkt je adres om het schema op te halen. QR-codes worden lokaal gemaakt en je bepaalt zelf wanneer je een schema deelt. Archieven worden standaard 365 dagen bewaard; je kunt ze verwijderen of de bewaartermijn wijzigen in de instellingen.
+
+Een onafhankelijk project, geen officiële extensie van DTEK.
+
+Privacybeleid (in het Engels, met Oekraïense vertaling):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Documentatie (in het Engels):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Wijzigingsgeschiedenis (in het Engels):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

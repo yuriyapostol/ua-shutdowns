@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8"><title>Google listing structure fixture</title>
+<!-- Minimal structure observed in the dashboard; no copied account data or Google scripts. -->
+<button jsname="C1j2ef" id="save">Зберегти чернетку</button>
+<button id="submit">Надіслати на розгляд</button>
+<article>
+  <div jsname="mNEYde">
+    <div role="combobox" tabindex="0">Мова: <span id="selected">англійська – en</span></div>
+    <div id="options" hidden>
+      <div role="option" data-value="en" aria-selected="true">англійська – en</div>
+      <div role="option" data-value="uk" aria-selected="false">українська – uk</div>
+    </div>
+  </div>
+  <section id="details"><p id="loadedLanguage">англійська – en</p><textarea maxlength="16000"></textarea></section>
+  <section>
+    <div data-image-upload-type="4" id="localized"><div id="gallery"></div><input type="file"></div>
+    <div data-image-upload-type="4" data-is-global="true"><div data-image-key="global"><img src=""><button role="button" jsname="LCoeQd">Remove global</button></div><input type="file"></div>
+  </section>
+</article>
+<div role="status" hidden id="saved">Чернетку збережено</div>
+<script>
+let locale = 'en', draft;
+const options = document.querySelector('#options'), gallery = document.querySelector('#gallery');
+const details = document.querySelector('#details'), text = document.querySelector('textarea'), saved = document.querySelector('#saved');
+window.submissions = 0; window.saves = 0;
+document.querySelector('#submit').onclick = () => { window.submissions++; };
+function render() {
+  gallery.replaceChildren();
+  draft.images.forEach((src, index) => {
+    const tile = document.createElement('div'); tile.dataset.imageKey = src;
+    const image = document.createElement('img'); image.src = src;
+    const remove = document.createElement('button'); remove.setAttribute('role', 'button'); remove.setAttribute('jsname', 'LCoeQd');
+    remove.textContent = 'Remove'; remove.onclick = () => { draft.images.splice(index, 1); saved.hidden = true; render(); };
+    tile.append(image, remove); gallery.append(tile);
+  });
+}
+function load() {
+  details.hidden = true; saved.hidden = true;
+  setTimeout(() => {
+    draft = JSON.parse(localStorage.getItem(locale) || '{"description":"Previous text","images":[]}');
+    text.value = draft.description; render();
+    document.querySelector('#loadedLanguage').textContent = locale === 'uk' ? 'українська – uk' : 'англійська – en';
+    details.hidden = false;
+  }, 50);
+}
+document.querySelector('[role=combobox]').onclick = () => { options.hidden = false; };
+for (const option of options.children) option.onclick = () => {
+  locale = option.dataset.value; for (const o of options.children) o.setAttribute('aria-selected', String(o === option));
+  document.querySelector('#selected').textContent = option.textContent; options.hidden = true; load();
+};
+text.oninput = () => { saved.hidden = true; };
+document.querySelector('#localized input').onchange = event => {
+  saved.hidden = true; const reader = new FileReader();
+  reader.onload = () => { draft.images.push(reader.result); render(); event.target.value = ''; };
+  reader.readAsDataURL(event.target.files[0]);
+};
+document.querySelector('#save').onclick = () => {
+  window.saves++;
+  setTimeout(() => { draft.description = text.value; localStorage.setItem(locale, JSON.stringify(draft)); saved.hidden = false; }, 50);
+};
+load();
+</script></html>

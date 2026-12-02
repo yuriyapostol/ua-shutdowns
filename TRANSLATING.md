@@ -6,8 +6,8 @@ Interface and Chrome Web Store translations can grow independently of the docume
 
 ## Add an interface language
 
-1. Copy `_locales/en/messages.json` to `_locales/<locale>/messages.json`. Use a [Chrome-supported locale directory](https://developer.chrome.com/docs/extensions/reference/api/i18n), such as `pl` or `pt_BR`.
-2. Translate `message` values. Keep keys and placeholder names unchanged. Each entry's `description` explains where and how the text is used. The Ukrainian catalog has Ukrainian descriptions; the English catalog has English descriptions. You may also translate these notes for a new language to make translators' work easier.
+1. Copy `_locales/uk/messages.json` to `_locales/<locale>/messages.json`. Use a [Chrome-supported locale directory](https://developer.chrome.com/docs/extensions/reference/api/i18n), such as `pl` or `pt_BR`.
+2. Translate `message` values. The Ukrainian catalog is the primary source for meaning and terminology; use English as a secondary reference. Check new and existing translations against the Ukrainian interface, including errors, archives and shared schedule text. Keep keys and placeholder names unchanged. Translate each `description` into the catalog's language too, so native speakers can understand where the text appears, what its placeholders mean and which constraints matter. Preserve technical identifiers and placeholder names inside these explanations. Keep existing descriptions in the catalog's language up to date when changing a message.
 3. Set the locale metadata described below. No JavaScript or language registration list needs updating.
 4. Run `node scripts/check-locales.cjs --write` to regenerate `i18n-catalogs.js`, then `node scripts/check-locales.cjs` and `npm test`. Commit the generated bundle with the catalog. The settings selector discovers languages from this bundle.
 5. Reload the unpacked extension and select the new language in Settings and also check automatic selection with the target Chrome interface language, including date entry, calendar navigation, long labels and sharing text.
@@ -62,7 +62,7 @@ Date formats and calendar weeks must follow the user’s locale, including its r
 ## Add a Chrome Web Store language
 
 1. Add the corresponding interface catalog first so Chrome Web Store can offer that locale.
-2. Copy `store/en/description.txt` to `store/<locale>/description.txt` and translate it. Keep it plain text so it can be pasted into the store without Markdown conversion. Keep the DTEK coverage and privacy explanation accurate.
+2. Copy `store/uk/description.txt` to `store/<locale>/description.txt` and translate it. Keep it plain text so it can be pasted into the store without Markdown conversion. Keep the DTEK coverage and privacy explanation accurate.
 3. The localized name and short summary come from `extension_name` and `extension_description` in the interface catalog, referenced by the manifest. Chrome limits them to 75 and 132 characters respectively.
 4. After uploading the localized extension ZIP, select the language on the Developer Dashboard's Store listing tab and paste the detailed description. Add localized screenshots there if available. Repository files are not uploaded to the listing automatically.
 

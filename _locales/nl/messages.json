@@ -1,0 +1,870 @@
+{
+  "address_add_action": {
+    "message": "Adres toevoegen",
+    "description": "Tooltip en toegankelijke naam van de plusknop om een adres toe te voegen."
+  },
+  "address_add_screen_title": {
+    "message": "Adres toevoegen",
+    "description": "Titel van het scherm om een adres toe te voegen."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "Het schema-archief voor groep $GROUP$ blijft bewaard zonder koppeling aan het adres. Je kunt archieven beheren in de instellingen.",
+    "description": "Bevestiging bij adresverwijdering: het schema-archief blijft zonder adreskoppeling bewaard. GROUP is het nummer of de lijst van afschakelgroepen.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "De schema-archieven blijven bewaard zonder koppeling aan het adres. Je kunt archieven beheren in de instellingen.",
+    "description": "Bevestiging bij verwijdering van een adres zonder bekende afschakelgroep: archieven blijven zonder adreskoppeling bewaard."
+  },
+  "address_delete_confirm_action": {
+    "message": "Verwijderen",
+    "description": "Knop die verwijdering bevestigt op het afzonderlijke bevestigingsscherm."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Adres ‘$ADDRESS$’ uit de lijst verwijderen?",
+    "description": "Vraag boven het selectievakje en de verwijderknop. ADDRESS is het volledige adres.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 22"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Het adres kon niet worden verwijderd. Probeer het opnieuw.",
+    "description": "Foutmelding wanneer een adres niet kan worden verwijderd."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Adres verwijderd. Groepsarchieven bewaard.",
+    "description": "Bevestiging dat het adres is verwijderd en de schemageschiedenis behouden blijft."
+  },
+  "address_delete_screen_title": {
+    "message": "Adres verwijderen",
+    "description": "Titel van het bevestigingsscherm voor adresverwijdering."
+  },
+  "address_edit_conflict": {
+    "message": "Het adres is in een ander venster gewijzigd. Open het opnieuw om het te bewerken.",
+    "description": "Fout bij het opslaan van een verouderde bewerking; nieuwere adresgegevens mogen niet worden overschreven."
+  },
+  "address_edit_screen_title": {
+    "message": "Adres bewerken",
+    "description": "Titel van het scherm om een adres te bewerken."
+  },
+  "address_form_building_label": {
+    "message": "Huisnummer",
+    "description": "Label en toegankelijke naam van het veld voor het huisnummer."
+  },
+  "address_form_building_placeholder": {
+    "message": "Voer een huisnummer in",
+    "description": "Plaatshouder in het lege huisnummerveld."
+  },
+  "address_form_city_label": {
+    "message": "Stad / plaats",
+    "description": "Label en toegankelijke naam van het veld voor de woonplaats."
+  },
+  "address_form_city_placeholder": {
+    "message": "Voer een plaatsnaam in",
+    "description": "Plaatshouder in het woonplaatsveld. Ingevoerde namen moeten overeenkomen met de DTEK-website."
+  },
+  "address_form_delete_action": {
+    "message": "Adres verwijderen",
+    "description": "Tooltip en toegankelijke naam van de knop die de verwijderbevestiging opent."
+  },
+  "address_form_language_hint": {
+    "message": "Voer het adres in het Oekraïens in, zoals op de DTEK-website, ongeacht de interfacetaal. Anders wordt het adres niet gevonden.",
+    "description": "Uitleg dat adressen in elke interfacetaal in het Oekraïens moeten worden ingevoerd om ze op DTEK te vinden."
+  },
+  "address_form_region_not_selected": {
+    "message": "Niet geselecteerd",
+    "description": "Lege optie in de keuzelijst voor de regionale netbeheerder."
+  },
+  "address_form_region_placeholder": {
+    "message": "Selecteer een netbeheerder",
+    "description": "Zichtbare plaatshouder van de netbeheerderkeuze voordat een optie is gekozen."
+  },
+  "address_form_regional_operator_label": {
+    "message": "Regionale netbeheerder van DTEK",
+    "description": "Label van de keuzelijst voor de regionale elektriciteitsnetbeheerder van DTEK."
+  },
+  "address_form_save_action": {
+    "message": "Adres opslaan",
+    "description": "Tooltip en toegankelijke naam van de knop om het adres op te slaan."
+  },
+  "address_form_street_label": {
+    "message": "Straat",
+    "description": "Label en toegankelijke naam van het straatveld."
+  },
+  "address_form_street_placeholder": {
+    "message": "Voer een straatnaam in",
+    "description": "Plaatshouder in het lege straatnaamveld."
+  },
+  "address_identity_after": {
+    "message": "Na wijziging",
+    "description": "Label voor het voorgestelde volledige adres bij de bewerkingsbevestiging."
+  },
+  "address_identity_before": {
+    "message": "Voor wijziging",
+    "description": "Label voor het oorspronkelijke volledige adres bij de bewerkingsbevestiging."
+  },
+  "address_identity_correction": {
+    "message": "Ik corrigeer het adres",
+    "description": "Keuze om een correctie op te slaan met behoud van de adresidentiteit en geschiedenis."
+  },
+  "address_identity_explanation": {
+    "message": "Een correctie behoudt de adresgeschiedenis. Voor een andere locatie begint een nieuwe geschiedenis; eerdere groepsarchieven blijven beschikbaar in de instellingen.",
+    "description": "Uitleg: een correctie behoudt de geschiedenis; een andere locatie begint een nieuwe geschiedenis en bewaart oude gedeelde archieven."
+  },
+  "address_identity_question": {
+    "message": "Corrigeer je het adres of wijzig je de locatie?",
+    "description": "Vraag die een adrescorrectie onderscheidt van een andere fysieke locatie."
+  },
+  "address_identity_replacement": {
+    "message": "Dit is een andere locatie",
+    "description": "Keuze om een andere locatie met een nieuwe geschiedenis op te slaan en oude groepsarchieven te behouden."
+  },
+  "address_identity_title": {
+    "message": "Adreswijziging",
+    "description": "Titel van de bevestiging die alleen na een wezenlijke adreswijziging verschijnt."
+  },
+  "address_last_updated": {
+    "message": "Bijgewerkt: $TIME$",
+    "description": "Tooltip en toegankelijke beschrijving van de laatste laadtijd van opgeslagen schema’s voor dit adres, ongeacht de gekozen schemadatum. TIME is een gelokaliseerde volledige datum en tijd.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Nog niet bijgewerkt",
+    "description": "Tekst en toegankelijke beschrijving van de vernieuwknop als de laadtijd van opgeslagen schema’s onbekend is."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Bewerken: $ADDRESS$",
+    "description": "Toegankelijke naam voor het bewerken van een opgeslagen adres. ADDRESS is het volledige adres.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 22"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Adres bewerken",
+    "description": "Tooltip van het potloodpictogram naast een opgeslagen adres."
+  },
+  "address_list_empty_hint": {
+    "message": "Voeg een adres toe om het stroomonderbrekingsschema te volgen.",
+    "description": "Instructies op het beginscherm als er geen adressen zijn opgeslagen."
+  },
+  "address_list_load_error": {
+    "message": "De adressen konden niet worden geladen. Sluit dit venster en open het opnieuw.",
+    "description": "Fout bij het voor het eerst laden van opgeslagen adressen; vraagt de gebruiker de extensie opnieuw te openen."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Schema openen",
+    "description": "Toegankelijke actienaam vóór het volledige adres; opent dat adres op de DTEK-website."
+  },
+  "address_list_outage_group_label": {
+    "message": "Groep $GROUP$",
+    "description": "Afschakelgroep onder het adres. GROUP is de DTEK-groepscode, geen wachtrijpositie.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_select_region_action": {
+    "message": "Regio selecteren",
+    "description": "Toegankelijke actienaam vóór een adres waarvoor nog een netbeheerder moet worden gekozen."
+  },
+  "address_list_storage_read_error": {
+    "message": "De adreslijst kon niet worden gelezen.",
+    "description": "Fout bij een ongeldige of onleesbare opgeslagen adreslijst."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Selecteer de regionale netbeheerder",
+    "description": "Groepstitel voor oudere adressen zonder gekozen netbeheerder."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Selecteer een regio voor het eerder opgeslagen adres.",
+    "description": "Instructies onder de titel voor adressen zonder regionale netbeheerder."
+  },
+  "address_navigation_open_error": {
+    "message": "Het schema kon niet worden geopend.",
+    "description": "Algemene fout bij het openen van een adres, afkomstig van het achtergrondproces."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Selecteer eerst een regio voor dit adres.",
+    "description": "Navigatiefout voor een adres zonder gekozen regionale netbeheerder."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Het adres op dit tabblad is gewijzigd.",
+    "description": "Fout als het adres op de website is gewijzigd voordat het schema kon worden opgeslagen."
+  },
+  "address_open_schedule_pending": {
+    "message": "Schema openen…",
+    "description": "Status tijdens het openen van het opgeslagen adres op de regionale DTEK-website."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Het schema kon niet worden geopend. Probeer het opnieuw.",
+    "description": "Fout bij het openen van een adres met de vraag het opnieuw te proberen."
+  },
+  "address_refresh_action": {
+    "message": "Schema vernieuwen",
+    "description": "Toegankelijke naam van het vernieuwpictogram en de tijdstempelknop op een adreskaart; opent DTEK om het schema op te halen."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Het adres is al verwijderd.",
+    "description": "Fout bij het opslaan of openen van een adres dat in een ander venster is verwijderd."
+  },
+  "address_save_duplicate_error": {
+    "message": "Dit adres is al toegevoegd.",
+    "description": "Validatiefout wanneer hetzelfde adres al is opgeslagen."
+  },
+  "address_save_error": {
+    "message": "Het adres kon niet worden opgeslagen.",
+    "description": "Algemene fout bij het opslaan van een adres zonder specifiekere foutmelding."
+  },
+  "address_save_pending": {
+    "message": "Opslaan…",
+    "description": "Status tijdens het opslaan van een nieuw of bewerkt adres."
+  },
+  "address_save_success": {
+    "message": "Adres opgeslagen.",
+    "description": "Bevestiging dat het adres is opgeslagen."
+  },
+  "address_setup_not_found": {
+    "message": "Het adres is niet gevonden op de website. Controleer de plaats, straat en het huisnummer.",
+    "description": "Nieuw adresformulier: een ingevoerd adresdeel heeft geen exacte overeenkomst op de DTEK-website."
+  },
+  "address_setup_open_action": {
+    "message": "Openen",
+    "description": "Knop om de schemawebsite te openen tijdens het toevoegen van een adres."
+  },
+  "address_setup_open_hint": {
+    "message": "Open de DTEK-website voor de regio ‘$REGION$’ om het schema op te halen.",
+    "description": "Verzoek om de regionale website te openen in het nieuwe adresformulier. REGION is de vertaalde regionaam.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Opslaan en schema ophalen",
+    "description": "Tooltip en toegankelijke naam voor het opslaan van een nieuw adres; dit opent en laadt ook het schema."
+  },
+  "address_setup_saved_retry": {
+    "message": "Het adres is opgeslagen, maar het schema kon niet worden geopend. Klik op het vernieuwingspictogram naast het adres om het opnieuw te proberen.",
+    "description": "Het adres is opgeslagen, maar het schema kon niet worden geopend; verwijst naar de vernieuwknop naast het adres."
+  },
+  "address_setup_unavailable": {
+    "message": "Er kon geen verbinding worden gemaakt met de DTEK-website. Probeer deze opnieuw te openen.",
+    "description": "Nieuw adresformulier: de regionale website of het paginascript is niet bereikbaar."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "De adresgegevens zijn beschadigd.",
+    "description": "Fout bij een beschadigd opgeslagen adresrecord."
+  },
+  "address_validation_fields_required": {
+    "message": "Vul de plaats, straat en het huisnummer in.",
+    "description": "Validatiefout bij een ontbrekende woonplaats, straat of huisnummer."
+  },
+  "address_validation_region_required": {
+    "message": "Selecteer een regionale netbeheerder.",
+    "description": "Fout bij een ontbrekende of niet-ondersteunde regionale netbeheerder."
+  },
+  "address_website_load_error": {
+    "message": "Het adres kon niet worden geladen.",
+    "description": "Algemene fout als het paginascript het gekozen adres niet kan laden."
+  },
+  "application_loading_status": {
+    "message": "Laden…",
+    "description": "Beginstatus tijdens het laden van opgeslagen adressen en voorkeuren."
+  },
+  "archive_back": {
+    "message": "Terug",
+    "description": "Knop om terug te gaan vanuit het archiefscherm."
+  },
+  "archive_counts": {
+    "message": "Dagen: $DAYS$ (vermeldingen: $RECORDS$)",
+    "description": "Archiefoverzicht: aantal verschillende schemadatums, met het totale aantal opgeslagen versies tussen haakjes.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Schema-archief verwijderen",
+    "description": "Tekst en toegankelijke naam van de actie om een schema-archief te verwijderen."
+  },
+  "archive_delete_error": {
+    "message": "Het archief kon niet worden verwijderd. Probeer het opnieuw.",
+    "description": "Foutmelding wanneer een archief niet kan worden verwijderd."
+  },
+  "archive_delete_warning": {
+    "message": "De schema’s worden ook verwijderd uit de geschiedenis van alle gekoppelde adressen. Dit kan niet ongedaan worden gemaakt.",
+    "description": "Waarschuwing: archiefverwijdering wist schema’s onherroepelijk uit de geschiedenis van alle gekoppelde adressen."
+  },
+  "archive_deleted": {
+    "message": "Schema-archief verwijderd.",
+    "description": "Statusmelding nadat een schema-archief is verwijderd."
+  },
+  "archive_linked_addresses": {
+    "message": "Gekoppelde adressen: $COUNT$",
+    "description": "Aantal opgeslagen adressen dat wordt geraakt door verwijdering van een gedeeld archief. COUNT is het aantal.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Ontvangen: $TIME$",
+    "description": "Tijdstip waarop een schemaversie voor het eerst is ontvangen; verborgen voor geïmporteerde versies zonder tijdstempel.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Variant $NUMBER$",
+    "description": "Label voor verschillende schemavarianten op dezelfde datum. NUMBER is het volgnummer van de variant.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Schema’s per plaats en afschakelgroep. Straten en huisnummers worden hier niet opgeslagen. Meerdere groepen kunnen een schema met meerdere voedingslijnen delen.",
+    "description": "Uitleg van archieven per plaats en afschakelgroep: geen straten of huisnummers; meerdere groepen kunnen één schema met meerdere voedingslijnen delen."
+  },
+  "archives_empty": {
+    "message": "Geen opgeslagen schema’s.",
+    "description": "Melding wanneer er geen opgeslagen schema’s zijn."
+  },
+  "archives_title": {
+    "message": "Schema-archieven",
+    "description": "Titel van het scherm voor schema-archiefbeheer."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Schemadatum kiezen",
+    "description": "Toegankelijke naam van het kalenderpaneel."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Dagen van de maand",
+    "description": "Aanvankelijke toegankelijke naam van het kalenderrooster; wordt vervangen door de huidige maand en het jaar."
+  },
+  "date_calendar_month_label": {
+    "message": "Maand",
+    "description": "Toegankelijke naam van de maandkeuze in de kalender."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Volgende maand",
+    "description": "Toegankelijke naam voor één maand vooruit in de kalender."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Volgend jaar",
+    "description": "Toegankelijke naam voor één jaar vooruit in de kalender."
+  },
+  "date_calendar_open_action": {
+    "message": "Kalender openen",
+    "description": "Toegankelijke naam van het kalenderpictogram naast het datumveld."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Vorige maand",
+    "description": "Toegankelijke naam voor één maand terug in de kalender."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Vorig jaar",
+    "description": "Toegankelijke naam voor één jaar terug in de kalender."
+  },
+  "date_calendar_year_label": {
+    "message": "Jaar",
+    "description": "Toegankelijke naam van het jaarveld in de kalender."
+  },
+  "date_input_accessible_label": {
+    "message": "Schemadatum",
+    "description": "Label van de bewerkbare schemadatum; de lokale formaathint wordt automatisch toegevoegd."
+  },
+  "date_input_invalid_error": {
+    "message": "Voer een geldige datum in met de indeling $DATE_FORMAT$.",
+    "description": "Validatiefout voor de datum met het verwachte lokale formaat. DATE_FORMAT is het datumpatroon.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Volgende dag",
+    "description": "Toegankelijke naam van de knop voor de volgende dag."
+  },
+  "date_previous_day_action": {
+    "message": "Vorige dag",
+    "description": "Toegankelijke naam van de knop voor de vorige dag."
+  },
+  "date_shortcut_other": {
+    "message": "datum",
+    "description": "Laatste knop in de zin met datumsnelkeuzes, na de verbindende tekst."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Een andere datum in de kalender kiezen",
+    "description": "Toegankelijke naam van de snelkeuze die de kalender voor een andere datum opent."
+  },
+  "date_shortcut_today": {
+    "message": "vandaag",
+    "description": "Knop voor vandaag in de zin met datumsnelkeuzes; gebruik waar passend een kleine letter."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "morgen",
+    "description": "Knop voor morgen in de zin met datumsnelkeuzes; gebruik waar passend een kleine letter."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Snelle datumkeuze",
+    "description": "Toegankelijke naam van de groep snelkeuzes voor vandaag, morgen en een andere datum."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "of een andere ",
+    "description": "Verbindende tekst tussen morgen en een andere datum; behoud een afsluitende spatie waar nodig."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "voor ",
+    "description": "Tekst vóór de knop voor vandaag; behoud een afsluitende spatie waar nodig."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Elektriciteitsnetten Donetsk",
+    "description": "Weergavenaam van de regionale DTEK-netbeheerder: ‘Elektriciteitsnetten Donetsk’."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Elektriciteitsnetten Dnipro",
+    "description": "Weergavenaam van de regionale DTEK-netbeheerder: ‘Elektriciteitsnetten Dnipro’."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Elektriciteitsnetten Kyiv",
+    "description": "Weergavenaam van de regionale DTEK-netbeheerder: ‘Elektriciteitsnetten Kyiv’."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Regionale elektriciteitsnetten Kyiv",
+    "description": "Weergavenaam van de regionale DTEK-netbeheerder: ‘Regionale elektriciteitsnetten Kyiv’."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Elektriciteitsnetten Odesa",
+    "description": "Weergavenaam van de regionale DTEK-netbeheerder: ‘Elektriciteitsnetten Odesa’."
+  },
+  "dtek_region_dem_name": {
+    "message": "Oblast Donetsk",
+    "description": "Weergavenaam van de ondersteunde regio: ‘Oblast Donetsk’. Opgeslagen Oekraïense adressen veranderen niet."
+  },
+  "dtek_region_dem_short": {
+    "message": "Oblast Donetsk",
+    "description": "Regionaam in gedeelde schematekst; mag worden afgekort om de titel kort te houden."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Oblast Dnipropetrovsk",
+    "description": "Weergavenaam van de ondersteunde regio: ‘Oblast Dnipropetrovsk’. Opgeslagen Oekraïense adressen veranderen niet."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Oblast Dnipropetrovsk",
+    "description": "Regionaam in gedeelde schematekst; mag worden afgekort om de titel kort te houden."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kyiv",
+    "description": "Weergavenaam van de ondersteunde regio: ‘Kyiv’. Opgeslagen Oekraïense adressen veranderen niet."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kyiv",
+    "description": "Regionaam in gedeelde schematekst; mag worden afgekort om de titel kort te houden."
+  },
+  "dtek_region_krem_name": {
+    "message": "Oblast Kyiv",
+    "description": "Weergavenaam van de ondersteunde regio: ‘Oblast Kyiv’. Opgeslagen Oekraïense adressen veranderen niet."
+  },
+  "dtek_region_krem_short": {
+    "message": "Oblast Kyiv",
+    "description": "Regionaam in gedeelde schematekst; mag worden afgekort om de titel kort te houden."
+  },
+  "dtek_region_oem_name": {
+    "message": "Oblast Odesa",
+    "description": "Weergavenaam van de ondersteunde regio: ‘Oblast Odesa’. Opgeslagen Oekraïense adressen veranderen niet."
+  },
+  "dtek_region_oem_short": {
+    "message": "Oblast Odesa",
+    "description": "Regionaam in gedeelde schematekst; mag worden afgekort om de titel kort te houden."
+  },
+  "extension_description": {
+    "message": "Haal stroomonderbrekingsschema’s van DTEK voor je adressen op, bekijk ze en deel ze eenvoudig.",
+    "description": "Korte beschrijving in Chrome Web Store en extensiebeheer; maximaal 132 tekens."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — stroomonderbrekingsschema’s van DTEK",
+    "description": "Volledige naam in de winkel en extensiebeheer; behoud de merknamen UA Shutdowns en DTEK. Maximaal 75 tekens."
+  },
+  "footer_github_project_link": {
+    "message": "Project op GitHub",
+    "description": "Zichtbare link naar de GitHub-repository onderaan de extensie."
+  },
+  "home_screen_title": {
+    "message": "Stroomonderbrekingsschema",
+    "description": "Titel van het beginscherm met opgeslagen adressen en onderbrekingsschema’s."
+  },
+  "locale_date_day_token": {
+    "message": "DD",
+    "description": "Dagaanduiding in de datumhint, bijvoorbeeld DD; vertaal de letters en voeg geen scheidingstekens toe."
+  },
+  "locale_date_month_token": {
+    "message": "MM",
+    "description": "Maandaanduiding in de datumhint, bijvoorbeeld MM; vertaal de letters en voeg geen scheidingstekens toe."
+  },
+  "locale_date_year_token": {
+    "message": "JJJJ",
+    "description": "Aanduiding van een viercijferig jaar in de datumhint, bijvoorbeeld JJJJ; zonder scheidingstekens."
+  },
+  "locale_format": {
+    "message": "nl-NL",
+    "description": "Onzichtbare taalinstelling: standaard BCP 47-code voor datums en kalender wanneer de Chrome-taal niet overeenkomt met de vertaling."
+  },
+  "locale_language": {
+    "message": "nl",
+    "description": "Onzichtbare taalinstelling: BCP 47-taalcode van deze catalogus, bijvoorbeeld nl of pt-BR."
+  },
+  "locale_native_name": {
+    "message": "Nederlands",
+    "description": "Naam van de taal in de eigen taal, voor de interfacetaalkeuze."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Onzichtbare instelling: eerste weekdag wanneer Intl geen weekinformatie biedt. 0 = zondag, 1 = maandag, …, 6 = zaterdag."
+  },
+  "locality_ambiguous": {
+    "message": "Er zijn meerdere plaatsen met dezelfde naam gevonden. Maak de naam specifieker, bijvoorbeeld door het district toe te voegen.",
+    "description": "Fout als de plaatsnaam of alternatieve namen overeenkomen met meerdere verschillende plaatsen; voeg ze nooit automatisch samen."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Terug naar adres bewerken",
+    "description": "Tooltip en toegankelijke naam om van adresverwijdering terug te gaan naar adresbewerking."
+  },
+  "navigation_back_to_home": {
+    "message": "Naar het hoofdscherm",
+    "description": "Tooltip en toegankelijke naam van de terugknop naar het beginscherm."
+  },
+  "popup_offer_description": {
+    "message": "Een pop-up bedekt de pagina op de DTEK-website. Automatisch sluiten van deze pop-ups inschakelen?",
+    "description": "Voorstel om een DTEK-pop-up te sluiten die de website bedekt."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Niet inschakelen",
+    "description": "Knop om het aanbod om pop-ups te sluiten voorlopig af te wijzen."
+  },
+  "popup_offer_enable_action": {
+    "message": "Inschakelen",
+    "description": "Knop om het automatisch sluiten van DTEK-pop-ups in te schakelen."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Als je weigert, vragen we het op zijn vroegst over een maand opnieuw. Deze optie is ook beschikbaar in de instellingen.",
+    "description": "Uitleg dat afwijzen het aanbod uitstelt en de voorkeur beschikbaar blijft in Instellingen."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Je antwoord kon niet worden opgeslagen. Probeer het opnieuw.",
+    "description": "Fout bij het opslaan van het antwoord op het aanbod om pop-ups automatisch te sluiten."
+  },
+  "popup_offer_screen_title": {
+    "message": "Pop-ups bij het stroomonderbrekingsschema automatisch sluiten",
+    "description": "Titel met de vraag of pop-ups op DTEK automatisch moeten worden gesloten."
+  },
+  "schedule_archive_read_error": {
+    "message": "Het schema-archief kon niet worden gelezen.",
+    "description": "Fout bij het lezen van de schemageschiedenis uit de browseropslag."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Stroomonderbrekingen op $DATE$",
+    "description": "Toegankelijk label voor onderbrekingsintervallen op de gekozen datum.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "De afschakelgroep kon niet worden opgeslagen.",
+    "description": "Algemene fout bij het opslaan van de van DTEK ontvangen afschakelgroep."
+  },
+  "schedule_history_date_missing": {
+    "message": "Schema niet opgeslagen",
+    "description": "Melding als er voor een gekozen datum in het verleden geen opgeslagen schema is."
+  },
+  "schedule_no_outages": {
+    "message": "Geen onderbrekingen",
+    "description": "Alleen voor een ontvangen schema dat expliciet geen onderbrekingen aangeeft; ontbrekende gegevens zijn iets anders."
+  },
+  "schedule_refresh_error": {
+    "message": "De schema’s konden niet worden vernieuwd. Open de extensie opnieuw.",
+    "description": "Fout bij het vernieuwen van getoonde schema’s vanuit de browseropslag."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Schema niet ontvangen",
+    "description": "Melding als het schema voor de gekozen huidige of toekomstige datum nog niet is ontvangen."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Schema delen voor $DATE$: $ADDRESS$",
+    "description": "Toegankelijke naam voor het delen van het schema van een bepaald adres en een bepaalde datum. ADDRESS is het adres, DATE de datum.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 22"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Stroomonderbrekingsschema kopiëren",
+    "description": "Tooltip en toegankelijke naam van de knop die de schematekst kopieert."
+  },
+  "schedule_share_copy_error": {
+    "message": "Het schema kon niet worden gekopieerd. Probeer het opnieuw.",
+    "description": "Fout bij het kopiëren van de tekst naar het klembord op het deelscherm."
+  },
+  "schedule_share_copy_success": {
+    "message": "Schema gekopieerd.",
+    "description": "Bevestiging dat de schematekst naar het klembord is gekopieerd."
+  },
+  "schedule_share_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Datum in de gedeelde schematitel. Gebruik bij voorkeur $FULL_DATE$ voor de lokale volledige datum; andere placeholders ondersteunen eigen grammatica. Behoud ongebruikte definities.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Scan de QR-code met de camera van je telefoon om de tekst van het schema te ontvangen.",
+    "description": "Instructies onder de QR-code om de schematekst naar een telefoon over te zetten."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Scan om de tekst van het schema te ontvangen.",
+    "description": "Toegankelijke beschrijving van de gegenereerde QR-code van het schema."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Voer tekst in om een QR-code te maken.",
+    "description": "Uitleg bij lege deeltekst, waarvoor geen QR-code kan worden gemaakt."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "QR-code maken…",
+    "description": "Voortgangsmelding tijdens het maken van de QR-code uit de bewerkbare deeltekst."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "De QR-code kon niet worden gemaakt. Gebruik de kopieerknop.",
+    "description": "Fout bij het maken van de QR-code met het voorstel de tekst te kopiëren."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Het schema is nog niet ontvangen.",
+    "description": "Fout bij het voorbereiden van deeltekst zonder geldig schema."
+  },
+  "schedule_share_screen_title": {
+    "message": "Schema delen",
+    "description": "Tooltip van de deelactie en titel van het scherm met bewerkbare tekst en QR-code."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Schematekst om te delen",
+    "description": "Toegankelijke naam van de bewerkbare tekst op het deelscherm."
+  },
+  "schedule_share_text_header": {
+    "message": "Stroomonderbrekingen op $DATE$ ($PLACE$, groep $GROUP$):",
+    "description": "Eerste regel van de gewone schematekst voor het klembord of de QR-code.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Er is nog geen schema voor de gekozen datum",
+    "description": "Tooltip van de uitgeschakelde deelactie als voor de gekozen datum geen schema bestaat."
+  },
+  "schedule_share_weekday_0": {
+    "message": "zondag",
+    "description": "Woordgroep voor zondag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+  },
+  "schedule_share_weekday_1": {
+    "message": "maandag",
+    "description": "Woordgroep voor maandag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+  },
+  "schedule_share_weekday_2": {
+    "message": "dinsdag",
+    "description": "Woordgroep voor dinsdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+  },
+  "schedule_share_weekday_3": {
+    "message": "woensdag",
+    "description": "Woordgroep voor woensdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+  },
+  "schedule_share_weekday_4": {
+    "message": "donderdag",
+    "description": "Woordgroep voor donderdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+  },
+  "schedule_share_weekday_5": {
+    "message": "vrijdag",
+    "description": "Woordgroep voor vrijdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+  },
+  "schedule_share_weekday_6": {
+    "message": "zaterdag",
+    "description": "Woordgroep voor zaterdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+  },
+  "schedule_storage_save_error": {
+    "message": "Het schema kon niet worden opgeslagen.",
+    "description": "Algemene fout bij het opslaan van een van DTEK ontvangen schema."
+  },
+  "schedule_supply_line_label": {
+    "message": "Voedingslijn $LINE$",
+    "description": "Label dat schema’s scheidt bij gebouwen met meerdere voedingslijnen. LINE is het lijnnummer.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "De afschakelgroep voor dit adres is nog niet bevestigd op de website.",
+    "description": "Notitie bij opgeslagen schema’s als het adres nog geen bevestigde afschakelgroep heeft, ook na correcties."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Ongeldige schema’s.",
+    "description": "Validatiefout voor een verzameling ontvangen schema’s."
+  },
+  "schedule_validation_group_error": {
+    "message": "Ongeldige afschakelgroep.",
+    "description": "Ongeldige afschakelgroep. Een groep is een DTEK-code, bijvoorbeeld 5.2, geen wachtrij."
+  },
+  "schedule_validation_single_error": {
+    "message": "Ongeldig schema.",
+    "description": "Validatiefout voor één ontvangen schema."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Oudere gegevens worden automatisch verwijderd en kunnen niet worden hersteld.",
+    "description": "Korte waarschuwing dat oudere gegevens automatisch en onherroepelijk worden verwijderd."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Voer een geheel aantal dagen in, minimaal 1.",
+    "description": "Fout bij een lege, niet-gehele, negatieve of nulwaarde voor de bewaartermijn."
+  },
+  "settings_archive_retention_label": {
+    "message": "Bewaartermijn archieven (dagen)",
+    "description": "Label van het bewaartermijnveld; standaard 365 dagen, alleen positieve gehele getallen."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Het interval voor elk adres begint bij de laatste update.",
+    "description": "Uitleg dat het vernieuwinterval per adres begint bij de laatste update van dat adres."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Vernieuwingsinterval (minuten)",
+    "description": "Label voor het automatische vernieuwinterval van schema’s in minuten."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Voer een geheel aantal minuten in van 1 tot en met 1440.",
+    "description": "Fout bij een niet-geheel interval of een waarde buiten 1–1440 minuten."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Schema’s automatisch vernieuwen",
+    "description": "Selectievakje voor vernieuwen via open DTEK-tabbladen; standaard aan met een interval van 60 minuten."
+  },
+  "settings_language_label": {
+    "message": "Interfacetaal",
+    "description": "Label van de interfacetaalkeuze in Instellingen."
+  },
+  "settings_language_system_option": {
+    "message": "Taal van de browser",
+    "description": "Standaardoptie die de Chrome-taal volgt en bij niet-ondersteunde talen Engels gebruikt."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Pop-ups automatisch sluiten",
+    "description": "Selectievakje voor het automatisch sluiten van pop-ups op DTEK-websites."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Automatisch sluiten van pop-ups is ingeschakeld.",
+    "description": "Bevestiging dat automatisch sluiten van DTEK-pop-ups is ingeschakeld."
+  },
+  "settings_save_error": {
+    "message": "De instellingen konden niet worden opgeslagen. Probeer het opnieuw.",
+    "description": "Fout bij het opslaan van de voorkeur voor het sluiten van pop-ups."
+  },
+  "settings_save_success": {
+    "message": "Instellingen opgeslagen.",
+    "description": "Bevestiging dat de instellingen zijn opgeslagen."
+  },
+  "settings_screen_title": {
+    "message": "Instellingen",
+    "description": "Titel van Instellingen, tooltip en toegankelijke naam van de instellingenknop."
+  },
+  "storage_format_unsupported": {
+    "message": "De indeling van de opgeslagen gegevens wordt niet ondersteund. De gegevens zijn ongewijzigd gebleven.",
+    "description": "Onbekend of gemengd opslagformaat; toegang wordt geweigerd zonder gegevens te overschrijven."
+  },
+  "popup_notice_description": {
+    "message": "Een pop-up bedekt de DTEK-pagina. Deze sluiten?",
+    "description": "Melding op het huidige scherm wanneer een DTEK-pop-up de website bedekt."
+  },
+  "popup_notice_checkbox": {
+    "message": "Alle pop-ups sluiten bij het bekijken van schema’s",
+    "description": "Selectievakje om alle DTEK-pop-ups automatisch te sluiten bij het bekijken van schema’s."
+  },
+  "popup_notice_close_action": {
+    "message": "Venster sluiten",
+    "description": "Actie om de huidige DTEK-pop-up te sluiten zonder voorkeuren te wijzigen."
+  },
+  "popup_notice_close_error": {
+    "message": "Het venster kon niet worden gesloten. Probeer het opnieuw.",
+    "description": "Foutmelding wanneer het sluiten van een DTEK-pop-up mislukt."
+  }
+}

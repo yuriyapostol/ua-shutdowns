@@ -1,0 +1,28 @@
+{
+  "localeMode": "custom",
+  "localeControl": "TODO_language_dropdown",
+  "localeOption": "[role=option]:text-is(\"{locale}\")",
+  "localeSelected": "TODO_selected_language",
+  "ready": "TODO_loaded_locale_panel_{locale}",
+  "locales": {
+    "cs": "Czech",
+    "de": "German",
+    "en": "English",
+    "es": "Spanish",
+    "fr": "French",
+    "it": "Italian",
+    "nl": "Dutch",
+    "pl": "Polish",
+    "ro": "Romanian",
+    "sk": "Slovak",
+    "uk": "Ukrainian"
+  },
+  "description": "TODO_detailed_description_textarea",
+  "screenshots": "TODO_localized_screenshots_section",
+  "screenshotImages": "TODO_original_screenshot_images_inside_section",
+  "removeScreenshot": "TODO_remove_buttons_inside_section",
+  "upload": "TODO_localized_screenshot_file_input",
+  "save": "TODO_save_draft_button",
+  "saved": "TODO_fresh_save_completed_indicator",
+  "imageSourceAttribute": "src"
+}

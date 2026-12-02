@@ -1,0 +1,870 @@
+{
+  "address_add_action": {
+    "message": "Pridať adresu",
+    "description": "Pomocný text a prístupný názov tlačidla s plusom na pridanie adresy."
+  },
+  "address_add_screen_title": {
+    "message": "Pridanie adresy",
+    "description": "Nadpis obrazovky pridania adresy."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "Archív rozvrhov skupiny $GROUP$ sa zachová bez prepojenia s adresou. Archívy môžete spravovať v nastaveniach.",
+    "description": "Potvrdenie vymazania adresy: archív rozvrhov zostáva bez prepojenia s adresou. GROUP je číslo skupiny výpadkov alebo zoznam skupín.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Archívy rozvrhov sa zachovajú bez prepojenia s adresou. Archívy môžete spravovať v nastaveniach.",
+    "description": "Potvrdenie vymazania adresy s neznámou skupinou výpadkov: archívy zostávajú bez prepojenia s adresou."
+  },
+  "address_delete_confirm_action": {
+    "message": "Odstrániť",
+    "description": "Tlačidlo potvrdenia vymazania na samostatnej potvrdzovacej obrazovke."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Odstrániť adresu „$ADDRESS$“ zo zoznamu?",
+    "description": "Otázka nad začiarkavacím políčkom a tlačidlom vymazania adresy. ADDRESS je celá adresa.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 22"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Adresu sa nepodarilo odstrániť. Skúste to znova.",
+    "description": "Chybová správa pri neúspešnom vymazaní adresy."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Adresa bola odstránená. Archívy skupín sa zachovali.",
+    "description": "Potvrdenie vymazania adresy so zachovaním histórie rozvrhov."
+  },
+  "address_delete_screen_title": {
+    "message": "Odstránenie adresy",
+    "description": "Nadpis obrazovky potvrdenia vymazania adresy."
+  },
+  "address_edit_conflict": {
+    "message": "Adresa bola zmenená v inom okne. Znova ju otvorte na úpravu.",
+    "description": "Chyba pri ukladaní zastaranej úpravy; novšie údaje adresy sa nesmú prepísať."
+  },
+  "address_edit_screen_title": {
+    "message": "Úprava adresy",
+    "description": "Nadpis obrazovky úpravy adresy."
+  },
+  "address_form_building_label": {
+    "message": "Číslo domu",
+    "description": "Popis a prístupný názov poľa čísla domu."
+  },
+  "address_form_building_placeholder": {
+    "message": "Zadajte číslo domu",
+    "description": "Zástupný text v prázdnom poli čísla domu."
+  },
+  "address_form_city_label": {
+    "message": "Mesto / obec",
+    "description": "Popis a prístupný názov poľa mesta alebo obce."
+  },
+  "address_form_city_placeholder": {
+    "message": "Zadajte mesto alebo obec",
+    "description": "Zástupný text v poli obce. Zadané názvy musia zodpovedať webu DTEK."
+  },
+  "address_form_delete_action": {
+    "message": "Odstrániť adresu",
+    "description": "Pomocný text a prístupný názov tlačidla prechodu na potvrdenie vymazania."
+  },
+  "address_form_language_hint": {
+    "message": "Adresu zadávajte v ukrajinčine, rovnako ako na webe DTEK, bez ohľadu na jazyk rozhrania. Inak sa adresa nenájde.",
+    "description": "Pokyn zadávať adresy vždy po ukrajinsky, aby ich web DTEK našiel, bez ohľadu na jazyk rozhrania."
+  },
+  "address_form_region_not_selected": {
+    "message": "Nevybrané",
+    "description": "Prázdna možnosť v zozname regionálnych distribútorov."
+  },
+  "address_form_region_placeholder": {
+    "message": "Vyberte prevádzkovateľa",
+    "description": "Viditeľný zástupný text zoznamu distribútorov pred výberom."
+  },
+  "address_form_regional_operator_label": {
+    "message": "Regionálny prevádzkovateľ DTEK",
+    "description": "Popis zoznamu regionálnych distribútorov elektriny DTEK."
+  },
+  "address_form_save_action": {
+    "message": "Uložiť adresu",
+    "description": "Pomocný text a prístupný názov tlačidla uloženia adresy."
+  },
+  "address_form_street_label": {
+    "message": "Ulica",
+    "description": "Popis a prístupný názov poľa ulice."
+  },
+  "address_form_street_placeholder": {
+    "message": "Zadajte názov ulice",
+    "description": "Zástupný text v prázdnom poli názvu ulice."
+  },
+  "address_identity_after": {
+    "message": "Po zmene",
+    "description": "Popis navrhovanej úplnej adresy pri potvrdení úpravy."
+  },
+  "address_identity_before": {
+    "message": "Pred zmenou",
+    "description": "Popis pôvodnej úplnej adresy pri potvrdení úpravy."
+  },
+  "address_identity_correction": {
+    "message": "Spresňujem adresu",
+    "description": "Voľba uloženia opravy so zachovaním identity adresy a jej histórie."
+  },
+  "address_identity_explanation": {
+    "message": "Spresnenie zachová históriu adresy. Pre iné miesto sa začne nová história a predchádzajúce archívy skupín zostanú v nastaveniach.",
+    "description": "Vysvetlenie: oprava zachová históriu; iné miesto začne novú históriu a ponechá staré spoločné archívy."
+  },
+  "address_identity_question": {
+    "message": "Spresňujete adresu alebo meníte miesto?",
+    "description": "Otázka rozlišujúca opravu adresy od zmeny fyzického miesta."
+  },
+  "address_identity_replacement": {
+    "message": "Je to iné miesto",
+    "description": "Voľba uloženia iného miesta s novou históriou a zachovaním starých archívov skupín."
+  },
+  "address_identity_title": {
+    "message": "Zmena adresy",
+    "description": "Nadpis potvrdenia zobrazovaného iba po podstatnej zmene adresy."
+  },
+  "address_last_updated": {
+    "message": "Aktualizované: $TIME$",
+    "description": "Pomocný text a prístupný popis posledného načítania uložených rozvrhov tejto adresy bez ohľadu na vybraný dátum. TIME je lokalizovaný úplný dátum a čas.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Zatiaľ neaktualizované",
+    "description": "Text a prístupný popis tlačidla aktualizácie, ak pri uložených rozvrhoch nie je známy čas načítania."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Upraviť: $ADDRESS$",
+    "description": "Prístupný názov úpravy konkrétnej uloženej adresy. ADDRESS je celá adresa.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 22"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Upraviť adresu",
+    "description": "Pomocný text ikony ceruzky vedľa uloženej adresy."
+  },
+  "address_list_empty_hint": {
+    "message": "Pridajte adresu a sledujte rozvrh výpadkov prúdu.",
+    "description": "Pokyny na úvodnej obrazovke, ak nie sú uložené žiadne adresy."
+  },
+  "address_list_load_error": {
+    "message": "Adresy sa nepodarilo načítať. Zatvorte a znova otvorte toto okno.",
+    "description": "Chyba úvodného načítania adries s pokynom znova otvoriť rozšírenie."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Otvoriť rozvrh",
+    "description": "Prístupný názov akcie pred úplnou adresou; otvorí ju na webe DTEK."
+  },
+  "address_list_outage_group_label": {
+    "message": "Skupina $GROUP$",
+    "description": "Skupina výpadkov pod adresou. GROUP je označenie skupiny DTEK, nie poradie v rade.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_select_region_action": {
+    "message": "Vybrať región",
+    "description": "Prístupný názov akcie pred adresou, ktorá ešte nemá zvoleného distribútora."
+  },
+  "address_list_storage_read_error": {
+    "message": "Zoznam adries sa nepodarilo prečítať.",
+    "description": "Chyba neplatného alebo nečitateľného uloženého zoznamu adries."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Vyberte regionálneho prevádzkovateľa",
+    "description": "Nadpis skupiny starších adries bez zvoleného distribútora."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Pre predtým uloženú adresu vyberte región.",
+    "description": "Pokyny pod nadpisom adries bez regionálneho distribútora."
+  },
+  "address_navigation_open_error": {
+    "message": "Rozvrh sa nepodarilo otvoriť.",
+    "description": "Všeobecná chyba otvorenia adresy vrátená procesom na pozadí."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Najprv vyberte región pre túto adresu.",
+    "description": "Chyba prechodu na adresu bez zvoleného regionálneho distribútora."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Adresa na tejto karte bola zmenená.",
+    "description": "Chyba, ak sa adresa na webe zmenila pred uložením jej rozvrhu."
+  },
+  "address_open_schedule_pending": {
+    "message": "Otváranie rozvrhu…",
+    "description": "Stav počas otvárania uloženej adresy na regionálnom webe DTEK."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Rozvrh sa nepodarilo otvoriť. Skúste to znova.",
+    "description": "Chyba otvorenia adresy s výzvou na ďalší pokus."
+  },
+  "address_refresh_action": {
+    "message": "Aktualizovať rozvrh",
+    "description": "Prístupný názov ikony aktualizácie a časového tlačidla na karte adresy; otvorí DTEK a načíta rozvrh."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Adresa už bola odstránená.",
+    "description": "Chyba uloženia alebo otvorenia adresy vymazanej v inom okne."
+  },
+  "address_save_duplicate_error": {
+    "message": "Táto adresa už bola pridaná.",
+    "description": "Chyba overenia, ak už bola rovnaká adresa uložená."
+  },
+  "address_save_error": {
+    "message": "Adresu sa nepodarilo uložiť.",
+    "description": "Všeobecná chyba uloženia adresy bez presnejšieho vysvetlenia."
+  },
+  "address_save_pending": {
+    "message": "Ukladanie…",
+    "description": "Stav pri ukladaní novej alebo upravenej adresy."
+  },
+  "address_save_success": {
+    "message": "Adresa bola uložená.",
+    "description": "Potvrdenie úspešného uloženia adresy."
+  },
+  "address_setup_not_found": {
+    "message": "Adresu sa na webe nepodarilo nájsť. Skontrolujte obec, ulicu a číslo domu.",
+    "description": "Formulár novej adresy: zadaná časť adresy nemá presnú zhodu na webe DTEK."
+  },
+  "address_setup_open_action": {
+    "message": "Otvoriť",
+    "description": "Tlačidlo otvorenia webu s rozvrhom pri pridávaní adresy."
+  },
+  "address_setup_open_hint": {
+    "message": "Ak chcete získať rozvrh, otvorte web DTEK pre región „$REGION$“.",
+    "description": "Výzva na otvorenie regionálneho webu vo formulári novej adresy. REGION je preložený názov regiónu.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Uložiť a získať rozvrh",
+    "description": "Pomocný text a prístupný názov uloženia novej adresy; uloženie tiež otvorí a načíta rozvrh."
+  },
+  "address_setup_saved_retry": {
+    "message": "Adresa bola uložená, ale rozvrh sa nepodarilo otvoriť. Skúste to znova pomocou ikony aktualizácie vedľa adresy.",
+    "description": "Adresa bola uložená, ale otvorenie rozvrhu zlyhalo; odporúča použiť aktualizáciu vedľa adresy."
+  },
+  "address_setup_unavailable": {
+    "message": "Nepodarilo sa pripojiť k webu DTEK. Skúste ho otvoriť znova.",
+    "description": "Formulár novej adresy: regionálny web alebo jeho skript nie je dostupný."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Záznam adresy je poškodený.",
+    "description": "Chyba poškodeného uloženého záznamu adresy."
+  },
+  "address_validation_fields_required": {
+    "message": "Vyplňte obec, ulicu a číslo domu.",
+    "description": "Chyba overenia pri chýbajúcej obci, ulici alebo čísle domu."
+  },
+  "address_validation_region_required": {
+    "message": "Vyberte regionálneho prevádzkovateľa.",
+    "description": "Chyba chýbajúceho alebo nepodporovaného regionálneho distribútora."
+  },
+  "address_website_load_error": {
+    "message": "Adresu sa nepodarilo načítať.",
+    "description": "Všeobecná chyba, keď skript webu nemôže načítať zvolenú adresu."
+  },
+  "application_loading_status": {
+    "message": "Načítavanie…",
+    "description": "Úvodný stav načítania uložených adries a nastavení."
+  },
+  "archive_back": {
+    "message": "Späť",
+    "description": "Tlačidlo návratu z obrazovky archívu."
+  },
+  "archive_counts": {
+    "message": "Dní: $DAYS$ (záznamov: $RECORDS$)",
+    "description": "Súhrn archívu: počet rôznych dátumov rozvrhov a v zátvorkách celkový počet uložených verzií.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Odstrániť archív rozvrhov",
+    "description": "Názov a prístupný popis vymazania archívu rozvrhov."
+  },
+  "archive_delete_error": {
+    "message": "Archív sa nepodarilo odstrániť. Skúste to znova.",
+    "description": "Chybová správa pri neúspešnom vymazaní archívu."
+  },
+  "archive_delete_warning": {
+    "message": "Rozvrhy sa odstránia aj z histórie všetkých prepojených adries. Túto akciu nemožno vrátiť späť.",
+    "description": "Varovanie: vymazanie archívu nenávratne odstráni rozvrhy aj z histórie všetkých prepojených adries."
+  },
+  "archive_deleted": {
+    "message": "Archív rozvrhov bol odstránený.",
+    "description": "Stavová správa po vymazaní archívu rozvrhov."
+  },
+  "archive_linked_addresses": {
+    "message": "Prepojených adries: $COUNT$",
+    "description": "Počet uložených adries ovplyvnených vymazaním spoločného archívu. COUNT je ich počet.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Prijaté: $TIME$",
+    "description": "Čas prvého prijatia verzie rozvrhu; pri importovaných verziách bez časovej značky sa nezobrazuje.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Variant $NUMBER$",
+    "description": "Označenie odlišných variantov rozvrhu pre rovnaký dátum. NUMBER je poradové číslo variantu.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Rozvrhy podľa obcí a skupín výpadkov. Ulice a čísla domov sa tu neukladajú. Viacero skupín môže mať spoločný rozvrh s viacerými napájacími vedeniami.",
+    "description": "Vysvetlenie archívov podľa obce a skupiny: neukladajú ulice ani domy; viac skupín môže zdieľať rozvrh s viacerými napájacími vedeniami."
+  },
+  "archives_empty": {
+    "message": "Žiadne uložené rozvrhy.",
+    "description": "Správa, ak neexistujú žiadne uložené rozvrhy."
+  },
+  "archives_title": {
+    "message": "Archívy rozvrhov",
+    "description": "Nadpis obrazovky správy archívov rozvrhov."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Výber dátumu rozvrhu",
+    "description": "Prístupný názov panela kalendára."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Dni v mesiaci",
+    "description": "Predvolený prístupný názov mriežky kalendára; nahrádza sa aktuálnym mesiacom a rokom."
+  },
+  "date_calendar_month_label": {
+    "message": "Mesiac",
+    "description": "Prístupný názov zoznamu mesiacov v kalendári."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Nasledujúci mesiac",
+    "description": "Prístupný názov prechodu kalendára o mesiac dopredu."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Nasledujúci rok",
+    "description": "Prístupný názov prechodu kalendára o rok dopredu."
+  },
+  "date_calendar_open_action": {
+    "message": "Otvoriť kalendár",
+    "description": "Prístupný názov ikony kalendára vedľa poľa dátumu."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Predchádzajúci mesiac",
+    "description": "Prístupný názov prechodu kalendára o mesiac späť."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Predchádzajúci rok",
+    "description": "Prístupný názov prechodu kalendára o rok späť."
+  },
+  "date_calendar_year_label": {
+    "message": "Rok",
+    "description": "Prístupný názov poľa roka v kalendári."
+  },
+  "date_input_accessible_label": {
+    "message": "Dátum rozvrhu",
+    "description": "Popis upraviteľného dátumu rozvrhu; miestny formát sa pripojí automaticky."
+  },
+  "date_input_invalid_error": {
+    "message": "Zadajte platný dátum vo formáte $DATE_FORMAT$.",
+    "description": "Chyba overenia dátumu vrátane očakávaného miestneho formátu. DATE_FORMAT je vzor dátumu.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Nasledujúci deň",
+    "description": "Prístupný názov tlačidla výberu nasledujúceho dňa."
+  },
+  "date_previous_day_action": {
+    "message": "Predchádzajúci deň",
+    "description": "Prístupný názov tlačidla výberu predchádzajúceho dňa."
+  },
+  "date_shortcut_other": {
+    "message": "dátum",
+    "description": "Posledné tlačidlo vo vete rýchlej voľby dátumu, za spojovacím textom."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Vybrať iný dátum v kalendári",
+    "description": "Prístupný názov rýchlej voľby kalendára pre iný dátum."
+  },
+  "date_shortcut_today": {
+    "message": "dnes",
+    "description": "Tlačidlo dneška vo vete rýchlej voľby dátumu; použite zodpovedajúce malé písmeno."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "zajtra",
+    "description": "Tlačidlo zajtrajška vo vete rýchlej voľby dátumu; použite zodpovedajúce malé písmeno."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Rýchly výber dátumu",
+    "description": "Prístupný názov skupiny rýchlych volieb dneška, zajtrajška a iného dátumu."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "alebo iný ",
+    "description": "Spojovací text medzi zajtrajškom a iným dátumom; zachovajte potrebnú koncovú medzeru."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "na ",
+    "description": "Text pred tlačidlom dneška; zachovajte potrebnú koncovú medzeru."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Donecké elektrické siete",
+    "description": "Zobrazovaný názov regionálneho distribútora DTEK: „Donecké elektrické siete“."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Dniprovské elektrické siete",
+    "description": "Zobrazovaný názov regionálneho distribútora DTEK: „Dniprovské elektrické siete“."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Kyjevské elektrické siete",
+    "description": "Zobrazovaný názov regionálneho distribútora DTEK: „Kyjevské elektrické siete“."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Kyjevské regionálne elektrické siete",
+    "description": "Zobrazovaný názov regionálneho distribútora DTEK: „Kyjevské regionálne elektrické siete“."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Odeské elektrické siete",
+    "description": "Zobrazovaný názov regionálneho distribútora DTEK: „Odeské elektrické siete“."
+  },
+  "dtek_region_dem_name": {
+    "message": "Donecká oblasť",
+    "description": "Zobrazovaný názov podporovaného regiónu: „Donecká oblasť“. Uložené ukrajinské adresy sa nemenia."
+  },
+  "dtek_region_dem_short": {
+    "message": "Donecká obl.",
+    "description": "Názov regiónu v obyčajnom texte zdieľaného rozvrhu; možno skrátiť kvôli dĺžke nadpisu."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Dnepropetrovská oblasť",
+    "description": "Zobrazovaný názov podporovaného regiónu: „Dnepropetrovská oblasť“. Uložené ukrajinské adresy sa nemenia."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Dnepropetrovská obl.",
+    "description": "Názov regiónu v obyčajnom texte zdieľaného rozvrhu; možno skrátiť kvôli dĺžke nadpisu."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kyjev",
+    "description": "Zobrazovaný názov podporovaného regiónu: „Kyjev“. Uložené ukrajinské adresy sa nemenia."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kyjev",
+    "description": "Názov regiónu v obyčajnom texte zdieľaného rozvrhu; možno skrátiť kvôli dĺžke nadpisu."
+  },
+  "dtek_region_krem_name": {
+    "message": "Kyjevská oblasť",
+    "description": "Zobrazovaný názov podporovaného regiónu: „Kyjevská oblasť“. Uložené ukrajinské adresy sa nemenia."
+  },
+  "dtek_region_krem_short": {
+    "message": "Kyjevská obl.",
+    "description": "Názov regiónu v obyčajnom texte zdieľaného rozvrhu; možno skrátiť kvôli dĺžke nadpisu."
+  },
+  "dtek_region_oem_name": {
+    "message": "Odeská oblasť",
+    "description": "Zobrazovaný názov podporovaného regiónu: „Odeská oblasť“. Uložené ukrajinské adresy sa nemenia."
+  },
+  "dtek_region_oem_short": {
+    "message": "Odeská obl.",
+    "description": "Názov regiónu v obyčajnom texte zdieľaného rozvrhu; možno skrátiť kvôli dĺžke nadpisu."
+  },
+  "extension_description": {
+    "message": "Jednoduché získavanie, prezeranie a zdieľanie rozvrhov výpadkov prúdu DTEK pre vaše adresy.",
+    "description": "Krátky popis rozšírenia v Chrome Web Store a správcovi rozšírení; najviac 132 znakov."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — rozvrhy výpadkov prúdu DTEK",
+    "description": "Celý názov v obchode a správcovi rozšírení; ponechajte značky UA Shutdowns a DTEK. Najviac 75 znakov."
+  },
+  "footer_github_project_link": {
+    "message": "Projekt na GitHube",
+    "description": "Viditeľný odkaz na repozitár GitHub v päte rozšírenia."
+  },
+  "home_screen_title": {
+    "message": "Rozvrh výpadkov prúdu",
+    "description": "Nadpis hlavnej obrazovky s uloženými adresami a rozvrhmi výpadkov."
+  },
+  "locale_date_day_token": {
+    "message": "DD",
+    "description": "Označenie dňa vo vzore dátumu, napr. DD; preložte písmená a nepridávajte oddeľovače."
+  },
+  "locale_date_month_token": {
+    "message": "MM",
+    "description": "Označenie mesiaca vo vzore dátumu, napr. MM; preložte písmená a nepridávajte oddeľovače."
+  },
+  "locale_date_year_token": {
+    "message": "RRRR",
+    "description": "Označenie štvormiestneho roka vo vzore dátumu, napr. RRRR; bez oddeľovačov."
+  },
+  "locale_format": {
+    "message": "sk-SK",
+    "description": "Nezobrazené jazykové nastavenie: predvolená značka BCP 47 pre dátumy a kalendár, ak jazyk Chrome nezodpovedá prekladu."
+  },
+  "locale_language": {
+    "message": "sk",
+    "description": "Nezobrazené jazykové nastavenie: značka BCP 47 tohto katalógu, napr. sk alebo pt-BR."
+  },
+  "locale_native_name": {
+    "message": "Slovenčina",
+    "description": "Názov jazyka v jeho vlastnej podobe pre výber jazyka rozhrania."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Nezobrazené nastavenie: prvý deň týždňa, ak Intl údaj neposkytne. 0 = nedeľa, 1 = pondelok, …, 6 = sobota."
+  },
+  "locality_ambiguous": {
+    "message": "Našlo sa viacero obcí s rovnakým názvom. Spresnite názov, napríklad pridaním okresu.",
+    "description": "Chyba, ak názov alebo alternatívne názvy zodpovedajú viacerým rôznym obciam; nezlučujte ich automaticky."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Späť na úpravu adresy",
+    "description": "Pomocný text a prístupný názov návratu z vymazania na úpravu adresy."
+  },
+  "navigation_back_to_home": {
+    "message": "Na hlavnú obrazovku",
+    "description": "Pomocný text a prístupný názov tlačidla návratu z vedľajších obrazoviek domov."
+  },
+  "popup_offer_description": {
+    "message": "Na webe DTEK prekrýva stránku vyskakovacie okno. Zapnúť automatické zatváranie týchto okien?",
+    "description": "Ponuka zatvorenia okna DTEK prekrývajúceho web."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Nezapínať",
+    "description": "Tlačidlo dočasného odmietnutia ponuky zatvárania okien."
+  },
+  "popup_offer_enable_action": {
+    "message": "Zapnúť",
+    "description": "Tlačidlo prijatia automatického zatvárania okien DTEK."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Ak odmietnete, opýtame sa znova najskôr o mesiac. Táto možnosť je dostupná aj v nastaveniach.",
+    "description": "Vysvetlenie, že odmietnutie odloží ponuku a voľba zostáva v nastaveniach."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Odpoveď sa nepodarilo uložiť. Skúste to znova.",
+    "description": "Chyba uloženia odpovede na ponuku automatického zatvárania okien."
+  },
+  "popup_offer_screen_title": {
+    "message": "Automatické zatváranie okien na rozvrhu výpadkov",
+    "description": "Nadpis s otázkou, či automaticky zatvárať okná na webe DTEK."
+  },
+  "schedule_archive_read_error": {
+    "message": "Archív rozvrhov sa nepodarilo prečítať.",
+    "description": "Chyba čítania histórie rozvrhov z úložiska prehliadača."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Výpadky na $DATE$",
+    "description": "Prístupný popis intervalov výpadkov pre zvolený dátum.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Skupinu výpadkov sa nepodarilo uložiť.",
+    "description": "Všeobecná chyba uloženia skupiny výpadkov prijatej z webu DTEK."
+  },
+  "schedule_history_date_missing": {
+    "message": "Rozvrh nie je uložený",
+    "description": "Správa, ak pre zvolený minulý dátum nie je uložený rozvrh."
+  },
+  "schedule_no_outages": {
+    "message": "Bez výpadkov",
+    "description": "Iba pre prijatý rozvrh výslovne bez výpadkov; nejde o chýbajúce údaje."
+  },
+  "schedule_refresh_error": {
+    "message": "Rozvrhy sa nepodarilo aktualizovať. Otvorte rozšírenie znova.",
+    "description": "Chyba aktualizácie zobrazených rozvrhov z úložiska prehliadača."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Rozvrh nebol prijatý",
+    "description": "Správa, ak rozvrh pre dnešný alebo budúci zvolený dátum ešte nebol prijatý."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Zdieľať rozvrh na $DATE$: $ADDRESS$",
+    "description": "Prístupný názov zdieľania rozvrhu konkrétnej adresy a dátumu. ADDRESS je adresa, DATE je dátum.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 22"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Kopírovať rozvrh výpadkov",
+    "description": "Pomocný text a prístupný názov tlačidla kopírovania textu rozvrhu."
+  },
+  "schedule_share_copy_error": {
+    "message": "Rozvrh sa nepodarilo skopírovať. Skúste to znova.",
+    "description": "Chyba kopírovania textu do schránky na obrazovke zdieľania."
+  },
+  "schedule_share_copy_success": {
+    "message": "Rozvrh bol skopírovaný.",
+    "description": "Potvrdenie skopírovania textu rozvrhu do schránky."
+  },
+  "schedule_share_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Dátum v nadpise zdieľaného rozvrhu. Uprednostnite $FULL_DATE$ pre miestny úplný dátum; ďalšie zástupné hodnoty umožňujú vlastnú gramatiku. Nepoužité definície ponechajte.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Naskenujte QR kód fotoaparátom telefónu a získajte text rozvrhu.",
+    "description": "Pokyny pod QR kódom na prenos textu rozvrhu do telefónu."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Naskenujte a získajte text rozvrhu.",
+    "description": "Prístupný popis vygenerovaného QR kódu rozvrhu."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Zadajte text na vytvorenie QR kódu.",
+    "description": "Pokyn pri prázdnom texte zdieľania, z ktorého nemožno vytvoriť QR kód."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "Vytváranie QR kódu…",
+    "description": "Stav vytvárania QR kódu z upraviteľného textu zdieľania."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "QR kód sa nepodarilo vytvoriť. Použite tlačidlo kopírovania.",
+    "description": "Chyba vytvorenia QR kódu s návrhom skopírovať text."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Rozvrh ešte nebol prijatý.",
+    "description": "Chyba prípravy textu zdieľania bez platného rozvrhu."
+  },
+  "schedule_share_screen_title": {
+    "message": "Zdieľanie rozvrhu",
+    "description": "Pomocný text zdieľania a nadpis obrazovky s upraviteľným textom a QR kódom."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Text rozvrhu na zdieľanie",
+    "description": "Prístupný názov upraviteľného textu na obrazovke zdieľania."
+  },
+  "schedule_share_text_header": {
+    "message": "Výpadky prúdu — $DATE$ ($PLACE$, skupina $GROUP$):",
+    "description": "Prvý riadok obyčajného textu rozvrhu pre schránku alebo QR kód.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Pre vybraný dátum ešte nie je rozvrh k dispozícii",
+    "description": "Pomocný text vypnutej akcie zdieľania, ak pre zvolený dátum nie je rozvrh."
+  },
+  "schedule_share_weekday_0": {
+    "message": "nedeľa",
+    "description": "Vyjadrenie dňa „nedeľa“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+  },
+  "schedule_share_weekday_1": {
+    "message": "pondelok",
+    "description": "Vyjadrenie dňa „pondelok“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+  },
+  "schedule_share_weekday_2": {
+    "message": "utorok",
+    "description": "Vyjadrenie dňa „utorok“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+  },
+  "schedule_share_weekday_3": {
+    "message": "streda",
+    "description": "Vyjadrenie dňa „streda“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+  },
+  "schedule_share_weekday_4": {
+    "message": "štvrtok",
+    "description": "Vyjadrenie dňa „štvrtok“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+  },
+  "schedule_share_weekday_5": {
+    "message": "piatok",
+    "description": "Vyjadrenie dňa „piatok“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+  },
+  "schedule_share_weekday_6": {
+    "message": "sobota",
+    "description": "Vyjadrenie dňa „sobota“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+  },
+  "schedule_storage_save_error": {
+    "message": "Rozvrh sa nepodarilo uložiť.",
+    "description": "Všeobecná chyba uloženia rozvrhu prijatého z webu DTEK."
+  },
+  "schedule_supply_line_label": {
+    "message": "Vedenie $LINE$",
+    "description": "Popis oddeľujúci rozvrhy domu s viacerými napájacími vedeniami. LINE je číslo vedenia.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "Skupina výpadkov pre túto adresu ešte nebola potvrdená na webe.",
+    "description": "Poznámka pri uložených rozvrhoch, ak adresa nemá potvrdenú skupinu výpadkov, aj po oprave."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Neplatné rozvrhy.",
+    "description": "Chyba overenia súboru prijatých rozvrhov."
+  },
+  "schedule_validation_group_error": {
+    "message": "Neplatná skupina výpadkov.",
+    "description": "Neplatná skupina výpadkov. Skupina je označenie DTEK, napr. 5.2, nie rad čakajúcich."
+  },
+  "schedule_validation_single_error": {
+    "message": "Neplatný rozvrh.",
+    "description": "Chyba overenia jedného prijatého rozvrhu."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Staršie údaje sa automaticky odstránia bez možnosti obnovenia.",
+    "description": "Stručné upozornenie na automatické a nenávratné vymazanie starších údajov."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Zadajte celé číslo dní, aspoň 1.",
+    "description": "Chyba prázdnej, desatinnej, zápornej alebo nulovej doby uchovávania."
+  },
+  "settings_archive_retention_label": {
+    "message": "Doba uchovávania archívov (dni)",
+    "description": "Popis číselného poľa uchovávania; predvolená hodnota 365 dní, iba kladné celé čísla."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Interval pre každú adresu začína poslednou aktualizáciou.",
+    "description": "Vysvetlenie, že interval aktualizácie každej adresy začína jej posledným obnovením."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Interval aktualizácie (minúty)",
+    "description": "Popis intervalu automatickej aktualizácie rozvrhov v minútach."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Zadajte celé číslo od 1 do 1440 minút.",
+    "description": "Chyba intervalu, ktorý nie je celým číslom alebo je mimo rozsahu 1–1440 minút."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Automaticky aktualizovať rozvrhy",
+    "description": "Políčko aktualizácie v otvorených kartách DTEK; predvolený stav je zapnuté s intervalom 60 minút."
+  },
+  "settings_language_label": {
+    "message": "Jazyk rozhrania",
+    "description": "Popis výberu jazyka rozhrania v nastaveniach."
+  },
+  "settings_language_system_option": {
+    "message": "Podľa prehliadača",
+    "description": "Predvolená voľba podľa jazyka Chrome; pre nepodporované jazyky použije angličtinu."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Automaticky zatvárať vyskakovacie okná",
+    "description": "Políčko automatického zatvárania vyskakovacích okien na weboch DTEK."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Automatické zatváranie vyskakovacích okien je zapnuté.",
+    "description": "Potvrdenie zapnutia automatického zatvárania okien DTEK."
+  },
+  "settings_save_error": {
+    "message": "Nastavenia sa nepodarilo uložiť. Skúste to znova.",
+    "description": "Chyba uloženia nastavenia zatvárania okien."
+  },
+  "settings_save_success": {
+    "message": "Nastavenia boli uložené.",
+    "description": "Potvrdenie úspešného uloženia nastavení."
+  },
+  "settings_screen_title": {
+    "message": "Nastavenia",
+    "description": "Nadpis nastavení, pomocný text a prístupný názov tlačidla nastavení."
+  },
+  "storage_format_unsupported": {
+    "message": "Formát uložených údajov nie je podporovaný. Údaje zostali nezmenené.",
+    "description": "Neznáma alebo zmiešaná schéma úložiska; prístup je odmietnutý bez prepísania údajov."
+  },
+  "popup_notice_description": {
+    "message": "Na webe DTEK prekrýva stránku vyskakovacie okno. Zatvoriť ho?",
+    "description": "Oznámenie na aktuálnej obrazovke, ak okno DTEK prekrýva web."
+  },
+  "popup_notice_checkbox": {
+    "message": "Zatvárať všetky vyskakovacie okná pri prezeraní rozvrhov",
+    "description": "Políčko automatického zatvárania všetkých okien DTEK pri prezeraní rozvrhov."
+  },
+  "popup_notice_close_action": {
+    "message": "Zatvoriť okno",
+    "description": "Zatvorenie práve otvoreného okna DTEK bez zmeny nastavení."
+  },
+  "popup_notice_close_error": {
+    "message": "Okno sa nepodarilo zatvoriť. Skúste to znova.",
+    "description": "Chyba neúspešného zatvorenia okna DTEK."
+  }
+}

@@ -1,0 +1,870 @@
+{
+  "address_add_action": {
+    "message": "Adaugă o adresă",
+    "description": "Indicația și numele accesibil al butonului plus pentru adăugarea unei adrese."
+  },
+  "address_add_screen_title": {
+    "message": "Adăugarea unei adrese",
+    "description": "Titlul ecranului de adăugare a unei adrese."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "Arhiva programelor pentru grupa $GROUP$ va fi păstrată fără legătură cu adresa. Poți gestiona arhivele în setări.",
+    "description": "Confirmarea ștergerii adresei: arhiva programelor rămâne fără legătură cu adresa. GROUP este numărul grupei de întrerupere sau lista grupelor.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Arhivele programelor vor fi păstrate fără legătură cu adresa. Poți gestiona arhivele în setări.",
+    "description": "Confirmarea ștergerii unei adrese cu grupă necunoscută: arhivele rămân fără legătură cu adresa."
+  },
+  "address_delete_confirm_action": {
+    "message": "Șterge",
+    "description": "Butonul de confirmare a ștergerii pe ecranul separat de confirmare."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Ștergi adresa „$ADDRESS$” din listă?",
+    "description": "Întrebarea deasupra casetei de bifare și a butonului de ștergere. ADDRESS este adresa completă.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 22"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Nu s-a putut șterge adresa. Încearcă din nou.",
+    "description": "Mesajul de eroare când ștergerea adresei eșuează."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Adresa a fost ștearsă. Arhivele grupelor au fost păstrate.",
+    "description": "Confirmarea ștergerii adresei cu păstrarea istoricului programelor."
+  },
+  "address_delete_screen_title": {
+    "message": "Ștergerea adresei",
+    "description": "Titlul ecranului de confirmare a ștergerii adresei."
+  },
+  "address_edit_conflict": {
+    "message": "Adresa a fost modificată într-o altă fereastră. Deschide-o din nou pentru editare.",
+    "description": "Eroare la salvarea unei modificări învechite; datele mai noi ale adresei nu trebuie suprascrise."
+  },
+  "address_edit_screen_title": {
+    "message": "Editarea adresei",
+    "description": "Titlul ecranului de editare a adresei."
+  },
+  "address_form_building_label": {
+    "message": "Numărul clădirii",
+    "description": "Eticheta și numele accesibil al câmpului pentru numărul clădirii."
+  },
+  "address_form_building_placeholder": {
+    "message": "Introdu numărul clădirii",
+    "description": "Textul indicativ din câmpul gol pentru numărul clădirii."
+  },
+  "address_form_city_label": {
+    "message": "Oraș / localitate",
+    "description": "Eticheta și numele accesibil al câmpului pentru localitate."
+  },
+  "address_form_city_placeholder": {
+    "message": "Introdu localitatea",
+    "description": "Textul indicativ din câmpul localității. Numele introduse trebuie să corespundă site-ului DTEK."
+  },
+  "address_form_delete_action": {
+    "message": "Șterge adresa",
+    "description": "Indicația și numele accesibil al butonului care deschide confirmarea ștergerii."
+  },
+  "address_form_language_hint": {
+    "message": "Introdu adresa în ucraineană, ca pe site-ul DTEK, indiferent de limba interfeței. Altfel, adresa nu va fi găsită.",
+    "description": "Indicație că adresele trebuie introduse în ucraineană în orice limbă a interfeței, pentru a fi găsite pe DTEK."
+  },
+  "address_form_region_not_selected": {
+    "message": "Neselectat",
+    "description": "Opțiunea goală din lista operatorilor regionali."
+  },
+  "address_form_region_placeholder": {
+    "message": "Selectează operatorul",
+    "description": "Textul indicativ vizibil înainte de selectarea operatorului regional."
+  },
+  "address_form_regional_operator_label": {
+    "message": "Operator regional DTEK",
+    "description": "Eticheta listei operatorilor regionali de distribuție a energiei DTEK."
+  },
+  "address_form_save_action": {
+    "message": "Salvează adresa",
+    "description": "Indicația și numele accesibil al butonului de salvare a adresei."
+  },
+  "address_form_street_label": {
+    "message": "Stradă",
+    "description": "Eticheta și numele accesibil al câmpului pentru stradă."
+  },
+  "address_form_street_placeholder": {
+    "message": "Introdu numele străzii",
+    "description": "Textul indicativ din câmpul gol pentru numele străzii."
+  },
+  "address_identity_after": {
+    "message": "După",
+    "description": "Eticheta adresei complete propuse la confirmarea modificării."
+  },
+  "address_identity_before": {
+    "message": "Înainte",
+    "description": "Eticheta adresei complete inițiale la confirmarea modificării."
+  },
+  "address_identity_correction": {
+    "message": "Corectez adresa",
+    "description": "Opțiunea de salvare a unei corecturi, păstrând identitatea și istoricul adresei."
+  },
+  "address_identity_explanation": {
+    "message": "Corectarea păstrează istoricul adresei. Pentru un alt loc începe un istoric nou, iar arhivele grupelor anterioare rămân în setări.",
+    "description": "Explicație: corectura păstrează istoricul; un alt loc începe un istoric nou și păstrează arhivele comune vechi."
+  },
+  "address_identity_question": {
+    "message": "Corectezi adresa sau schimbi locul?",
+    "description": "Întrebarea care deosebește corectarea adresei de schimbarea locului fizic."
+  },
+  "address_identity_replacement": {
+    "message": "Este un alt loc",
+    "description": "Opțiunea de salvare a altui loc cu istoric nou, păstrând arhivele vechi ale grupelor."
+  },
+  "address_identity_title": {
+    "message": "Modificarea adresei",
+    "description": "Titlul confirmării afișate numai după o schimbare semnificativă a adresei."
+  },
+  "address_last_updated": {
+    "message": "Actualizat: $TIME$",
+    "description": "Indicația și descrierea accesibilă a ultimei încărcări a programelor salvate pentru adresă, indiferent de data selectată. TIME este data și ora completă localizată.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Neactualizat",
+    "description": "Textul și descrierea accesibilă a butonului de actualizare când ora încărcării programelor salvate este necunoscută."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Editează: $ADDRESS$",
+    "description": "Numele accesibil al editării unei adrese salvate. ADDRESS este adresa completă.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 22"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Editează adresa",
+    "description": "Indicația pictogramei creion de lângă o adresă salvată."
+  },
+  "address_list_empty_hint": {
+    "message": "Adaugă o adresă pentru a urmări programul întreruperilor de curent.",
+    "description": "Instrucțiunile de pe ecranul principal când nu există adrese salvate."
+  },
+  "address_list_load_error": {
+    "message": "Nu s-au putut încărca adresele. Închide și redeschide fereastra pentru a încerca din nou.",
+    "description": "Eroarea încărcării inițiale a adreselor, cu solicitarea de a redeschide extensia."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Deschide programul",
+    "description": "Numele accesibil al acțiunii dinaintea adresei complete; deschide adresa pe DTEK."
+  },
+  "address_list_outage_group_label": {
+    "message": "Grupa $GROUP$",
+    "description": "Grupa de întrerupere afișată sub adresă. GROUP este codul grupei DTEK, nu o poziție într-un șir de așteptare.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_select_region_action": {
+    "message": "Selectează regiunea",
+    "description": "Numele accesibil al acțiunii pentru o adresă fără operator regional selectat."
+  },
+  "address_list_storage_read_error": {
+    "message": "Nu s-a putut citi lista de adrese.",
+    "description": "Eroare pentru o listă de adrese salvată nevalidă sau imposibil de citit."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Selectează operatorul regional",
+    "description": "Titlul grupului de adrese vechi fără operator regional selectat."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Selectează o regiune pentru adresa salvată anterior.",
+    "description": "Instrucțiunile de sub titlul adreselor fără operator regional."
+  },
+  "address_navigation_open_error": {
+    "message": "Nu s-a putut deschide programul.",
+    "description": "Eroarea generală de deschidere a adresei, returnată de procesul din fundal."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Mai întâi selectează regiunea pentru această adresă.",
+    "description": "Eroare de navigare pentru o adresă fără operator regional selectat."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Adresa din această filă a fost modificată.",
+    "description": "Eroare când adresa de pe site s-a schimbat înainte de salvarea programului."
+  },
+  "address_open_schedule_pending": {
+    "message": "Se deschide programul…",
+    "description": "Starea din timpul deschiderii adresei salvate pe site-ul regional DTEK."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Nu s-a putut deschide programul. Încearcă din nou.",
+    "description": "Eroarea deschiderii adresei, cu invitația de a încerca din nou."
+  },
+  "address_refresh_action": {
+    "message": "Actualizează programul",
+    "description": "Numele accesibil al pictogramei de actualizare și al butonului cu ora din cardul adresei; deschide DTEK pentru a obține programul."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Adresa a fost deja ștearsă.",
+    "description": "Eroare la salvarea sau deschiderea unei adrese șterse în altă fereastră."
+  },
+  "address_save_duplicate_error": {
+    "message": "Această adresă a fost deja adăugată.",
+    "description": "Eroare de validare când aceeași adresă este deja salvată."
+  },
+  "address_save_error": {
+    "message": "Nu s-a putut salva adresa.",
+    "description": "Eroare generală la salvarea adresei, fără o explicație mai precisă."
+  },
+  "address_save_pending": {
+    "message": "Se salvează…",
+    "description": "Starea din timpul salvării unei adrese noi sau modificate."
+  },
+  "address_save_success": {
+    "message": "Adresa a fost salvată.",
+    "description": "Confirmarea salvării adresei."
+  },
+  "address_setup_not_found": {
+    "message": "Adresa nu a fost găsită pe site. Verifică localitatea, strada și numărul clădirii.",
+    "description": "Formularul adresei noi: o componentă introdusă nu are corespondent exact pe site-ul DTEK."
+  },
+  "address_setup_open_action": {
+    "message": "Deschide",
+    "description": "Butonul de deschidere a site-ului cu programul la adăugarea unei adrese."
+  },
+  "address_setup_open_hint": {
+    "message": "Deschide site-ul DTEK pentru regiunea „$REGION$” pentru a obține programul.",
+    "description": "Invitația de a deschide site-ul regional în formularul adresei noi. REGION este numele tradus al regiunii.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Salvează și obține programul",
+    "description": "Indicația și numele accesibil al salvării adresei noi; salvarea deschide și obține și programul."
+  },
+  "address_setup_saved_retry": {
+    "message": "Adresa a fost salvată, dar programul nu a putut fi deschis. Apasă pictograma de actualizare de lângă adresă pentru a încerca din nou.",
+    "description": "Adresa a fost salvată, dar deschiderea programului a eșuat; recomandă butonul de actualizare de lângă adresă."
+  },
+  "address_setup_unavailable": {
+    "message": "Nu s-a putut realiza conexiunea cu site-ul DTEK. Încearcă să-l deschizi din nou.",
+    "description": "Formularul adresei noi: site-ul regional sau scriptul paginii nu este accesibil."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Înregistrarea adresei este coruptă.",
+    "description": "Eroare pentru o înregistrare salvată a adresei deteriorată."
+  },
+  "address_validation_fields_required": {
+    "message": "Completează localitatea, strada și numărul clădirii.",
+    "description": "Eroare de validare când lipsesc localitatea, strada sau numărul clădirii."
+  },
+  "address_validation_region_required": {
+    "message": "Selectează operatorul regional.",
+    "description": "Eroare pentru un operator regional lipsă sau neacceptat."
+  },
+  "address_website_load_error": {
+    "message": "Nu s-a putut încărca adresa.",
+    "description": "Eroare generală când scriptul site-ului nu poate încărca adresa selectată."
+  },
+  "application_loading_status": {
+    "message": "Se încarcă…",
+    "description": "Starea inițială de încărcare a adreselor și preferințelor salvate."
+  },
+  "archive_back": {
+    "message": "Înapoi",
+    "description": "Butonul de revenire din ecranul arhivei."
+  },
+  "archive_counts": {
+    "message": "Zile: $DAYS$ (înregistrări: $RECORDS$)",
+    "description": "Rezumatul arhivei: numărul datelor distincte ale programelor, urmat între paranteze de numărul total de versiuni salvate.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Șterge arhiva programelor",
+    "description": "Textul și numele accesibil al acțiunii de ștergere a arhivei programelor."
+  },
+  "archive_delete_error": {
+    "message": "Nu s-a putut șterge arhiva. Încearcă din nou.",
+    "description": "Mesajul de eroare când ștergerea arhivei eșuează."
+  },
+  "archive_delete_warning": {
+    "message": "Programele vor fi șterse și din istoricul tuturor adreselor asociate. Această acțiune nu poate fi anulată.",
+    "description": "Avertisment: ștergerea arhivei elimină ireversibil programele și din istoricul tuturor adreselor asociate."
+  },
+  "archive_deleted": {
+    "message": "Arhiva programelor a fost ștearsă.",
+    "description": "Mesajul de stare după ștergerea arhivei programelor."
+  },
+  "archive_linked_addresses": {
+    "message": "Adrese asociate: $COUNT$",
+    "description": "Numărul adreselor salvate afectate de ștergerea arhivei comune. COUNT reprezintă acest număr.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Primit: $TIME$",
+    "description": "Momentul primei primiri a unei versiuni a programului; ascuns pentru versiunile importate fără oră cunoscută.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Varianta $NUMBER$",
+    "description": "Eticheta variantelor diferite ale programului pentru aceeași dată. NUMBER este numărul variantei.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Programe pe localități și grupe de întrerupere. Străzile și clădirile nu sunt stocate aici. Mai multe grupe pot avea un program comun cu mai multe linii de alimentare.",
+    "description": "Explică arhivele după localitate și grupă: nu stochează străzi sau clădiri; mai multe grupe pot împărți un program cu mai multe linii de alimentare."
+  },
+  "archives_empty": {
+    "message": "Nu există programe salvate.",
+    "description": "Mesajul afișat când nu există programe salvate."
+  },
+  "archives_title": {
+    "message": "Arhivele programelor",
+    "description": "Titlul ecranului de administrare a arhivelor programelor."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Alege data programului",
+    "description": "Numele accesibil al panoului calendarului."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Zilele lunii",
+    "description": "Numele accesibil inițial al grilei calendarului; este înlocuit cu luna și anul curent."
+  },
+  "date_calendar_month_label": {
+    "message": "Lună",
+    "description": "Numele accesibil al listei lunilor din calendar."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Luna următoare",
+    "description": "Numele accesibil al trecerii calendarului cu o lună înainte."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Anul următor",
+    "description": "Numele accesibil al trecerii calendarului cu un an înainte."
+  },
+  "date_calendar_open_action": {
+    "message": "Deschide calendarul",
+    "description": "Numele accesibil al pictogramei calendarului de lângă câmpul datei."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Luna precedentă",
+    "description": "Numele accesibil al trecerii calendarului cu o lună înapoi."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Anul precedent",
+    "description": "Numele accesibil al trecerii calendarului cu un an înapoi."
+  },
+  "date_calendar_year_label": {
+    "message": "An",
+    "description": "Numele accesibil al câmpului anului din calendar."
+  },
+  "date_input_accessible_label": {
+    "message": "Data programului",
+    "description": "Eticheta datei editabile a programului; indicația formatului local este adăugată automat."
+  },
+  "date_input_invalid_error": {
+    "message": "Introdu o dată validă în formatul $DATE_FORMAT$.",
+    "description": "Eroare de validare a datei, inclusiv formatul local așteptat. DATE_FORMAT este modelul datei.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Ziua următoare",
+    "description": "Numele accesibil al butonului pentru ziua următoare."
+  },
+  "date_previous_day_action": {
+    "message": "Ziua precedentă",
+    "description": "Numele accesibil al butonului pentru ziua precedentă."
+  },
+  "date_shortcut_other": {
+    "message": "dată",
+    "description": "Ultimul buton din propoziția alegerii rapide a datei, după textul de legătură."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Alege o altă dată în calendar",
+    "description": "Numele accesibil al alegerii rapide care deschide calendarul pentru altă dată."
+  },
+  "date_shortcut_today": {
+    "message": "azi",
+    "description": "Butonul zilei de azi în propoziția alegerii rapide a datei; folosiți literă mică unde este potrivit."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "mâine",
+    "description": "Butonul zilei de mâine în propoziția alegerii rapide a datei; folosiți literă mică unde este potrivit."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Selectare rapidă a datei",
+    "description": "Numele accesibil al grupului de alegeri rapide pentru azi, mâine și altă dată."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "sau altă ",
+    "description": "Textul de legătură dintre mâine și altă dată; păstrați spațiul final dacă este necesar."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "pentru ",
+    "description": "Textul dinaintea butonului pentru azi; păstrați spațiul final dacă este necesar."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Rețele Electrice Donețk",
+    "description": "Numele afișat al operatorului regional DTEK: „Rețele Electrice Donețk”."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Rețele Electrice Dnipro",
+    "description": "Numele afișat al operatorului regional DTEK: „Rețele Electrice Dnipro”."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Rețele Electrice Kiev",
+    "description": "Numele afișat al operatorului regional DTEK: „Rețele Electrice Kiev”."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Rețele Electrice Regionale Kiev",
+    "description": "Numele afișat al operatorului regional DTEK: „Rețele Electrice Regionale Kiev”."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Rețele Electrice Odesa",
+    "description": "Numele afișat al operatorului regional DTEK: „Rețele Electrice Odesa”."
+  },
+  "dtek_region_dem_name": {
+    "message": "Regiunea Donețk",
+    "description": "Numele afișat al regiunii acceptate: „Regiunea Donețk”. Adresele ucrainene salvate nu se modifică."
+  },
+  "dtek_region_dem_short": {
+    "message": "Reg. Donețk",
+    "description": "Numele regiunii în textul programului distribuit; poate fi abreviat pentru un titlu scurt."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Regiunea Dnipropetrovsk",
+    "description": "Numele afișat al regiunii acceptate: „Regiunea Dnipropetrovsk”. Adresele ucrainene salvate nu se modifică."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Reg. Dnipropetrovsk",
+    "description": "Numele regiunii în textul programului distribuit; poate fi abreviat pentru un titlu scurt."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kiev",
+    "description": "Numele afișat al regiunii acceptate: „Kiev”. Adresele ucrainene salvate nu se modifică."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kiev",
+    "description": "Numele regiunii în textul programului distribuit; poate fi abreviat pentru un titlu scurt."
+  },
+  "dtek_region_krem_name": {
+    "message": "Regiunea Kiev",
+    "description": "Numele afișat al regiunii acceptate: „Regiunea Kiev”. Adresele ucrainene salvate nu se modifică."
+  },
+  "dtek_region_krem_short": {
+    "message": "Reg. Kiev",
+    "description": "Numele regiunii în textul programului distribuit; poate fi abreviat pentru un titlu scurt."
+  },
+  "dtek_region_oem_name": {
+    "message": "Regiunea Odesa",
+    "description": "Numele afișat al regiunii acceptate: „Regiunea Odesa”. Adresele ucrainene salvate nu se modifică."
+  },
+  "dtek_region_oem_short": {
+    "message": "Reg. Odesa",
+    "description": "Numele regiunii în textul programului distribuit; poate fi abreviat pentru un titlu scurt."
+  },
+  "extension_description": {
+    "message": "Obține, consultă și distribuie ușor programele întreruperilor de curent DTEK pentru adresele tale.",
+    "description": "Descrierea scurtă din Chrome Web Store și administratorul extensiilor; maximum 132 de caractere."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — programele întreruperilor de curent DTEK",
+    "description": "Numele complet din magazin și administratorul extensiilor; păstrați mărcile UA Shutdowns și DTEK. Maximum 75 de caractere."
+  },
+  "footer_github_project_link": {
+    "message": "Proiect pe GitHub",
+    "description": "Linkul vizibil către depozitul GitHub din subsolul extensiei."
+  },
+  "home_screen_title": {
+    "message": "Programul întreruperilor de curent",
+    "description": "Titlul ecranului principal cu adresele salvate și programele întreruperilor."
+  },
+  "locale_date_day_token": {
+    "message": "ZZ",
+    "description": "Simbolul zilei din indicația formatului datei, de exemplu ZZ; traduceți literele fără separatori."
+  },
+  "locale_date_month_token": {
+    "message": "LL",
+    "description": "Simbolul lunii din indicația formatului datei, de exemplu LL; traduceți literele fără separatori."
+  },
+  "locale_date_year_token": {
+    "message": "AAAA",
+    "description": "Simbolul anului cu patru cifre din indicația formatului datei, de exemplu AAAA; fără separatori."
+  },
+  "locale_format": {
+    "message": "ro-RO",
+    "description": "Metadată nevizibilă: codul BCP 47 implicit pentru date și calendar când limba Chrome nu corespunde traducerii."
+  },
+  "locale_language": {
+    "message": "ro",
+    "description": "Metadată nevizibilă: codul de limbă BCP 47 al acestui catalog, de exemplu ro sau pt-BR."
+  },
+  "locale_native_name": {
+    "message": "Română",
+    "description": "Numele limbii în limba respectivă, afișat în selectorul limbii interfeței."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Metadată nevizibilă: prima zi a săptămânii dacă Intl nu oferă informația. 0 = duminică, 1 = luni, …, 6 = sâmbătă."
+  },
+  "locality_ambiguous": {
+    "message": "Au fost găsite mai multe localități cu același nume. Precizează numele, de exemplu adăugând raionul.",
+    "description": "Eroare când numele sau numele alternative corespund mai multor localități diferite; nu le uniți automat."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Înapoi la editarea adresei",
+    "description": "Indicația și numele accesibil al revenirii de la ștergere la editarea adresei."
+  },
+  "navigation_back_to_home": {
+    "message": "La ecranul principal",
+    "description": "Indicația și numele accesibil al butonului de revenire la ecranul principal."
+  },
+  "popup_offer_description": {
+    "message": "O fereastră pop-up acoperă pagina de pe site-ul DTEK. Activezi închiderea automată a acestor ferestre?",
+    "description": "Propunerea de închidere a unei ferestre DTEK care acoperă pagina."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Nu activa",
+    "description": "Butonul de refuz temporar al propunerii de închidere a ferestrelor."
+  },
+  "popup_offer_enable_action": {
+    "message": "Activează",
+    "description": "Butonul de acceptare a închiderii automate a ferestrelor DTEK."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Dacă refuzi, te vom întreba din nou cel mai devreme peste o lună. Această opțiune este disponibilă și în setări.",
+    "description": "Explică faptul că refuzul amână propunerea, iar opțiunea rămâne disponibilă în setări."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Nu s-a putut salva răspunsul. Încearcă din nou.",
+    "description": "Eroare la salvarea răspunsului la propunerea de închidere automată a ferestrelor."
+  },
+  "popup_offer_screen_title": {
+    "message": "Închiderea automată a ferestrelor din programul întreruperilor",
+    "description": "Titlul care întreabă dacă ferestrele DTEK trebuie închise automat."
+  },
+  "schedule_archive_read_error": {
+    "message": "Nu s-a putut citi arhiva programelor.",
+    "description": "Eroare la citirea istoricului programelor din stocarea browserului."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Întreruperi pe $DATE$",
+    "description": "Eticheta accesibilă a intervalelor de întrerupere pentru data selectată.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Nu s-a putut salva grupa de întrerupere.",
+    "description": "Eroare generală la salvarea grupei de întrerupere primite de pe site-ul DTEK."
+  },
+  "schedule_history_date_missing": {
+    "message": "Program nesalvat",
+    "description": "Mesajul afișat când nu există program salvat pentru o dată trecută selectată."
+  },
+  "schedule_no_outages": {
+    "message": "Fără întreruperi",
+    "description": "Doar pentru un program primit care indică explicit lipsa întreruperilor; datele lipsă reprezintă altă situație."
+  },
+  "schedule_refresh_error": {
+    "message": "Nu s-au putut actualiza programele. Deschide din nou extensia.",
+    "description": "Eroare la actualizarea programelor afișate din stocarea browserului."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Program neprimit",
+    "description": "Mesajul afișat când programul pentru data curentă sau viitoare selectată nu a fost primit."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Distribuie programul pentru $DATE$: $ADDRESS$",
+    "description": "Numele accesibil al distribuirii programului unei adrese pentru o dată. ADDRESS este adresa, DATE este data.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 22"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Copiază programul întreruperilor",
+    "description": "Indicația și numele accesibil al butonului de copiere a textului programului."
+  },
+  "schedule_share_copy_error": {
+    "message": "Nu s-a putut copia programul. Încearcă din nou.",
+    "description": "Eroare la copierea textului în clipboard pe ecranul de distribuire."
+  },
+  "schedule_share_copy_success": {
+    "message": "Programul a fost copiat.",
+    "description": "Confirmarea copierii textului programului în clipboard."
+  },
+  "schedule_share_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Data din titlul programului distribuit. Preferați $FULL_DATE$ pentru data completă localizată; celelalte substituții permit forme gramaticale proprii. Păstrați definițiile neutilizate.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Scanează codul QR cu camera telefonului pentru a obține textul programului.",
+    "description": "Instrucțiunile de sub codul QR pentru transferul textului programului pe telefon."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Scanează pentru a obține textul programului.",
+    "description": "Descrierea accesibilă a codului QR generat pentru program."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Introdu text pentru a genera un cod QR.",
+    "description": "Indicație pentru textul de distribuire gol, din care nu se poate genera un cod QR."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "Se generează codul QR…",
+    "description": "Starea generării codului QR din textul editabil de distribuire."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "Nu s-a putut genera codul QR. Folosește butonul de copiere.",
+    "description": "Eroare la generarea codului QR, cu recomandarea de a copia textul."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Programul nu a fost încă primit.",
+    "description": "Eroare la pregătirea textului de distribuire fără un program valid."
+  },
+  "schedule_share_screen_title": {
+    "message": "Distribuie programul",
+    "description": "Indicația acțiunii de distribuire și titlul ecranului cu text editabil și cod QR."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Textul programului de distribuit",
+    "description": "Numele accesibil al textului editabil de pe ecranul de distribuire."
+  },
+  "schedule_share_text_header": {
+    "message": "Întreruperi de curent în data de $DATE$ ($PLACE$, grupa $GROUP$):",
+    "description": "Primul rând al textului simplu al programului pentru clipboard sau codul QR.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Nu există încă un program pentru data selectată",
+    "description": "Indicația acțiunii de distribuire dezactivate când nu există program pentru data selectată."
+  },
+  "schedule_share_weekday_0": {
+    "message": "duminică",
+    "description": "Expresia pentru duminică în data distribuită personalizată. Folosită doar cu $WEEKDAY$ în schedule_share_date_text; poate include o prepoziție."
+  },
+  "schedule_share_weekday_1": {
+    "message": "luni",
+    "description": "Expresia pentru luni în data distribuită personalizată. Folosită doar cu $WEEKDAY$ în schedule_share_date_text; poate include o prepoziție."
+  },
+  "schedule_share_weekday_2": {
+    "message": "marți",
+    "description": "Expresia pentru marți în data distribuită personalizată. Folosită doar cu $WEEKDAY$ în schedule_share_date_text; poate include o prepoziție."
+  },
+  "schedule_share_weekday_3": {
+    "message": "miercuri",
+    "description": "Expresia pentru miercuri în data distribuită personalizată. Folosită doar cu $WEEKDAY$ în schedule_share_date_text; poate include o prepoziție."
+  },
+  "schedule_share_weekday_4": {
+    "message": "joi",
+    "description": "Expresia pentru joi în data distribuită personalizată. Folosită doar cu $WEEKDAY$ în schedule_share_date_text; poate include o prepoziție."
+  },
+  "schedule_share_weekday_5": {
+    "message": "vineri",
+    "description": "Expresia pentru vineri în data distribuită personalizată. Folosită doar cu $WEEKDAY$ în schedule_share_date_text; poate include o prepoziție."
+  },
+  "schedule_share_weekday_6": {
+    "message": "sâmbătă",
+    "description": "Expresia pentru sâmbătă în data distribuită personalizată. Folosită doar cu $WEEKDAY$ în schedule_share_date_text; poate include o prepoziție."
+  },
+  "schedule_storage_save_error": {
+    "message": "Nu s-a putut salva programul.",
+    "description": "Eroare generală la salvarea unui program primit de pe site-ul DTEK."
+  },
+  "schedule_supply_line_label": {
+    "message": "Linia $LINE$",
+    "description": "Eticheta care separă programele clădirilor cu mai multe linii de alimentare. LINE este numărul liniei.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "Grupa de întrerupere pentru această adresă nu a fost încă confirmată pe site.",
+    "description": "Notă lângă programele salvate când adresa nu are grupă de întrerupere confirmată, inclusiv după corectări."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Programe nevalide.",
+    "description": "Eroare de validare a unei colecții de programe primite."
+  },
+  "schedule_validation_group_error": {
+    "message": "Grupă de întrerupere nevalidă.",
+    "description": "Grupă de întrerupere nevalidă. Grupa este un cod DTEK, de exemplu 5.2, nu un șir de așteptare."
+  },
+  "schedule_validation_single_error": {
+    "message": "Program nevalid.",
+    "description": "Eroare de validare a unui singur program primit."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Datele mai vechi sunt șterse automat și nu pot fi recuperate.",
+    "description": "Indicație scurtă că datele mai vechi se șterg automat și nu pot fi recuperate."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Introdu un număr întreg de zile, cel puțin 1.",
+    "description": "Eroare pentru o perioadă de păstrare goală, fracționară, negativă sau zero."
+  },
+  "settings_archive_retention_label": {
+    "message": "Păstrarea arhivelor (zile)",
+    "description": "Eticheta câmpului numeric de păstrare; implicit 365 de zile, doar numere întregi pozitive."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Intervalul fiecărei adrese începe de la ultima actualizare.",
+    "description": "Explică faptul că intervalul actualizării fiecărei adrese începe de la ultima sa actualizare."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Interval de actualizare (minute)",
+    "description": "Eticheta intervalului de actualizare automată a programelor, în minute."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Introdu un număr întreg între 1 și 1440 de minute.",
+    "description": "Eroare pentru un interval neîntreg sau în afara limitelor de 1–1440 de minute."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Actualizează automat programele",
+    "description": "Caseta actualizării prin filele DTEK deschise; activată implicit la un interval de 60 de minute."
+  },
+  "settings_language_label": {
+    "message": "Limba interfeței",
+    "description": "Eticheta selectorului limbii interfeței din setări."
+  },
+  "settings_language_system_option": {
+    "message": "Ca în browser",
+    "description": "Opțiunea implicită care urmează limba Chrome și folosește engleza pentru limbile neacceptate."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Închide automat ferestrele pop-up",
+    "description": "Caseta pentru închiderea automată a ferestrelor de pe site-urile DTEK."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Închiderea automată a ferestrelor pop-up este activată.",
+    "description": "Confirmarea activării închiderii automate a ferestrelor DTEK."
+  },
+  "settings_save_error": {
+    "message": "Nu s-au putut salva setările. Încearcă din nou.",
+    "description": "Eroare la salvarea preferinței de închidere a ferestrelor."
+  },
+  "settings_save_success": {
+    "message": "Setările au fost salvate.",
+    "description": "Confirmarea salvării setărilor."
+  },
+  "settings_screen_title": {
+    "message": "Setări",
+    "description": "Titlul setărilor, indicația și numele accesibil al butonului de setări."
+  },
+  "storage_format_unsupported": {
+    "message": "Formatul datelor salvate nu este acceptat. Datele au rămas nemodificate.",
+    "description": "Format de stocare necunoscut sau mixt; accesul este refuzat fără suprascrierea datelor."
+  },
+  "popup_notice_description": {
+    "message": "O fereastră pop-up acoperă pagina DTEK. O închizi?",
+    "description": "Notificare pe ecranul curent când o fereastră DTEK acoperă pagina."
+  },
+  "popup_notice_checkbox": {
+    "message": "Închide toate ferestrele pop-up la consultarea programelor",
+    "description": "Caseta pentru închiderea automată a tuturor ferestrelor DTEK la consultarea programelor."
+  },
+  "popup_notice_close_action": {
+    "message": "Închide fereastra",
+    "description": "Acțiunea de închidere a ferestrei DTEK curente fără schimbarea preferințelor."
+  },
+  "popup_notice_close_error": {
+    "message": "Nu s-a putut închide fereastra. Încearcă din nou.",
+    "description": "Eroarea afișată când închiderea unei ferestre DTEK eșuează."
+  }
+}

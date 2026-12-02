@@ -1,25 +1,25 @@
-UA Shutdowns — horaires des coupures DTEK
+UA Shutdowns — plannings des coupures DTEK
 
-Enregistrez vos adresses, consultez les heures de coupure et partagez les horaires avec vos proches.
+Enregistrez vos adresses, consultez les heures de coupure et partagez les plannings avec vos proches.
 
 Fonctionnalités :
 • Plusieurs adresses avec leurs groupes et heures de coupure.
 • Saisie automatique de l’adresse sur le site DTEK.
 • Actualisation manuelle ou automatique, toutes les 60 minutes par défaut. Modifiez l’intervalle ou désactivez l’actualisation automatique dans les paramètres.
 • Archives par date, accessibles aussi hors connexion.
-• Copie des horaires en texte ou transfert sur votre téléphone par code QR.
-• Fermeture facultative des fenêtres contextuelles DTEK.
+• Copie des plannings en texte ou transfert sur votre téléphone par code QR.
+• Fermeture facultative des fenêtres surgissantes DTEK.
 
-Nouveautés de la version 0.8.3 :
-• Fermez les fenêtres contextuelles DTEK depuis l’écran actuel de l’extension sans interrompre la saisie de l’adresse. Fermez-les une fois ou activez la fermeture automatique ; après un refus, la case reste masquée pendant un mois.
-• La proposition d’ouvrir DTEK ne réapparaît plus pendant le chargement de l’onglet demandé.
-• Boutons et alignement améliorés, et correction d’une erreur de fermeture des fenêtres après une mise à jour de l’extension.
+Nouveautés de la version 0.8.4 :
+• Ajout du tchèque, du roumain, du slovaque et du néerlandais. L’interface, le calendrier et les plannings partagés sont désormais disponibles en onze langues.
+• Traductions des messages, des libellés de variantes de plannings et des archives harmonisées.
+• Champs et indications des paramètres améliorés, ainsi que le retour à la ligne des longs messages dans les fiches de planning.
 
 Compatible avec DTEK à Kyiv et dans les régions de Kyiv, Dnipropetrovsk, Odesa et Donetsk. Saisissez les adresses en ukrainien, comme sur le site DTEK.
 
-Une connexion est nécessaire pour obtenir de nouveaux horaires. L’actualisation automatique utilise les onglets DTEK ouverts lorsque le navigateur fonctionne. Hors connexion, seuls les horaires enregistrés sont disponibles. L’absence de données ne signifie pas l’absence de coupures.
+Une connexion est nécessaire pour obtenir de nouveaux plannings. L’actualisation automatique utilise les onglets DTEK ouverts lorsque le navigateur fonctionne. Hors connexion, seuls les plannings enregistrés sont disponibles. L’absence de données ne signifie pas l’absence de coupures.
 
-Les adresses, paramètres et horaires restent dans votre navigateur. L’extension ne les envoie pas au développeur et n’utilise ni outils d’analyse ni suivi. Le site DTEK traite votre adresse pour fournir les horaires. Les codes QR sont créés localement et vous choisissez quand partager. Les archives sont conservées 365 jours par défaut ; vous pouvez les supprimer ou modifier cette durée dans les paramètres.
+Les adresses, paramètres et plannings restent dans votre navigateur. L’extension ne les envoie pas au développeur et n’utilise ni outils d’analyse ni suivi. Le site DTEK traite votre adresse pour fournir les plannings. Les codes QR sont créés localement et vous choisissez quand partager. Les archives sont conservées 365 jours par défaut ; vous pouvez les supprimer ou modifier cette durée dans les paramètres.
 
 Projet indépendant, sans lien officiel avec DTEK.
 
