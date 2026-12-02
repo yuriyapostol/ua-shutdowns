@@ -18,7 +18,7 @@ npm run store:sync -- --apply
 
 This backs up existing content, updates descriptions and ordered screenshots, saves drafts and verifies persisted data after reloading. It **never submits for review or publishes a release**. Missing package locales stop the operation before any edits. Do not edit the tab or run screenshot capture concurrently.
 
-Live validation covers control discovery, language switching and reading original images in the Ukrainian Google dashboard. Draft writing with the built-in adapter is tested on a local browser fixture; Google writes have intentionally not been run before release preparation.
+Live validation covers control discovery, language switching, image uploads and draft saving in the Ukrainian Google dashboard. After saving, the script reads the draft in a temporary tab in the same profile, verifies the description and screenshots, then closes that tab. It does not depend on a visible success notification. The edited form is reloaded only after persisted data has been confirmed.
 
 Useful options after `npm run store:sync --`:
 
@@ -35,6 +35,6 @@ Backups are in `.store-sync/backups/`, progress in `.store-sync/report.json`. Th
 
 Name and summary come from `_locales` in the extension package. Shared promotional banners and privacy declarations are separate. Promotional tiles cannot be localized; see [Google's listing documentation](https://developer.chrome.com/docs/webstore/cws-dashboard-listing#localize_your_listing).
 
-If Google changes its layout, the built-in adapter fails with a diagnostic error. `--inspect` collects local page diagnostics for maintaining the adapter. Optional `--config PATH` and `sync-adapter.example.json` are developer overrides, not required setup. Image verification reads original images and checks file hashes or exact decoded pixels and dimensions.
+If Google changes its layout, the built-in adapter fails with a diagnostic error. `--inspect` collects local page diagnostics for maintaining the adapter. Optional `--config PATH` and `sync-adapter.example.json` are developer overrides, not required setup. Image verification reads original images and checks file hashes first. Google's PNG color conversion may pass with identical dimensions and alpha, a maximum RGB channel difference of 12/255 and a mean difference no greater than 0.25; both limits must pass. Custom adapters require exact pixels by default. An interrupted upload preserves the correct image prefix and replaces only the remaining gallery entries.
 
 `npm test` runs logic checks. `npm run test:store-sync` runs local browser tests, including automatic discovery, preview without writes, draft saving and submission isolation. These tests never connect to Google. They use system Chrome or Playwright Chromium; set `STORE_SYNC_TEST_BROWSER` for another executable.

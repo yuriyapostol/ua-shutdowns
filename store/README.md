@@ -2,7 +2,9 @@
 
 **English** · [Українська](README.uk.md)
 
-Detailed listing descriptions cover every interface language shipped in version 0.8.4. They are plain text for pasting into the Developer Dashboard; repository changes do not update the store automatically.
+Detailed listing descriptions cover every interface language shipped in version 0.8.5. They are plain text for pasting into the Developer Dashboard; repository changes do not update the store automatically.
+
+Do not repeat the extension name as the first line of the detailed description: the store displays it separately from `extension_name`. Start with the explanation of what the extension helps users do.
 
 Browser sync uses the running screenshot Chrome profile and automatically detects the extension and dashboard controls. `npm run store:sync -- --preview` compares content without edits; `--apply` saves and verifies drafts without submitting for review. No manual selector setup is required. See the [quick guide](SYNC.md).
 
@@ -45,25 +47,25 @@ Upload the extension ZIP, select each supported listing language and paste its d
 
 Descriptions link to existing English or Ukrainian documentation and clearly label its language. The public policy is maintained in those two languages. Do not imply that help or policies have additional translations.
 
-The descriptions briefly explain the main features, supported regions, refresh requirements and privacy. The “New in 0.8.4” section covers significant changes for this version from the changelog. When preparing the next version, update that section in all eleven languages; keep details in the changelog and documentation.
+The descriptions briefly explain the main features, supported regions, refresh requirements and privacy. The “New in 0.8.5” section covers significant changes for this version from the changelog. When preparing the next version, update that section in all eleven languages; keep details in the changelog and documentation.
 
-The materials reflect version **0.8.4**. GitHub Release includes two separate archives:
+The materials reflect version **0.8.5**. GitHub Release includes two separate archives:
 
-- `ua-shutdowns-0.8.4.zip`: upload this extension package on the dashboard’s Package tab.
-- `ua-shutdowns-store-0.8.4.zip`: unpack this handoff archive; it contains all eleven descriptions, screenshots, privacy guidance and the complete bilingual release notes. It is not an extension package.
+- `ua-shutdowns-0.8.5.zip`: upload this extension package on the dashboard’s Package tab.
+- `ua-shutdowns-store-0.8.5.zip`: unpack this handoff archive; it contains all eleven descriptions, screenshots, privacy guidance and the complete bilingual release notes. It is not an extension package.
 
-After uploading the ZIP, compare descriptions and screenshots with `npm run store:sync -- --preview`, then save drafts with `npm run store:sync -- --apply` when ready. The command never submits for review. Check Privacy practices separately; 0.8.4 adds no permissions or changes to data handling compared with 0.8.3. Uploading the ZIP does not update listing text or images. See the [sync guide](SYNC.md).
+After uploading the ZIP, compare descriptions and screenshots with `npm run store:sync -- --preview`, then save drafts with `npm run store:sync -- --apply` when ready. The command never submits for review. Check Privacy practices separately; 0.8.5 adds no permissions or changes to data handling compared with 0.8.4. Uploading the ZIP does not update listing text or images. See the [sync guide](SYNC.md).
 
-GitHub notes automatically use the preceding published stable GitHub release, rather than the preceding commit or changelog heading. With 0.8.3 as the previous release, 0.8.4 includes only its own changes; an older previous release also includes the intermediate versions. A Web Store release can lag behind GitHub; confirm its published version in the dashboard before updating the listing. Preview any needed range with `python3 scripts/release_notes.py 0.8.4 --previous-version 0.8.3`.
+GitHub notes automatically use the preceding published stable GitHub release, rather than the preceding commit or changelog heading. With 0.8.4 as the previous release, 0.8.5 includes only its own changes; an older previous release also includes the intermediate versions. A Web Store release can lag behind GitHub; confirm its published version in the dashboard before updating the listing. Preview any needed range with `python3 scripts/release_notes.py 0.8.5 --previous-version 0.8.4`.
 
 Validation: `node scripts/check-locales.cjs` checks catalog completeness, name/summary limits and that each existing store locale has a nonempty description and a matching interface catalog. When adding a language, review description parity and the store's detailed-description limit as well.
 
-## Publishing update 0.8.4
+## Publishing update 0.8.5
 
-1. Upload `ua-shutdowns-0.8.4.zip` on the Package tab. Its eleven languages enable the new `cs`, `nl`, `ro` and `sk` listing locales.
+1. Upload `ua-shutdowns-0.8.5.zip` on the Package tab. The package includes all eleven supported languages.
 2. Run `npm run store:sync -- --preview` to compare materials, then `npm run store:sync -- --apply` when ready to save descriptions and localized screenshots as drafts.
-3. Review the listing preview and the “New in 0.8.4” sections. The promotional banner is shared across locales; select one prepared variant.
-4. Check Privacy practices and the policy link. There are no new permissions or changes to data handling compared with 0.8.3.
+3. Review the listing preview and the “New in 0.8.5” sections. The promotional banner is shared across locales; select one prepared variant.
+4. Check Privacy practices and the policy link. There are no new permissions or changes to data handling compared with 0.8.4.
 5. Submit for review only after release preparation is complete. The sync script does not submit the update.
 
-Main changes: four new languages, refined translations, improved Settings fields and notice wrapping, refreshed screenshots and automation for preparing store materials.
+Main changes: verification of Google-converted PNGs, automatic image-removal confirmation, persisted-draft checks in a temporary tab, interrupted-upload recovery and descriptions without repeated titles.

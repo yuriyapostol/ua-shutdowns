@@ -1,5 +1,3 @@
-UA Shutdowns — DTEK power outage schedules
-
 Save your addresses, check outage times and share schedules with family and friends.
 
 Features:
@@ -10,10 +8,8 @@ Features:
 • Copy schedules as text or transfer them to your phone with a QR code.
 • Optionally close DTEK popups.
 
-New in 0.8.4:
-• Added Czech, Romanian, Slovak and Dutch. The interface, calendar and shared schedules are now available in eleven languages.
-• Refined translations of messages, schedule variant labels and archives.
-• Improved fields and hints in Settings and wrapping of long notices in schedule cards.
+New in 0.8.5:
+• Refined the store description so it starts with what the extension does, without repeating its name.
 
 Supports DTEK in Kyiv and the Kyiv, Dnipropetrovsk, Odesa and Donetsk regions. Enter addresses in Ukrainian, as on the DTEK website.
 

@@ -2,6 +2,13 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 0.8.5 — 2026-12-02
+
+- Fixed Chrome Web Store screenshot verification timeouts after Google's PNG color conversion. Verification preserves exact dimensions and alpha while bounding both maximum and mean RGB differences; wrong languages, reordered images and changed image content are rejected.
+- Added automatic confirmation when removing old screenshots, including dialogs with nested heading text. Interrupted uploads retain the correct image prefix and replace only the rest of the gallery. Upload errors include the latest comparison result.
+- Draft saving is verified by reading the description and images in a temporary tab in the same profile instead of waiting for a success notification. The temporary tab is closed, and the edited form is reloaded only after persisted data is confirmed. Review submission remains a separate action.
+- Removed the repeated extension name from the beginning of detailed store descriptions in all eleven languages. Updated instructions and browser tests for PNG conversion, removal confirmations and upload recovery.
+
 ## 0.8.4 — 2026-12-02
 
 - Added Czech, Romanian, Slovak and Dutch translations for the interface, calendar, date formats, shared schedules and store descriptions, bringing the total to eleven languages.

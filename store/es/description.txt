@@ -1,5 +1,3 @@
-UA Shutdowns — horarios de cortes de luz de DTEK
-
 Guarda tus direcciones, consulta las horas de los cortes y comparte los horarios con tus seres queridos.
 
 Funciones:
@@ -10,10 +8,8 @@ Funciones:
 • Copia los horarios como texto o pásalos al teléfono con un código QR.
 • Cierre opcional de ventanas emergentes de DTEK.
 
-Novedades de la versión 0.8.4:
-• Se han añadido checo, rumano, eslovaco y neerlandés. La interfaz, el calendario y los horarios compartidos ya están disponibles en once idiomas.
-• Se han revisado las traducciones de mensajes, etiquetas de variantes de horarios y archivos.
-• Se han mejorado los campos y las indicaciones de Configuración y el ajuste de los mensajes largos en las tarjetas de horarios.
+Novedades de la versión 0.8.5:
+• La descripción de la tienda explica directamente para qué sirve la extensión, sin repetir su nombre.
 
 Compatible con DTEK en Kyiv y las regiones de Kyiv, Dnipropetrovsk, Odesa y Donetsk. Introduce las direcciones en ucraniano, como en el sitio de DTEK.
 

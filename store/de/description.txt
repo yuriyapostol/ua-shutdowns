@@ -1,5 +1,3 @@
-UA Shutdowns — DTEK-Stromabschaltungspläne
-
 Speichern Sie Ihre Adressen, prüfen Sie Abschaltzeiten und teilen Sie Pläne mit Familie und Freunden.
 
 Funktionen:
@@ -10,10 +8,8 @@ Funktionen:
 • Pläne als Text kopieren oder per QR-Code aufs Smartphone übertragen.
 • Auf Wunsch DTEK-Pop-ups schließen.
 
-Neu in 0.8.4:
-• Tschechisch, Rumänisch, Slowakisch und Niederländisch hinzugefügt. Oberfläche, Kalender und geteilte Pläne sind jetzt in elf Sprachen verfügbar.
-• Übersetzungen von Meldungen, Bezeichnungen für Planvarianten und Archiven überarbeitet.
-• Felder und Hinweise in den Einstellungen sowie den Umbruch langer Meldungen in Plankarten verbessert.
+Neu in 0.8.5:
+• Die Beschreibung im Store beginnt jetzt direkt mit dem Zweck der Erweiterung, ohne ihren Namen zu wiederholen.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 

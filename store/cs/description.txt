@@ -1,5 +1,3 @@
-UA Shutdowns — rozvrhy výpadků proudu DTEK
-
 Ukládejte si adresy, sledujte časy výpadků a sdílejte rozvrhy se svými blízkými.
 
 Funkce:
@@ -10,10 +8,8 @@ Funkce:
 • Kopírování rozvrhu jako textu a přenos do telefonu pomocí QR kódu.
 • Volitelné zavírání vyskakovacích oken DTEK.
 
-Novinky ve verzi 0.8.4:
-• Přidána čeština, rumunština, slovenština a nizozemština. Rozhraní, kalendář a sdílené rozvrhy jsou nyní dostupné v jedenácti jazycích.
-• Upraveny překlady zpráv, označení variant rozvrhů a archivů.
-• Vylepšena pole a nápovědy v nastavení i zalamování dlouhých zpráv na kartách rozvrhů.
+Novinky ve verzi 0.8.5:
+• Popis v obchodě rovnou vysvětluje účel rozšíření bez opakování jeho názvu.
 
 Podporuje DTEK v Kyjevě a v Kyjevské, Dněpropetrovské, Oděské a Doněcké oblasti. Adresy zadávejte ukrajinsky, stejně jako na webu DTEK.
 

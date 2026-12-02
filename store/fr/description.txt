@@ -1,5 +1,3 @@
-UA Shutdowns — plannings des coupures DTEK
-
 Enregistrez vos adresses, consultez les heures de coupure et partagez les plannings avec vos proches.
 
 Fonctionnalités :
@@ -10,10 +8,8 @@ Fonctionnalités :
 • Copie des plannings en texte ou transfert sur votre téléphone par code QR.
 • Fermeture facultative des fenêtres surgissantes DTEK.
 
-Nouveautés de la version 0.8.4 :
-• Ajout du tchèque, du roumain, du slovaque et du néerlandais. L’interface, le calendrier et les plannings partagés sont désormais disponibles en onze langues.
-• Traductions des messages, des libellés de variantes de plannings et des archives harmonisées.
-• Champs et indications des paramètres améliorés, ainsi que le retour à la ligne des longs messages dans les fiches de planning.
+Nouveautés de la version 0.8.5 :
+• La description dans la boutique présente directement l’utilité de l’extension, sans répéter son nom.
 
 Compatible avec DTEK à Kyiv et dans les régions de Kyiv, Dnipropetrovsk, Odesa et Donetsk. Saisissez les adresses en ukrainien, comme sur le site DTEK.
 

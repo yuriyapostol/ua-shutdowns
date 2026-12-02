@@ -64,7 +64,8 @@ export async function buildPlan(config, projectRoot = root) {
 }
 
 export function validateAdapter(config, plan, textOnly) {
-  const required = ['localeControl', 'localeSelected', 'ready', 'description', 'save', 'saved'];
+  const required = ['localeControl', 'localeSelected', 'ready', 'description', 'save'];
+  if (!config.verifySavedInNewPage) required.push('saved');
   if (!textOnly) required.push('screenshots', 'screenshotImages', 'removeScreenshot', 'upload');
   for (const key of required) if (typeof config[key] !== 'string' || !config[key].trim() || config[key].includes('TODO_')) throw new Error(`Adapter needs selector: ${key}`);
   if (!['native', 'custom'].includes(config.localeMode)) throw new Error('Adapter localeMode must be native or custom.');
@@ -83,7 +84,35 @@ async function until(read, description, timeout) {
     try { if (await read()) return; } catch (error) { last = error; }
     await new Promise(resolve => setTimeout(resolve, 200));
   }
-  throw new Error(`Timed out: ${description}${last ? ` (${last.message})` : ''}`);
+  throw new Error(`Timed out: ${typeof description === 'function' ? description() : description}${last ? ` (${last.message})` : ''}`);
+}
+
+// Runs inside Chrome. Keep decoding and comparisons in one color-managed canvas
+// context, and keep this function independent of Node globals.
+export async function compareImageSources({ sources, tolerance = {} }) {
+  const decode = async source => {
+    const image = new Image(); image.src = source;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+    const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
+    return { width: canvas.width, height: canvas.height,
+      pixels: context.getImageData(0, 0, canvas.width, canvas.height).data };
+  };
+  const [actual, expected] = await Promise.all(sources.map(decode));
+  if (actual.width !== expected.width || actual.height !== expected.height) {
+    return { matches: false, reason: 'dimensions', actual: [actual.width, actual.height], expected: [expected.width, expected.height] };
+  }
+  let maxDifference = 0, totalDifference = 0, alphaMatches = true;
+  for (let i = 0; i < actual.pixels.length; i++) {
+    const difference = Math.abs(actual.pixels[i] - expected.pixels[i]);
+    if (i % 4 === 3) { if (difference) alphaMatches = false; }
+    else { maxDifference = Math.max(maxDifference, difference); totalDifference += difference; }
+  }
+  const meanDifference = totalDifference / (actual.width * actual.height * 3);
+  return { matches: alphaMatches && maxDifference <= (tolerance.maxChannelDifference ?? 0) &&
+      meanDifference <= (tolerance.meanChannelDifference ?? 0),
+    reason: 'pixels', maxDifference, meanDifference, alphaMatches };
 }
 
 export class ListingPage {
@@ -156,26 +185,17 @@ export class ListingPage {
     if (await images.count() > 5) throw new Error('More than five screenshots; check the localized section selector.');
     return images;
   }
-  async imageMatches(image, expected) {
+  async compareImage(image, expected) {
     const bytes = await this.imageBytes(image);
-    if (hash(bytes) === expected.sha256) return true;
-    // Stores can strip PNG metadata or recompress it. Require identical decoded
-    // pixels and dimensions rather than accepting a thumbnail or a similar image.
+    if (hash(bytes) === expected.sha256) return { matches: true, reason: 'sha256' };
     const original = await readFile(expected.path);
-    return this.page.evaluate(async sources => {
-      const decode = async source => {
-        const image = new Image(); image.src = source;
-        await image.decode();
-        const canvas = document.createElement('canvas');
-        canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
-        const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
-        return { width: canvas.width, height: canvas.height,
-          pixels: context.getImageData(0, 0, canvas.width, canvas.height).data };
-      };
-      const [actual, expected] = await Promise.all(sources.map(decode));
-      return actual.width === expected.width && actual.height === expected.height &&
-        actual.pixels.every((value, index) => value === expected.pixels[index]);
-    }, [bytes, original].map(buffer => 'data:image/png;base64,' + buffer.toString('base64')));
+    return this.page.evaluate(compareImageSources, {
+      sources: [bytes, original].map(buffer => 'data:image/png;base64,' + buffer.toString('base64')),
+      tolerance: this.config.imageTolerance
+    });
+  }
+  async imageMatches(image, expected) {
+    return (await this.compareImage(image, expected)).matches;
   }
   async imagesMatch(item) {
     const images = await this.images(item.locale);
@@ -203,31 +223,68 @@ export class ListingPage {
     // Resolve controls before the first edit, so adapter errors fail early.
     await this.one('description', locale);
     await this.one('save', locale);
-    if (!textOnly) await this.one('upload', locale);
     if (!textOnly && !await this.imagesMatch(item)) {
       const section = await this.one('screenshots', locale);
       const images = await this.images(locale);
       let count = await images.count();
-      while (count) {
+      // A failed upload may have left a correct prefix in the current draft.
+      // Keep it and replace only the first mismatching image and those after it.
+      let keep = 0;
+      while (keep < Math.min(count, item.images.length) && await this.imageMatches(images.nth(keep), item.images[keep])) keep++;
+      while (count > keep) {
         const buttons = section.locator(this.config.removeScreenshot);
         if (await buttons.count() !== count) throw new Error('Each screenshot must have exactly one remove control.');
         await buttons.last().click();
-        await until(async () => await images.count() === count - 1, 'screenshot removal', this.timeout);
+        let confirmed = false;
+        await until(async () => {
+          if (await images.count() === count - 1) return true;
+          if (this.config.removeScreenshotDialog && !confirmed) {
+            const dialog = this.page.locator(this.config.removeScreenshotDialog);
+            if (await dialog.count() === 1 && await dialog.isVisible()) {
+              const confirm = dialog.locator(this.config.confirmScreenshotRemoval);
+              if (await confirm.count() !== 1) throw new Error('Cannot identify the image removal confirmation.');
+              await confirm.click();
+              confirmed = true;
+            }
+          }
+          return false;
+        }, 'screenshot removal', this.timeout);
         count--;
       }
       const upload = await this.one('upload', locale);
       // Wait and check each upload separately so completion order cannot reorder the gallery.
-      for (let i = 0; i < item.images.length; i++) {
+      for (let i = keep; i < item.images.length; i++) {
         await upload.setInputFiles(item.images[i].path);
-        await until(async () => await images.count() === i + 1 &&
-          await this.imageMatches(images.nth(i), item.images[i]), `uploaded screenshot ${i + 1}`, this.timeout);
+        let observation;
+        await until(async () => {
+          const count = await images.count();
+          observation = { count, expectedCount: i + 1 };
+          if (count !== i + 1) return false;
+          observation.comparison = await this.compareImage(images.nth(i), item.images[i]);
+          return observation.comparison.matches;
+        }, () => `uploaded screenshot ${i + 1}; last check: ${JSON.stringify(observation)}`, this.timeout);
       }
     }
     await (await this.one('description', locale)).fill(item.description);
-    const saved = this.page.locator(this.selector('saved', locale));
-    if (await saved.isVisible()) throw new Error('saved indicator is already visible; configure a fresh save completion indicator.');
-    await (await this.one('save', locale)).click();
-    await saved.waitFor({ state: 'visible' });
+    if (this.config.verifySavedInNewPage) {
+      await (await this.one('save', locale)).click();
+      // Google does not always show a visible save notification. Verify the
+      // server's draft in a separate tab before reloading the edited form.
+      const verification = await this.page.context().newPage();
+      try {
+        const reader = new ListingPage(verification, this.config, this.timeout);
+        await until(async () => {
+          await verification.goto(this.page.url(), { waitUntil: 'domcontentloaded', timeout: this.timeout });
+          await reader.select(locale);
+          return reader.matches(item, textOnly);
+        }, `persisted draft for ${locale}`, this.timeout);
+      } finally { await verification.close(); }
+    } else {
+      const saved = this.page.locator(this.selector('saved', locale));
+      if (await saved.isVisible()) throw new Error('saved indicator is already visible; configure a fresh save completion indicator.');
+      await (await this.one('save', locale)).click();
+      await saved.waitFor({ state: 'visible' });
+    }
     // A successful click is insufficient: verify data loaded from the saved draft.
     await this.page.reload({ waitUntil: 'domcontentloaded' });
     await this.select(locale);
@@ -248,6 +305,10 @@ export async function discoverGoogleAdapter(page) {
     save: 'button[jsname="C1j2ef"]'
   };
   for (const [key, selector] of Object.entries(selectors)) {
+    // Google's upload input is created lazily and can be absent in a full
+    // gallery. It is only required after any necessary removals, before upload.
+    if (key === 'upload') continue;
+    await page.locator(selector).waitFor({ state: 'attached' });
     if (await page.locator(selector).count() !== 1) throw new Error(`Google dashboard layout changed: cannot identify ${key}. Run --inspect for diagnostics.`);
   }
   const saveText = (await page.locator(selectors.save).innerText()).trim();
@@ -262,8 +323,14 @@ export async function discoverGoogleAdapter(page) {
     ready: 'article section:has(textarea[maxlength="16000"]):has(p:text-matches("[–—-]\\\\s*{locale}$"))',
     screenshotImages: '[data-image-key]:visible:has(img)',
     removeScreenshot: '[data-image-key]:visible [role="button"][jsname="LCoeQd"]',
+    removeScreenshotDialog: '[role="dialog"]:visible:has(h2:has-text("Видалити зображення")), [role="dialog"]:visible:has(h2:has-text("Delete image")), [role="dialog"]:visible:has(h2:has-text("Remove image"))',
+    confirmScreenshotRemoval: 'button[data-mdc-dialog-action="ok"]',
     imageSourceAttribute: 'data-image-key', imageSourceSuffix: '=s0', imageCredentials: 'omit',
-    saved: '[role="status"]:text-matches("(чернетк.*збереж|збереж.*чернет|зміни.*збереж|draft.*saved|changes.*saved)", "i"), [role="alert"]:text-matches("(чернетк.*збереж|збереж.*чернет|зміни.*збереж|draft.*saved|changes.*saved)", "i")'
+    // Observed Google PNG conversion: max RGB delta 9/255, mean 0.148/255.
+    // Preserve dimensions and alpha exactly. Both RGB bounds must pass, so
+    // localized text, reordered images and small content changes still fail.
+    imageTolerance: { maxChannelDifference: 12, meanChannelDifference: 0.25 },
+    verifySavedInNewPage: true
   };
 }
 

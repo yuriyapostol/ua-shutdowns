@@ -1,5 +1,3 @@
-UA Shutdowns — programele întreruperilor de curent DTEK
-
 Salvează adresele, consultă orele întreruperilor și distribuie programele celor apropiați.
 
 Funcții:
@@ -10,10 +8,8 @@ Funcții:
 • Copierea programului ca text și transferul pe telefon prin cod QR.
 • Închiderea ferestrelor pop-up DTEK, dacă dorești.
 
-Noutăți în versiunea 0.8.4:
-• Au fost adăugate limbile cehă, română, slovacă și neerlandeză. Interfața, calendarul și programele distribuite sunt acum disponibile în unsprezece limbi.
-• Au fost îmbunătățite traducerile mesajelor, etichetelor variantelor de program și arhivelor.
-• Au fost îmbunătățite câmpurile și indicațiile din setări, precum și încadrarea mesajelor lungi în cardurile programelor.
+Noutăți în versiunea 0.8.5:
+• Descrierea din magazin explică direct scopul extensiei, fără a-i repeta numele.
 
 Funcționează cu DTEK în Kiev și în regiunile Kiev, Dnipropetrovsk, Odesa și Donețk. Introdu adresele în ucraineană, ca pe site-ul DTEK.
 

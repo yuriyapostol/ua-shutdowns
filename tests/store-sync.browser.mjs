@@ -5,7 +5,7 @@ import { readFile, mkdtemp, rm, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { buildPlan, ListingPage, validateAdapter, synchronize, discoverGoogleAdapter, previewListing, requireLanguages } from '../scripts/store-sync.mjs';
+import { buildPlan, ListingPage, validateAdapter, synchronize, discoverGoogleAdapter, previewListing, requireLanguages, compareImageSources } from '../scripts/store-sync.mjs';
 
 const config = {
   localeMode: 'native', localeControl: '#locale', localeSelected: '#locale', localeSelectedAttribute: 'value',
@@ -23,9 +23,10 @@ async function fixture(t, file = 'store-listing.html') {
   }
   const browser = await chromium.launch({ executablePath, headless: true, args: ['--no-sandbox'] });
   t.after(() => browser.close());
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   const html = await readFile(new URL('./fixtures/' + file, import.meta.url), 'utf8');
-  await page.route('http://store-sync.test/**', route => route.fulfill({ contentType: 'text/html', body: html }));
+  await page.context().route('http://store-sync.test/**', route => route.fulfill({ contentType: 'text/html', body: html }));
   await page.goto('http://store-sync.test/');
   return page;
 }
@@ -128,4 +129,82 @@ test('Google auto-detection previews without writes and saves drafts without tou
   assert.equal(await adapter.matches(plan[0], false), true);
   assert.equal(await page.locator('[data-is-global=true] [data-image-key]').getAttribute('data-image-key'), 'global');
   assert.equal(await page.evaluate(() => window.submissions), 0);
+});
+
+test('Google converted PNGs verify and an interrupted gallery resumes from its correct prefix', async t => {
+  const page = await fixture(t, 'google-store-listing.html');
+  const [item] = await buildPlan({ languages: ['en'] });
+  const first = 'data:image/png;base64,' + (await readFile(item.images[0].path)).toString('base64');
+  await page.evaluate(source => {
+    localStorage.setItem('en', JSON.stringify({ description: 'Previous text', images: [source] }));
+    localStorage.setItem('convertImages', 'true');
+  }, first);
+  await page.reload();
+  const adapter = new ListingPage(page, await discoverGoogleAdapter(page), 5000);
+  await adapter.select('en');
+  await page.locator('#saved').evaluate(node => node.remove());
+  await adapter.update(item, false);
+  assert.equal(await page.locator('#gallery img').first().getAttribute('src'), first, 'the uploaded prefix was preserved');
+  assert.equal(await adapter.imagesMatch(item), true);
+  const strict = new ListingPage(page, { ...adapter.config, imageTolerance: undefined }, 5000);
+  assert.equal(await strict.imageMatches((await strict.images('en')).nth(1), item.images[1]), false);
+  assert.equal(page.context().pages().length, 1, 'temporary verification tab closed');
+});
+
+test('Google draft verification rejects a save that loses images, and closes its temporary tab', async t => {
+  const page = await fixture(t, 'google-store-listing.html');
+  const [item] = await buildPlan({ languages: ['en'] });
+  const adapter = new ListingPage(page, await discoverGoogleAdapter(page), 2000);
+  await adapter.select('en');
+  await page.evaluate(() => localStorage.setItem('loseImages', 'true'));
+  await assert.rejects(adapter.update(item, false), /persisted draft/);
+  assert.equal(page.context().pages().length, 1);
+  assert.equal(await page.locator('#gallery img').count(), 5, 'edited form is preserved on failed verification');
+});
+
+test('Google image replacement confirms only the image-removal dialog', async t => {
+  const page = await fixture(t, 'google-store-listing.html');
+  const [item] = await buildPlan({ languages: ['en'] });
+  const images = await Promise.all(item.images.map(async image => 'data:image/png;base64,' + (await readFile(image.path)).toString('base64')));
+  await page.evaluate(images => {
+    localStorage.setItem('en', JSON.stringify({ description: 'Old text', images: images.reverse() }));
+    localStorage.setItem('confirmDelete', 'true');
+  }, images);
+  await page.reload();
+  const adapter = new ListingPage(page, await discoverGoogleAdapter(page), 5000);
+  await adapter.select('en');
+  await adapter.update(item, false);
+  assert.equal(await adapter.matches(item, false), true);
+  assert.equal(await page.evaluate(() => localStorage.getItem('deletions')), '5');
+  assert.equal(await page.locator('[data-is-global=true] [data-image-key]').getAttribute('data-image-key'), 'global');
+  assert.equal(await page.evaluate(() => window.submissions), 0);
+});
+
+test('Google image tolerance rejects changed content, wrong locales, order, dimensions and transparency', async t => {
+  const page = await fixture(t, 'google-store-listing.html');
+  const [item, otherLocale] = await buildPlan({ languages: ['en', 'cs'] });
+  const originals = await Promise.all(item.images.map(async image => 'data:image/png;base64,' + (await readFile(image.path)).toString('base64')));
+  const config = await discoverGoogleAdapter(page);
+  const compare = async (actual, expected = originals[0]) => page.evaluate(compareImageSources, { sources: [actual, expected], tolerance: config.imageTolerance });
+  const mutate = async mode => page.evaluate(async ({ source, mode }) => {
+    const image = new Image(); image.src = source; await image.decode();
+    const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height;
+    const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
+    const data = context.getImageData(0, 0, canvas.width, canvas.height);
+    if (mode === 'local') data.data[0] = data.data[0] < 128 ? data.data[0] + 13 : data.data[0] - 13;
+    if (mode === 'diffuse') for (let i = 0; i < data.data.length; i++) {
+      if (i % 4 !== 3) data.data[i] = data.data[i] < 255 ? data.data[i] + 1 : data.data[i] - 1;
+    }
+    if (mode === 'alpha') data.data[3] = 254;
+    context.putImageData(data, 0, 0);
+    if (mode === 'dimensions') canvas.height--;
+    return canvas.toDataURL('image/png');
+  }, { source: originals[0], mode });
+  for (const mode of ['local', 'diffuse', 'alpha', 'dimensions']) {
+    const result = await compare(await mutate(mode));
+    assert.equal(result.matches, false, mode + ': ' + JSON.stringify(result));
+  }
+  assert.equal((await compare(originals[1])).matches, false, 'wrong screenshot order');
+  const translated = 'data:image/png;base64,' + (await readFile(otherLocale.images[0].path)).toString('base64');
+  assert.equal((await compare(translated)).matches, false, 'wrong locale');
 });

@@ -1,5 +1,3 @@
-UA Shutdowns — stroomonderbrekingsschema’s van DTEK
-
 Sla je adressen op, bekijk de tijden van stroomonderbrekingen en deel schema’s met familie en vrienden.
 
 Functies:
@@ -10,10 +8,8 @@ Functies:
 • Schema’s als tekst kopiëren en via een QR-code overzetten naar je telefoon.
 • Naar wens pop-ups van DTEK sluiten.
 
-Nieuw in versie 0.8.4:
-• Tsjechisch, Roemeens, Slowaaks en Nederlands toegevoegd. De interface, kalender en gedeelde schema’s zijn nu beschikbaar in elf talen.
-• Vertalingen van meldingen, labels voor schemavarianten en archieven verbeterd.
-• Velden en toelichtingen in de instellingen verbeterd, evenals de tekstterugloop van lange meldingen in schemakaarten.
+Nieuw in versie 0.8.5:
+• De winkelbeschrijving legt meteen uit wat de extensie doet, zonder de naam te herhalen.
 
 Ondersteunt DTEK in Kyiv en de oblasten Kyiv, Dnipropetrovsk, Odesa en Donetsk. Voer adressen in het Oekraïens in, zoals op de DTEK-website.
 

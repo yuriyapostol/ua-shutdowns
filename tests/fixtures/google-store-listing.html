@@ -30,7 +30,20 @@ function render() {
     const tile = document.createElement('div'); tile.dataset.imageKey = src;
     const image = document.createElement('img'); image.src = src;
     const remove = document.createElement('button'); remove.setAttribute('role', 'button'); remove.setAttribute('jsname', 'LCoeQd');
-    remove.textContent = 'Remove'; remove.onclick = () => { draft.images.splice(index, 1); saved.hidden = true; render(); };
+    remove.textContent = 'Remove'; remove.onclick = () => {
+      const erase = () => {
+        draft.images.splice(index, 1); saved.hidden = true;
+        localStorage.setItem('deletions', String(Number(localStorage.getItem('deletions') || 0) + 1)); render();
+      };
+      if (!localStorage.getItem('confirmDelete')) { erase(); return; }
+      const dialog = document.createElement('div'); dialog.setAttribute('role', 'dialog');
+      const title = document.createElement('h2');
+      const titleText = document.createElement('span'); titleText.textContent = 'Видалити зображення'; title.append(titleText);
+      const confirm = document.createElement('button'); confirm.dataset.mdcDialogAction = 'ok'; confirm.textContent = 'Видалити';
+      const cancel = document.createElement('button'); cancel.dataset.mdcDialogAction = 'cancel'; cancel.textContent = 'Скасувати';
+      confirm.onclick = () => { erase(); dialog.remove(); }; cancel.onclick = () => dialog.remove();
+      dialog.append(title, cancel, confirm); document.body.append(dialog);
+    };
     tile.append(image, remove); gallery.append(tile);
   });
 }
@@ -51,12 +64,29 @@ for (const option of options.children) option.onclick = () => {
 text.oninput = () => { saved.hidden = true; };
 document.querySelector('#localized input').onchange = event => {
   saved.hidden = true; const reader = new FileReader();
-  reader.onload = () => { draft.images.push(reader.result); render(); event.target.value = ''; };
+  reader.onload = async () => {
+    let source = reader.result;
+    if (localStorage.getItem('convertImages')) {
+      const image = new Image(); image.src = source; await image.decode();
+      const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height;
+      const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
+      const data = context.getImageData(0, 0, canvas.width, canvas.height);
+      // Reproduce Google's small color conversion: max delta 9, mean <= 0.15.
+      for (let i = 0; i < data.data.length; i += 80) data.data[i] = Math.min(255, data.data[i] + 9);
+      context.putImageData(data, 0, 0); source = canvas.toDataURL('image/png');
+    }
+    draft.images.push(source); render(); event.target.value = '';
+  };
   reader.readAsDataURL(event.target.files[0]);
 };
 document.querySelector('#save').onclick = () => {
   window.saves++;
-  setTimeout(() => { draft.description = text.value; localStorage.setItem(locale, JSON.stringify(draft)); saved.hidden = false; }, 50);
+  setTimeout(() => {
+    draft.description = text.value;
+    const data = structuredClone(draft);
+    if (localStorage.getItem('loseImages')) data.images = [];
+    localStorage.setItem(locale, JSON.stringify(data)); saved.hidden = false;
+  }, 50);
 };
 load();
 </script></html>
