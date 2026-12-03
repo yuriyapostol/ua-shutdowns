@@ -8,8 +8,11 @@ Fonctionnalités :
 • Copie des plannings en texte ou transfert sur votre téléphone par code QR.
 • Fermeture facultative des fenêtres surgissantes DTEK.
 
-Nouveautés de la version 0.8.5 :
-• La description dans la boutique présente directement l’utilité de l’extension, sans répéter son nom.
+Nouveautés de la version 0.8.6 :
+• Sélection automatique des adresses plus fiable, avec une nouvelle page pour chaque adresse.
+• Messages lorsqu’une localité, une rue ou un bâtiment ne figure pas dans les listes de DTEK, sans nouvelle tentative chaque minute.
+• En cas d’erreur de requête, trois tentatives maximum, espacées d’une minute.
+• Après la mise à jour, la dernière adresse chargée reste sélectionnée.
 
 Compatible avec DTEK à Kyiv et dans les régions de Kyiv, Dnipropetrovsk, Odesa et Donetsk. Saisissez les adresses en ukrainien, comme sur le site DTEK.
 

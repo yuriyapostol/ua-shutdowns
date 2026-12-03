@@ -8,8 +8,11 @@ Funcții:
 • Copierea programului ca text și transferul pe telefon prin cod QR.
 • Închiderea ferestrelor pop-up DTEK, dacă dorești.
 
-Noutăți în versiunea 0.8.5:
-• Descrierea din magazin explică direct scopul extensiei, fără a-i repeta numele.
+Noutăți în versiunea 0.8.6:
+• Selectare automată a adreselor mai fiabilă, cu o pagină nouă pentru fiecare adresă.
+• Mesaje când o localitate, o stradă sau o clădire lipsește din listele DTEK, fără reîncercări în fiecare minut.
+• La erori de solicitare, cel mult trei încercări la interval de un minut.
+• După actualizare rămâne selectată ultima adresă încărcată.
 
 Funcționează cu DTEK în Kiev și în regiunile Kiev, Dnipropetrovsk, Odesa și Donețk. Introdu adresele în ucraineană, ca pe site-ul DTEK.
 

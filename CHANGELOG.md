@@ -2,6 +2,15 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 0.8.6 — 2026-12-04
+
+- Automatic refresh now loads a fresh document for each address, as manual refresh does, and binds the address before navigation, including for discarded tabs. A fresh shared group archive timestamp no longer replaces verification of the address actually selected on the page.
+- Added notices for a locality, street or building missing from DTEK’s lists, below its address card and the corresponding add/edit form field. Notices survive reopening the popup, clear after successful selection and leave saved schedules unchanged.
+- A successful response without the requested value is distinguished from a failed request or an unfinished list load: minute retries are skipped, and the next check uses the normal interval or a manual refresh. Delayed responses for another street cannot establish that a building is missing, and similar names are not substituted for missing entries.
+- Schedule retrieval errors now allow at most three attempts per cycle: the initial attempt and two retries, one minute after each failure. After the third failure, the configured interval applies; the next cycle and successful manual updates reset the counter. Service worker restarts preserve the current limit.
+- Removed restoration of the original address and region after automatic refresh. The last loaded address remains selected without changing tab focus.
+- Updated the example address to “Київ, Хрещатик, 4”, translated notices and store materials in all eleven languages. Release packages include the list-status script; no new permissions or host access were added.
+
 ## 0.8.5 — 2026-12-02
 
 - Fixed Chrome Web Store screenshot verification timeouts after Google's PNG color conversion. Verification preserves exact dimensions and alpha while bounding both maximum and mean RGB differences; wrong languages, reordered images and changed image content are rejected.
@@ -93,7 +102,7 @@
 - Moved the settings button to the right side of the home screen header. It now has a subdued icon, a transparent default background and the same compact hover area as the calendar's month and year controls.
 - Centered the home screen's empty-address and region-selection hints.
 - Added a visible, accessible reminder to enter addresses in Ukrainian regardless of the interface language, matching the DTEK website. Refined the English settlement label to “City, town or village”.
-- Standardized address examples in translations and documentation as “Київ, Хрещатик, 22”. Clarified that address values and examples remain Ukrainian, while date formats and calendar weeks follow the user's locale and regional settings.
+- Standardized address examples in translations and documentation as “Київ, Хрещатик, 4”. Clarified that address values and examples remain Ukrainian, while date formats and calendar weeks follow the user's locale and regional settings.
 
 ## 0.6.1 — 2026-11-24
 

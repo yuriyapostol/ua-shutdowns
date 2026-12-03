@@ -64,7 +64,7 @@ Entered fields are kept as a draft while navigating to the website. Editing a sa
 
 You can add multiple addresses.
 
-Enter addresses in Ukrainian, as they appear on the DTEK website, regardless of the interface language. Otherwise, the address will not be found. For example: city — `Київ`, street — `Хрещатик`, building — `22`.
+Enter addresses in Ukrainian, as they appear on the DTEK website, regardless of the interface language. Otherwise, the address will not be found. For example: city — `Київ`, street — `Хрещатик`, building — `4`.
 
 ### Edit an address
 
@@ -93,9 +93,13 @@ The extension receives data from open DTEK schedule pages. To update an address�
 
 Automatic refresh is enabled after installation with a **60-minute** interval. Change the interval (1–1440 minutes) or disable it in **Settings**. Each address’s interval starts at its latest update, including a manual update.
 
-An open tab showing the exact address is used first, then another address’s page in the same DTEK region. Only when neither exists is a tab for another DTEK region reused. No new tabs are opened, unrelated websites and tab focus are left alone, and the original address and region are restored afterwards.
+After a schedule retrieval failure, the extension retries after one minute, up to three attempts per address in a cycle. After the third failure, the next cycle starts after the configured interval with a fresh counter. A successful update, including a manual update, resets the counter and resumes the normal interval. Failed attempts do not change the last successful update time. Building selection accounts for spacing and lookalike Latin and Ukrainian letters, but never substitutes a different number, letter, or suffix.
 
-Tabs unloaded from memory (`discarded`) are reloaded in the background without changing focus. Frozen tabs wait for the user to return. If the site cannot work in the background, refreshing also waits until you open its tab. Manual address input stops the current refresh; another refresh is allowed after 30 seconds without input or after switching away from that tab. Chrome must be running; computer sleep or suspended tabs may delay updates.
+If DTEK successfully loads a list without the requested locality, street, or building, a notice appears below the address card and its corresponding form field. This is not a request failure: minute retries are skipped, and the address is checked again at the normal interval or manually. Saved schedules remain available.
+
+An open tab showing the exact address is used first, then another address’s page in the same DTEK region. Only when neither exists is a tab for another DTEK region reused. No new tabs are opened, unrelated websites and tab focus are left alone, and the last loaded address and region remain selected afterwards. Each address loads a fresh document, as with manual refresh.
+
+Tabs unloaded from memory (`discarded`) are reloaded in the background without changing focus. Frozen tabs wait for the user to return. If the site cannot work in the background, the same retry limit applies. Manual address input stops the current refresh; another refresh is allowed after 30 seconds without input or after switching away from that tab. Chrome must be running; computer sleep or suspended tabs may delay updates.
 
 ### Archives and deletion
 

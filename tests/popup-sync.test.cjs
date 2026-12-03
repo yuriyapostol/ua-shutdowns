@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 
-async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl, modalOpen = false, url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavailable = false, uiLocale = 'uk', interfaceLanguage, failLanguageSave = false, house = '17', pageFields = null, draft = null, navigationError = false, captureResult = true, returnToList = false, popupOffer = false, observedAt, autoRefreshMinutes, scheduleLines = [[[60, 120]]] } = {}) {
+async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl, modalOpen = false, url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavailable = false, uiLocale = 'uk', interfaceLanguage, failLanguageSave = false, house = '17', pageFields = null, draft = null, navigationError = false, captureResult = true, returnToList = false, popupOffer = false, observedAt, autoRefreshMinutes, scheduleLines = [[[60, 120]]], lookupField = null, previewResult = null } = {}) {
   class Element {
     constructor() { this.children = []; this.value = ''; this.dataset = {}; this.hidden = false; this.events = new Map(); this.attributes = new Map(); this.style = {}; this.scrollHeight = 200; }
     insertBefore(child, before) { this.children = this.children.filter(item => item !== child); const index = this.children.indexOf(before); this.children.splice(index < 0 ? this.children.length : index, 0, child); }
@@ -32,6 +32,7 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
   };
   const date = '2026-11-19';
   const data = { interfaceLanguage, scheduleData: fixtureState([{ id: 'fixture', region: 'krem', city: 'Обухів', street: 'Миру', house, queue: '5.2', schedules: { [date]: { date, lines: scheduleLines, queue: '5.2' } } }]) };
+  if (lookupField) data.addressLookupResults = { fixture: { revision: 1, field: lookupField, checkedAt: Date.UTC(2026, 10, 19, 12) } };
   if (observedAt !== undefined) Object.values(data.scheduleData.archives)[0].days[date][0].observedAt = observedAt;
   data.popupOfferPending = popupOffer;
   if (popupOfferDismissedAt !== undefined) data.popupOfferDismissedAt = popupOfferDismissedAt;
@@ -72,7 +73,7 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
         if (message.type === 'read-popup-state') return { ok: true, open: modalOpen };
         if (message.type === 'close-site-popup') { modalOpen = false; return { ok: true, open: false }; }
         if (message.type === 'read-address-page') return pageFields ? { ok: true, pageToken: 'test-document', fields: structuredClone(pageFields) } : { ok: false };
-        if (message.type === 'preview-address-draft') { previews.push(structuredClone(message.fields)); pageFields = structuredClone(message.fields); return { ok: true }; }
+        if (message.type === 'preview-address-draft') { previews.push(structuredClone(message.fields)); if (previewResult?.ok !== false) pageFields = structuredClone(message.fields); return previewResult || { ok: true }; }
         calls.push('refresh');
         assert.equal(id, 7);
         assert.equal(message.type, 'refresh-address-schedule');
@@ -739,4 +740,55 @@ test('the inline checkbox respects refusal across reopening and returns after 31
     assert.equal(p.elements.get('popup-notice').hidden, false);
     assert.equal(p.elements.get('popup-notice-auto-close-option').hidden, elapsed < 31 * day);
   }
+});
+
+
+test('missing address parts appear under their card and the corresponding edit field', async () => {
+  for (const [field, message] of [['city', 'Цього населеного пункту'], ['street', 'Цієї вулиці'], ['house', 'Цього будинку']]) {
+    const p = await popup({ lookupField: field });
+    assert.ok(renderedText(p).includes(message));
+    editFixture(p); await p.drain();
+    assert.equal(p.elements.get(field + '-lookup-issue').hidden, false);
+    assert.ok(p.elements.get(field + '-lookup-issue').textContent.includes(message));
+    p.elements.get(field).value += ' нове';
+    await p.elements.get(field).dispatch('input'); await p.drain();
+    assert.equal(p.elements.get(field + '-lookup-issue').hidden, true);
+  }
+});
+
+test('a missing draft building appears under its field and tab events do not repeat the lookup', async () => {
+  const p = await popup({ pageFields: pageAddress, previewResult: { ok: false, missingField: 'house', notFound: true } });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  p.elements.get('house').value = '22';
+  await p.elements.get('house').dispatch('input');
+  await new Promise(resolve => setTimeout(resolve, 400)); await p.drain();
+  assert.equal(p.elements.get('house-lookup-issue').hidden, false);
+  assert.match(p.elements.get('house-lookup-issue').textContent, /Цього будинку/);
+  const count = p.previews.length;
+  p.activatePage(pageAddress); await p.drain();
+  assert.equal(p.previews.length, count);
+});
+
+test('persisted missing-field hints render when an unfinished addition is reopened', async () => {
+  const fields = { region: 'krem', city: 'Обухів', street: 'Каштанова', house: '20' };
+  const p = await popup({ draft: { fields, tabId: 7, resume: true, lookupIssue: { field: 'street', fields } } });
+  assert.equal(p.elements.get('street-lookup-issue').hidden, false);
+});
+
+test('a successful background lookup clears the hint in an already open edit form', async () => {
+  const p = await popup({ lookupField: 'house' });
+  editFixture(p); await p.drain();
+  assert.equal(p.elements.get('house-lookup-issue').hidden, false);
+  p.data.addressLookupResults = {};
+  p.storageChanged({ addressLookupResults: { newValue: {} } }, 'local'); await p.drain();
+  assert.equal(p.elements.get('house-lookup-issue').hidden, true);
+});
+
+test('a successful draft lookup clears its hint while the addition form stays open', async () => {
+  const fields = { region: 'krem', city: 'Обухів', street: 'Каштанова', house: '20' };
+  const p = await popup({ draft: { fields, tabId: 7, resume: true, lookupIssue: { field: 'house', fields } } });
+  assert.equal(p.elements.get('house-lookup-issue').hidden, false);
+  p.storageChanged({ 'address-add-draft': { newValue: { fields, tabId: 7, resume: true } } }, 'session');
+  await p.drain();
+  assert.equal(p.elements.get('house-lookup-issue').hidden, true);
 });

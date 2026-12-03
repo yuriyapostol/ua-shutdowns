@@ -36,6 +36,7 @@
   let setupWork;
   let setupWorkEpoch = -1;
   let setupFields = '';
+  let previewIssue = null;
   let draftWrites = Promise.resolve();
   let popupNoticeOpen = false;
   let popupNoticeRead = 0;
@@ -260,6 +261,12 @@
         row.append(info, outages, actions);
         addressRows.set(address.id, { row, address });
         section.append(row);
+        if (address.lookupIssue) {
+          const notice = make('p', 'address-lookup-issue', lookupMessage(address.lookupIssue.field));
+          notice.setAttribute('role', 'status');
+          notice.dataset.field = address.lookupIssue.field;
+          section.append(notice);
+        }
       }
       container.append(section);
     }
@@ -635,6 +642,20 @@
   }
   const formFields = () => Object.fromEntries(Object.entries(fields).map(([key, input]) => [key, input.value]));
   const adding = () => additionOpen && editingId === null && !byId('form-view').hidden;
+  const lookupMessage = field => I18n.t({ city: 'address_city_missing', street: 'address_street_missing', house: 'address_house_missing' }[field]);
+  function refreshFieldIssue() {
+    const address = editingId && addresses.find(item => item.id === editingId);
+    const issue = address ? address.lookupIssue : previewIssue;
+    const previous = address || issue?.fields;
+    const order = ['region', 'city', 'street', 'house'];
+    const current = formFields();
+    const matches = issue && previous && order.slice(0, order.indexOf(issue.field) + 1).every(key => previous[key] === current[key]);
+    for (const field of ['city', 'street', 'house']) {
+      const notice = byId(field + '-lookup-issue');
+      notice.hidden = !matches || issue.field !== field;
+      notice.textContent = notice.hidden ? '' : lookupMessage(field);
+    }
+  }
   function siteNotice(message = '', canOpen = false) {
     const offer = byId('address-site-offer');
     const text = byId('address-site-message');
@@ -679,6 +700,7 @@
     if (!adding() || epoch !== setupEpoch) return;
     const value = formFields();
     if (!value.region) { siteNotice(); return; }
+    if (previewIssue && JSON.stringify(previewIssue.fields) === JSON.stringify(value)) return;
     try {
       const { tab, page } = await activeAddressPage();
       if (!adding() || epoch !== setupEpoch || JSON.stringify(value) !== JSON.stringify(formFields())) return;
@@ -693,7 +715,9 @@
       const result = await chrome.tabs.sendMessage(tab.id, { type: 'preview-address-draft', fields: value }, { frameId: 0 });
       if (adding() && epoch === setupEpoch && JSON.stringify(value) === JSON.stringify(formFields())) {
         setupDirty = !result?.ok;
-        siteNotice(result?.ok ? '' : I18n.t(result?.notFound ? 'address_setup_not_found' : 'address_setup_unavailable'));
+        previewIssue = result?.missingField ? { field: result.missingField, fields: value } : null;
+        refreshFieldIssue();
+        siteNotice(result?.ok || result?.missingField ? '' : I18n.t(result?.notFound ? 'address_setup_not_found' : 'address_setup_unavailable'));
       }
     } catch {
       if (adding() && epoch === setupEpoch) siteNotice(I18n.t('address_setup_unavailable'), true);
@@ -701,6 +725,7 @@
   }
   function draftChanged() {
     updateSaveButton();
+    refreshFieldIssue();
     if (!adding()) return;
     const value = JSON.stringify(formFields());
     if (value === setupFields) return;
@@ -750,7 +775,7 @@
     } catch { siteNotice(I18n.t('address_setup_unavailable'), true); }
     finally { setBusy(false); }
   });
-  function edit(address = null, seed = null) {
+  function edit(address = null, seed = null, issue = null) {
     if (busy) return;
     setupEpoch++;
     setupDirty = false;
@@ -758,6 +783,7 @@
     setupWorkEpoch = -1;
     clearTimeout(setupTimer);
     siteNotice();
+    previewIssue = issue;
     if (address) void discardDraft().catch(() => {});
     additionOpen = !address;
     editingId = address?.id || null;
@@ -771,6 +797,7 @@
     updateSaveButton();
     byId('delete-address').hidden = !editingId;
     show('form', editingId ? I18n.t('address_edit_screen_title') : I18n.t('address_add_screen_title'));
+    refreshFieldIssue();
     if (!address) void initializeAddition(seed, setupEpoch);
   }
   async function openAddress(address) {
@@ -1107,21 +1134,29 @@
       home();
       if (resume?.resume) {
         setBusy(false);
-        edit(null, resume.fields);
+        edit(null, resume.fields, resume.lookupIssue || null);
       } else if (offer && !showAddressList) show('popup-offer', I18n.t('popup_offer_screen_title'));
     } catch (error) { status(error.message || I18n.t('address_list_load_error'), true); }
     finally { setBusy(false); void refreshPopupNotice(); }
   }
   chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'session' && changes[AddressSetup.key]?.newValue?.fields && adding()) {
+      const draft = changes[AddressSetup.key].newValue;
+      if (JSON.stringify(draft.fields) === JSON.stringify(formFields())) {
+        previewIssue = draft.lookupIssue || null;
+        refreshFieldIssue();
+      }
+    }
     if (area === 'local' && changes.autoClosePopups) {
       byId('popup-notice-auto-close').checked = changes.autoClosePopups.newValue === true;
       void refreshPopupNotice();
     } else if (area === 'local' && changes.popupOfferDismissedAt) {
       void refreshPopupNotice();
     }
-    if (area !== 'local' || !changes.scheduleData) return;
+    if (area !== 'local' || !(changes.scheduleData || changes.addressLookupResults)) return;
     AddressSettings.list().then(async saved => {
       addresses = saved;
+      if (!byId('form-view').hidden && editingId) refreshFieldIssue();
       if (!busy && !byId('home-view').hidden) {
         await refreshCurrentAddress();
         if (!busy && !byId('home-view').hidden) render();

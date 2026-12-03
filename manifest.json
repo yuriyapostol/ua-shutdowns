@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "127",
   "name": "__MSG_extension_name__",
-  "version": "0.8.5",
+  "version": "0.8.6",
   "description": "__MSG_extension_description__",
   "default_locale": "en",
   "permissions": [
@@ -24,6 +24,20 @@
     "service_worker": "background.js"
   },
   "content_scripts": [
+    {
+      "js": [
+        "dtek-list-status.js"
+      ],
+      "matches": [
+        "https://*.dtek-kem.com.ua/ua/shutdowns*",
+        "https://*.dtek-krem.com.ua/ua/shutdowns*",
+        "https://*.dtek-dnem.com.ua/ua/shutdowns*",
+        "https://*.dtek-oem.com.ua/ua/shutdowns*",
+        "https://*.dtek-dem.com.ua/ua/shutdowns*"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
     {
       "js": [
         "i18n-catalogs.js",

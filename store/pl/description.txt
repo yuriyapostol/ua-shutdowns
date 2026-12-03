@@ -8,8 +8,11 @@ Funkcje:
 • Kopiowanie harmonogramów jako tekstu lub przesyłanie na telefon za pomocą kodu QR.
 • Opcjonalne zamykanie wyskakujących okien DTEK.
 
-Nowości w wersji 0.8.5:
-• Opis w sklepie od razu wyjaśnia przeznaczenie rozszerzenia, bez powtarzania jego nazwy.
+Nowości w wersji 0.8.6:
+• Niezawodniejsze automatyczne wybieranie adresu: nowa strona dla każdego adresu.
+• Komunikaty o miejscowości, ulicy lub budynku brakującym na listach DTEK, bez ponawiania co minutę.
+• Przy błędzie żądania najwyżej trzy próby w odstępach minutowych.
+• Po odświeżeniu pozostaje wybrany ostatnio załadowany adres.
 
 Obsługuje DTEK w Kijowie oraz obwodach kijowskim, dniepropetrowskim, odeskim i donieckim. Wpisuj adresy po ukraińsku, tak jak na stronie DTEK.
 

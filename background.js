@@ -111,9 +111,24 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const address = await AddressNavigation.forTab(sender.tab.id, sender.url, message.legacyAddressId);
       const takeOwnership = !!address && await AddressNavigation.takeOwnership(sender.tab.id, sender.url, message.pageToken);
       const key = AddressNavigation.key(sender.tab.id);
-      const selection = (await chrome.storage.session.get(key))[key];
-      sendResponse({ ok: true, address, takeOwnership, showAddresses: selection?.showAddresses === true });
+      const session = await chrome.storage.session.get([key, AutoRefresh.key(sender.tab.id)]);
+      const selection = session[key];
+      const automatic = !!address && session[AutoRefresh.key(sender.tab.id)]?.remaining?.[0] === address.id;
+      sendResponse({ ok: true, address, takeOwnership, automatic, showAddresses: selection?.showAddresses === true });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+  if (message?.type === 'address-selection-result') {
+    navigationQueue = navigationQueue.then(async () => {
+      if (message.fields) {
+        const ok = await AddressSetup.saveLookupResult(sender.tab.id, sender.url, message.fields, message.missingField ?? null);
+        sendResponse({ ok }); return;
+      }
+      const address = await AddressNavigation.forTab(sender.tab.id, sender.url);
+      if (!address || address.id !== message.address?.id) { sendResponse({ ok: false }); return; }
+      const ok = await AddressSettings.saveLookupResult(message.address, message.missingField ?? null);
+      sendResponse({ ok });
+    }).catch(() => sendResponse({ ok: false }));
     return true;
   }
   if (message?.type === 'save-address-queue') {
@@ -155,7 +170,7 @@ if (chrome.alarms) {
     if (alarm.name === AutoRefresh.alarmName) void AutoRefresh.run().catch(error => console.warn('UA Shutdowns: automatic refresh failed.', error));
   });
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && (changes.autoRefreshMinutes || changes.scheduleData)) void AutoRefresh.configure().catch(() => {});
+    if (area === 'local' && (changes.autoRefreshMinutes || changes.scheduleData || changes.addressLookupResults)) void AutoRefresh.configure().catch(() => {});
     const tabId = area === 'session' && changes[AddressSetup.key]?.newValue?.tabId;
     if (Number.isInteger(tabId)) void AutoRefresh.cancel(tabId).catch(() => {});
   });

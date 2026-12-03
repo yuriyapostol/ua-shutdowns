@@ -8,8 +8,11 @@ Funzioni:
 • Copia dei programmi come testo o trasferimento sul telefono tramite codice QR.
 • Chiusura facoltativa dei popup DTEK.
 
-Novità della versione 0.8.5:
-• La descrizione nel negozio spiega subito a cosa serve l’estensione, senza ripeterne il nome.
+Novità della versione 0.8.6:
+• Selezione automatica degli indirizzi più affidabile, con una nuova pagina per ogni indirizzo.
+• Avvisi quando una località, una via o un edificio non è presente negli elenchi DTEK, senza nuovi tentativi ogni minuto.
+• In caso di errore della richiesta, fino a tre tentativi a un minuto di distanza.
+• Dopo l’aggiornamento resta selezionato l’ultimo indirizzo caricato.
 
 Supporta DTEK a Kyiv e nelle regioni di Kyiv, Dnipropetrovsk, Odesa e Donetsk. Inserisci gli indirizzi in ucraino, come sul sito DTEK.
 

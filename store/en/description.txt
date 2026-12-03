@@ -8,8 +8,11 @@ Features:
 • Copy schedules as text or transfer them to your phone with a QR code.
 • Optionally close DTEK popups.
 
-New in 0.8.5:
-• Refined the store description so it starts with what the extension does, without repeating its name.
+New in 0.8.6:
+• More reliable automatic address selection, using a fresh page for each address.
+• Clear notices when a locality, street or building is missing from DTEK’s lists, without minute retries.
+• Request errors allow up to three attempts, one minute apart.
+• After refresh, the last loaded address remains selected.
 
 Supports DTEK in Kyiv and the Kyiv, Dnipropetrovsk, Odesa and Donetsk regions. Enter addresses in Ukrainian, as on the DTEK website.
 

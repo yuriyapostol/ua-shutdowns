@@ -27,7 +27,7 @@ The catalog is standard [Chrome messages.json](https://developer.chrome.com/docs
     "description": "Accessible label for sharing a particular address's schedule on a selected date.",
     "placeholders": {
       "date": { "content": "$1", "example": "11/23/2026" },
-      "address": { "content": "$2", "example": "Київ, Хрещатик, 22" }
+      "address": { "content": "$2", "example": "Київ, Хрещатик, 4" }
     }
   }
 }

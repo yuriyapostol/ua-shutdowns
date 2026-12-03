@@ -15,6 +15,15 @@ const AddressSetup = {
   },
   async read() { return (await chrome.storage.session.get(this.key))[this.key] || null; },
   async clear() { await chrome.storage.session.remove(this.key); },
+  async saveLookupResult(tabId, url, fields, field) {
+    if (field !== null && !['city', 'street', 'house'].includes(field)) return false;
+    const draft = await this.forPage(tabId, url);
+    if (!draft || !['region', 'city', 'street', 'house'].every(key => draft.fields[key] === fields?.[key])) return false;
+    const { lookupIssue, ...saved } = draft;
+    if (field) saved.lookupIssue = { field, fields: draft.fields };
+    if (JSON.stringify(saved) !== JSON.stringify(draft)) await chrome.storage.session.set({ [this.key]: saved });
+    return true;
+  },
   async write(value, tabId) {
     const fields = this.fields(value);
     const previous = await this.read();
@@ -22,6 +31,9 @@ const AddressSetup = {
     const draft = { fields, resume: true,
       tabId: tabId ?? (sameRegion ? previous?.tabId ?? null : null),
       reopen: sameRegion && previous?.reopen === true };
+    if (previous?.lookupIssue && ['region', 'city', 'street', 'house'].every(key => previous.fields[key] === fields[key])) {
+      draft.lookupIssue = previous.lookupIssue;
+    }
     await chrome.storage.session.set({ [this.key]: draft });
     return draft;
   },

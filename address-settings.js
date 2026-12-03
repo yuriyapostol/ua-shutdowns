@@ -203,12 +203,40 @@ const AddressSettings = (() => {
   function sameAddress(left, right) {
     return ['region', 'city', 'street', 'house'].every(field => left[field] === right[field]) && left.revision === right.revision;
   }
+  const lookupField = field => ['city', 'street', 'house'].includes(field);
+  async function writeLookup(state, address, field) {
+    const { addressLookupResults = {} } = await chrome.storage.local.get('addressLookupResults');
+    const results = Object.fromEntries(state.addresses.flatMap(item => {
+      const result = addressLookupResults[item.id];
+      return result?.revision === item.revision && lookupField(result.field) ? [[item.id, result]] : [];
+    }));
+    if (address) {
+      if (field) results[address.id] = { revision: address.revision, field, checkedAt: Date.now() };
+      else delete results[address.id];
+    }
+    if (JSON.stringify(results) !== JSON.stringify(addressLookupResults)) await chrome.storage.local.set({ addressLookupResults: results });
+  }
   const list = async () => {
     const state = await readState();
-    return state.addresses.map(item => ScheduleStorage.materialize(state, item));
+    const { addressLookupResults = {} } = await chrome.storage.local.get('addressLookupResults');
+    return state.addresses.map(item => {
+      const result = addressLookupResults[item.id];
+      return { ...ScheduleStorage.materialize(state, item),
+        ...(result?.revision === item.revision && lookupField(result.field) ? { lookupIssue: result } : {}) };
+    });
   };
   return {
     list: () => locked(list),
+    async saveLookupResult(address, field = null) {
+      if (field !== null && !lookupField(field)) throw new Error('Invalid lookup field');
+      return locked(async () => {
+        const state = await readState();
+        const saved = state.addresses.find(item => item.id === address?.id);
+        if (!saved || !sameAddress(saved, address)) return false;
+        await writeLookup(state, saved, field);
+        return true;
+      });
+    },
     async upsert(address, id, { newIdentity = false, expectedRevision } = {}) {
       const value = ScheduleStorage.profile(address);
       return locked(async () => {
@@ -241,6 +269,7 @@ const AddressSettings = (() => {
         if (newIdentity && previous) delete state.histories[previous.id];
         if (index < 0) state.addresses.push(saved); else state.addresses[index] = saved;
         await writeState(state);
+        await writeLookup(state);
         return ScheduleStorage.materialize(state, saved);
       });
     },
@@ -250,6 +279,7 @@ const AddressSettings = (() => {
         state.addresses = state.addresses.filter(item => item.id !== id);
         delete state.histories[id];
         await writeState(state);
+        await writeLookup(state);
       });
     },
     async saveQueue(address, queue, schedule, schedules = []) {
@@ -277,6 +307,7 @@ const AddressSettings = (() => {
           if (item.date >= DtekSchedule.dateKey() || !history[item.date]) history[item.date] = ref;
         }
         await writeState(state);
+        await writeLookup(state, saved, null);
       });
     },
     async archives() {

@@ -3,6 +3,7 @@
 const AutoRefresh = (() => {
   const alarmName = 'refresh-open-schedules';
   const key = tabId => `automatic-refresh:${tabId}`;
+  const attemptsKey = 'automatic-refresh-attempts';
   const generations = new Map();
   let inFlight = null;
   let resumeRequested = false;
@@ -10,10 +11,48 @@ const AutoRefresh = (() => {
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   const validPage = (url, region) => !!DtekSites.forUrl(url) &&
     (!region || DtekSites.forUrl(url).id === region) && new URL(url).pathname.startsWith('/ua/shutdowns');
-  const dueAt = (address, minutes) => {
+  const attemptFor = (address, attempts) => {
+    const attempt = attempts[address.id];
+    return attempt && attempt.observedAt === DtekSchedule.lastUpdatedAt(address) &&
+      attempt.revision === address.revision && Number.isFinite(attempt.lastAt) &&
+      Number.isInteger(attempt.count) && attempt.count >= 1 && attempt.count <= 3 ? attempt : null;
+  };
+  const dueAt = (address, minutes, attempts = {}) => {
+    const attempt = attemptFor(address, attempts);
+    if (attempt) return attempt.lastAt + (!attempt.missingField && attempt.count < 3 ? 1 : minutes) * 60000;
     const updated = DtekSchedule.lastUpdatedAt(address);
+    if (address.lookupIssue && address.lookupIssue.revision === address.revision && Number.isFinite(address.lookupIssue.checkedAt)) {
+      return Math.max(updated ?? 0, address.lookupIssue.checkedAt) + minutes * 60000;
+    }
     return updated === null ? 0 : updated + minutes * 60000;
   };
+  async function recordAttempt(address) {
+    const attempts = (await chrome.storage.session.get(attemptsKey))[attemptsKey] || {};
+    const previous = attemptFor(address, attempts);
+    attempts[address.id] = { count: previous && !previous.missingField && previous.count < 3 ? previous.count + 1 : 1,
+      lastAt: Date.now(), observedAt: DtekSchedule.lastUpdatedAt(address), revision: address.revision };
+    await chrome.storage.session.set({ [attemptsKey]: attempts });
+  }
+  async function finishAttempt(address) {
+    const attempts = (await chrome.storage.session.get(attemptsKey))[attemptsKey] || {};
+    const attempt = attemptFor(address, attempts);
+    if (!attempt) return;
+    attempt.lastAt = Date.now();
+    await chrome.storage.session.set({ [attemptsKey]: attempts });
+  }
+  async function succeeded(address) {
+    const attempts = (await chrome.storage.session.get(attemptsKey))[attemptsKey] || {};
+    delete attempts[address.id];
+    await chrome.storage.session.set({ [attemptsKey]: attempts });
+  }
+  async function unavailable(address, result) {
+    if (!['city', 'street', 'house'].includes(result?.missingField)) return;
+    const attempts = (await chrome.storage.session.get(attemptsKey))[attemptsKey] || {};
+    if (attempts[address.id]) {
+      attempts[address.id].missingField = result.missingField;
+      await chrome.storage.session.set({ [attemptsKey]: attempts });
+    }
+  }
   const idle = state => state?.owner && !state.busy && !state.editing;
 
   function control(tabId, type, details = {}) {
@@ -31,15 +70,17 @@ const AutoRefresh = (() => {
       const minutes = await preferences();
       if (!minutes) {
         await chrome.alarms.clear(alarmName);
+        await chrome.storage.session.remove(attemptsKey);
         const session = await chrome.storage.session.get(null);
         for (const name of Object.keys(session)) if (name.startsWith('automatic-refresh:')) await cancel(Number(name.split(':')[1]));
         return;
       }
       const addresses = (await AddressSettings.list()).filter(address => DtekSites.get(address.region));
       if (!addresses.length) { await chrome.alarms.clear(alarmName); return; }
-      // Retry unavailable pages at most once a minute. Successful manual reads move
-      // their address's deadline forward without delaying other addresses.
-      const when = Math.max(Date.now() + 60000, Math.min(...addresses.map(address => dueAt(address, minutes))));
+      const attempts = (await chrome.storage.session.get(attemptsKey))[attemptsKey] || {};
+      // Retry failed reads after a minute, up to three attempts per cycle.
+      // After the third failure, wait for the configured refresh interval.
+      const when = Math.max(Date.now() + 60000, Math.min(...addresses.map(address => dueAt(address, minutes, attempts))));
       const alarm = await chrome.alarms.get(alarmName);
       if (!alarm || alarm.periodInMinutes || alarm.scheduledTime <= Date.now() || alarm.scheduledTime > when) {
         await chrome.alarms.create(alarmName, { when });
@@ -52,7 +93,7 @@ const AutoRefresh = (() => {
     try {
       return await Promise.race([
         chrome.tabs.sendMessage(tabId, message, { frameId: 0 }),
-        new Promise(resolve => { timer = setTimeout(() => resolve(null), 25000); })
+        new Promise(resolve => { timer = setTimeout(() => resolve(null), 45000); })
       ]);
     } finally { clearTimeout(timer); }
   }
@@ -61,7 +102,7 @@ const AutoRefresh = (() => {
     catch { return null; }
   }
   async function ready(tabId, region, current, previousToken) {
-    const deadline = Date.now() + 25000;
+    const deadline = Date.now() + 45000;
     while (current() && Date.now() < deadline) {
       const tab = await chrome.tabs.get(tabId);
       if (!validPage(tab.url)) return null;
@@ -86,55 +127,28 @@ const AutoRefresh = (() => {
       if (!current()) { await chrome.storage.session.remove(key(tab.id)); return false; }
       return true;
     };
-    const latestTab = await chrome.tabs.get(tab.id);
-    if (latestTab.discarded) {
-      if (!validPage(latestTab.url, job.region) || !await preferences() ||
-          await AddressSetup.forPage(tab.id, latestTab.url)) return;
-      // Reload an unloaded page without activating its tab or window. There is
-      // no content script to message until Chrome has loaded a new document.
-      job.loading = true;
-      if (!await persist()) return;
-      await chrome.tabs.reload(tab.id);
-      if (!await ready(tab.id, job.region, current, null) || !current()) return;
-      job.loading = false;
-      job.waiting = false;
-      job.reload = false;
-      if (!await persist()) return;
-    }
-    let state = await probe(tab.id);
-    let restoredAddress = null;
-    if (!current() || job.waiting && state?.visible !== true || !idle(state) || await AddressSetup.forPage(tab.id, tab.url)) return;
-    if (job.deferred) {
-      const addresses = await AddressSettings.list();
-      job.originalFields = state.fields;
-      job.originalId = addresses.find(address => AddressIdentity.matchesPage(address, state.fields))?.id || null;
-      job.previousSelection = (await chrome.storage.session.get(AddressNavigation.key(tab.id)))[AddressNavigation.key(tab.id)] || null;
-      delete job.deferred;
-      if (!await persist()) return;
-    }
+    let state;
     const bind = async address => {
       if (!current()) return false;
       await chrome.storage.session.set({ [AddressNavigation.key(tab.id)]: { id: address.id, region: address.region } });
       return current();
     };
-    const load = async (region, address, url = DtekSites.get(region).url) => {
+    const load = async (region, address) => {
       const latest = await chrome.tabs.get(tab.id);
       if (!validPage(latest.url, job.region) || !current() || !await preferences()) return false;
-      state = await probe(tab.id);
-      if (!idle(state) || await AddressSetup.forPage(tab.id, latest.url)) return false;
+      state = latest.discarded ? null : await probe(tab.id);
+      if ((!latest.discarded && !idle(state)) || await AddressSetup.forPage(tab.id, latest.url)) return false;
       job.region = region;
       job.loading = true;
-      job.changed = true;
       if (!await persist() || address && !await bind(address)) return false;
-      if (!current() || !idle(await probe(tab.id))) return false;
+      if (!current() || !latest.discarded && !idle(await probe(tab.id))) return false;
       if (validPage(latest.url, region)) await chrome.tabs.reload(tab.id);
-      else await chrome.tabs.update(tab.id, { url });
-      const loaded = await ready(tab.id, region, current, state.pageToken);
+      else await chrome.tabs.update(tab.id, { url: DtekSites.get(region).url });
+      const loaded = await ready(tab.id, region, current, state?.pageToken || null);
       if (!current()) return false;
-      if (!idle(loaded)) { job.waiting = true; await persist(); return false; }
+      if (!idle(loaded)) return false;
       state = loaded;
       job.loading = false;
-      job.waiting = false;
       return persist();
     };
     try {
@@ -142,67 +156,42 @@ const AutoRefresh = (() => {
         const minutes = await preferences();
         if (!minutes) return;
         const saved = (await AddressSettings.list()).find(address => address.id === job.remaining[0]);
-        if (!saved || !DtekSites.get(saved.region) || dueAt(saved, minutes) > Date.now()) {
+        const attempts = (await chrome.storage.session.get(attemptsKey))[attemptsKey] || {};
+        if (!saved || !DtekSites.get(saved.region) || dueAt(saved, minutes, attempts) > Date.now()) {
           job.remaining.shift(); if (!await persist()) return; continue;
         }
         const latest = await chrome.tabs.get(tab.id);
         if (!validPage(latest.url, job.region)) { await cancel(tab.id); return; }
-        state = await probe(tab.id);
-        if (!idle(state) || await AddressSetup.forPage(tab.id, latest.url)) return;
-        // Page data can be cached until the site is reloaded. Reload once per
-        // visited region, and wait for the new document before using its form.
-        if (job.reload || job.loading || !validPage(latest.url, saved.region)) {
+        if (latest.frozen || latest.status === 'loading') return;
+        state = latest.discarded ? null : await probe(tab.id);
+        if ((!latest.discarded && !idle(state)) || await AddressSetup.forPage(tab.id, latest.url)) return;
+        await recordAttempt(saved);
+        try {
+          // Use the same fresh-document path as manual refresh for every address.
+          // Reusing a form can leave pending site requests and dependent house
+          // suggestions from its previous address.
           if (!await load(saved.region, saved)) return;
-          job.reload = false;
-          if (!await persist()) return;
-          // The new document may already have loaded this address's graph.
           const fresh = (await AddressSettings.list()).find(address => address.id === saved.id);
-          if (!fresh || dueAt(fresh, minutes) > Date.now()) {
-            job.remaining.shift(); if (!await persist()) return; continue;
+          // Shared group archives can acquire a fresh timestamp from another
+          // address. Only skip selection if this document also shows our address.
+          if (state.lastResult?.addressId === saved.id) {
+            if (state.lastResult.ok && AddressIdentity.matchesPage(saved, state.fields)) await succeeded(saved);
+            else { await unavailable(saved, state.lastResult); control(tab.id, 'stop-auto-refresh'); }
+          } else if (fresh && dueAt(fresh, minutes) > Date.now() && AddressIdentity.matchesPage(saved, state.fields)) {
+            await succeeded(saved);
+          } else {
+            control(tab.id, 'stop-auto-refresh');
+            const result = await timedMessage(tab.id, { type: 'auto-refresh-address', address: saved, pageToken: state.pageToken });
+            if (!current()) return;
+            if (result?.ok) await succeeded(saved);
+            else { await unavailable(saved, result); control(tab.id, 'stop-auto-refresh'); }
           }
-        }
-        control(tab.id, 'stop-auto-refresh');
-        if (!await bind(saved)) return;
-        job.changed = true;
-        if (!await persist()) return;
-        const result = await timedMessage(tab.id, { type: 'auto-refresh-address', address: saved, pageToken: state.pageToken });
-        if (!current()) return;
-        if (!result?.ok) {
-          control(tab.id, 'stop-auto-refresh');
-          const after = await probe(tab.id);
-          if (after?.visible !== true) { job.waiting = true; await persist(); return; }
-        }
-        job.waiting = false;
+        } finally { await finishAttempt(saved); }
         job.remaining.shift();
         if (!await persist()) return;
       }
-      if (!current() || !await preferences()) return;
-      // Restore the user's original page, including its region, after all work
-      // assigned to this tab. This step does not save a graph as another address.
-      if (job.changed && job.originalFields) {
-        const original = job.originalId && (await AddressSettings.list()).find(address => address.id === job.originalId);
-        const originalRegion = job.originalFields.region;
-        const latest = await chrome.tabs.get(tab.id);
-        if (!validPage(latest.url, originalRegion)) {
-          if (!await load(originalRegion, original || null, job.originalUrl || DtekSites.get(originalRegion).url)) return;
-        }
-        state = await probe(tab.id);
-        if (!idle(state)) return;
-        if (!AddressIdentity.matchesPage(job.originalFields, state.fields)) {
-          const restored = await timedMessage(tab.id, { type: 'auto-refresh-address', address: job.originalFields,
-            pageToken: state.pageToken, restore: true });
-          if (!current()) return;
-          if (!restored?.ok) { job.waiting = true; await persist(); return; }
-        }
-        const selectionKey = AddressNavigation.key(tab.id);
-        if (original) {
-          if (!await bind(original)) return;
-          restoredAddress = original;
-        } else if (job.previousSelection) await chrome.storage.session.set({ [selectionKey]: job.previousSelection });
-        else await chrome.storage.session.remove(selectionKey);
-      }
       if (current()) await chrome.storage.session.remove(key(tab.id));
-    } finally { control(tab.id, 'end-auto-refresh', restoredAddress ? { address: restoredAddress, pageToken: state.pageToken } : {}); }
+    } finally { control(tab.id, 'end-auto-refresh'); }
   }
   async function work(resumeOnly) {
     const minutes = await preferences();
@@ -217,14 +206,15 @@ const AutoRefresh = (() => {
       if (!name.startsWith('automatic-refresh:')) continue;
       const tabId = Number(name.split(':')[1]);
       const tab = tabs.find(tab => tab.id === tabId);
-      if (job.version !== 2 || !tab || !validPage(tab.url, job.region) && !(job.loading && validPage(tab.pendingUrl, job.region))) { await cancel(tabId); continue; }
+      if (job.version !== 3 || !tab || !validPage(tab.url, job.region) && !(job.loading && validPage(tab.pendingUrl, job.region))) { await cancel(tabId); continue; }
       reserved.add(tabId);
       job.remaining.forEach(id => queued.add(id));
       try { if (validPage(tab.url, job.region)) await refreshTab(tab, job); }
       catch (error) { console.warn('UA Shutdowns: automatic refresh stopped for a tab.', error); }
     }
     if (resumeOnly) return;
-    const due = addresses.filter(address => DtekSites.get(address.region) && !queued.has(address.id) && dueAt(address, minutes) <= Date.now());
+    const due = addresses.filter(address => DtekSites.get(address.region) && !queued.has(address.id) &&
+      dueAt(address, minutes, session[attemptsKey] || {}) <= Date.now());
     if (!due.length) return;
     const candidates = [];
     for (const tab of tabs) {
@@ -259,11 +249,8 @@ const AutoRefresh = (() => {
     }
     for (const candidate of candidates) {
       if (!candidate.ids.length || !await preferences()) continue;
-      const { tab, state, original } = candidate;
-      const job = { version: 2, region: DtekSites.forUrl(tab.url).id, originalUrl: tab.url, originalFields: state?.fields || null,
-        originalId: original?.id || null, previousSelection: session[AddressNavigation.key(tab.id)] || null,
-        remaining: candidate.ids, reload: true, changed: false,
-        deferred: !!candidate.unavailable, waiting: !!(tab.discarded || tab.frozen) };
+      const { tab } = candidate;
+      const job = { version: 3, region: DtekSites.forUrl(tab.url).id, remaining: candidate.ids };
       await chrome.storage.session.set({ [key(tab.id)]: job });
       if (candidate.unavailable && !tab.discarded) continue;
       try { await refreshTab(tab, job); }

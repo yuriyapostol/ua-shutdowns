@@ -31,7 +31,7 @@
     "placeholders": {
       "address": {
         "content": "$1",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -151,7 +151,7 @@
     "placeholders": {
       "address": {
         "content": "$1",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -637,7 +637,7 @@
       },
       "address": {
         "content": "$2",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -866,5 +866,17 @@
   "popup_notice_close_error": {
     "message": "Could not close the window. Try again.",
     "description": "Error shown when closing a DTEK popup fails."
+  },
+  "address_city_missing": {
+    "message": "This locality is not in DTEK’s list.",
+    "description": "Shown below an address card or its city field only after the DTEK list loaded successfully and did not contain the requested value. This is not a network error."
+  },
+  "address_house_missing": {
+    "message": "This building is not in DTEK’s list.",
+    "description": "Shown below an address card or its house field only after the DTEK list loaded successfully and did not contain the requested value. This is not a network error."
+  },
+  "address_street_missing": {
+    "message": "This street is not in DTEK’s list.",
+    "description": "Shown below an address card or its street field only after the DTEK list loaded successfully and did not contain the requested value. This is not a network error."
   }
 }

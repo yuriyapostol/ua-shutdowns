@@ -9,7 +9,7 @@ const address = (id, region = 'krem', observedAt = null) => ({ id, region, city:
 const tab = (id, region = 'krem', active = false) => ({ id, active, status: 'complete', url: `https://www.dtek-${region}.com.ua/ua/shutdowns` });
 const plain = value => JSON.parse(JSON.stringify(value));
 function fixture({ minutes = 60, addresses = [address('1'), address('2')], tabs, states = {}, session = {}, draft = false, refresh,
-  delayedReload = false, delayedNavigation = false, bootstrap = false } = {}) {
+  delayedReload = false, delayedNavigation = false, bootstrap = false, onLoad } = {}) {
   const data = structuredClone(session);
   const calls = [];
   const warnings = [];
@@ -29,6 +29,7 @@ function fixture({ minutes = 60, addresses = [address('1'), address('2')], tabs,
       const saved = addresses.find(item => item.id === data['address-for-tab:' + id]?.id);
       if (saved) { current.fields = structuredClone(saved); saved.schedule.observedAt = clock; }
     }
+    onLoad?.({ current, saved: addresses.find(item => item.id === data['address-for-tab:' + id]?.id), clock, data });
   }
   const chrome = {
     alarms: {
@@ -130,6 +131,83 @@ test('a manual data update resets only that address deadline', async () => {
   assert.deepEqual(f.refreshed(), [[7, '2']]);
 });
 
+test('retries failures once per minute, caps a cycle at three attempts and resets on the next cycle', async () => {
+  const f = fixture({ minutes: 30, addresses: [address('1')], tabs: [tab(7, 'krem', true)],
+    refresh: async () => ({ ok: false, notFound: true }) });
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [[7, '1']]);
+  assert.equal(f.addresses[0].schedule.observedAt, null, 'Failure must not become a successful observation');
+  assert.equal(f.alarms.get(f.api.alarmName).scheduledTime, now + 60000);
+  f.advance(59999); await f.worker().run();
+  assert.equal(f.refreshed().length, 1);
+  f.advance(1); await f.worker().run();
+  assert.equal(f.refreshed().length, 2);
+  f.advance(60000); await f.worker().run();
+  assert.equal(f.refreshed().length, 3);
+  assert.equal(f.alarms.get(f.api.alarmName).scheduledTime, now + 32 * 60000);
+  for (let minute = 3; minute < 32; minute++) {
+    f.advance(60000); await f.worker().run();
+    assert.equal(f.refreshed().length, 3);
+  }
+  f.advance(60000); await f.worker().run();
+  assert.equal(f.refreshed().length, 4);
+  assert.equal(f.data['automatic-refresh-attempts']['1'].count, 1);
+  f.advance(60000); await f.worker().run();
+  assert.equal(f.refreshed().length, 5);
+});
+
+test('manual success resets failed attempts without delaying other addresses', async () => {
+  const f = fixture({ minutes: 30, addresses: [address('1'), address('2', 'krem', now - 29 * 60000)],
+    tabs: [tab(7, 'krem', true)], refresh: async () => ({ ok: false }) });
+  await f.api.run();
+  f.advance(60000);
+  f.addresses[0].schedule.observedAt = now + 60000;
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2']]);
+  f.advance(60000); await f.api.run();
+  f.advance(60000); await f.api.run();
+  assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2'], [7, '2'], [7, '2']]);
+  f.advance(28 * 60000); await f.api.run();
+  assert.deepEqual(f.refreshed().at(-1), [7, '1']);
+  assert.equal(f.data['automatic-refresh-attempts']['1'].count, 1);
+});
+
+test('a successful retry clears the counter and resumes the normal interval', async () => {
+  let fail = true;
+  const f = fixture({ minutes: 30, addresses: [address('1')], refresh: async () => ({ ok: !fail }) });
+  await f.api.run();
+  fail = false;
+  f.advance(60000); await f.worker().run();
+  assert.equal(f.refreshed().length, 2);
+  assert.equal(f.data['automatic-refresh-attempts']['1'], undefined);
+  f.advance(60000); await f.worker().run();
+  assert.equal(f.refreshed().length, 2);
+  assert.equal(f.alarms.get(f.api.alarmName).scheduledTime, now + 31 * 60000);
+});
+
+test('the retry minute starts after a slow failed read finishes', async () => {
+  const f = fixture({ addresses: [address('1')], refresh: async () => { f.advance(20000); return { ok: false }; } });
+  await f.api.run();
+  assert.equal(f.alarms.get(f.api.alarmName).scheduledTime, now + 80000);
+  f.advance(59999); await f.worker().run();
+  assert.equal(f.refreshed().length, 1);
+  f.advance(1); await f.worker().run();
+  assert.equal(f.refreshed().length, 2);
+});
+
+test('successfully loaded lists with a missing address part do not trigger minute retries', async () => {
+  for (const missingField of ['city', 'street', 'house']) {
+    const f = fixture({ minutes: 30, addresses: [address('22')], refresh: async () => ({ ok: false, missingField }) });
+    await f.api.run();
+    assert.equal(f.alarms.get(f.api.alarmName).scheduledTime, now + 30 * 60000);
+    f.advance(60000); await f.worker().run();
+    assert.equal(f.refreshed().length, 1, missingField);
+    f.advance(29 * 60000); await f.worker().run();
+    assert.equal(f.refreshed().length, 2, 'Recheck on the next normal cycle');
+    assert.equal(f.data['automatic-refresh-attempts']['22'].count, 1);
+  }
+});
+
 test('uses each address own tab before borrowing other tabs in the same region', async () => {
   const items = [address('1'), address('2')];
   const f = fixture({ addresses: items, tabs: [tab(7), tab(8)], states: { 7: { fields: items[1] }, 8: { fields: items[0] } } });
@@ -140,22 +218,22 @@ test('uses each address own tab before borrowing other tabs in the same region',
   assert.equal(f.state.get(8).fields.id, '1');
 });
 
-test('borrows a same-region page before changing any other region and restores its original address', async () => {
+test('borrows a same-region page and leaves the last loaded address selected', async () => {
   const items = [address('1', 'krem', now), address('2')];
   const f = fixture({ addresses: items, tabs: [tab(9, 'oem'), tab(7)] });
   await f.api.run();
   assert.deepEqual(f.refreshed(), [[7, '2']]);
   assert.equal(f.calls.some(([type]) => type === 'navigate'), false);
-  assert.equal(f.state.get(7).fields.house, '1');
+  assert.equal(f.state.get(7).fields.house, '2');
 });
 
-test('changes the region of an existing DTEK tab only as the last fallback, then restores it', async () => {
+test('changes region only as a last fallback and stays on the loaded region', async () => {
   const f = fixture({ addresses: [address('1', 'krem', now), address('2', 'oem')], tabs: [tab(7)] });
   await f.api.run();
   assert.deepEqual(f.refreshed(), [[7, '2']]);
   assert.deepEqual(f.calls.filter(([type]) => type === 'navigate').map(([, id, url]) => [id, url]),
-    [[7, 'https://www.dtek-oem.com.ua/ua/shutdowns'], [7, 'https://www.dtek-krem.com.ua/ua/shutdowns']]);
-  assert.equal(f.state.get(7).fields.house, '1');
+    [[7, 'https://www.dtek-oem.com.ua/ua/shutdowns']]);
+  assert.equal(f.state.get(7).fields.house, '2');
   assert.equal(f.data[f.api.key(7)], undefined);
   assert.deepEqual(f.warnings, []);
 });
@@ -183,18 +261,15 @@ test('another owner, busy selection and an address draft are protected from auto
   }
 });
 
-test('hidden-site failure persists its cursor without retrying until visible, including after worker restart', async () => {
-  let fail = true;
-  const f = fixture({ refresh: async () => ({ ok: !fail }) });
+test('hidden-site failures retry on the same schedule and do not block other addresses', async () => {
+  const f = fixture({ refresh: async () => ({ ok: false }) });
   await f.api.run();
-  assert.deepEqual(f.refreshed(), [[7, '1']]);
-  assert.equal(f.data[f.api.key(7)].waiting, true);
-  const restarted = f.worker(); await restarted.run();
-  assert.deepEqual(f.refreshed(), [[7, '1']]);
-  fail = false; f.state.get(7).visible = true;
-  await restarted.run(true);
-  assert.deepEqual(f.refreshed(), [[7, '1'], [7, '1'], [7, '2']]);
-  assert.equal(f.calls.filter(([type]) => type === 'reload').length, 1);
+  assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2']]);
+  await f.worker().run();
+  assert.equal(f.refreshed().length, 2);
+  f.advance(60000); await f.worker().run();
+  assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2'], [7, '1'], [7, '2']]);
+  assert.equal(f.calls.filter(([type]) => type === 'reload').length, 4);
   assert.equal(f.data[f.api.key(7)], undefined);
 });
 
@@ -225,8 +300,43 @@ test('disabled refresh does not query or change tabs', async () => {
 
 test('does not reselect an address already refreshed by the newly loaded document', async () => {
   const f = fixture({ bootstrap: true }); await f.api.run();
-  assert.deepEqual(f.refreshed(), [[7, '2']]);
+  assert.deepEqual(f.refreshed(), []);
   assert.equal(f.addresses[0].schedule.observedAt, now);
+  assert.equal(f.addresses[1].schedule.observedAt, now);
+});
+
+test('fresh shared data never skips selection when the document shows a different building', async () => {
+  const f = fixture({ addresses: [address('20')], bootstrap: true, onLoad: ({ current }) => { current.fields.house = '22'; } });
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [[7, '20']]);
+  assert.equal(f.state.get(7).fields.house, '20');
+});
+
+test('a failed selection in the loaded document counts once and is retried on the next minute', async () => {
+  const f = fixture({ addresses: [address('22')], onLoad: ({ current, saved }) => {
+    current.fields = { ...saved, house: '' };
+    current.lastResult = { addressId: saved.id, ok: false, notFound: true };
+  } });
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [], 'Do not repeat a failed bootstrap selection in the same attempt');
+  assert.equal(f.calls.filter(([type]) => type === 'reload').length, 1);
+  assert.equal(f.data['automatic-refresh-attempts']['22'].count, 1);
+  f.advance(60000); await f.worker().run();
+  assert.equal(f.calls.filter(([type]) => type === 'reload').length, 2);
+  assert.equal(f.data['automatic-refresh-attempts']['22'].count, 2);
+});
+
+test('each address is bound before loading a fresh document, including discarded tabs', async () => {
+  const seen = [];
+  const addresses = [address('22', 'kem'), address('20', 'krem')];
+  addresses[0].city = 'Київ'; addresses[0].street = 'Хрещатик'; addresses[1].street = 'Каштанова';
+  const f = fixture({ addresses, tabs: [tab(7, 'kem')], bootstrap: true,
+    onLoad: ({ saved }) => seen.push([saved.region, saved.street, saved.house]) });
+  f.open[0].discarded = true;
+  await f.api.run();
+  assert.deepEqual(seen, [['kem', 'Хрещатик', '22'], ['krem', 'Каштанова', '20']]);
+  assert.equal(f.open[0].url, 'https://www.dtek-krem.com.ua/ua/shutdowns');
+  assert.equal(f.state.get(7).fields.house, '20');
 });
 
 test('waits for the new document instead of using the content script from before reload', async () => {
@@ -244,12 +354,13 @@ test('an unrelated manual navigation cancels a pending job', async () => {
   assert.equal(f.data[f.api.key(7)], undefined);
 });
 
-test('restores unsaved page fields without saving them under a saved address', async () => {
+test('leaves the final saved address selected instead of restoring unsaved page fields', async () => {
   const original = { region: 'krem', city: 'Ірпінь', street: 'Соборна', house: '50' };
   const f = fixture({ states: { 7: { fields: original } } }); await f.api.run();
   assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2']]);
-  assert.deepEqual(plain(f.state.get(7).fields), original);
-  assert.equal(f.data['address-for-tab:7'], undefined);
+  assert.equal(f.state.get(7).fields.house, '2');
+  assert.deepEqual(plain(f.data['address-for-tab:7']), { id: '2', region: 'krem' });
+  assert.equal(f.calls.some(([, , message]) => message?.restore), false);
 });
 
 test('does not navigate another region when the same-region page exists but is protected', async () => {
@@ -265,14 +376,14 @@ test('region navigation can finish after tabs.update resolves with the previous 
   const f = fixture({ addresses: [address('1', 'krem', now), address('2', 'oem')], delayedNavigation: true });
   await f.api.run();
   assert.deepEqual(f.refreshed(), [[7, '2']]);
-  assert.equal(f.state.get(7).fields.house, '1');
+  assert.equal(f.state.get(7).fields.house, '2');
   assert.deepEqual(f.warnings, []);
 });
 
-test('restores the original DTEK URL including its query and fragment after borrowing another region', async () => {
+test('keeps the final region URL instead of restoring the original URL', async () => {
   const original = tab(7); original.url += '?view=day#today';
   const f = fixture({ addresses: [address('1', 'krem', now), address('2', 'oem')], tabs: [original] });
   await f.api.run();
-  assert.equal(f.open[0].url, 'https://www.dtek-krem.com.ua/ua/shutdowns?view=day#today');
+  assert.equal(f.open[0].url, 'https://www.dtek-oem.com.ua/ua/shutdowns');
   assert.deepEqual(f.warnings, []);
 });

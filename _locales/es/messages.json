@@ -31,7 +31,7 @@
     "placeholders": {
       "address": {
         "content": "$1",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -151,7 +151,7 @@
     "placeholders": {
       "address": {
         "content": "$1",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -637,7 +637,7 @@
       },
       "address": {
         "content": "$2",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -866,5 +866,17 @@
   "popup_notice_close_error": {
     "message": "No se pudo cerrar la ventana. Inténtelo de nuevo.",
     "description": "Mensaje de error si no se puede cerrar una ventana de DTEK."
+  },
+  "address_city_missing": {
+    "message": "Esta localidad no figura en la lista de DTEK.",
+    "description": "Aviso debajo de la tarjeta de dirección o del campo correspondiente cuando la lista de DTEK se ha cargado correctamente pero falta el valor solicitado. No es un error de red."
+  },
+  "address_house_missing": {
+    "message": "Este edificio no figura en la lista de DTEK.",
+    "description": "Aviso debajo de la tarjeta de dirección o del campo correspondiente cuando la lista de DTEK se ha cargado correctamente pero falta el valor solicitado. No es un error de red."
+  },
+  "address_street_missing": {
+    "message": "Esta calle no figura en la lista de DTEK.",
+    "description": "Aviso debajo de la tarjeta de dirección o del campo correspondiente cuando la lista de DTEK se ha cargado correctamente pero falta el valor solicitado. No es un error de red."
   }
 }

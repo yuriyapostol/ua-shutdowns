@@ -319,3 +319,7 @@ h1:focus { outline: none; }
 .popup-notice .checkbox-row { margin: 12px 0; text-align: start; }
 
 #popup-notice > .explanation { text-align: start; }
+
+.address-lookup-issue, .field-lookup-issue { padding: 8px 12px; border-radius: 8px; background: #fff8cc; color: #5a4a00; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.address-lookup-issue { margin: -2px 0 12px; }
+.field-lookup-issue { margin: 4px 0 12px; }

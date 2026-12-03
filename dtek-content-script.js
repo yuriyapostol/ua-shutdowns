@@ -3,6 +3,7 @@
 
   let attempt;
   let running;
+  let lastResult = null;
   let lastInteraction = -Infinity;
   const ownership = new PageOwnership(() => attempt?.cancel());
 
@@ -10,7 +11,13 @@
     if (force && !ownership.claim()) return Promise.resolve({ ok: false });
     attempt?.cancel();
     attempt = createAttempt(draft, options);
-    const current = attempt.run().then(result => result || { ok: false });
+    const active = attempt;
+    lastResult = null;
+    const current = active.run().then(result => {
+      result ||= { ok: false };
+      if (attempt === active) lastResult = { ...result, addressId: active.addressId() };
+      return result;
+    });
     running = current;
     current.finally(() => { if (running === current) running = null; });
     return current;
@@ -50,7 +57,7 @@
     if (message?.type === 'auto-refresh-state') {
       sendResponse({ owner: ownership.owns(), busy: !!running,
         editing: Date.now() - lastInteraction < 30000, visible: document.visibilityState === 'visible',
-        fields: pageFields(), pageToken: ownership.token });
+        fields: pageFields(), pageToken: ownership.token, lastResult });
       return;
     }
     if (message?.type === 'stop-auto-refresh') {
@@ -58,10 +65,6 @@
       sendResponse({ ok: true }); return;
     }
     if (message?.type === 'end-auto-refresh') {
-      if (message.pageToken === ownership.token && ownership.owns() && !running &&
-          Date.now() - lastInteraction >= 30000 && message.address) {
-        attempt?.capture(message.address, false);
-      }
       attempt?.endBackground();
       sendResponse({ ok: true }); return;
     }
@@ -71,7 +74,7 @@
           message.address?.region !== DtekSites.forUrl(location.href)?.id) {
         sendResponse({ ok: false }); return;
       }
-      start(false, message.restore ? message.address : null, { automatic: true, background: true, address: message.address, restore: message.restore === true }).then(sendResponse);
+      start(false, null, { automatic: true, background: true, address: message.address }).then(sendResponse);
       return true;
     }
     if (message?.type === 'capture-address-schedule') {
@@ -118,6 +121,8 @@
     const fieldTimeout = 10000;
     let selectedQueue = '';
     let selectedFields;
+    let addressId = null;
+    let missingField = null;
 
     function contextInvalidated(error) {
       return !chrome.runtime?.id || error?.message?.includes('Extension context invalidated');
@@ -207,7 +212,7 @@
         // A similar spelling must never turn house 17 into house 1 or 117.
         if (house && wanted.match(/^\d+/)?.[0] !== candidate.match(/^\d+/)?.[0]) continue;
         const score = distance(wanted, candidate) / Math.max(wanted.length, candidate.length);
-        if ((draft || options.automatic) && score !== 0) continue;
+        if ((house || draft || options.automatic) && score !== 0) continue;
         const tie = distance(plain(target), plain(value));
         if (score <= 0.45 && (!best || score < best.score ||
             (score === best.score && tie < best.tie))) {
@@ -222,7 +227,12 @@
       // label only by clicking; normalization is for comparing candidates.
       const name = house ? value : geographicName(value);
       const words = name.trim().split(/\s+/).filter(Boolean);
-      return words.map((_, index) => words.slice(0, index + 1).join(' '));
+      const queries = words.map((_, index) => words.slice(0, index + 1).join(' '));
+      // Search by number first: the site's substring search does not normalize
+      // 17А / 17 А / 17A, even though they identify the same building. Compare
+      // the returned full labels before clicking any option.
+      const number = house && name.trim().match(/^\d+/)?.[0];
+      return [...new Set([...(number ? [number] : []), ...queries])];
     }
 
     function optionsFor(input) {
@@ -233,6 +243,47 @@
     function optionValue(item) {
       // The visible label may be lowercased/highlighted; the hidden value is canonical.
       return item.querySelector('input[type="hidden"]')?.value || item.textContent.trim();
+    }
+
+    function listStatus(field) {
+      return new Promise(resolve => {
+        const requestId = crypto.randomUUID();
+        const finish = result => {
+          clearTimeout(timer);
+          document.removeEventListener('ua-shutdowns-list-status', onStatus);
+          signal.removeEventListener('abort', onAbort);
+          resolve(result);
+        };
+        const onAbort = () => finish(null);
+        const onStatus = event => {
+          let result;
+          try { result = JSON.parse(event.detail); } catch { return; }
+          if (result?.requestId === requestId) finish(result);
+        };
+        const timer = setTimeout(() => finish(null), 250);
+        document.addEventListener('ua-shutdowns-list-status', onStatus);
+        signal.addEventListener('abort', onAbort, { once: true });
+        if (signal.aborted) { finish(null); return; }
+        document.dispatchEvent(new CustomEvent('ua-shutdowns-list-query', { detail: JSON.stringify({ requestId, field }) }));
+      });
+    }
+
+    async function waitForList(field, deadline) {
+      let list;
+      do {
+        list = await listStatus(field.id);
+        if (!list || list.state !== 'loading' || signal.aborted) return list;
+        await pause(50);
+      } while (!signal.aborted && Date.now() < deadline);
+      return list;
+    }
+
+    async function absentFromList(field, status) {
+      const list = status === undefined ? await listStatus(field.id) : status;
+      if (signal.aborted || list?.state !== 'ready' || !Array.isArray(list.values) ||
+          list.values.some(value => typeof value !== 'string') || bestMatch(list.values, field.value, field.house)?.score === 0) return false;
+      missingField = field.id === 'house_num' ? 'house' : field.id;
+      return true;
     }
 
     async function search(input, query, deadline) {
@@ -248,12 +299,15 @@
 
     async function selectField(field) {
       const deadline = Date.now() + fieldTimeout;
+      const list = await waitForList(field, deadline);
+      if (signal.aborted || list && list.state !== 'ready') return false;
+      if (await absentFromList(field, list)) return false;
       const input = await waitFor(() => {
         const element = document.getElementById(field.id);
         // Page-owned JavaScript properties are not shared with extension isolated worlds.
         return element && !element.disabled && element.classList.contains('active') && element;
       }, deadline);
-      if (!input || signal.aborted) return false;
+      if (!input || signal.aborted) { if (!signal.aborted) await absentFromList(field); return false; }
 
       const originalValue = input.value;
       const candidates = new Map();
@@ -261,15 +315,22 @@
       let options = [];
       let selected = false;
       try {
-        for (const query of queriesFor(field.value, field.house)) {
-          if (signal.aborted || Date.now() >= deadline) break;
-          lastQuery = query;
-          options = await search(input, query, deadline);
-          for (const option of options) {
-            candidates.set(optionValue(option), query);
+        do {
+          for (const query of queriesFor(field.value, field.house)) {
+            if (signal.aborted || Date.now() >= deadline) break;
+            lastQuery = query;
+            options = await search(input, query, deadline);
+            for (const option of options) {
+              candidates.set(optionValue(option), query);
+            }
+            if (bestMatch(candidates.keys(), field.value, field.house)?.score === 0) break;
           }
-          if (bestMatch(candidates.keys(), field.value, field.house)?.score === 0) break;
-        }
+          if (bestMatch(candidates.keys(), field.value, field.house)) break;
+          if (await absentFromList(field)) return false;
+          // The site can enable the house input before replacing its old
+          // suggestions. Give the expected list the rest of the field deadline.
+          await pause(100);
+        } while (!signal.aborted && Date.now() < deadline);
         const best = bestMatch(candidates.keys(), field.value, field.house);
         if (!best || signal.aborted) return false;
 
@@ -384,6 +445,8 @@
         if (!response?.ok) throw new Error(response?.error || I18n.t('address_website_load_error'));
         const address = draft || response.address;
         if (!address) return { ok: false };
+        addressId = address.id || null;
+        if (response.automatic) { options.automatic = true; options.background = true; }
         // The preferred copy may have claimed while this worker reply was in
         // flight. A fresh explicit navigation still takes precedence.
         if (response.takeOwnership && signal.aborted && !manuallyStopped && !attached) return start(true, draft);
@@ -399,23 +462,35 @@
           { id: 'street', value: address.street },
           { id: 'house_num', value: address.house, house: true }
         ];
-        if (options.restore) {
-          for (const field of fields) {
-            const input = document.getElementById(field.id);
-            if (input) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
-          }
-        }
         for (const field of fields) {
           if (draft && !field.value.trim()) return { ok: true, complete: false };
-          if (signal.aborted || !await selectField(field)) return { ok: false, notFound: !signal.aborted };
+          if (signal.aborted || !await selectField(field)) {
+            if (!signal.aborted && missingField && (draft || address.id)) {
+              await chrome.runtime.sendMessage({ type: 'address-selection-result', ...(draft ? { fields: draft } : { address }), missingField });
+            }
+            return { ok: false, notFound: !!missingField && !signal.aborted,
+              ...(missingField && !signal.aborted ? { missingField } : {}) };
+          }
         }
+        if ((draft || options.automatic) && fields.some(field => {
+          const input = document.getElementById(field.id);
+          return !input || input.disabled || normalize(input.value, field.house) !== normalize(field.value, field.house);
+        })) return { ok: false, notFound: true };
         if (!signal.aborted) {
           selectedFields = fields.map(field => [field.id, document.getElementById(field.id)?.value]);
-          if (draft) return { ok: true, complete: true };
+          if (draft) {
+            await chrome.runtime.sendMessage({ type: 'address-selection-result', fields: draft, missingField: null });
+            return { ok: true, complete: true };
+          }
+          if (address.id) await chrome.runtime.sendMessage({ type: 'address-selection-result', address, missingField: null });
           watcher = watchSchedule(address, fields);
           const schedule = await waitFor(() => DtekSchedule.read(document), Date.now() + 3000);
           if (signal.aborted || !ownership.owns()) return { ok: false };
           const schedules = DtekSchedule.readAll(document);
+          if (!selectedFields.every(([id, value]) => document.getElementById(id)?.value === value)) {
+            watcher?.stop();
+            return { ok: false };
+          }
           if (options.automatic && !schedules.length) return { ok: false };
           const saved = await chrome.runtime.sendMessage({ type: 'save-address-queue', address, queue: selectedQueue, schedule, schedules });
           if (!saved?.ok) throw new Error(saved?.error || I18n.t('schedule_group_save_error'));
@@ -471,6 +546,7 @@
       cancel() { controller.abort(); watcher?.stop(); },
       manual: () => manuallyStopped,
       automatic: () => options.automatic === true,
+      addressId: () => addressId,
       endBackground() { options.background = false; watcher?.visibility(); },
       refresh: () => watcher?.update()
     };

@@ -31,7 +31,7 @@
     "placeholders": {
       "address": {
         "content": "$1",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -151,7 +151,7 @@
     "placeholders": {
       "address": {
         "content": "$1",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -637,7 +637,7 @@
       },
       "address": {
         "content": "$2",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -866,5 +866,17 @@
   "popup_notice_close_error": {
     "message": "Nu s-a putut închide fereastra. Încearcă din nou.",
     "description": "Eroarea afișată când închiderea unei ferestre DTEK eșuează."
+  },
+  "address_city_missing": {
+    "message": "Această localitate nu se află în lista DTEK.",
+    "description": "Mesaj sub cardul adresei sau câmpul corespunzător când lista DTEK s-a încărcat cu succes, dar valoarea solicitată lipsește. Nu este o eroare de rețea."
+  },
+  "address_house_missing": {
+    "message": "Această clădire nu se află în lista DTEK.",
+    "description": "Mesaj sub cardul adresei sau câmpul corespunzător când lista DTEK s-a încărcat cu succes, dar valoarea solicitată lipsește. Nu este o eroare de rețea."
+  },
+  "address_street_missing": {
+    "message": "Această stradă nu se află în lista DTEK.",
+    "description": "Mesaj sub cardul adresei sau câmpul corespunzător când lista DTEK s-a încărcat cu succes, dar valoarea solicitată lipsește. Nu este o eroare de rețea."
   }
 }

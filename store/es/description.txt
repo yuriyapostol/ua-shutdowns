@@ -8,8 +8,11 @@ Funciones:
 • Copia los horarios como texto o pásalos al teléfono con un código QR.
 • Cierre opcional de ventanas emergentes de DTEK.
 
-Novedades de la versión 0.8.5:
-• La descripción de la tienda explica directamente para qué sirve la extensión, sin repetir su nombre.
+Novedades de la versión 0.8.6:
+• Selección automática de direcciones más fiable, con una página nueva para cada dirección.
+• Avisos cuando una localidad, calle o edificio no figura en las listas de DTEK, sin reintentos cada minuto.
+• Ante errores de solicitud, hasta tres intentos con un minuto de intervalo.
+• Tras la actualización, permanece seleccionada la última dirección cargada.
 
 Compatible con DTEK en Kyiv y las regiones de Kyiv, Dnipropetrovsk, Odesa y Donetsk. Introduce las direcciones en ucraniano, como en el sitio de DTEK.
 

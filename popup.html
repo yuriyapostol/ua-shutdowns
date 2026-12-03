@@ -95,11 +95,14 @@
             <button id="open-address-site" type="button" data-i18n="address_setup_open_action">Відкрити</button>
           </div>
           <div class="field-title" data-i18n="address_form_city_label">Місто / населений пункт</div>
-          <input id="city" name="city" aria-describedby="address-language-hint" type="text" aria-label="Місто / населений пункт" required autocomplete="off" placeholder="Введіть населений пункт" data-i18n-aria-label="address_form_city_label" data-i18n-placeholder="address_form_city_placeholder">
+          <input id="city" name="city" aria-describedby="address-language-hint city-lookup-issue" type="text" aria-label="Місто / населений пункт" required autocomplete="off" placeholder="Введіть населений пункт" data-i18n-aria-label="address_form_city_label" data-i18n-placeholder="address_form_city_placeholder">
+          <p id="city-lookup-issue" class="field-lookup-issue" role="status" aria-live="polite" hidden></p>
           <div class="field-title" data-i18n="address_form_street_label">Вулиця</div>
-          <input id="street" name="street" aria-describedby="address-language-hint" type="text" aria-label="Вулиця" required autocomplete="off" placeholder="Введіть назву вулиці" data-i18n-aria-label="address_form_street_label" data-i18n-placeholder="address_form_street_placeholder">
+          <input id="street" name="street" aria-describedby="address-language-hint street-lookup-issue" type="text" aria-label="Вулиця" required autocomplete="off" placeholder="Введіть назву вулиці" data-i18n-aria-label="address_form_street_label" data-i18n-placeholder="address_form_street_placeholder">
+          <p id="street-lookup-issue" class="field-lookup-issue" role="status" aria-live="polite" hidden></p>
           <div class="field-title" data-i18n="address_form_building_label">Будинок</div>
-          <input id="house" name="house" aria-describedby="address-language-hint" type="text" aria-label="Будинок" required autocomplete="off" placeholder="Введіть номер будинку" data-i18n-aria-label="address_form_building_label" data-i18n-placeholder="address_form_building_placeholder">
+          <input id="house" name="house" aria-describedby="address-language-hint house-lookup-issue" type="text" aria-label="Будинок" required autocomplete="off" placeholder="Введіть номер будинку" data-i18n-aria-label="address_form_building_label" data-i18n-placeholder="address_form_building_placeholder">
+          <p id="house-lookup-issue" class="field-lookup-issue" role="status" aria-live="polite" hidden></p>
           <p id="address-language-hint" class="explanation" data-i18n="address_form_language_hint">Вводьте адресу українською, як на сайті ДТЕК, незалежно від мови інтерфейсу. Інакше адресу не буде знайдено.</p>
           <div class="form-actions">
             <button id="save-address" class="home-action" type="submit" aria-label="Зберегти адресу" title="Зберегти адресу" disabled data-i18n-title="address_form_save_action" data-i18n-aria-label="address_form_save_action"><img src="images/check.svg" width="24" height="24" alt="" aria-hidden="true"></button>

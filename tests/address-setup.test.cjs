@@ -38,6 +38,18 @@ test('confirming a regional website preserves unrelated tabs and persists the fo
   assert.deepEqual(p.session[p.api.key], { fields, tabId: 9, resume: true, reopen: true });
 });
 
+test('draft lookup results survive reopening but cannot overwrite another draft or tab', async () => {
+  const p = setup(target);
+  await p.api.write(fields, 7);
+  assert.equal(await p.api.saveLookupResult(8, target, fields, 'city'), false);
+  assert.equal(await p.api.saveLookupResult(7, target, { ...fields, city: 'Ірпінь' }, 'city'), false);
+  assert.equal(await p.api.saveLookupResult(7, target, fields, 'city'), true);
+  await p.api.write(fields, 7);
+  assert.equal((await p.api.read()).lookupIssue.field, 'city');
+  await p.api.saveLookupResult(7, target, fields, null);
+  assert.equal((await p.api.read()).lookupIssue, undefined);
+});
+
 test('confirmation reuses another regional DTEK tab and reloads an already open target', async () => {
   const p = setup('https://www.dtek-oem.com.ua/ua/shutdowns');
   await p.api.open(fields);

@@ -8,8 +8,11 @@ Functies:
 • Schema’s als tekst kopiëren en via een QR-code overzetten naar je telefoon.
 • Naar wens pop-ups van DTEK sluiten.
 
-Nieuw in versie 0.8.5:
-• De winkelbeschrijving legt meteen uit wat de extensie doet, zonder de naam te herhalen.
+Nieuw in versie 0.8.6:
+• Betrouwbaardere automatische adreskeuze, met een nieuwe pagina voor elk adres.
+• Meldingen als een plaats, straat of gebouw ontbreekt in de lijsten van DTEK, zonder elke minuut opnieuw te proberen.
+• Bij aanvraagfouten maximaal drie pogingen met telkens één minuut ertussen.
+• Na het vernieuwen blijft het laatst geladen adres geselecteerd.
 
 Ondersteunt DTEK in Kyiv en de oblasten Kyiv, Dnipropetrovsk, Odesa en Donetsk. Voer adressen in het Oekraïens in, zoals op de DTEK-website.
 

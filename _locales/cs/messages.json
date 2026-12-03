@@ -31,7 +31,7 @@
     "placeholders": {
       "address": {
         "content": "$1",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -151,7 +151,7 @@
     "placeholders": {
       "address": {
         "content": "$1",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -637,7 +637,7 @@
       },
       "address": {
         "content": "$2",
-        "example": "Київ, Хрещатик, 22"
+        "example": "Київ, Хрещатик, 4"
       }
     }
   },
@@ -866,5 +866,17 @@
   "popup_notice_close_error": {
     "message": "Okno se nepodařilo zavřít. Zkuste to znovu.",
     "description": "Chyba neúspěšného zavření okna DTEK."
+  },
+  "address_city_missing": {
+    "message": "Tato obec není v seznamu DTEK.",
+    "description": "Zpráva pod kartou adresy nebo příslušným polem formuláře, když se seznam DTEK úspěšně načetl, ale požadovaná hodnota chybí. Nejde o chybu sítě."
+  },
+  "address_house_missing": {
+    "message": "Tato budova není v seznamu DTEK.",
+    "description": "Zpráva pod kartou adresy nebo příslušným polem formuláře, když se seznam DTEK úspěšně načetl, ale požadovaná hodnota chybí. Nejde o chybu sítě."
+  },
+  "address_street_missing": {
+    "message": "Tato ulice není v seznamu DTEK.",
+    "description": "Zpráva pod kartou adresy nebo příslušným polem formuláře, když se seznam DTEK úspěšně načetl, ale požadovaná hodnota chybí. Nejde o chybu sítě."
   }
 }

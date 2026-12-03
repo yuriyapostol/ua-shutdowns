@@ -8,8 +8,11 @@ Funktionen:
 • Pläne als Text kopieren oder per QR-Code aufs Smartphone übertragen.
 • Auf Wunsch DTEK-Pop-ups schließen.
 
-Neu in 0.8.5:
-• Die Beschreibung im Store beginnt jetzt direkt mit dem Zweck der Erweiterung, ohne ihren Namen zu wiederholen.
+Neu in 0.8.6:
+• Zuverlässigere automatische Adresseingabe mit einer neu geladenen Seite für jede Adresse.
+• Hinweise auf fehlende Orte, Straßen oder Gebäude in den DTEK-Listen, ohne minütliche Wiederholungen.
+• Bei Anfragefehlern höchstens drei Versuche im Abstand von einer Minute.
+• Nach der Aktualisierung bleibt die zuletzt geladene Adresse ausgewählt.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 

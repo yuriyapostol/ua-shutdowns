@@ -22,6 +22,27 @@ function setup(initial = {}, now = Date.UTC(2026, 10, 25, 12)) {
 }
 const plain = value => JSON.parse(JSON.stringify(value));
 
+test('missing address parts persist separately from schedules and clear on success or editing', async () => {
+  const { api, data } = setup();
+  const saved = await api.upsert(address);
+  await api.saveQueue(saved, '4.2', day());
+  const schedule = JSON.stringify(data.scheduleData);
+  for (const field of ['city', 'street', 'house']) {
+    assert.equal(await api.saveLookupResult(saved, field), true);
+    assert.equal((await setup(data).api.list())[0].lookupIssue.field, field);
+    assert.equal(JSON.stringify(data.scheduleData), schedule, 'A missing suggestion must not change saved graphs');
+  }
+  await api.saveQueue(saved, '4.2', day());
+  assert.equal((await api.list())[0].lookupIssue, undefined);
+  await api.saveLookupResult(saved, 'house');
+  const edited = await api.upsert({ ...address, house: '22' }, saved.id);
+  assert.equal((await api.list())[0].lookupIssue, undefined);
+  assert.equal(await api.saveLookupResult(saved, 'house'), false, 'Ignore results for old address revisions');
+  await api.saveLookupResult(edited, 'street');
+  await api.remove(edited.id);
+  assert.deepEqual(data.addressLookupResults, {});
+});
+
 test('fresh profile starts empty; creating addresses writes an atomic versioned state', async () => {
   const { api, data } = setup({ interfaceLanguage: 'uk' });
   assert.deepEqual(plain(await api.list()), []);

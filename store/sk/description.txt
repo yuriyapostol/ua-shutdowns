@@ -8,8 +8,11 @@ Funkcie:
 • Kopírovanie rozvrhu ako textu a prenos do telefónu pomocou QR kódu.
 • Voliteľné zatváranie vyskakovacích okien DTEK.
 
-Novinky vo verzii 0.8.5:
-• Popis v obchode rovno vysvetľuje účel rozšírenia bez opakovania jeho názvu.
+Novinky vo verzii 0.8.6:
+• Spoľahlivejšie automatické vypĺňanie: pre každú adresu sa načíta nová stránka.
+• Upozornenia na obec, ulicu alebo budovu chýbajúcu v zoznamoch DTEK, bez opakovania každú minútu.
+• Pri chybe požiadavky najviac tri pokusy s minútovým odstupom.
+• Po aktualizácii zostane vybraná posledná načítaná adresa.
 
 Podporuje DTEK v Kyjeve a v Kyjevskej, Dnepropetrovskej, Odeskej a Doneckej oblasti. Adresy zadávajte v ukrajinčine, rovnako ako na webe DTEK.
 

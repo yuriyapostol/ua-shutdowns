@@ -37,7 +37,6 @@ function setup(initial = {}, options = {}) {
     tabs: { async sendMessage(id, message) {
       if (options.automatic && message.type === 'auto-refresh-state') return structuredClone(pageState);
       if (options.automatic && message.type === 'auto-refresh-address') {
-        if (message.restore) { pageState.fields = structuredClone(message.address); return { ok: true }; }
         calls.push({ automatic: message.address.id });
         const saved = await new Promise(resolve => listener({ type: 'save-address-queue', address: message.address,
           queue: '4.2', schedules: [{ date: '2026-11-29', lines: [[[60, 120]]] }] }, sender, resolve));
@@ -308,11 +307,40 @@ test('automatic refresh can await schedule saves through the worker without bloc
   try {
     await Promise.race([p.refresh(), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Worker deadlock')), 1000); })]);
   } finally { clearTimeout(timer); }
-  assert.deepEqual(p.calls, [{ reload: 7 }, { automatic: 'first' }, { automatic: 'second' }]);
+  assert.deepEqual(p.calls, [{ reload: 7 }, { automatic: 'first' }, { reload: 7 }, { automatic: 'second' }]);
   assert.equal(p.sessionData['automatic-refresh:7'], undefined);
-  assert.equal(p.sessionData['address-for-tab:7'].id, 'first');
+  assert.equal(p.sessionData['address-for-tab:7'].id, 'second');
   assert.ok(p.data.scheduleData.addresses.every(address => address.queue === '4.2'));
   assert.deepEqual(p.warnings, []);
+});
+
+test('new documents receive automatic selection mode only for their queued address', async () => {
+  const p = setup({ addresses: savedAddresses });
+  p.sessionData['address-for-tab:7'] = { id: 'first', region: 'krem' };
+  p.sessionData['automatic-refresh:7'] = { version: 3, region: 'krem', remaining: ['first', 'second'] };
+  assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'new-document' })).automatic, true);
+  p.sessionData['automatic-refresh:7'].remaining = ['second'];
+  assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'new-document' })).automatic, false);
+});
+
+test('missing-field reports persist only for the selected current address revision', async () => {
+  const p = setup({ addresses: savedAddresses });
+  const address = (await p.send(sender, { type: 'get-page-address' })).address;
+  assert.equal((await p.send(sender, { type: 'address-selection-result', address, missingField: 'house' })).ok, true);
+  assert.equal(p.data.addressLookupResults[address.id].field, 'house');
+  assert.equal((await p.send(sender, { type: 'address-selection-result', address: { ...address, revision: address.revision + 1 }, missingField: 'city' })).ok, false);
+  assert.equal(p.data.addressLookupResults[address.id].field, 'house');
+  assert.equal((await p.send(sender, { type: 'address-selection-result', address, missingField: null })).ok, true);
+  assert.deepEqual(p.data.addressLookupResults, {});
+});
+
+test('initial draft selection reports survive reopening without affecting saved addresses', async () => {
+  const p = setup({ addresses: savedAddresses });
+  const fields = { region: 'krem', city: 'Обухів', street: 'Каштанова', house: '20' };
+  p.sessionData['address-add-draft'] = { fields, tabId: 7, resume: true };
+  assert.equal((await p.send(sender, { type: 'address-selection-result', fields, missingField: 'street' })).ok, true);
+  assert.equal(p.sessionData['address-add-draft'].lookupIssue.field, 'street');
+  assert.equal(p.data.addressLookupResults, undefined);
 });
 
 

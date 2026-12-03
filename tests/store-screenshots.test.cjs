@@ -165,7 +165,7 @@ test('--list reads saved addresses without any running worker and closes its tem
   const output = [];
   const closed = [];
   const id = 'a'.repeat(32);
-  const address = { id: 'saved-address', region: 'kem', city: 'Київ', street: 'Хрещатик', house: '22' };
+  const address = { id: 'saved-address', region: 'kem', city: 'Київ', street: 'Хрещатик', house: '4' };
   let disconnected = false;
   CDP.connect = async () => ({
     async call(method, params) {
