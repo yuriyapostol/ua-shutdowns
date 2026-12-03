@@ -9,10 +9,10 @@ Funkcje:
 • Opcjonalne zamykanie wyskakujących okien DTEK.
 
 Nowości w wersji 0.8.6:
-• Niezawodniejsze automatyczne wybieranie adresu: nowa strona dla każdego adresu.
-• Komunikaty o miejscowości, ulicy lub budynku brakującym na listach DTEK, bez ponawiania co minutę.
-• Przy błędzie żądania najwyżej trzy próby w odstępach minutowych.
-• Po odświeżeniu pozostaje wybrany ostatnio załadowany adres.
+• Usprawniliśmy automatyczne wybieranie adresu na stronie DTEK. Dla każdego adresu automatyczne odświeżanie ponownie ładuje teraz stronę, tak jak odświeżanie ręczne, i czeka na gotowość list miejscowości, ulic i budynków przed dokonaniem wyboru.
+• Jeśli poprawnie załadowana lista DTEK nie zawiera szukanej miejscowości, ulicy lub budynku, rozszerzenie wyświetla komunikat pod kartą adresu i odpowiednim polem formularza dodawania lub edycji. Zapisane harmonogramy pozostają dostępne. Adres zostanie sprawdzony ponownie po zwykłym interwale albo ręcznie, bez ponawiania co minutę.
+• Jeśli błąd żądania uniemożliwi pobranie harmonogramu, rozszerzenie ponowi próbę po minucie. Jeden cykl obejmuje najwyżej trzy próby, łącznie z pierwszą. Po trzecim niepowodzeniu nowy cykl rozpocznie się po interwale określonym w ustawieniach, z wyzerowanym licznikiem prób. Udane ręczne odświeżenie również zeruje licznik i rozpoczyna odliczanie zwykłego interwału od nowa.
+• Po automatycznym odświeżeniu strona DTEK pozostaje na ostatnio załadowanym adresie i jego regionie. Nie wraca już do adresu początkowego. Rozszerzenie podczas odświeżania nie przełącza aktywnej karty.
 
 Obsługuje DTEK w Kijowie oraz obwodach kijowskim, dniepropetrowskim, odeskim i donieckim. Wpisuj adresy po ukraińsku, tak jak na stronie DTEK.
 

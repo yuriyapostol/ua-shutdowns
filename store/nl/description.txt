@@ -9,10 +9,10 @@ Functies:
 • Naar wens pop-ups van DTEK sluiten.
 
 Nieuw in versie 0.8.6:
-• Betrouwbaardere automatische adreskeuze, met een nieuwe pagina voor elk adres.
-• Meldingen als een plaats, straat of gebouw ontbreekt in de lijsten van DTEK, zonder elke minuut opnieuw te proberen.
-• Bij aanvraagfouten maximaal drie pogingen met telkens één minuut ertussen.
-• Na het vernieuwen blijft het laatst geladen adres geselecteerd.
+• De automatische adreskeuze op de DTEK-website is verbeterd. Voor elk adres wordt de pagina nu opnieuw geladen, net als bij handmatig vernieuwen. De extensie wacht tot de lijsten met plaatsen, straten en gebouwen klaar zijn voordat ze een keuze maakt.
+• Als een DTEK-lijst goed is geladen maar de gevraagde plaats, straat of het gebouw ontbreekt, verschijnt een melding onder de adreskaart en het bijbehorende veld bij het toevoegen of bewerken van een adres. Opgeslagen schema’s blijven beschikbaar. Het adres wordt na het normale interval of handmatig opnieuw gecontroleerd, zonder elke minuut opnieuw te proberen.
+• Als een aanvraagfout het laden van het schema verhindert, probeert de extensie het na één minuut opnieuw. Elke cyclus telt maximaal drie pogingen, inclusief de eerste. Na de derde mislukking begint een nieuwe cyclus na het interval uit Instellingen, met een opnieuw ingestelde teller. Ook na een geslaagde handmatige vernieuwing wordt de teller opnieuw ingesteld en begint het normale interval opnieuw.
+• Na automatisch vernieuwen blijft de DTEK-pagina op het laatst geladen adres en de bijbehorende regio staan. De pagina keert niet meer terug naar het oorspronkelijke adres. De extensie wisselt tijdens het vernieuwen niet van actief tabblad.
 
 Ondersteunt DTEK in Kyiv en de oblasten Kyiv, Dnipropetrovsk, Odesa en Donetsk. Voer adressen in het Oekraïens in, zoals op de DTEK-website.
 

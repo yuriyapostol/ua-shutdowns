@@ -9,10 +9,10 @@ Funkce:
 • Volitelné zavírání vyskakovacích oken DTEK.
 
 Novinky ve verzi 0.8.6:
-• Spolehlivější automatické vyplňování: pro každou adresu se načte nová stránka.
-• Upozornění na obec, ulici nebo budovu chybějící v seznamech DTEK, bez opakování po minutě.
-• Při chybě požadavku nejvýše tři pokusy s minutovým odstupem.
-• Po aktualizaci zůstane vybrána poslední načtená adresa.
+• Vylepšili jsme automatický výběr adresy na webu DTEK. Automatická aktualizace nyní pro každou adresu znovu načte stránku stejně jako ruční aktualizace a před výběrem počká na načtení seznamů obcí, ulic a budov.
+• Pokud úspěšně načtený seznam DTEK neobsahuje požadovanou obec, ulici nebo budovu, zobrazí se upozornění pod kartou adresy a příslušným polem formuláře pro přidání či úpravu adresy. Uložené rozvrhy zůstávají dostupné. Adresa se znovu ověří v běžném intervalu nebo ručně, bez opakování každou minutu.
+• Pokud načtení rozvrhu selže kvůli chybě požadavku, rozšíření to zkusí znovu za minutu. V jednom cyklu proběhnou nejvýše tři pokusy včetně prvního. Po třetím neúspěchu začne nový cyklus po intervalu určeném v nastavení a počítadlo pokusů se vynuluje. Úspěšná ruční aktualizace také vynuluje počítadlo a zahájí nový běžný interval.
+• Po automatické aktualizaci zůstane stránka DTEK na poslední načtené adrese a jejím regionu. Na původní adresu se již nevrací. Rozšíření při aktualizaci nepřepíná aktivní kartu.
 
 Podporuje DTEK v Kyjevě a v Kyjevské, Dněpropetrovské, Oděské a Doněcké oblasti. Adresy zadávejte ukrajinsky, stejně jako na webu DTEK.
 

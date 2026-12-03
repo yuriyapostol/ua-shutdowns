@@ -9,10 +9,10 @@ Fonctionnalités :
 • Fermeture facultative des fenêtres surgissantes DTEK.
 
 Nouveautés de la version 0.8.6 :
-• Sélection automatique des adresses plus fiable, avec une nouvelle page pour chaque adresse.
-• Messages lorsqu’une localité, une rue ou un bâtiment ne figure pas dans les listes de DTEK, sans nouvelle tentative chaque minute.
-• En cas d’erreur de requête, trois tentatives maximum, espacées d’une minute.
-• Après la mise à jour, la dernière adresse chargée reste sélectionnée.
+• La sélection automatique des adresses sur le site de DTEK a été améliorée. Pour chaque adresse, la mise à jour automatique recharge désormais la page, comme la mise à jour manuelle, et attend que les listes des localités, rues et bâtiments soient prêtes avant de faire la sélection.
+• Si une liste DTEK est chargée correctement mais ne contient pas la localité, la rue ou le bâtiment recherché, un message apparaît sous la fiche de l’adresse et le champ correspondant du formulaire d’ajout ou de modification. Les plannings enregistrés restent disponibles. L’adresse est vérifiée à nouveau à l’intervalle habituel ou manuellement, sans nouvelle tentative chaque minute.
+• Si une erreur de requête empêche le chargement du planning, l’extension réessaie après une minute. Chaque cycle comprend au maximum trois tentatives, en comptant la première. Après le troisième échec, un nouveau cycle commence après l’intervalle défini dans les paramètres, avec le compteur de tentatives remis à zéro. Une mise à jour manuelle réussie remet également le compteur à zéro et relance l’intervalle habituel.
+• Après la mise à jour automatique, la page DTEK reste sur la dernière adresse chargée et sa région. Elle ne revient plus à l’adresse initiale. L’extension ne change pas l’onglet actif pendant la mise à jour.
 
 Compatible avec DTEK à Kyiv et dans les régions de Kyiv, Dnipropetrovsk, Odesa et Donetsk. Saisissez les adresses en ukrainien, comme sur le site DTEK.
 

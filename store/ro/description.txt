@@ -9,10 +9,10 @@ Funcții:
 • Închiderea ferestrelor pop-up DTEK, dacă dorești.
 
 Noutăți în versiunea 0.8.6:
-• Selectare automată a adreselor mai fiabilă, cu o pagină nouă pentru fiecare adresă.
-• Mesaje când o localitate, o stradă sau o clădire lipsește din listele DTEK, fără reîncercări în fiecare minut.
-• La erori de solicitare, cel mult trei încercări la interval de un minut.
-• După actualizare rămâne selectată ultima adresă încărcată.
+• Am îmbunătățit selectarea automată a adreselor pe site-ul DTEK. Pentru fiecare adresă, actualizarea automată reîncarcă acum pagina, la fel ca actualizarea manuală, și așteaptă ca listele de localități, străzi și clădiri să fie gata înainte de selectare.
+• Dacă o listă DTEK s-a încărcat cu succes, dar nu conține localitatea, strada sau clădirea solicitată, extensia afișează un mesaj sub cardul adresei și câmpul corespunzător din formularul de adăugare sau editare. Orarele salvate rămân disponibile. Adresa este verificată din nou la intervalul obișnuit sau manual, fără reîncercări în fiecare minut.
+• Dacă o eroare de solicitare împiedică încărcarea orarului, extensia încearcă din nou după un minut. Fiecare ciclu permite cel mult trei încercări, inclusiv cea inițială. După al treilea eșec, un nou ciclu începe după intervalul stabilit în setări, cu contorul de încercări resetat. O actualizare manuală reușită resetează, de asemenea, contorul și repornește intervalul obișnuit.
+• După actualizarea automată, pagina DTEK rămâne la ultima adresă încărcată și regiunea acesteia. Nu mai revine la adresa inițială. Extensia nu schimbă fila activă în timpul actualizării.
 
 Funcționează cu DTEK în Kiev și în regiunile Kiev, Dnipropetrovsk, Odesa și Donețk. Introdu adresele în ucraineană, ca pe site-ul DTEK.
 

@@ -9,10 +9,10 @@ Funktionen:
 • Auf Wunsch DTEK-Pop-ups schließen.
 
 Neu in 0.8.6:
-• Zuverlässigere automatische Adresseingabe mit einer neu geladenen Seite für jede Adresse.
-• Hinweise auf fehlende Orte, Straßen oder Gebäude in den DTEK-Listen, ohne minütliche Wiederholungen.
-• Bei Anfragefehlern höchstens drei Versuche im Abstand von einer Minute.
-• Nach der Aktualisierung bleibt die zuletzt geladene Adresse ausgewählt.
+• Die automatische Adressauswahl auf der DTEK-Website wurde verbessert. Wie bei der manuellen Aktualisierung wird die Seite jetzt für jede Adresse neu geladen. Vor der Auswahl wartet die Erweiterung, bis die Listen der Orte, Straßen und Gebäude bereitstehen.
+• Fehlt der gesuchte Ort, die Straße oder das Gebäude in einer erfolgreich geladenen DTEK-Liste, erscheint ein Hinweis unter der Adresskarte und dem entsprechenden Feld beim Hinzufügen oder Bearbeiten einer Adresse. Gespeicherte Zeitpläne bleiben verfügbar. Die Adresse wird im normalen Intervall oder manuell erneut geprüft, ohne minütliche Wiederholungen.
+• Kann ein Zeitplan wegen eines Anfragefehlers nicht geladen werden, versucht es die Erweiterung nach einer Minute erneut. Pro Durchlauf gibt es einschließlich des ersten Versuchs höchstens drei Versuche. Nach dem dritten Fehlschlag beginnt nach dem in den Einstellungen festgelegten Intervall ein neuer Durchlauf mit zurückgesetztem Versuchszähler. Auch eine erfolgreiche manuelle Aktualisierung setzt den Zähler zurück und startet das normale Intervall neu.
+• Nach der automatischen Aktualisierung bleibt die DTEK-Seite bei der zuletzt geladenen Adresse und deren Region. Sie kehrt nicht mehr zur ursprünglichen Adresse zurück. Der Tab-Fokus wird während der Aktualisierung nicht gewechselt.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 

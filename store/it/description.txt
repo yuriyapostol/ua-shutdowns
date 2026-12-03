@@ -9,10 +9,10 @@ Funzioni:
 • Chiusura facoltativa dei popup DTEK.
 
 Novità della versione 0.8.6:
-• Selezione automatica degli indirizzi più affidabile, con una nuova pagina per ogni indirizzo.
-• Avvisi quando una località, una via o un edificio non è presente negli elenchi DTEK, senza nuovi tentativi ogni minuto.
-• In caso di errore della richiesta, fino a tre tentativi a un minuto di distanza.
-• Dopo l’aggiornamento resta selezionato l’ultimo indirizzo caricato.
+• Abbiamo migliorato la selezione automatica degli indirizzi sul sito DTEK. Per ogni indirizzo, l’aggiornamento automatico ricarica ora la pagina, come quello manuale, e attende che gli elenchi di località, vie ed edifici siano pronti prima di effettuare la selezione.
+• Se un elenco DTEK viene caricato correttamente ma non contiene la località, la via o l’edificio richiesto, l’estensione mostra un avviso sotto la scheda dell’indirizzo e il campo corrispondente nel modulo di aggiunta o modifica. Gli orari salvati restano disponibili. L’indirizzo viene verificato di nuovo all’intervallo abituale o manualmente, senza nuovi tentativi ogni minuto.
+• Se un errore della richiesta impedisce di caricare l’orario, l’estensione riprova dopo un minuto. Ogni ciclo prevede al massimo tre tentativi, incluso quello iniziale. Dopo il terzo errore, un nuovo ciclo inizia dopo l’intervallo indicato nelle impostazioni, con il contatore dei tentativi azzerato. Anche un aggiornamento manuale riuscito azzera il contatore e riavvia l’intervallo abituale.
+• Dopo l’aggiornamento automatico, la pagina DTEK resta sull’ultimo indirizzo caricato e sulla sua regione. Non torna più all’indirizzo iniziale. L’estensione non cambia la scheda attiva durante l’aggiornamento.
 
 Supporta DTEK a Kyiv e nelle regioni di Kyiv, Dnipropetrovsk, Odesa e Donetsk. Inserisci gli indirizzi in ucraino, come sul sito DTEK.
 

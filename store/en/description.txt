@@ -9,10 +9,10 @@ Features:
 • Optionally close DTEK popups.
 
 New in 0.8.6:
-• More reliable automatic address selection, using a fresh page for each address.
-• Clear notices when a locality, street or building is missing from DTEK’s lists, without minute retries.
-• Request errors allow up to three attempts, one minute apart.
-• After refresh, the last loaded address remains selected.
+• Improved automatic address selection on the DTEK website. For each address, automatic refresh now reloads the page, just like manual refresh, and waits for the locality, street and building lists to be ready before making a selection.
+• If a successfully loaded DTEK list does not contain the requested locality, street or building, the extension shows a notice below the address card and the corresponding field in the add/edit form. Saved schedules remain available. The address is checked again at the normal interval or manually, without retries every minute.
+• If a request error prevents the schedule from loading, the extension tries again after one minute. Each cycle allows at most three attempts, including the initial attempt. After the third failure, a new cycle starts after the interval set in Settings, with the attempt counter reset. A successful manual refresh also resets the counter and restarts the normal interval.
+• After automatic refresh, the DTEK page stays on the last loaded address and its region. It no longer returns to the original address. The extension does not switch tab focus during refresh.
 
 Supports DTEK in Kyiv and the Kyiv, Dnipropetrovsk, Odesa and Donetsk regions. Enter addresses in Ukrainian, as on the DTEK website.
 

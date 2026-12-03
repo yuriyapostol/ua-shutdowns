@@ -9,10 +9,10 @@ Funciones:
 • Cierre opcional de ventanas emergentes de DTEK.
 
 Novedades de la versión 0.8.6:
-• Selección automática de direcciones más fiable, con una página nueva para cada dirección.
-• Avisos cuando una localidad, calle o edificio no figura en las listas de DTEK, sin reintentos cada minuto.
-• Ante errores de solicitud, hasta tres intentos con un minuto de intervalo.
-• Tras la actualización, permanece seleccionada la última dirección cargada.
+• Hemos mejorado la selección automática de direcciones en el sitio de DTEK. Para cada dirección, la actualización automática vuelve a cargar la página, igual que la manual, y espera a que estén disponibles las listas de localidades, calles y edificios antes de elegir los datos.
+• Si una lista de DTEK se carga correctamente pero no contiene la localidad, calle o edificio solicitado, la extensión muestra un aviso debajo de la tarjeta de dirección y del campo correspondiente al añadir o editar una dirección. Los horarios guardados siguen disponibles. La dirección se comprueba de nuevo en el intervalo habitual o manualmente, sin reintentos cada minuto.
+• Si un error de solicitud impide cargar el horario, la extensión vuelve a intentarlo al cabo de un minuto. Cada ciclo permite un máximo de tres intentos, incluido el inicial. Tras el tercer fallo, comienza un nuevo ciclo después del intervalo indicado en Ajustes, con el contador de intentos a cero. Una actualización manual correcta también reinicia el contador y el intervalo habitual.
+• Tras la actualización automática, la página de DTEK permanece en la última dirección cargada y su región. Ya no vuelve a la dirección inicial. La extensión no cambia el foco de las pestañas durante la actualización.
 
 Compatible con DTEK en Kyiv y las regiones de Kyiv, Dnipropetrovsk, Odesa y Donetsk. Introduce las direcciones en ucraniano, como en el sitio de DTEK.
 
