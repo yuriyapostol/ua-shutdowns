@@ -27,7 +27,7 @@
   },
   "address_delete_confirmation_question": {
     "message": "Adres ‘$ADDRESS$’ uit de lijst verwijderen?",
-    "description": "Vraag boven het selectievakje en de verwijderknop. ADDRESS is het volledige adres.",
+    "description": "Vraag boven de uitleg en de knop om het adres te verwijderen. ADDRESS is het volledige adres.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -173,7 +173,7 @@
   },
   "address_list_outage_group_label": {
     "message": "Groep $GROUP$",
-    "description": "Afschakelgroep onder het adres. GROUP is de DTEK-groepscode, geen wachtrijpositie.",
+    "description": "Afschakelgroep naast de plaats, gewone tekst zonder link. GROUP is een DTEK-groepsnummer zoals 5.2.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "Het adres is niet gevonden op de website. Controleer de plaats, straat en het huisnummer.",
-    "description": "Nieuw adresformulier: een ingevoerd adresdeel heeft geen exacte overeenkomst op de DTEK-website."
+    "description": "Melding onder het huisnummerveld bij toevoegen of bewerken als DTEK het adres niet vindt."
   },
   "address_setup_open_action": {
     "message": "Openen",
-    "description": "Knop om de schemawebsite te openen tijdens het toevoegen van een adres."
+    "description": "Knop om de DTEK-website te openen bij het toevoegen en bewerken van adressen."
   },
   "address_setup_open_hint": {
-    "message": "Open de DTEK-website voor de regio ‘$REGION$’ om het schema op te halen.",
-    "description": "Verzoek om de regionale website te openen in het nieuwe adresformulier. REGION is de vertaalde regionaam.",
+    "message": "Open de DTEK-website voor de regio ‘$REGION$’ om de gegevens op te halen.",
+    "description": "Uitnodiging om de regionale website te openen bij toevoegen of bewerken. REGION is de vertaalde regionaam.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -269,7 +269,7 @@
   },
   "address_setup_unavailable": {
     "message": "Er kon geen verbinding worden gemaakt met de DTEK-website. Probeer deze opnieuw te openen.",
-    "description": "Nieuw adresformulier: de regionale website of het paginascript is niet bereikbaar."
+    "description": "Verbindingsfout met DTEK bij het toevoegen of bewerken van adressen."
   },
   "address_storage_record_invalid_error": {
     "message": "De adresgegevens zijn beschadigd.",
@@ -817,7 +817,7 @@
   },
   "settings_auto_refresh_label": {
     "message": "Schema’s automatisch vernieuwen",
-    "description": "Selectievakje voor vernieuwen via open DTEK-tabbladen; standaard aan met een interval van 60 minuten."
+    "description": "Selectievakje voor automatisch vernieuwen van schema’s. Standaard ingeschakeld met een interval van 30 minuten."
   },
   "settings_language_label": {
     "message": "Interfacetaal",
@@ -837,7 +837,7 @@
   },
   "settings_save_error": {
     "message": "De instellingen konden niet worden opgeslagen. Probeer het opnieuw.",
-    "description": "Fout bij het opslaan van de voorkeur voor het sluiten van pop-ups."
+    "description": "Fout bij het opslaan van taal, automatische updates, archieven of pop-upinstellingen."
   },
   "settings_save_success": {
     "message": "Instellingen opgeslagen.",
@@ -860,7 +860,7 @@
     "description": "Selectievakje om alle DTEK-pop-ups automatisch te sluiten bij het bekijken van schema’s."
   },
   "popup_notice_close_action": {
-    "message": "Venster sluiten",
+    "message": "Sluiten",
     "description": "Actie om de huidige DTEK-pop-up te sluiten zonder voorkeuren te wijzigen."
   },
   "popup_notice_close_error": {
@@ -878,5 +878,109 @@
   "address_street_missing": {
     "message": "Deze straat staat niet in de lijst van DTEK.",
     "description": "Melding onder de adreskaart of het bijbehorende formulierveld wanneer de DTEK-lijst is geladen maar de gevraagde waarde ontbreekt. Dit is geen netwerkfout."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Het schema kon niet automatisch worden bijgewerkt. Open een nieuw tabblad met de DTEK-website om de update voort te zetten.",
+    "description": "Melding onder een adres als automatisch vernieuwen mislukt. De knop ernaast opent een nieuw DTEK-tabblad om de update af te ronden."
+  },
+  "address_city_required": {
+    "message": "Voer de stad of plaats in.",
+    "description": "Validatiemelding onder het lege plaatsveld in het adresformulier."
+  },
+  "address_street_required": {
+    "message": "Voer de straat in.",
+    "description": "Validatiemelding onder het lege straatveld in het adresformulier."
+  },
+  "address_house_required": {
+    "message": "Voer het huisnummer in.",
+    "description": "Validatiemelding onder het lege huisnummerveld in het adresformulier."
+  },
+  "settings_save_action": {
+    "message": "Opslaan",
+    "description": "Knop naast een fout bij het opslaan van instellingen. Probeert precies dezelfde mislukte waarde opnieuw op te slaan."
+  },
+  "address_view_site_action": {
+    "message": "Bekijken op de DTEK-website",
+    "description": "Toelichting en toegankelijke naam om een plaats of regionale netbeheerder op de DTEK-website te bekijken."
+  },
+  "help_screen_title": {
+    "message": "Help",
+    "description": "Titel van Help en toelichting en toegankelijke naam van de informatieknop."
+  },
+  "help_summary": {
+    "message": "Stroomonderbrekingsschema’s voor je adressen: automatische updates van DTEK-websites, archieven en delen.",
+    "description": "Korte beschrijving van de functies bovenaan Help."
+  },
+  "help_usage_heading": {
+    "message": "Gebruik",
+    "description": "Kop boven de korte instructies in Help."
+  },
+  "help_add_hint": {
+    "message": "Klik op ‘+’, kies je regionale netbeheerder en voeg je adres in het Oekraïens toe.",
+    "description": "Eerste stap in Help: een adres in het Oekraïens toevoegen."
+  },
+  "help_view_hint": {
+    "message": "Kies een datum boven de adreslijst om het schema voor die dag te bekijken. Opgeslagen schema’s zijn offline beschikbaar.",
+    "description": "Tweede stap in Help: een datum kiezen en opgeslagen schema’s offline bekijken."
+  },
+  "help_update_hint": {
+    "message": "Schema’s worden automatisch bijgewerkt. Klik voor een handmatige update op het pictogram onder het adres.",
+    "description": "Derde stap in Help: schema’s automatisch en handmatig vernieuwen."
+  },
+  "help_share_hint": {
+    "message": "Klik op de deelknop naast een adres om het schema te kopiëren of naar je telefoon te sturen.",
+    "description": "Vierde stap in Help: een schema kopiëren of naar een telefoon sturen."
+  },
+  "help_privacy_link": {
+    "message": "Privacy",
+    "description": "Link vanuit Help naar het privacybeleid in de repository."
+  },
+  "help_changelog_link": {
+    "message": "Wijzigingsgeschiedenis",
+    "description": "Link vanuit Help naar de wijzigingsgeschiedenis in de repository."
+  },
+  "help_issues_link": {
+    "message": "Probleem melden",
+    "description": "Link vanuit Help om een probleem op GitHub te melden."
+  },
+  "help_links_label": {
+    "message": "Documentatie en ondersteuning",
+    "description": "Toegankelijke naam van de documentatie- en ondersteuningslinks in Help."
+  },
+  "help_guide_link": {
+    "message": "Volledige instructies",
+    "description": "Link naar uitgebreide README-instructies in het Oekraïens of Engels."
+  },
+  "help_version_text": {
+    "message": "Versie: $version$",
+    "description": "Versie in de kop van Help, zonder datum. VERSION komt uit manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Een $source$ onder de MIT-licentie. Ontwikkelaar: $developer$.",
+    "description": "Helptekst over MIT en de ontwikkelaar. SOURCE verwijst naar de repository, DEVELOPER naar het GitHub-profiel. Behoud beide tijdelijke aanduidingen.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "opensourceproject"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Yuriy Apostol"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "opensourceproject",
+    "description": "Woorden over de open broncode die in Help naar de repository verwijzen."
+  },
+  "help_developer_name": {
+    "message": "Yuriy Apostol",
+    "description": "Naam van de ontwikkelaar met link naar het GitHub-profiel in Help."
   }
 }

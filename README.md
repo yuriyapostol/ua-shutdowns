@@ -6,10 +6,10 @@ Power outage schedules for your addresses. A Google Chrome extension that makes 
 
 ## Features
 
-- Save multiple addresses and view the outage group and outage times for each one.
-- Open the relevant DTEK website and fill in your address automatically.
-- Automatically refresh schedules through existing DTEK tabs, every 60 minutes by default.
-- Keep a history of received schedules and view them by date, including offline.
+- Open the power outage schedule on the DTEK website and fill in your address automatically.
+- Track changes to outage groups and schedules for multiple addresses at the same time.
+- Automatically refresh schedules at the configured interval.
+- Save received schedules and view them by date, without an internet connection.
 - Copy a schedule or transfer it to your phone using a QR code.
 - Optionally close popups on DTEK websites that obstruct the schedule.
 
@@ -87,19 +87,23 @@ In Settings, choose Ukrainian, English, German, French, Spanish, Italian, Polish
 
 The extension receives data from open DTEK schedule pages. To update an address’s schedule, click the refresh icon or timestamp at the bottom of its card and wait for the website to load the data. This shows the latest loading time from the saved outage-group records, independent of the selected day, with a date for earlier days and a year when different from the current year. If no update time is known, the button shows “Not updated”. Only previously saved schedules are available offline.
 
+To view an address on the DTEK website, click its street and building row. The extension prefers that address’s tab, then a tab for the same regional operator, then another DTEK tab; if none are open, it creates one. The tab is activated for viewing. If the address already matches, the page and fields are left as they are. Otherwise, only the first different component and its dependent fields are selected: building; street and building; or locality, street and building. A different regional operator opens its own page. Once viewing starts, the extension popup closes; if opening the address fails, it stays open with an error message. Use the refresh icon or reload the page when you want a fresh update.
+
+Click a locality to show it on the website: matching localities leave the fields unchanged; otherwise, only the locality is selected, without a street or building. Click a regional operator heading to open its page without entering an address. These actions also activate the tab and close the extension popup after successful opening.
+
 **Schedule not received** or **Schedule not saved** means there is no data for the selected date. It does not mean there will be no outages.
 
 ### Automatic refresh
 
-Automatic refresh is enabled after installation with a **60-minute** interval. Change the interval (1–1440 minutes) or disable it in **Settings**. Each address’s interval starts at its latest update, including a manual update.
+Automatic refresh is enabled after installation with a **30-minute** interval. Change the interval (1–1440 minutes) or disable it in **Settings**. Each address’s interval starts at its latest update, including a manual update.
 
 After a schedule retrieval failure, the extension retries after one minute, up to three attempts per address in a cycle. After the third failure, the next cycle starts after the configured interval with a fresh counter. A successful update, including a manual update, resets the counter and resumes the normal interval. Failed attempts do not change the last successful update time. Building selection accounts for spacing and lookalike Latin and Ukrainian letters, but never substitutes a different number, letter, or suffix.
 
 If DTEK successfully loads a list without the requested locality, street, or building, a notice appears below the address card and its corresponding form field. This is not a request failure: minute retries are skipped, and the address is checked again at the normal interval or manually. Saved schedules remain available.
 
-An open tab showing the exact address is used first, then another address’s page in the same DTEK region. Only when neither exists is a tab for another DTEK region reused. No new tabs are opened, unrelated websites and tab focus are left alone, and the last loaded address and region remain selected afterwards. Each address loads a fresh document, as with manual refresh.
+An open tab showing the exact address is used first, then another address’s page in the same DTEK region. Only when neither exists is a tab for another DTEK region reused. If no DTEK schedule tabs are open, the extension creates a temporary background tab without selecting it and closes it after the refresh finishes. If you visit that tab even once, it stays open. Unrelated websites and tab focus are left alone; existing tabs keep the last loaded address and region afterwards. Each address loads a fresh document, as with manual refresh.
 
-Tabs unloaded from memory (`discarded`) are reloaded in the background without changing focus. Frozen tabs wait for the user to return. If the site cannot work in the background, the same retry limit applies. Manual address input stops the current refresh; another refresh is allowed after 30 seconds without input or after switching away from that tab. Chrome must be running; computer sleep or suspended tabs may delay updates.
+Tabs unloaded from memory (`discarded`) are reloaded in the background without changing focus. Frozen tabs are reloaded to try to wake them. If a tab cannot be woken or background tab creation is blocked, a notice with an **Open** button appears below the affected address. The button opens and selects the DTEK page and retrieves the schedule for that address again. If the site cannot work in the background, the same retry limit applies. Manual address input stops the current refresh; another refresh is allowed after 30 seconds without input or after switching away from that tab. Chrome must be running; computer sleep or suspended tabs may delay updates.
 
 ### Archives and deletion
 
@@ -119,7 +123,7 @@ You can edit the text before copying it. The QR code will also contain the edite
 
 ### Close popups
 
-In **Settings**, enable automatic closing of popups on DTEK websites. If a popup appears while the extension is open, a yellow notice on the current screen lets you **Close window** once or select the checkbox for automatic closing. After choosing **Do not enable**, the checkbox stays hidden for a month; the setting remains available at any time.
+In **Settings**, enable automatic closing of popups on DTEK websites. If a popup appears while the extension is open, a yellow notice on the current screen lets you **Close** once or select the checkbox for automatic closing. After choosing **Do not enable**, the checkbox stays hidden for a month; the setting remains available at any time.
 
 ## Privacy and stored data
 
@@ -133,11 +137,19 @@ Group archives contain no streets or buildings. Uninstalling the extension clear
 
 ## Updates and help
 
+The information button before Settings opens Help with brief instructions, the extension version, developer details and links to the full documentation.
+
 If you installed the extension from an archive, download the new release ZIP and replace the files in the installation folder. Click the extension's reload button at `chrome://extensions` and reload any open DTEK pages.
 
 If an address appears under **Select a regional operator**, edit it, select a region and save it.
 
 [Chrome Web Store](https://chromewebstore.google.com/) · [GitHub releases](https://github.com/yuriyapostol/ua-shutdowns/releases) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/yuriyapostol/ua-shutdowns/issues)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Yuriy Apostol.
+
+Third-party components retain their own licenses: [qrcode-generator — MIT](vendor/qrcode-generator/LICENSE), [fonts — Apache-2.0](fonts/LICENSE.txt).
 
 ## For developers
 

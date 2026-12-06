@@ -1,22 +1,23 @@
-Save your addresses, check outage times and share schedules with family and friends.
+View power outage schedules for your addresses, track schedule changes and share them with family and friends.
 
-Features:
-• Multiple addresses with outage groups and times.
-• Automatic address entry on the DTEK website.
-• Manual or automatic refresh, every 60 minutes by default. Change the interval or turn automatic refresh off in Settings.
-• Schedule archives by date, available offline too.
-• Copy schedules as text or transfer them to your phone with a QR code.
-• Optionally close DTEK popups.
+With this extension, you can:
+• Open the power outage schedule on the regional DTEK website and automatically fill in the address.
+• Track changes to outage groups and schedules for multiple addresses at once.
+• Automatically update schedules at the configured interval.
+• Save received schedules and browse archives by date, without internet access.
+• Copy a schedule as text and transfer it to your phone with a QR code.
+• Optionally close popups on DTEK websites that obstruct viewing.
 
-New in 0.8.6:
-• Improved automatic address selection on the DTEK website. For each address, automatic refresh now reloads the page, just like manual refresh, and waits for the locality, street and building lists to be ready before making a selection.
-• If a successfully loaded DTEK list does not contain the requested locality, street or building, the extension shows a notice below the address card and the corresponding field in the add/edit form. Saved schedules remain available. The address is checked again at the normal interval or manually, without retries every minute.
-• If a request error prevents the schedule from loading, the extension tries again after one minute. Each cycle allows at most three attempts, including the initial attempt. After the third failure, a new cycle starts after the interval set in Settings, with the attempt counter reset. A successful manual refresh also resets the counter and restarts the normal interval.
-• After automatic refresh, the DTEK page stays on the last loaded address and its region. It no longer returns to the original address. The extension does not switch tab focus during refresh.
+New in 1.0.0:
+• Automatic refresh creates a temporary DTEK tab in the background when none are open and closes it after receiving data. A tab you switch to stays open. If the update cannot finish automatically, use the Open button to continue.
+• Click an address, locality or regional operator to view it on the DTEK website. Matching values stay unchanged and the page is not reloaded unnecessarily.
+• Improved address forms and notices: hints and errors appear near the relevant data, and opening DTEK while editing preserves your input and editing mode.
+• Automatic refresh defaults to 30 minutes; existing settings are preserved.
+• Added Help with brief instructions and documentation links. The project is now MIT-licensed. Aligned all eleven interface languages.
 
 Supports DTEK in Kyiv and the Kyiv, Dnipropetrovsk, Odesa and Donetsk regions. Enter addresses in Ukrainian, as on the DTEK website.
 
-Fresh schedules require internet access. Automatic refresh works through open DTEK tabs while the browser is running. Only saved schedules are available offline. Missing data does not mean there will be no outages.
+Fresh schedules require internet access and a running browser. The extension uses DTEK tabs or opens a temporary background tab. Only saved schedules are available offline. Missing data does not mean there will be no outages.
 
 Addresses, settings and schedules stay in your browser. The extension does not send them to the developer or use analytics or tracking. The DTEK website processes your address to retrieve a schedule. QR codes are generated locally, and you choose when to share. Archives are kept for 365 days by default; delete them or change the retention period in Settings.
 

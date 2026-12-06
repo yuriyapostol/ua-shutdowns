@@ -1,9 +1,13 @@
 'use strict';
 
-// Incomplete additions live only for this browser session, separately from
-// saved addresses and their history. Editing an existing address never uses it.
+// Unfinished forms live only for this browser session, separately from saved
+// addresses and their history. Edits are staged only after explicitly opening the site.
 const AddressSetup = {
   key: 'address-add-draft',
+  contextKey: 'address-form-context',
+  sameFields(left, right) {
+    return ['region', 'city', 'street', 'house'].every(key => left?.[key] === right?.[key]);
+  },
   fields(value) {
     const fields = {};
     for (const key of ['region', 'city', 'street', 'house']) {
@@ -13,8 +17,22 @@ const AddressSetup = {
     if (fields.region && !DtekSites.get(fields.region)) throw new Error('Invalid address region');
     return fields;
   },
-  async read() { return (await chrome.storage.session.get(this.key))[this.key] || null; },
-  async clear() { await chrome.storage.session.remove(this.key); },
+  async read() {
+    const session = await chrome.storage.session.get([this.key, this.contextKey]);
+    const draft = session[this.key];
+    if (!draft) return null;
+    const context = session[this.contextKey];
+    // A worker can replace the shared page draft without repeating the form's
+    // navigation intent. Restore that intent only for exactly the same fields.
+    if (!draft.editingId && context?.editingId && this.sameFields(context.fields, draft.fields)) {
+      return { ...draft, editingId: context.editingId, editingRevision: context.editingRevision };
+    }
+    return draft;
+  },
+  async clear() {
+    await chrome.storage.session.remove(this.key);
+    await chrome.storage.session.remove(this.contextKey);
+  },
   async saveLookupResult(tabId, url, fields, field) {
     if (field !== null && !['city', 'street', 'house'].includes(field)) return false;
     const draft = await this.forPage(tabId, url);
@@ -24,41 +42,52 @@ const AddressSetup = {
     if (JSON.stringify(saved) !== JSON.stringify(draft)) await chrome.storage.session.set({ [this.key]: saved });
     return true;
   },
-  async write(value, tabId) {
+  async write(value, tabId, editing = {}) {
     const fields = this.fields(value);
     const previous = await this.read();
-    const sameRegion = previous?.fields.region === fields.region;
-    const draft = { fields, resume: true,
+    const sameRegion = previous?.fields.region === fields.region && previous?.editingId === editing.editingId;
+    const draft = { fields, ...editing, resume: true,
       tabId: tabId ?? (sameRegion ? previous?.tabId ?? null : null),
       reopen: sameRegion && previous?.reopen === true };
-    if (previous?.lookupIssue && ['region', 'city', 'street', 'house'].every(key => previous.fields[key] === fields[key])) {
+    if (sameRegion && previous?.lookupIssue && ['region', 'city', 'street', 'house'].every(key => previous.fields[key] === fields[key])) {
       draft.lookupIssue = previous.lookupIssue;
     }
-    await chrome.storage.session.set({ [this.key]: draft });
+    await chrome.storage.session.set({ [this.key]: draft, [this.contextKey]: { fields, ...editing } });
     return draft;
   },
   async forPage(tabId, url) {
     const draft = await this.read();
     return draft?.tabId === tabId && draft.fields.region === DtekSites.forUrl(url)?.id ? draft : null;
   },
-  async open(value) {
+  async open(value, editing) {
     const fields = this.fields(value);
     const region = DtekSites.get(fields.region);
     if (!region) throw new Error('Invalid address region');
     const [current] = await chrome.tabs.query({ active: true, currentWindow: true });
     const reuse = current?.id != null && !!DtekSites.forUrl(current.url);
     const previous = await this.read();
+    const previousContext = (await chrome.storage.session.get(this.contextKey))[this.contextKey];
+    if (editing === undefined) {
+      editing = previous?.editingId && this.sameFields(previous.fields, fields) ?
+        { editingId: previous.editingId, editingRevision: previous.editingRevision } : {};
+    }
     const tab = reuse ? current : await chrome.tabs.create({ url: 'about:blank' });
     try {
-      await chrome.storage.session.set({ [this.key]: { fields, tabId: tab.id, resume: true, reopen: true } });
+      await chrome.storage.session.set({
+        [this.key]: { fields, ...editing, tabId: tab.id, resume: true, reopen: true },
+        [this.contextKey]: { fields, ...editing }
+      });
       const samePage = reuse && DtekSites.forUrl(current.url)?.id === region.id &&
         new URL(current.url).pathname.startsWith('/ua/shutdowns');
       if (samePage) await chrome.tabs.reload(tab.id);
       else await chrome.tabs.update(tab.id, { url: region.url });
       return tab.id;
     } catch (error) {
-      if (previous) await chrome.storage.session.set({ [this.key]: previous });
-      else await this.clear();
+      if (previous) {
+        await chrome.storage.session.set({ [this.key]: previous });
+        if (previousContext) await chrome.storage.session.set({ [this.contextKey]: previousContext });
+        else await chrome.storage.session.remove(this.contextKey);
+      } else await this.clear();
       if (!reuse) await chrome.tabs.remove(tab.id);
       throw error;
     }

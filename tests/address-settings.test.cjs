@@ -478,13 +478,13 @@ test('obsolete address timestamps are removed and do not override the queue load
   assert.equal(Object.hasOwn(data.scheduleData.addresses[0], 'updatedAt'), false);
 });
 
-test('automatic refresh defaults to 60 minutes and retains explicit disabled preferences', async () => {
+test('automatic refresh defaults to 30 minutes and retains explicit disabled preferences', async () => {
   const { api, data } = setup({ autoClosePopups: true, archiveRetentionDays: 90 });
-  assert.equal((await api.loadPreferences()).autoRefreshMinutes, 60);
+  assert.equal((await api.loadPreferences()).autoRefreshMinutes, 30);
   for (const minutes of [-1, 0.5, 1441, '15', null, NaN]) {
     await assert.rejects(api.savePreferences({ autoRefreshMinutes: minutes }));
   }
-  for (const minutes of [1, 15, 1440, 0]) {
+  for (const minutes of [1, 15, 30, 60, 1440, 0]) {
     await api.savePreferences({ autoRefreshMinutes: minutes });
     assert.equal((await setup(data).api.loadPreferences()).autoRefreshMinutes, minutes);
   }

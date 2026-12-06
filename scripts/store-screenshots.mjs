@@ -147,6 +147,14 @@ export function pngSize(buffer) {
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
 }
 
+export async function verifyCaptureContent(file, run = execFile) {
+  const { stdout } = await run('convert', [file, '-format', '%[fx:mean]', 'info:'], { timeout: 15000 });
+  const mean = Number.parseFloat(stdout);
+  if (!Number.isFinite(mean) || mean <= 0.001 || mean > 1) {
+    throw new Error('Screenshot is black or unreadable. Unlock the desktop and keep Chrome visible before retrying; the existing screenshot was not replaced.');
+  }
+}
+
 export function captureBackend(config, environment = process.env) {
   if (config['capture-backend'] !== 'auto') return config['capture-backend'];
   return environment.XDG_SESSION_TYPE === 'wayland' || environment.WAYLAND_DISPLAY ? 'gnome' : 'x11';
@@ -423,6 +431,7 @@ Setup and examples: store/SCREENSHOTS.uk.md`);
         if (config.tabStripHeight > 0) await fillToolbarCorners(temporary);
         const size = pngSize(await readFile(temporary));
         if (size.width !== 1280 || size.height !== 800) throw new Error(`Unexpected PNG dimensions: ${literal(size)}`);
+        await verifyCaptureContent(temporary);
         await rename(temporary, file);
       } finally { await rm(temporary, { force: true }); }
       console.log(file);

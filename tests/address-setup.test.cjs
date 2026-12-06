@@ -97,3 +97,52 @@ test('changing region drops the previous tab association, while editing fields r
   await p.api.clear();
   assert.equal(await p.api.read(), null);
 });
+
+
+test('opening and updating an editing draft retains its identity and revision separately from saved data', async () => {
+  const p = setup(target);
+  const editing = { editingId: 'saved-address', editingRevision: 4 };
+  await p.api.open(fields, editing);
+  assert.equal((await p.api.read()).editingId, 'saved-address');
+  const changed = { ...fields, street: 'Нова' };
+  await p.api.write(changed, undefined, editing);
+  assert.equal((await p.api.read()).editingRevision, 4);
+  assert.equal((await p.api.read()).tabId, 7);
+  await p.api.write(changed);
+  assert.equal((await p.api.read()).editingId, undefined);
+  assert.equal((await p.api.read()).tabId, null);
+});
+
+test('opening a staged edit without repeated metadata preserves the editing mode', async () => {
+  const p = setup();
+  const editing = { editingId: 'saved-address', editingRevision: 4 };
+  await p.api.write(fields, undefined, editing);
+  await p.api.open(fields);
+  const restored = await p.api.read();
+  assert.equal(restored.editingId, editing.editingId);
+  assert.equal(restored.editingRevision, editing.editingRevision);
+});
+
+test('navigation cannot turn a staged edit into an addition by replacing the shared draft', async () => {
+  const p = setup();
+  const editing = { editingId: 'saved-address', editingRevision: 4 };
+  await p.api.write(fields, undefined, editing);
+  // A worker that only knows about address fields can replace this record.
+  p.session[p.api.key] = { fields: structuredClone(fields), tabId: 9, resume: true, reopen: true };
+  const restored = await p.api.read();
+  assert.equal(restored.editingId, editing.editingId);
+  assert.equal(restored.editingRevision, editing.editingRevision);
+});
+
+
+test('clearing or explicitly replacing an editing draft also clears its navigation intent', async () => {
+  const p = setup();
+  const editing = { editingId: 'saved-address', editingRevision: 4 };
+  await p.api.write(fields, undefined, editing);
+  await p.api.write(fields);
+  assert.equal((await p.api.read()).editingId, undefined);
+  await p.api.open(fields, editing);
+  await p.api.clear();
+  assert.equal(p.session[p.api.contextKey], undefined);
+  assert.equal(await p.api.read(), null);
+});

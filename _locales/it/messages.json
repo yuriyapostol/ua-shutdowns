@@ -27,7 +27,7 @@
   },
   "address_delete_confirmation_question": {
     "message": "Rimuovere l’indirizzo «$ADDRESS$» dall’elenco?",
-    "description": "Sezione: Gestione degli indirizzi. Comando o indicazione: «Rimuovere l’indirizzo «$ADDRESS$» dall’elenco?».",
+    "description": "Domanda sopra la spiegazione e il pulsante di eliminazione dell’indirizzo. ADDRESS è l’indirizzo completo.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -173,7 +173,7 @@
   },
   "address_list_outage_group_label": {
     "message": "Gruppo $GROUP$",
-    "description": "Sezione: Gestione degli indirizzi. Comando o indicazione: «Gruppo $GROUP$». Il gruppo indica il gruppo di interruzione DTEK; la linea indica l’alimentazione elettrica dell’edificio. Gli indirizzi restano in ucraino.",
+    "description": "Gruppo di interruzione accanto alla località, testo senza collegamento. GROUP è un numero di gruppo DTEK, ad esempio 5.2.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "Indirizzo non trovato sul sito. Controlla la località, la via e l’edificio.",
-    "description": "Modulo del nuovo indirizzo: un elemento inserito non ha una corrispondenza esatta su DTEK."
+    "description": "Messaggio sotto il numero civico durante l’aggiunta o la modifica di un indirizzo non trovato su DTEK."
   },
   "address_setup_open_action": {
     "message": "Apri",
-    "description": "Pulsante per aprire il sito dei programmi DTEK durante l’aggiunta di un indirizzo."
+    "description": "Pulsante per aprire il sito DTEK nei moduli di aggiunta e modifica degli indirizzi."
   },
   "address_setup_open_hint": {
-    "message": "Apri il sito DTEK per $REGION$ per ottenere il programma.",
-    "description": "Invito ad aprire il sito regionale nel modulo del nuovo indirizzo. REGION è il nome tradotto della regione.",
+    "message": "Apri il sito DTEK per $REGION$ per ottenere i dati.",
+    "description": "Invito ad aprire il sito regionale durante aggiunta e modifica. REGION è il nome tradotto della regione.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -269,7 +269,7 @@
   },
   "address_setup_unavailable": {
     "message": "Impossibile collegarsi al sito DTEK. Prova ad aprirlo di nuovo.",
-    "description": "Modulo del nuovo indirizzo: il sito regionale o il suo script di pagina non è raggiungibile."
+    "description": "Errore di connessione a DTEK durante l’aggiunta o la modifica degli indirizzi."
   },
   "address_storage_record_invalid_error": {
     "message": "Il record dell’indirizzo è danneggiato.",
@@ -817,7 +817,7 @@
   },
   "settings_auto_refresh_label": {
     "message": "Aggiorna automaticamente i programmi",
-    "description": "Casella di aggiornamento automatico tramite schede DTEK aperte; attiva per impostazione predefinita ogni 60 minuti."
+    "description": "Casella di aggiornamento automatico dei programmi. Attiva per impostazione predefinita con intervallo di 30 minuti."
   },
   "settings_language_label": {
     "message": "Lingua dell’interfaccia",
@@ -837,7 +837,7 @@
   },
   "settings_save_error": {
     "message": "Impossibile salvare le impostazioni. Riprova.",
-    "description": "Sezione: Impostazioni. Messaggio di errore: «Impossibile salvare le impostazioni. Riprova.»."
+    "description": "Errore nel salvare lingua, aggiornamenti automatici, archivi o chiusura dei popup."
   },
   "settings_save_success": {
     "message": "Impostazioni salvate.",
@@ -860,7 +860,7 @@
     "description": "Casella per chiudere automaticamente tutte le finestre DTEK durante la consultazione dei programmi."
   },
   "popup_notice_close_action": {
-    "message": "Chiudi finestra",
+    "message": "Chiudi",
     "description": "Azione per chiudere una volta la finestra DTEK corrente senza modificare le preferenze."
   },
   "popup_notice_close_error": {
@@ -878,5 +878,109 @@
   "address_street_missing": {
     "message": "Questa via non è presente nell’elenco DTEK.",
     "description": "Avviso sotto la scheda dell’indirizzo o il campo corrispondente quando l’elenco DTEK è stato caricato correttamente ma manca il valore richiesto. Non è un errore di rete."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Impossibile aggiornare automaticamente il programma. Per continuare l’aggiornamento, apri una nuova scheda con il sito DTEK.",
+    "description": "Avviso sotto un indirizzo se l’aggiornamento automatico non riesce. Il pulsante accanto apre una nuova scheda DTEK per completare l’aggiornamento."
+  },
+  "address_city_required": {
+    "message": "Inserisci la città o la località.",
+    "description": "Convalida sotto il campo località vuoto nel modulo dell’indirizzo."
+  },
+  "address_street_required": {
+    "message": "Inserisci la via.",
+    "description": "Convalida sotto il campo via vuoto nel modulo dell’indirizzo."
+  },
+  "address_house_required": {
+    "message": "Inserisci il numero civico.",
+    "description": "Convalida sotto il campo numero civico vuoto nel modulo dell’indirizzo."
+  },
+  "settings_save_action": {
+    "message": "Salva",
+    "description": "Pulsante accanto a un errore di salvataggio delle impostazioni. Riprova a salvare esattamente il valore non riuscito."
+  },
+  "address_view_site_action": {
+    "message": "Visualizza sul sito DTEK",
+    "description": "Suggerimento e nome accessibile per visualizzare una località o un operatore regionale sul sito DTEK."
+  },
+  "help_screen_title": {
+    "message": "Guida",
+    "description": "Titolo della guida, suggerimento e nome accessibile del pulsante delle informazioni."
+  },
+  "help_summary": {
+    "message": "Programmi delle interruzioni di corrente per i tuoi indirizzi: aggiornamenti automatici dai siti DTEK, archivi e condivisione.",
+    "description": "Breve descrizione delle funzioni all’inizio della guida."
+  },
+  "help_usage_heading": {
+    "message": "Come usare",
+    "description": "Titolo delle istruzioni brevi nella guida."
+  },
+  "help_add_hint": {
+    "message": "Fai clic su «+», scegli il tuo operatore regionale e aggiungi l’indirizzo in ucraino.",
+    "description": "Primo passaggio della guida: aggiungere un indirizzo in ucraino."
+  },
+  "help_view_hint": {
+    "message": "Scegli una data sopra l’elenco degli indirizzi per vedere il programma di quel giorno. I programmi salvati sono disponibili offline.",
+    "description": "Secondo passaggio della guida: scegliere una data e consultare i programmi salvati offline."
+  },
+  "help_update_hint": {
+    "message": "I programmi si aggiornano automaticamente. Per aggiornarli manualmente, fai clic sull’icona sotto l’indirizzo.",
+    "description": "Terzo passaggio della guida: aggiornamento automatico e manuale dei programmi."
+  },
+  "help_share_hint": {
+    "message": "Fai clic sul pulsante di condivisione accanto a un indirizzo per copiare il programma o inviarlo al telefono.",
+    "description": "Quarto passaggio della guida: copiare un programma o inviarlo al telefono."
+  },
+  "help_privacy_link": {
+    "message": "Privacy",
+    "description": "Collegamento dalla guida all’informativa sulla privacy nel repository."
+  },
+  "help_changelog_link": {
+    "message": "Cronologia delle modifiche",
+    "description": "Collegamento dalla guida alla cronologia delle modifiche nel repository."
+  },
+  "help_issues_link": {
+    "message": "Segnala un problema",
+    "description": "Collegamento dalla guida per segnalare un problema su GitHub."
+  },
+  "help_links_label": {
+    "message": "Documentazione e assistenza",
+    "description": "Nome accessibile dei collegamenti alla documentazione e all’assistenza nella guida."
+  },
+  "help_guide_link": {
+    "message": "Istruzioni complete",
+    "description": "Collegamento alle istruzioni dettagliate del README in ucraino o inglese."
+  },
+  "help_version_text": {
+    "message": "Versione: $version$",
+    "description": "Versione nell’intestazione della guida, senza data. VERSION proviene da manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Progetto $source$ con licenza MIT. Sviluppatore: $developer$.",
+    "description": "Testo della guida su MIT e sullo sviluppatore. SOURCE rimanda al repository, DEVELOPER al profilo GitHub. Conservare entrambi i segnaposto.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "open source"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Yuriy Apostol"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "open source",
+    "description": "Parole sul codice aperto che rimandano al repository nella guida."
+  },
+  "help_developer_name": {
+    "message": "Yuriy Apostol",
+    "description": "Nome dello sviluppatore collegato al profilo GitHub nella guida."
   }
 }

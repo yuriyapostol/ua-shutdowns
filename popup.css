@@ -31,7 +31,7 @@ header:has(~ #home-view:not([hidden])) { margin-bottom: 16px; }
 .header-text { flex: 1; min-width: 0; }
 .screen-heading { display: flex; align-items: flex-start; gap: 12px; }
 .screen-heading h1 { min-width: 0; }
-header:has(~ #home-view:not([hidden])) .brand { padding-inline-end: 50px; }
+header:has(~ #home-view:not([hidden])) .brand { padding-inline-end: 76px; }
 header:has(~ #home-view[hidden]) .header-settings { display: none; }
 .header-settings { position: absolute; top: -8px; inset-inline-end: 0; }
 .brand { margin: 0 0 4px; color: #5a636b; font-size: 12px; }
@@ -123,6 +123,7 @@ button:where(:not(:disabled)):active { background: #ffe500; }
   line-height: 18px;
   cursor: pointer;
 }
+.checkbox-row:has(input:not(:disabled)):hover { color: #001018; }
 .checkbox-row input {
   appearance: none;
   position: relative;
@@ -178,6 +179,8 @@ button:disabled { opacity: .6; cursor: wait; }
 .back:not(:disabled):hover::before, .back:not(:disabled):active::before { background: #ebebec; }
 .home-actions, .form-actions, .button-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
 .home-actions, .form-actions { margin-top: 22px; }
+#delete-view .form-actions { justify-content: flex-start; }
+#archive-delete-view .explanation { margin-bottom: 22px; }
 #house { margin-bottom: 0; }
 .empty { margin: 22px 0 28px; }
 #home-view :is(.explanation, .migration-note) { text-align: center; }
@@ -258,6 +261,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .qr-corner-bottom-left { bottom: 0; left: 0; border-width: 0 0 2px 2px; border-bottom-left-radius: 10px; }
 .qr-corner-bottom-right { bottom: 0; right: 0; border-width: 0 2px 2px 0; border-bottom-right-radius: 10px; }
 .share-qr svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+#share-qr-status { text-align: center; }
 .share-hint { margin: 12px 0 0; text-align: center; font-size: 12px; line-height: 17px; }
 .delete-confirm-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding-left: 13px; background: #ebebec; }
 .delete-confirm-action img { flex-shrink: 0; }
@@ -316,10 +320,107 @@ h1:focus { outline: none; }
 #popup-offer-view { text-align: start; }
 #popup-offer-view > p:first-child { font-size: 16px; line-height: 24px; color: #001018; }
 #popup-offer-view > .hint { border: 0; padding-top: 0; }
-.popup-notice .checkbox-row { margin: 12px 0; text-align: start; }
+.popup-notice .checkbox-row { margin: 12px 0 0; text-align: start; }
 
 #popup-notice > .explanation { text-align: start; }
 
 .address-lookup-issue, .field-lookup-issue { padding: 8px 12px; border-radius: 8px; background: #fff8cc; color: #5a4a00; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
 .address-lookup-issue { margin: -2px 0 12px; }
-.field-lookup-issue { margin: 4px 0 12px; }
+.field-lookup-issue { margin: -2px 0 16px; }
+#house-lookup-issue { margin-top: 14px; }
+
+.address-refresh-issue { display: flex; align-items: center; gap: 12px; }
+.address-refresh-issue span { flex: 1; }
+.address-refresh-issue button { flex-shrink: 0; background: #ffe300; }
+.address-refresh-issue button:not(:disabled):hover { background: #ffe500; }
+.address-refresh-issue button:not(:disabled):active { background: #f0d500; }
+
+.address-form-site-issue { margin: -2px 0 16px; }
+
+#status:empty { display: none; }
+#status[data-inline='true'] { margin: 16px 0 0; }
+#status[data-inline='true'][data-tone='warning'],
+#status[data-inline='true'][data-tone='error'] {
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+#status[data-inline='true'][data-tone='warning'] { background: #fff8cc; color: #5a4a00; }
+#status[data-inline='true'][data-tone='error'] { background: #ffebee; color: #c62828; }
+
+.popup-notice-row { align-items: flex-start; }
+.popup-notice-content { flex: 1; min-width: 0; }
+.popup-notice-content > span { display: block; }
+.region-assignment-issue { margin-bottom: 12px; }
+.feedback-message { font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.address-feedback { margin: -2px 0 12px; color: #5a636b; text-align: center; }
+.feedback-message[data-tone='warning'], .feedback-message[data-tone='error'] {
+  text-align: start;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.feedback-message[data-tone='warning'] { background: #fff8cc; color: #5a4a00; }
+.feedback-message[data-tone='error'] { background: #ffebee; color: #c62828; }
+#date-feedback { margin: 0 0 16px; }
+
+.share-copy-status { margin: -4px 0 16px; color: #5a636b; text-align: center; }
+
+.settings-field-issue { margin: 0 0 16px; }
+#auto-refresh-hint:has(+ .settings-field-issue:not([hidden])) { margin-bottom: 8px; }
+.settings-save-error { margin: 16px 0 0; }
+
+#archives-feedback #status, #archive-delete-feedback #status { text-align: start; }
+
+.address-view {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 20px;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  transition: none;
+}
+.address-view:not(:disabled):is(:hover, :focus-visible, :active) { background: transparent; color: inherit; }
+
+.address-view:not(:disabled):hover :is(.address-street-name, .address-building),
+.address-refresh:not(:disabled):hover .address-refresh-time { text-decoration: underline; }
+
+.address-component-view {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  transition: none;
+}
+.address-component-view:not(:disabled):is(:hover, :focus-visible, :active) {
+  background: transparent;
+  color: #001018;
+  text-decoration: underline;
+}
+
+.header-help { inset-inline-end: 32px; }
+.help { font-size: 14px; line-height: 20px; }
+.help-summary { margin: 0 0 12px; }
+.help h2 { margin: 0 0 10px; color: #001018; font-size: 16px; font-weight: 500; }
+.help-steps { margin: 0; padding-inline-start: 20px; }
+.help-steps li { margin-bottom: 12px; padding-inline-start: 2px; }
+.help a { color: #5a636b; text-decoration: underline; text-underline-offset: 3px; }
+.help a:is(:hover, :focus-visible) { color: #001018; }
+.help-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; }
+
+.help-guide { margin: 0; }

@@ -76,7 +76,7 @@ async () => {
   chrome.storage.local.set = async () => { throw new Error('Storage unavailable'); };
   byId('open-settings').click();
   byId('auto-close-popups').click();
-  await wait(()=>byId('status').dataset.error==='true' && !byId('nav-back').disabled);
+  await wait(()=>!byId('settings-save-error').hidden && !byId('nav-back').disabled);
   assert(!byId('auto-close-popups').checked, 'A failed preference save must restore the checkbox');
   byId('nav-back').click();
   findCard('12 А').querySelector('.edit-address').click();

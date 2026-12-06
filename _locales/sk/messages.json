@@ -27,7 +27,7 @@
   },
   "address_delete_confirmation_question": {
     "message": "Odstrániť adresu „$ADDRESS$“ zo zoznamu?",
-    "description": "Otázka nad začiarkavacím políčkom a tlačidlom vymazania adresy. ADDRESS je celá adresa.",
+    "description": "Otázka nad vysvetlením a tlačidlom odstránenia adresy. ADDRESS je celá adresa.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -173,7 +173,7 @@
   },
   "address_list_outage_group_label": {
     "message": "Skupina $GROUP$",
-    "description": "Skupina výpadkov pod adresou. GROUP je označenie skupiny DTEK, nie poradie v rade.",
+    "description": "Skupina výpadkov vedľa obce, obyčajný text bez odkazu. GROUP je číslo skupiny DTEK, napríklad 5.2.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "Adresu sa na webe nepodarilo nájsť. Skontrolujte obec, ulicu a číslo domu.",
-    "description": "Formulár novej adresy: zadaná časť adresy nemá presnú zhodu na webe DTEK."
+    "description": "Správa pod číslom domu pri pridávaní alebo úprave adresy, ktorá sa na DTEK nenašla."
   },
   "address_setup_open_action": {
     "message": "Otvoriť",
-    "description": "Tlačidlo otvorenia webu s rozvrhom pri pridávaní adresy."
+    "description": "Tlačidlo otvorenia webu DTEK vo formulároch pridania a úpravy adries."
   },
   "address_setup_open_hint": {
-    "message": "Ak chcete získať rozvrh, otvorte web DTEK pre región „$REGION$“.",
-    "description": "Výzva na otvorenie regionálneho webu vo formulári novej adresy. REGION je preložený názov regiónu.",
+    "message": "Ak chcete získať údaje, otvorte web DTEK pre región „$REGION$“.",
+    "description": "Výzva na otvorenie regionálneho webu pri pridávaní a úprave. REGION je preložený názov regiónu.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -269,7 +269,7 @@
   },
   "address_setup_unavailable": {
     "message": "Nepodarilo sa pripojiť k webu DTEK. Skúste ho otvoriť znova.",
-    "description": "Formulár novej adresy: regionálny web alebo jeho skript nie je dostupný."
+    "description": "Chyba spojenia s DTEK pri pridávaní alebo úprave adries."
   },
   "address_storage_record_invalid_error": {
     "message": "Záznam adresy je poškodený.",
@@ -817,7 +817,7 @@
   },
   "settings_auto_refresh_label": {
     "message": "Automaticky aktualizovať rozvrhy",
-    "description": "Políčko aktualizácie v otvorených kartách DTEK; predvolený stav je zapnuté s intervalom 60 minút."
+    "description": "Políčko automatickej aktualizácie rozvrhov. Predvolene zapnuté s intervalom 30 minút."
   },
   "settings_language_label": {
     "message": "Jazyk rozhrania",
@@ -837,7 +837,7 @@
   },
   "settings_save_error": {
     "message": "Nastavenia sa nepodarilo uložiť. Skúste to znova.",
-    "description": "Chyba uloženia nastavenia zatvárania okien."
+    "description": "Chyba uloženia nastavení jazyka, automatickej aktualizácie, archívov alebo zatvárania okien."
   },
   "settings_save_success": {
     "message": "Nastavenia boli uložené.",
@@ -860,7 +860,7 @@
     "description": "Políčko automatického zatvárania všetkých okien DTEK pri prezeraní rozvrhov."
   },
   "popup_notice_close_action": {
-    "message": "Zatvoriť okno",
+    "message": "Zatvoriť",
     "description": "Zatvorenie práve otvoreného okna DTEK bez zmeny nastavení."
   },
   "popup_notice_close_error": {
@@ -878,5 +878,109 @@
   "address_street_missing": {
     "message": "Táto ulica nie je v zozname DTEK.",
     "description": "Hlásenie pod kartou adresy alebo príslušným poľom formulára, keď sa zoznam DTEK úspešne načítal, ale požadovaná hodnota chýba. Nejde o chybu siete."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Rozvrh sa nepodarilo automaticky aktualizovať. Ak chcete pokračovať v aktualizácii, otvorte novú kartu s webom DTEK.",
+    "description": "Správa pod adresou pri neúspešnej automatickej aktualizácii. Susedné tlačidlo otvorí novú kartu DTEK na dokončenie aktualizácie."
+  },
+  "address_city_required": {
+    "message": "Zadajte mesto alebo obec.",
+    "description": "Overenie prázdnej obce pod príslušným poľom formulára adresy."
+  },
+  "address_street_required": {
+    "message": "Zadajte ulicu.",
+    "description": "Overenie prázdnej ulice pod príslušným poľom formulára adresy."
+  },
+  "address_house_required": {
+    "message": "Zadajte číslo domu.",
+    "description": "Overenie prázdneho čísla domu pod príslušným poľom formulára adresy."
+  },
+  "settings_save_action": {
+    "message": "Uložiť",
+    "description": "Tlačidlo pri chybe uloženia nastavení. Znova uloží presne tú hodnotu, ktorej uloženie zlyhalo."
+  },
+  "address_view_site_action": {
+    "message": "Zobraziť na webe DTEK",
+    "description": "Pomôcka a prístupný názov zobrazenia obce alebo regionálneho prevádzkovateľa na webe DTEK."
+  },
+  "help_screen_title": {
+    "message": "Pomocník",
+    "description": "Nadpis pomocníka a pomôcka aj prístupný názov informačného tlačidla."
+  },
+  "help_summary": {
+    "message": "Rozvrhy výpadkov elektriny pre vaše adresy: automatické aktualizácie z webov DTEK, archívy a zdieľanie.",
+    "description": "Stručný opis funkcií na začiatku pomocníka."
+  },
+  "help_usage_heading": {
+    "message": "Ako používať",
+    "description": "Nadpis stručného návodu v pomocníkovi."
+  },
+  "help_add_hint": {
+    "message": "Kliknite na „+“, vyberte regionálneho prevádzkovateľa a pridajte adresu v ukrajinčine.",
+    "description": "Prvý krok pomocníka: pridanie adresy v ukrajinčine."
+  },
+  "help_view_hint": {
+    "message": "Vyberte dátum nad zoznamom adries a zobrazte rozvrh na daný deň. Uložené rozvrhy sú dostupné offline.",
+    "description": "Druhý krok pomocníka: výber dátumu a prezeranie uložených rozvrhov offline."
+  },
+  "help_update_hint": {
+    "message": "Rozvrhy sa aktualizujú automaticky. Na ručnú aktualizáciu kliknite na ikonu pod adresou.",
+    "description": "Tretí krok pomocníka: automatická a ručná aktualizácia rozvrhov."
+  },
+  "help_share_hint": {
+    "message": "Kliknite na tlačidlo zdieľania vedľa adresy a rozvrh skopírujte alebo odošlite do telefónu.",
+    "description": "Štvrtý krok pomocníka: kopírovanie rozvrhu alebo odoslanie do telefónu."
+  },
+  "help_privacy_link": {
+    "message": "Súkromie",
+    "description": "Odkaz z pomocníka na zásady ochrany súkromia v repozitári."
+  },
+  "help_changelog_link": {
+    "message": "História zmien",
+    "description": "Odkaz z pomocníka na históriu zmien v repozitári."
+  },
+  "help_issues_link": {
+    "message": "Nahlásiť problém",
+    "description": "Odkaz z pomocníka na nahlásenie problému na GitHube."
+  },
+  "help_links_label": {
+    "message": "Dokumentácia a podpora",
+    "description": "Prístupný názov odkazov na dokumentáciu a podporu v pomocníkovi."
+  },
+  "help_guide_link": {
+    "message": "Podrobný návod",
+    "description": "Odkaz na podrobný návod README v ukrajinčine alebo angličtine."
+  },
+  "help_version_text": {
+    "message": "Verzia: $version$",
+    "description": "Verzia v záhlaví pomocníka bez dátumu. VERSION pochádza z manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Projekt s $source$ pod licenciou MIT. Vývojár: $developer$.",
+    "description": "Text pomocníka o MIT a vývojárovi. SOURCE odkazuje na repozitár, DEVELOPER na profil GitHub. Zachovajte oba zástupné údaje.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "otvoreným zdrojovým kódom"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Yuriy Apostol"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "otvoreným zdrojovým kódom",
+    "description": "Slová o otvorenom zdrojovom kóde odkazujúce v pomocníkovi na repozitár."
+  },
+  "help_developer_name": {
+    "message": "Yuriy Apostol",
+    "description": "Meno vývojára odkazujúce v pomocníkovi na profil GitHub."
   }
 }

@@ -67,3 +67,19 @@ test('page matching accepts site labels and equivalent building letters without 
   assert.equal(api.matchesPage({ ...address, street: 'вул. Миру' }, { ...address, street: 'пров. Миру' }), false);
   assert.equal(api.matchesPage(address, null), false);
 });
+
+
+test('scoped viewing compares only the regional operator, locality or locality and queue', () => {
+  const other = { ...address, street: 'Нова', house: '16', queue: '1.1' };
+  assert.equal(api.matchesView(address, { region: 'krem' }, 'region'), true);
+  assert.equal(api.matchesView(address, other, 'city'), true);
+  assert.equal(api.matchesView(address, other, 'queue', '1.1'), true);
+  assert.equal(api.matchesView(address, { ...other, city: 'м. Обухів', queue: '2.1, 1.1' }, 'queue', '1.1, 2.1'), true);
+  assert.equal(api.matchesView(address, other, 'queue', ''), false);
+  assert.equal(api.matchesView(address, other, 'queue', '2.1'), false);
+  assert.equal(api.matchesView(address, { ...other, city: 'Ірпінь' }, 'queue', '1.1'), false);
+  assert.equal(api.matchesView(address, { ...other, city: '' }, 'city'), false);
+  for (const scope of ['address', 'region', 'city', 'queue']) {
+    assert.equal(api.matchesView(address, { ...other, region: 'oem' }, scope, '1.1'), false);
+  }
+});

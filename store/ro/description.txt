@@ -1,22 +1,23 @@
-Salvează adresele, consultă orele întreruperilor și distribuie programele celor apropiați.
+Consultă programele întreruperilor de curent pentru adresele tale, urmărește schimbările și distribuie-le celor apropiați.
 
-Funcții:
-• Mai multe adrese cu grupe și ore de întrerupere.
-• Completarea automată a adresei pe site-ul DTEK.
-• Actualizare manuală sau automată, implicit la fiecare 60 de minute. Poți modifica intervalul sau dezactiva actualizarea automată în setări.
-• Arhiva programelor pe date, disponibilă și fără internet.
-• Copierea programului ca text și transferul pe telefon prin cod QR.
-• Închiderea ferestrelor pop-up DTEK, dacă dorești.
+Extensia îți permite:
+• Să deschizi programul întreruperilor de curent pe site-ul regional DTEK și să completezi automat adresa.
+• Să urmărești modificările grupelor și programelor de întreruperi pentru mai multe adrese simultan.
+• Să actualizezi automat programele la intervalul configurat.
+• Să salvezi programele primite și să consulți arhivele după dată, fără internet.
+• Să copiezi programul ca text și să-l transferi pe telefon prin cod QR.
+• Să închizi, dacă dorești, ferestrele pop-up de pe site-urile DTEK care împiedică vizualizarea.
 
-Noutăți în versiunea 0.8.6:
-• Am îmbunătățit selectarea automată a adreselor pe site-ul DTEK. Pentru fiecare adresă, actualizarea automată reîncarcă acum pagina, la fel ca actualizarea manuală, și așteaptă ca listele de localități, străzi și clădiri să fie gata înainte de selectare.
-• Dacă o listă DTEK s-a încărcat cu succes, dar nu conține localitatea, strada sau clădirea solicitată, extensia afișează un mesaj sub cardul adresei și câmpul corespunzător din formularul de adăugare sau editare. Orarele salvate rămân disponibile. Adresa este verificată din nou la intervalul obișnuit sau manual, fără reîncercări în fiecare minut.
-• Dacă o eroare de solicitare împiedică încărcarea orarului, extensia încearcă din nou după un minut. Fiecare ciclu permite cel mult trei încercări, inclusiv cea inițială. După al treilea eșec, un nou ciclu începe după intervalul stabilit în setări, cu contorul de încercări resetat. O actualizare manuală reușită resetează, de asemenea, contorul și repornește intervalul obișnuit.
-• După actualizarea automată, pagina DTEK rămâne la ultima adresă încărcată și regiunea acesteia. Nu mai revine la adresa inițială. Extensia nu schimbă fila activă în timpul actualizării.
+Noutăți în versiunea 1.0.0:
+• Dacă nu există file DTEK deschise, actualizarea automată creează o filă temporară în fundal și o închide după primirea datelor. Dacă treci la acea filă, rămâne deschisă. Dacă actualizarea nu se poate încheia automat, folosește butonul Deschide pentru a continua.
+• Apasă o adresă, o localitate sau un operator regional pentru a vedea site-ul DTEK. Valorile care corespund rămân neschimbate și pagina nu se reîncarcă inutil.
+• Formulare și mesaje îmbunătățite: indicațiile și erorile apar lângă datele relevante. Deschiderea DTEK în timpul editării păstrează textul introdus și modul de editare.
+• Intervalul implicit de actualizare automată este de 30 de minute; setările existente se păstrează.
+• Ajutor nou cu instrucțiuni scurte și legături spre documentație. Proiectul folosește acum licența MIT. Au fost armonizate toate cele unsprezece limbi ale interfeței.
 
 Funcționează cu DTEK în Kiev și în regiunile Kiev, Dnipropetrovsk, Odesa și Donețk. Introdu adresele în ucraineană, ca pe site-ul DTEK.
 
-Pentru programe actualizate ai nevoie de internet. Actualizarea automată funcționează prin filele DTEK deschise, cât timp browserul este pornit. Fără internet poți consulta doar programele salvate. Lipsa datelor nu înseamnă că nu vor exista întreruperi.
+Pentru programe noi sunt necesare internetul și un browser pornit. Extensia folosește file DTEK sau deschide o filă temporară în fundal. Offline sunt disponibile doar programele salvate. Lipsa datelor nu înseamnă lipsa întreruperilor.
 
 Adresele, setările și programele sunt stocate în browserul tău. Extensia nu le trimite dezvoltatorului și nu folosește instrumente de analiză sau urmărire. Site-ul DTEK prelucrează adresa pentru a obține programul. Codurile QR sunt generate local, iar tu decizi când distribui programul. Arhivele sunt păstrate implicit 365 de zile; le poți șterge sau modifica perioada de păstrare în setări.
 

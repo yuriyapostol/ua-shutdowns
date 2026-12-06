@@ -2,7 +2,7 @@
 
 **English** · [Українська](privacy-practices.uk.md)
 
-Updated for version 0.8.6 on 4 December 2026. These are submission notes, not a substitute for the dashboard fields or the [privacy policy](../PRIVACY.md). Copy the relevant answers into Chrome Web Store Developer Dashboard → Privacy practices. Verify against the actual form before submission.
+Updated for version 1.0.0 on 6 December 2026. These are submission notes, not a substitute for the dashboard fields or the [privacy policy](../PRIVACY.md). Copy the relevant answers into Chrome Web Store Developer Dashboard → Privacy practices. Verify against the actual form before submission.
 
 ## Single purpose description
 
@@ -14,9 +14,9 @@ Retrieve, view, archive and share DTEK power outage schedules for user-selected 
 | --- | --- |
 | storage | Store user-entered addresses, outage groups, schedule history, missing-entry notices and preferences locally. Session storage associates a DTEK tab with its selected address. Data is not synced to a developer backend. |
 | unlimitedStorage | Keep a user-controlled local archive of daily outage schedules and their versions with configurable retention (365 days by default). This prevents Chrome's normal local storage quota from interrupting archive retention. Users can delete archives in Settings. |
-| alarms | Run schedule refresh at the configured interval (60 minutes by default; users can disable it), including when the extension popup is closed. |
+| alarms | Run schedule refresh at the configured interval (30 minutes by default; users can disable it), including when the extension popup is closed. |
 | activeTab | When the user opens the extension, inspect the active tab URL to recognize a supported DTEK schedule page, refresh its displayed schedule and reuse the current DTEK tab when opening a saved address. No general browsing-history archive is created. |
-| Host access / content scripts, if shown | Content scripts run only on HTTPS /ua/shutdowns pages of dtek-kem.com.ua, dtek-krem.com.ua, dtek-dnem.com.ua, dtek-oem.com.ua and dtek-dem.com.ua, including subdomains. They fill addresses, read outage groups, displayed schedules and public address-list loading status, and optionally dismiss obstructing popups. The bundled MAIN-world helper observes list readiness without additional network requests. Host access also identifies already open supported tabs for configurable automatic refresh; no new tabs are opened or activated. |
+| Host access / content scripts, if shown | Content scripts run only on HTTPS /ua/shutdowns pages of dtek-kem.com.ua, dtek-krem.com.ua, dtek-dnem.com.ua, dtek-oem.com.ua and dtek-dem.com.ua, including subdomains. They fill addresses, read outage groups, displayed schedules and public address-list loading status, and optionally dismiss obstructing popups. The bundled MAIN-world helper observes list readiness without additional network requests. Host access also identifies supported tabs for automatic refresh. If none are available, the extension opens a temporary background tab and closes it after updating; a tab the user activates stays open. Explicit viewing actions activate the requested DTEK tab. |
 
 ## Remote code
 
@@ -42,7 +42,7 @@ The three Limited Use certifications are consistent with the current implementat
 
 https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
 
-Use the published policy URL and review the dashboard declarations for 0.8.6. Permissions and host access are unchanged from 0.8.5; local missing-entry results and the bundled list-status helper are documented in the policy. The policy links to the Ukrainian version.
+Use the published policy URL and review the dashboard declarations for 1.0.0. Permissions and host access are unchanged from 0.8.6; temporary background tabs, unfinished address forms and local update notices are documented in the policy. The policy links to the Ukrainian version.
 
 ## References
 

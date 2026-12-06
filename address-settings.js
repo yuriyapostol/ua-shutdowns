@@ -16,11 +16,11 @@ const ScheduleStorage = (() => {
   const fail = () => { throw new Error(I18n.t('schedule_archive_read_error')); };
   function profile(value, allowUnassigned = false) {
     const region = DtekSites.get(value?.region);
-    if (!region && !(allowUnassigned && value?.region === '')) throw new Error(I18n.t('address_validation_region_required'));
+    if (!region && !(allowUnassigned && value?.region === '')) throw Object.assign(new Error(I18n.t('address_validation_region_required')), { code: 'address-required' });
     const result = { region: region?.id || '' };
     for (const field of ['city', 'street', 'house']) {
       const text = field === 'city' && region?.city ? region.city : value?.[field];
-      if (typeof text !== 'string' || !text.trim()) throw new Error(I18n.t('address_validation_fields_required'));
+      if (typeof text !== 'string' || !text.trim()) throw Object.assign(new Error(I18n.t('address_validation_fields_required')), { code: 'address-required' });
       result[field] = text.trim().replace(/\s+/g, ' ');
     }
     return result;
@@ -34,7 +34,7 @@ const ScheduleStorage = (() => {
   }
   function locality(state, region, city) {
     const matches = Object.values(state.localities).filter(item => item.region === region && (!localityType(city) || !localityType(item.name) || localityType(city) === localityType(item.name)) && [item.name, ...item.aliases].some(name => cityName(name) === cityName(city)));
-    if (matches.length > 1) throw new Error(I18n.t('locality_ambiguous'));
+    if (matches.length > 1) throw Object.assign(new Error(I18n.t('locality_ambiguous')), { code: 'ambiguous-locality' });
     let place = matches[0];
     if (!place) {
       place = { id: id(), region, name: city.trim(), aliases: [] };
@@ -242,13 +242,13 @@ const AddressSettings = (() => {
       return locked(async () => {
         const state = await readState();
         const index = state.addresses.findIndex(item => item.id === id);
-        if (id && index < 0) throw new Error(I18n.t('address_save_already_deleted_error'));
+        if (id && index < 0) throw Object.assign(new Error(I18n.t('address_save_already_deleted_error')), { code: 'address-deleted' });
         const duplicate = state.addresses.some(item => item.id !== id && ['region', 'city', 'street', 'house'].every(key =>
           ScheduleStorage.normalize(item[key]) === ScheduleStorage.normalize(value[key])));
-        if (duplicate) throw new Error(I18n.t('address_save_duplicate_error'));
+        if (duplicate) throw Object.assign(new Error(I18n.t('address_save_duplicate_error')), { code: 'duplicate-address' });
         const previous = state.addresses[index];
         if (previous && expectedRevision !== undefined && previous.revision !== expectedRevision) {
-          throw new Error(I18n.t('address_edit_conflict'));
+          throw Object.assign(new Error(I18n.t('address_edit_conflict')), { code: 'address-conflict' });
         }
         const changed = previous && ['region', 'city', 'street', 'house'].some(key => previous[key] !== value[key]);
         const keepVerifiedQueue = previous && !newIdentity && !AddressIdentity.requiresConfirmation(previous, value);
@@ -346,8 +346,8 @@ const AddressSettings = (() => {
     async loadPreferences() {
       const { autoClosePopups, archiveRetentionDays, autoRefreshMinutes } = await chrome.storage.local.get(['autoClosePopups', 'archiveRetentionDays', 'autoRefreshMinutes']);
       return { autoClosePopups: autoClosePopups === true, archiveRetentionDays: retentionDays(archiveRetentionDays),
-        autoRefreshMinutes: autoRefreshMinutes === undefined ? 60 :
-          Number.isInteger(autoRefreshMinutes) && autoRefreshMinutes >= 0 && autoRefreshMinutes <= 1440 ? autoRefreshMinutes : 60 };
+        autoRefreshMinutes: autoRefreshMinutes === undefined ? 30 :
+          Number.isInteger(autoRefreshMinutes) && autoRefreshMinutes >= 0 && autoRefreshMinutes <= 1440 ? autoRefreshMinutes : 30 };
     },
     async savePreferences(preferences) {
       if ('autoRefreshMinutes' in preferences && (!Number.isInteger(preferences.autoRefreshMinutes) ||

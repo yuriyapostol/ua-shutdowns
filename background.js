@@ -46,12 +46,44 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     navigationQueue = navigationQueue.then(async () => {
       const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (active?.id != null) await AutoRefresh.cancel(active.id);
-      const tabId = await AddressSetup.open(message.fields);
+      let editing;
+      if (message.editingId) {
+        await I18n.init();
+        const address = (await AddressSettings.list()).find(item => item.id === message.editingId);
+        if (!address || address.revision !== message.editingRevision) throw new Error(I18n.t('address_edit_conflict'));
+        editing = { editingId: address.id, editingRevision: address.revision };
+      }
+      const tabId = await AddressSetup.open(message.fields, editing);
       sendResponse({ ok: true, tabId });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
     return true;
   }
-  if (message?.type === 'open-address' && sender.url === chrome.runtime.getURL('popup.html')) {
+  if (message?.type === 'view-address' && sender.url === chrome.runtime.getURL('popup.html')) {
+    const preparation = navigationQueue.then(async () => {
+      await I18n.init();
+      const address = (await AddressSettings.list()).find(item => item.id === message.addressId);
+      if (!address) throw new Error(I18n.t('address_save_already_deleted_error'));
+      const viewScope = message.viewScope ?? 'address';
+      const viewQueue = message.viewQueue ?? address.queue;
+      if (!['address', 'region', 'city', 'queue'].includes(viewScope) ||
+          viewScope === 'queue' && (typeof viewQueue !== 'string' || !viewQueue.trim() || !ScheduleStorage.validQueue(viewQueue))) {
+        throw new Error(I18n.t('address_navigation_open_error'));
+      }
+      const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (active?.id != null) await AutoRefresh.cancel(active.id);
+      await AddressSetup.clear();
+      return { address, viewScope, viewQueue };
+    });
+    // Let content scripts finish prior work and report missing fields while the
+    // viewing operation waits for its requested target, outside this queue.
+    navigationQueue = preparation.then(() => {}, () => {});
+    preparation.then(async ({ address, viewScope, viewQueue }) => {
+      await AutoRefresh.openAddress(address, { preferAddress: true, viewOnly: true, viewScope, viewQueue });
+      sendResponse({ ok: true });
+    }).catch(error => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+  if (['open-address', 'open-auto-refresh-address'].includes(message?.type) && sender.url === chrome.runtime.getURL('popup.html')) {
     navigationQueue = navigationQueue.then(async () => {
       await I18n.init();
       const address = (await AddressSettings.list()).find(item => item.id === message.addressId);
@@ -59,7 +91,19 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (active?.id != null) await AutoRefresh.cancel(active.id);
       await AddressSetup.clear();
-      await AddressNavigation.navigate(address, { showAddresses: message.showAddresses === true });
+      if (message.type === 'open-auto-refresh-address') {
+        const tabId = await AutoRefresh.openAddress(address);
+        if (message.type === 'open-auto-refresh-address') {
+          try {
+            const tab = await chrome.tabs.get(tabId);
+            const window = await chrome.windows.get(tab.windowId);
+            if (tab.active && window.focused) await chrome.action.openPopup({ windowId: tab.windowId });
+          } catch (error) {
+            // Popup failure must not interrupt the schedule loading in the tab.
+            console.warn('UA Shutdowns: refresh popup could not be opened.', error);
+          }
+        }
+      } else await AddressNavigation.navigate(address, { showAddresses: message.showAddresses === true });
       sendResponse({ ok: true });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
     return true;
@@ -114,7 +158,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const session = await chrome.storage.session.get([key, AutoRefresh.key(sender.tab.id)]);
       const selection = session[key];
       const automatic = !!address && session[AutoRefresh.key(sender.tab.id)]?.remaining?.[0] === address.id;
-      sendResponse({ ok: true, address, takeOwnership, automatic, showAddresses: selection?.showAddresses === true });
+      sendResponse({ ok: true, address, takeOwnership, automatic, showAddresses: selection?.showAddresses === true,
+        ...(selection?.viewScope ? { viewScope: selection.viewScope, viewQueue: selection.viewQueue || '' } : {}) });
     }).catch(error => sendResponse({ ok: false, error: error.message }));
     return true;
   }
@@ -176,7 +221,7 @@ if (chrome.alarms) {
   });
   chrome.runtime.onStartup.addListener(() => { void AutoRefresh.configure().catch(() => {}); });
   chrome.runtime.onInstalled.addListener(() => { void AutoRefresh.configure().catch(() => {}); });
-  chrome.tabs.onActivated.addListener(({ tabId }) => { void AutoRefresh.resume(tabId).catch(() => {}); });
+  chrome.tabs.onActivated.addListener(({ tabId }) => { void AutoRefresh.activated(tabId).catch(() => {}); });
   chrome.tabs.onUpdated.addListener((tabId, change) => {
     void AutoRefresh.updated(tabId, change).catch(() => {});
   });

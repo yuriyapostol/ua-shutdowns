@@ -27,7 +27,7 @@
   },
   "address_delete_confirmation_question": {
     "message": "Remove the address \"$ADDRESS$\" from the list?",
-    "description": "Question above the checkbox and button on the address deletion screen.",
+    "description": "Question above the explanation and address deletion button. ADDRESS is the full address.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -173,7 +173,7 @@
   },
   "address_list_outage_group_label": {
     "message": "Group $GROUP$",
-    "description": "Outage group displayed below the address. This is a DTEK outage queue identifier, not a waiting line.",
+    "description": "Outage group beside the locality, plain text without navigation. GROUP is a DTEK outage group number such as 5.2.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "The address could not be found on the website. Check the locality, street and building.",
-    "description": "New address form: an entered address component has no exact match on the DTEK website."
+    "description": "Message below the building field in add and edit forms when the address is not found on DTEK."
   },
   "address_setup_open_action": {
     "message": "Open",
-    "description": "Button confirming navigation to the DTEK schedule website while adding an address."
+    "description": "Button opening the DTEK website in add and edit address forms."
   },
   "address_setup_open_hint": {
-    "message": "Open the DTEK website for $REGION$ to get the schedule.",
-    "description": "New address form: invitation to open the regional DTEK schedule page. REGION is the translated region name.",
+    "message": "Open the DTEK website for $REGION$ to get the data.",
+    "description": "Invitation to open the regional website in add and edit address forms. REGION is the translated region name.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -269,7 +269,7 @@
   },
   "address_setup_unavailable": {
     "message": "Could not connect to the DTEK website. Try opening it again.",
-    "description": "New address form: the regional website is unavailable or its content script could not be reached."
+    "description": "DTEK connection failure in add and edit address forms."
   },
   "address_storage_record_invalid_error": {
     "message": "The address record is corrupted.",
@@ -817,7 +817,7 @@
   },
   "settings_auto_refresh_label": {
     "message": "Automatically refresh schedules",
-    "description": "Settings checkbox enabling automatic refresh in existing DTEK tabs. Enabled by default with a 60-minute interval."
+    "description": "Automatic schedule update checkbox. Enabled by default with a 30-minute interval."
   },
   "settings_language_label": {
     "message": "Interface language",
@@ -837,7 +837,7 @@
   },
   "settings_save_error": {
     "message": "Could not save settings. Please try again.",
-    "description": "Error when saving the popup closing preference fails."
+    "description": "Error saving language, automatic refresh, archive or popup closing settings."
   },
   "settings_save_success": {
     "message": "Settings saved.",
@@ -860,7 +860,7 @@
     "description": "Checkbox enabling automatic closing of all DTEK popups while viewing schedules."
   },
   "popup_notice_close_action": {
-    "message": "Close window",
+    "message": "Close",
     "description": "Close the currently open DTEK popup without changing preferences."
   },
   "popup_notice_close_error": {
@@ -878,5 +878,109 @@
   "address_street_missing": {
     "message": "This street is not in DTEK’s list.",
     "description": "Shown below an address card or its street field only after the DTEK list loaded successfully and did not contain the requested value. This is not a network error."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Could not automatically update the schedule. To continue updating, open a new tab with the DTEK website.",
+    "description": "Notice below an address when automatic updating fails. The adjacent button opens a new DTEK tab to complete the update."
+  },
+  "address_city_required": {
+    "message": "Enter the city or locality.",
+    "description": "Validation below an empty locality field in the address form."
+  },
+  "address_street_required": {
+    "message": "Enter the street.",
+    "description": "Validation below an empty street field in the address form."
+  },
+  "address_house_required": {
+    "message": "Enter the building number.",
+    "description": "Validation below an empty building number field in the address form."
+  },
+  "settings_save_action": {
+    "message": "Save",
+    "description": "Button beside a settings save error. Retries saving the exact value that failed."
+  },
+  "address_view_site_action": {
+    "message": "View on the DTEK website",
+    "description": "Tooltip and accessible action label for viewing a locality or regional operator on the DTEK website."
+  },
+  "help_screen_title": {
+    "message": "Help",
+    "description": "Help screen title and tooltip and accessible name of the information button."
+  },
+  "help_summary": {
+    "message": "Power outage schedules for your addresses: automatic updates from DTEK websites, archives and sharing.",
+    "description": "Brief feature description at the start of Help."
+  },
+  "help_usage_heading": {
+    "message": "How to use",
+    "description": "Heading of the brief instructions in Help."
+  },
+  "help_add_hint": {
+    "message": "Click “+”, choose your regional operator and add your address in Ukrainian.",
+    "description": "First Help step: adding an address in Ukrainian."
+  },
+  "help_view_hint": {
+    "message": "Choose a date above the address list to see the schedule for that day. Saved schedules are available offline.",
+    "description": "Second Help step: choosing a date and viewing saved schedules offline."
+  },
+  "help_update_hint": {
+    "message": "Schedules update automatically. To update one yourself, click the icon below the address.",
+    "description": "Third Help step: automatic and manual schedule updates."
+  },
+  "help_share_hint": {
+    "message": "Click the share button next to an address to copy its schedule or send it to your phone.",
+    "description": "Fourth Help step: copying a schedule or sending it to a phone."
+  },
+  "help_privacy_link": {
+    "message": "Privacy",
+    "description": "Help link to the repository privacy policy."
+  },
+  "help_changelog_link": {
+    "message": "Changelog",
+    "description": "Help link to the repository changelog."
+  },
+  "help_issues_link": {
+    "message": "Report an issue",
+    "description": "Help link to report an issue on GitHub."
+  },
+  "help_links_label": {
+    "message": "Documentation and support",
+    "description": "Accessible name of the documentation and support links in Help."
+  },
+  "help_guide_link": {
+    "message": "Full instructions",
+    "description": "Link to detailed README instructions in Ukrainian or English."
+  },
+  "help_version_text": {
+    "message": "Version: $version$",
+    "description": "Version in the Help header without a date. VERSION is read from manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "An $source$ project under the MIT License. Developer: $developer$.",
+    "description": "Help attribution about MIT and the developer. SOURCE links to the repository; DEVELOPER links to the GitHub profile. Preserve both placeholders.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "open source"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Yuriy Apostol"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "open source",
+    "description": "Words about the open source code linking to the repository in Help."
+  },
+  "help_developer_name": {
+    "message": "Yuriy Apostol",
+    "description": "Developer name linking to the GitHub profile in Help."
   }
 }

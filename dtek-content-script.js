@@ -28,6 +28,20 @@
     const value = id => { const input = document.getElementById(id); return input && !input.disabled ? input.value.trim() : ''; };
     return { region: region.id, city: region.city || value('city'), street: value('street'), house: value('house_num') };
   }
+  function queueFromRaw(raw) {
+    const groups = raw.split(',').map(value => value.trim().match(/^(?:GPV)?(\d+(?:\.\d+)?)$/)?.[1]);
+    return groups.length && groups.every(Boolean) ? [...new Set(groups)].join(', ') : '';
+  }
+
+  function pageQueue() {
+    const input = document.getElementById('house_num');
+    if (!input || input.disabled || !input.value.trim()) return '';
+    const raw = input.getAttribute('data-key-group');
+    return raw == null ? (attempt?.queue() || '') : queueFromRaw(raw);
+  }
+  function viewMatches(address, scope, queue) {
+    return AddressIdentity.matchesView(address, { ...pageFields(), queue: pageQueue() }, scope, queue);
+  }
   function resumeAutomaticRefresh() {
     if (document.visibilityState !== 'visible' || !chrome.runtime?.id) return;
     try { chrome.runtime.sendMessage({ type: 'resume-auto-refresh' }).catch(() => {}); } catch { /* Disabled extension. */ }
@@ -51,8 +65,31 @@
     if (sender.url !== chrome.runtime.getURL('popup.html') &&
         sender.url !== chrome.runtime.getURL('background.js')) return;
     if (message?.type === 'read-address-page') {
-      sendResponse({ ok: true, pageToken: ownership.token, fields: pageFields() });
+      sendResponse({ ok: true, pageToken: ownership.token, fields: pageFields(), queue: pageQueue() });
       return;
+    }
+    if (message?.type === 'view-address-page') {
+      const address = message.address;
+      const scope = message.viewScope ?? 'address';
+      const queue = message.viewQueue ?? '';
+      if (sender.url !== chrome.runtime.getURL('background.js') || !address ||
+          !['address', 'region', 'city', 'queue'].includes(scope) ||
+          scope === 'queue' && (typeof queue !== 'string' || !queueFromRaw(queue)) ||
+          address.region !== DtekSites.forUrl(location.href)?.id ||
+          ['city', 'street', 'house'].some(key => typeof address[key] !== 'string' || !address[key].trim() || address[key].length > 300)) {
+        sendResponse({ ok: false }); return;
+      }
+      if (scope === 'region') {
+        attempt?.cancel();
+        sendResponse({ ok: true }); return;
+      }
+      if (!running && viewMatches(address, scope, queue)) { sendResponse({ ok: true }); return; }
+      (async () => {
+        if (running) await running;
+        if (viewMatches(address, scope, queue)) return { ok: true };
+        return start(true, null, { address, viewOnly: true, viewScope: scope, viewQueue: queue });
+      })().then(sendResponse, () => sendResponse({ ok: false }));
+      return true;
     }
     if (message?.type === 'auto-refresh-state') {
       sendResponse({ owner: ownership.owns(), busy: !!running,
@@ -126,11 +163,6 @@
 
     function contextInvalidated(error) {
       return !chrome.runtime?.id || error?.message?.includes('Extension context invalidated');
-    }
-
-    function queueFromRaw(raw) {
-      const groups = raw.split(',').map(value => value.trim().match(/^(?:GPV)?(\d+(?:\.\d+)?)$/)?.[1]);
-      return groups.length && groups.every(Boolean) ? [...new Set(groups)].join(', ') : '';
     }
 
     // Only real interaction cancels automation; our synthetic events must not cancel it.
@@ -212,7 +244,7 @@
         // A similar spelling must never turn house 17 into house 1 or 117.
         if (house && wanted.match(/^\d+/)?.[0] !== candidate.match(/^\d+/)?.[0]) continue;
         const score = distance(wanted, candidate) / Math.max(wanted.length, candidate.length);
-        if ((house || draft || options.automatic) && score !== 0) continue;
+        if ((house || draft || options.automatic || options.viewOnly) && score !== 0) continue;
         const tie = distance(plain(target), plain(value));
         if (score <= 0.45 && (!best || score < best.score ||
             (score === best.score && tie < best.tie))) {
@@ -446,6 +478,7 @@
         const address = draft || response.address;
         if (!address) return { ok: false };
         addressId = address.id || null;
+        if (response.viewScope) { options.viewOnly = true; options.viewScope = response.viewScope; options.viewQueue = response.viewQueue || ''; }
         if (response.automatic) { options.automatic = true; options.background = true; }
         // The preferred copy may have claimed while this worker reply was in
         // flight. A fresh explicit navigation still takes precedence.
@@ -455,14 +488,28 @@
         if (!await ownership.acquire(signal) || signal.aborted) return { ok: false };
         // Kyiv's site has only street and house fields; the settlement is fixed.
         // Do not apply an address from another city to similarly named Kyiv streets.
+        const scope = options.viewScope || 'address';
+        const matchesTarget = () => viewMatches(address, scope, options.viewQueue);
+        if (options.viewOnly && matchesTarget()) return { ok: true };
         const isKyiv = /^(www\.)?dtek-kem\.com\.ua$/.test(location.hostname);
         if (isKyiv && normalize(address.city) !== normalize('Київ')) return;
         const fields = [
           ...(isKyiv ? [] : [{ id: 'city', value: address.city }]),
-          { id: 'street', value: address.street },
-          { id: 'house_num', value: address.house, house: true }
+          ...(options.viewOnly && scope === 'city' ? [] : [
+            { id: 'street', value: address.street },
+            { id: 'house_num', value: address.house, house: true }
+          ])
         ];
-        for (const field of fields) {
+        let selection = fields;
+        if (options.viewOnly) {
+          const current = pageFields();
+          const keys = { city: 'city', street: 'street', house_num: 'house' };
+          const changed = fields.findIndex(field => !AddressIdentity.matchesPage(address,
+            { ...address, [keys[field.id]]: current[keys[field.id]] }));
+          // A changed group for the same complete address needs a fresh house selection.
+          selection = changed < 0 ? (scope === 'queue' ? fields.slice(-1) : []) : fields.slice(changed);
+        }
+        for (const field of selection) {
           if (draft && !field.value.trim()) return { ok: true, complete: false };
           if (signal.aborted || !await selectField(field)) {
             if (!signal.aborted && missingField && (draft || address.id)) {
@@ -471,13 +518,17 @@
             return { ok: false, notFound: !!missingField && !signal.aborted,
               ...(missingField && !signal.aborted ? { missingField } : {}) };
           }
+          if (options.viewOnly && field.house) selectedFields = fields.map(item => [item.id, document.getElementById(item.id)?.value]);
+          if (options.viewOnly && matchesTarget()) return { ok: true };
         }
         if ((draft || options.automatic) && fields.some(field => {
           const input = document.getElementById(field.id);
           return !input || input.disabled || normalize(input.value, field.house) !== normalize(field.value, field.house);
         })) return { ok: false, notFound: true };
+        if (options.viewOnly && !matchesTarget()) return { ok: false, notFound: true };
         if (!signal.aborted) {
           selectedFields = fields.map(field => [field.id, document.getElementById(field.id)?.value]);
+          if (options.viewOnly) return { ok: true };
           if (draft) {
             await chrome.runtime.sendMessage({ type: 'address-selection-result', fields: draft, missingField: null });
             return { ok: true, complete: true };
@@ -547,6 +598,7 @@
       manual: () => manuallyStopped,
       automatic: () => options.automatic === true,
       addressId: () => addressId,
+      queue: () => selectedFields?.every(([id, value]) => document.getElementById(id)?.value === value) ? selectedQueue : '',
       endBackground() { options.background = false; watcher?.visibility(); },
       refresh: () => watcher?.update()
     };

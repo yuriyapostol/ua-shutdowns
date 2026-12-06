@@ -56,12 +56,12 @@ jobs:
           subprocess.run([
               'git', 'archive', '--format=zip', '--output=ua-shutdowns-' + version + '.zip', 'HEAD',
               'manifest.json', 'i18n-catalogs.js', 'i18n.js', 'background.js', 'dtek-sites.js', 'dtek-schedule.js', 'address-settings.js', 'address-identity.js', 'address-navigation.js', 'address-setup.js', 'auto-refresh.js', 'page-ownership.js', 'dtek-content-script.js', 'dtek-list-status.js', 'dtek-popup-closer.js',
-              'popup.html', 'popup.css', 'popup.js', 'schedule-sharing.mjs', 'vendor', '_locales', 'images', 'fonts', 'README.md', 'README.uk.md', 'CHANGELOG.md', 'CHANGELOG.uk.md', 'TRANSLATING.md', 'TRANSLATING.uk.md'
+              'popup.html', 'popup.css', 'popup.js', 'schedule-sharing.mjs', 'vendor', '_locales', 'images', 'fonts', 'LICENSE', 'PRIVACY.md', 'PRIVACY.uk.md', 'README.md', 'README.uk.md', 'CHANGELOG.md', 'CHANGELOG.uk.md', 'TRANSLATING.md', 'TRANSLATING.uk.md'
           ], check=True)
           # Check every manifest entry point, including scripts in MAIN world.
           with zipfile.ZipFile('ua-shutdowns-' + version + '.zip') as package:
               manifest = json.loads(package.read('manifest.json'))
-              required = {manifest['background']['service_worker'], manifest['action']['default_popup'], *manifest['icons'].values()}
+              required = {'LICENSE', manifest['background']['service_worker'], manifest['action']['default_popup'], *manifest['icons'].values()}
               for content in manifest.get('content_scripts', []):
                   required.update(content.get('js', []))
                   required.update(content.get('css', []))
@@ -76,6 +76,7 @@ jobs:
                       archive.write(path, path.as_posix())
               archive.write('PRIVACY.md')
               archive.write('PRIVACY.uk.md')
+              archive.write('LICENSE')
               archive.writestr('release-notes.md', notes)
           PY
       - name: Publish GitHub Release

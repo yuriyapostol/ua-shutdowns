@@ -1,22 +1,23 @@
-Salva i tuoi indirizzi, consulta gli orari delle interruzioni e condividili con familiari e amici.
+Consulta i programmi delle interruzioni di corrente per i tuoi indirizzi, segui le modifiche e condividili con i tuoi cari.
 
-Funzioni:
-• Più indirizzi con gruppi e orari delle interruzioni.
-• Inserimento automatico dell’indirizzo sul sito DTEK.
-• Aggiornamento manuale o automatico, ogni 60 minuti per impostazione predefinita. Puoi cambiare l’intervallo o disattivare l’aggiornamento automatico nelle impostazioni.
-• Archivio per data, disponibile anche offline.
-• Copia dei programmi come testo o trasferimento sul telefono tramite codice QR.
-• Chiusura facoltativa dei popup DTEK.
+L’estensione consente di:
+• Aprire il programma delle interruzioni di corrente sul sito regionale DTEK e compilare automaticamente l’indirizzo.
+• Monitorare i cambiamenti dei gruppi e dei programmi delle interruzioni per più indirizzi contemporaneamente.
+• Aggiornare automaticamente i programmi all’intervallo impostato.
+• Salvare i programmi ricevuti e consultare gli archivi per data, senza internet.
+• Copiare il programma come testo e trasferirlo al telefono tramite codice QR.
+• Chiudere, se lo desideri, i popup sui siti DTEK che ostacolano la visualizzazione.
 
-Novità della versione 0.8.6:
-• Abbiamo migliorato la selezione automatica degli indirizzi sul sito DTEK. Per ogni indirizzo, l’aggiornamento automatico ricarica ora la pagina, come quello manuale, e attende che gli elenchi di località, vie ed edifici siano pronti prima di effettuare la selezione.
-• Se un elenco DTEK viene caricato correttamente ma non contiene la località, la via o l’edificio richiesto, l’estensione mostra un avviso sotto la scheda dell’indirizzo e il campo corrispondente nel modulo di aggiunta o modifica. Gli orari salvati restano disponibili. L’indirizzo viene verificato di nuovo all’intervallo abituale o manualmente, senza nuovi tentativi ogni minuto.
-• Se un errore della richiesta impedisce di caricare l’orario, l’estensione riprova dopo un minuto. Ogni ciclo prevede al massimo tre tentativi, incluso quello iniziale. Dopo il terzo errore, un nuovo ciclo inizia dopo l’intervallo indicato nelle impostazioni, con il contatore dei tentativi azzerato. Anche un aggiornamento manuale riuscito azzera il contatore e riavvia l’intervallo abituale.
-• Dopo l’aggiornamento automatico, la pagina DTEK resta sull’ultimo indirizzo caricato e sulla sua regione. Non torna più all’indirizzo iniziale. L’estensione non cambia la scheda attiva durante l’aggiornamento.
+Novità della versione 1.0.0:
+• Se non ci sono schede DTEK aperte, l’aggiornamento automatico crea una scheda temporanea in background e la chiude dopo aver ricevuto i dati. Se passi a quella scheda, rimane aperta. Se l’aggiornamento non può terminare automaticamente, usa il pulsante Apri per continuare.
+• Fai clic su un indirizzo, una località o un operatore regionale per visualizzarlo sul sito DTEK. I valori già corrispondenti restano invariati e la pagina non viene ricaricata inutilmente.
+• Moduli e avvisi migliorati: suggerimenti ed errori appaiono vicino ai dati interessati. Aprire DTEK durante la modifica mantiene il testo inserito e la modalità di modifica.
+• L’intervallo predefinito di aggiornamento automatico è di 30 minuti; le impostazioni esistenti vengono mantenute.
+• Aggiunta una guida con istruzioni brevi e collegamenti alla documentazione. Il progetto ora usa la licenza MIT. Allineate tutte le undici lingue dell’interfaccia.
 
 Supporta DTEK a Kyiv e nelle regioni di Kyiv, Dnipropetrovsk, Odesa e Donetsk. Inserisci gli indirizzi in ucraino, come sul sito DTEK.
 
-Per ottenere nuovi programmi serve internet. L’aggiornamento automatico usa le schede DTEK aperte mentre il browser è in esecuzione. Offline sono disponibili solo i programmi salvati. L’assenza di dati non significa che non ci saranno interruzioni.
+Per ottenere programmi aggiornati servono internet e il browser aperto. L’estensione usa le schede DTEK o apre una scheda temporanea in background. Offline sono disponibili solo i programmi salvati. L’assenza di dati non significa assenza di interruzioni.
 
 Indirizzi, impostazioni e programmi restano nel tuo browser. L’estensione non li invia allo sviluppatore e non usa strumenti di analisi o tracciamento. Il sito DTEK elabora il tuo indirizzo per fornire i programmi. I codici QR vengono generati localmente e decidi tu quando condividere. Gli archivi vengono conservati per 365 giorni per impostazione predefinita; puoi eliminarli o cambiare la durata nelle impostazioni.
 

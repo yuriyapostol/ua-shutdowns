@@ -57,5 +57,16 @@ const AddressIdentity = (() => {
     return address.region === page.region && house(address.house) === house(page.house) &&
       sameName(address.city, page.city, settlementAliases) && sameName(address.street, page.street, streetAliases);
   }
-  return Object.freeze({ requiresConfirmation, matchesPage });
+  function matchesView(address, page, scope = 'address', queue = '') {
+    if (!address || !page || address.region !== page.region) return false;
+    if (scope === 'region') return true;
+    if (typeof page.city !== 'string' || !page.city.trim() || !sameName(address.city, page.city, settlementAliases)) return false;
+    if (scope === 'city') return true;
+    if (scope === 'queue') {
+      const groups = value => [...new Set(value.split(',').map(group => group.trim()).filter(Boolean))].sort().join(',');
+      return typeof queue === 'string' && !!groups(queue) && typeof page.queue === 'string' && groups(page.queue) === groups(queue);
+    }
+    return scope === 'address' && matchesPage(address, page);
+  }
+  return Object.freeze({ requiresConfirmation, matchesPage, matchesView });
 })();

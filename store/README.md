@@ -2,7 +2,7 @@
 
 **English** · [Українська](README.uk.md)
 
-Detailed listing descriptions cover every interface language shipped in version 0.8.6. They are plain text for pasting into the Developer Dashboard; repository changes do not update the store automatically.
+Detailed listing descriptions cover every interface language shipped in version 1.0.0. They are plain text for pasting into the Developer Dashboard; repository changes do not update the store automatically.
 
 Do not repeat the extension name as the first line of the detailed description: the store displays it separately from `extension_name`. Start with the explanation of what the extension helps users do.
 
@@ -26,6 +26,8 @@ Promotional banners are shared across locales in Chrome Web Store. The translate
 
 ## Fields and assets
 
+Screenshot capture rejects black or unreadable images, such as captures from a locked desktop, before replacing an existing file. Unlock the desktop and retry with Chrome visible.
+
 Generate five screenshots per language with `npm run store:screenshots -- --overwrite` after preparing a dedicated browser profile. See the [automation guide (Ukrainian)](SCREENSHOTS.uk.md). Captures are 1280 × 800 PNGs including the browser toolbar, real extension popup, and page scrollbar; Linux X11 and GNOME Wayland are supported.
 
 Each locale also has `banner-440x280.svg` and `banner-440x280.png`. Run `npm run store:banners` to generate all eleven from the [Ukrainian SVG](uk/banner-440x280.svg), changing only the translated caption and its line breaks and exporting 440 × 280 PNGs through Inkscape. Requires Inkscape and Ubuntu Light / Medium fonts. Existing outputs are replaced; the Ukrainian source SVG is preserved. Use `--languages en,pl` for selected languages or `--output /tmp/ua-shutdowns-banners` for another output directory. The script checks translated text bounds and PNG dimensions.
@@ -47,25 +49,25 @@ Upload the extension ZIP, select each supported listing language and paste its d
 
 Descriptions link to existing English or Ukrainian documentation and clearly label its language. The public policy is maintained in those two languages. Do not imply that help or policies have additional translations.
 
-The descriptions briefly explain the main features, supported regions, refresh requirements and privacy. The “New in 0.8.6” section covers significant changes for this version from the changelog. When preparing the next version, update that section in all eleven languages; keep details in the changelog and documentation.
+The descriptions briefly explain the main features, supported regions, refresh requirements and privacy. The “New in 1.0.0” section covers significant changes for this version from the changelog. When preparing the next version, update that section in all eleven languages; keep details in the changelog and documentation.
 
-The materials reflect version **0.8.6**. GitHub Release includes two separate archives:
+The materials reflect version **1.0.0**. GitHub Release includes two separate archives:
 
-- `ua-shutdowns-0.8.6.zip`: upload this extension package on the dashboard’s Package tab.
-- `ua-shutdowns-store-0.8.6.zip`: unpack this handoff archive; it contains all eleven descriptions, screenshots, privacy guidance and the complete bilingual release notes. It is not an extension package.
+- `ua-shutdowns-1.0.0.zip`: upload this extension package on the dashboard’s Package tab.
+- `ua-shutdowns-store-1.0.0.zip`: unpack this handoff archive; it contains all eleven descriptions, screenshots, privacy guidance and the complete bilingual release notes. It is not an extension package.
 
-After uploading the ZIP, compare descriptions and screenshots with `npm run store:sync -- --preview`, then save drafts with `npm run store:sync -- --apply` when ready. The command never submits for review. Check Privacy practices separately; 0.8.6 adds no permissions or host access. Missing-entry results are stored locally, and a bundled script reads list-loading status on supported DTEK pages; see the updated privacy guidance. Uploading the ZIP does not update listing text or images. See the [sync guide](SYNC.md).
+After uploading the ZIP, compare descriptions and screenshots with `npm run store:sync -- --preview`, then save drafts with `npm run store:sync -- --apply` when ready. The command never submits for review. Check Privacy practices separately; 1.0.0 adds no permissions or host access. Automatic refresh may open a temporary background DTEK tab and close it after updating; a tab the user activates stays open. Session storage also retains unfinished address forms and update notices; see the updated privacy guidance. Uploading the ZIP does not update listing text or images. See the [sync guide](SYNC.md).
 
-GitHub notes automatically use the preceding published stable GitHub release, rather than the preceding commit or changelog heading. With 0.8.5 as the previous release, 0.8.6 includes only its own changes; an older previous release also includes the intermediate versions. A Web Store release can lag behind GitHub; confirm its published version in the dashboard before updating the listing. Preview any needed range with `python3 scripts/release_notes.py 0.8.6 --previous-version 0.8.5`.
+GitHub notes automatically use the preceding published stable GitHub release, rather than the preceding commit or changelog heading. With 0.8.6 as the previous release, 1.0.0 includes only its own changes; an older previous release also includes the intermediate versions. A Web Store release can lag behind GitHub; confirm its published version in the dashboard before updating the listing. Preview any needed range with `python3 scripts/release_notes.py 1.0.0 --previous-version 0.8.6`.
 
 Validation: `node scripts/check-locales.cjs` checks catalog completeness, name/summary limits and that each existing store locale has a nonempty description and a matching interface catalog. When adding a language, review description parity and the store's detailed-description limit as well.
 
-## Publishing update 0.8.6
+## Publishing update 1.0.0
 
-1. Upload `ua-shutdowns-0.8.6.zip` on the Package tab. The package includes all eleven supported languages.
+1. Upload `ua-shutdowns-1.0.0.zip` on the Package tab. The package includes all eleven supported languages.
 2. Run `npm run store:sync -- --preview` to compare materials, then `npm run store:sync -- --apply` when ready to save descriptions and localized screenshots as drafts.
-3. Review the listing preview and the “New in 0.8.6” sections. The promotional banner is shared across locales; select one prepared variant.
-4. Check Privacy practices and the policy link. No new permissions or host access were added; the policy now documents local missing-entry results and list-status checks.
+3. Review the listing preview and the “New in 1.0.0” sections. The promotional banner is shared across locales; select one prepared variant.
+4. Check Privacy practices and the policy link. No new permissions or host access were added; the policy documents temporary background tabs and unfinished address forms.
 5. Submit for review only after release preparation is complete. The sync script does not submit the update.
 
-Main changes: fresh pages for automatic address selection, missing-locality/street/building notices, up to three attempts for request errors, and keeping the last loaded address selected.
+Main changes: temporary background tabs for automatic updates, a 30-minute default interval, viewing addresses without unnecessary reloads, clearer notices and preserved edit forms, built-in Help, MIT licensing and aligned translations.

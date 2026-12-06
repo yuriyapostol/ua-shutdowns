@@ -1,22 +1,23 @@
-Zapisuj swoje adresy, sprawdzaj godziny wyłączeń i udostępniaj harmonogramy bliskim.
+Przeglądaj harmonogramy wyłączeń prądu dla swoich adresów, śledź ich zmiany i dziel się nimi z bliskimi.
 
-Funkcje:
-• Wiele adresów z grupami i godzinami wyłączeń.
-• Automatyczne wpisywanie adresu na stronie DTEK.
-• Odświeżanie ręczne lub automatyczne, domyślnie co 60 minut. Zmień odstęp lub wyłącz automatyczne odświeżanie w ustawieniach.
-• Archiwum według dat, dostępne również bez internetu.
-• Kopiowanie harmonogramów jako tekstu lub przesyłanie na telefon za pomocą kodu QR.
-• Opcjonalne zamykanie wyskakujących okien DTEK.
+Rozszerzenie pozwala:
+• Otworzyć harmonogram wyłączeń prądu na regionalnej stronie DTEK i automatycznie uzupełnić adres.
+• Śledzić zmiany grup i harmonogramów wyłączeń dla wielu adresów jednocześnie.
+• Automatycznie aktualizować harmonogramy w ustawionych odstępach.
+• Zapisywać otrzymane harmonogramy i przeglądać archiwa według dat, bez internetu.
+• Kopiować harmonogram jako tekst i przesyłać go na telefon za pomocą kodu QR.
+• Opcjonalnie zamykać wyskakujące okna na stronach DTEK, które utrudniają przeglądanie.
 
-Nowości w wersji 0.8.6:
-• Usprawniliśmy automatyczne wybieranie adresu na stronie DTEK. Dla każdego adresu automatyczne odświeżanie ponownie ładuje teraz stronę, tak jak odświeżanie ręczne, i czeka na gotowość list miejscowości, ulic i budynków przed dokonaniem wyboru.
-• Jeśli poprawnie załadowana lista DTEK nie zawiera szukanej miejscowości, ulicy lub budynku, rozszerzenie wyświetla komunikat pod kartą adresu i odpowiednim polem formularza dodawania lub edycji. Zapisane harmonogramy pozostają dostępne. Adres zostanie sprawdzony ponownie po zwykłym interwale albo ręcznie, bez ponawiania co minutę.
-• Jeśli błąd żądania uniemożliwi pobranie harmonogramu, rozszerzenie ponowi próbę po minucie. Jeden cykl obejmuje najwyżej trzy próby, łącznie z pierwszą. Po trzecim niepowodzeniu nowy cykl rozpocznie się po interwale określonym w ustawieniach, z wyzerowanym licznikiem prób. Udane ręczne odświeżenie również zeruje licznik i rozpoczyna odliczanie zwykłego interwału od nowa.
-• Po automatycznym odświeżeniu strona DTEK pozostaje na ostatnio załadowanym adresie i jego regionie. Nie wraca już do adresu początkowego. Rozszerzenie podczas odświeżania nie przełącza aktywnej karty.
+Nowości w wersji 1.0.0:
+• Jeśli nie ma otwartych kart DTEK, automatyczna aktualizacja tworzy tymczasową kartę w tle i zamyka ją po odebraniu danych. Karta, na którą przejdziesz, pozostaje otwarta. Jeśli aktualizacja nie może zakończyć się automatycznie, użyj przycisku Otwórz.
+• Kliknij adres, miejscowość lub operatora regionalnego, aby zobaczyć stronę DTEK. Zgodne wartości pozostają bez zmian, a strona nie jest niepotrzebnie przeładowywana.
+• Ulepszone formularze i komunikaty: wskazówki oraz błędy pojawiają się przy odpowiednich danych. Otwarcie DTEK podczas edycji zachowuje wpisany tekst i tryb edycji.
+• Domyślny odstęp automatycznej aktualizacji wynosi 30 minut; wcześniejsze ustawienia są zachowane.
+• Dodano pomoc z krótką instrukcją i łączami do dokumentacji. Projekt jest teraz na licencji MIT. Ujednolicono wszystkie jedenaście języków interfejsu.
 
 Obsługuje DTEK w Kijowie oraz obwodach kijowskim, dniepropetrowskim, odeskim i donieckim. Wpisuj adresy po ukraińsku, tak jak na stronie DTEK.
 
-Do pobrania nowych harmonogramów potrzebny jest internet. Automatyczne odświeżanie korzysta z otwartych kart DTEK, gdy przeglądarka jest uruchomiona. Bez internetu dostępne są tylko zapisane harmonogramy. Brak danych nie oznacza braku wyłączeń.
+Nowe harmonogramy wymagają internetu i uruchomionej przeglądarki. Rozszerzenie korzysta z kart DTEK lub otwiera tymczasową kartę w tle. Offline dostępne są tylko zapisane harmonogramy. Brak danych nie oznacza braku wyłączeń.
 
 Adresy, ustawienia i harmonogramy pozostają w Twojej przeglądarce. Rozszerzenie nie wysyła ich twórcy i nie używa narzędzi analitycznych ani śledzenia. Strona DTEK przetwarza Twój adres, aby pobrać harmonogram. Kody QR powstają lokalnie, a Ty decydujesz, kiedy udostępniać. Archiwa są domyślnie przechowywane przez 365 dni; możesz je usunąć lub zmienić ten okres w ustawieniach.
 

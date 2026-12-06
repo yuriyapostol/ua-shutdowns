@@ -1,22 +1,23 @@
-Ukládejte si adresy, sledujte časy výpadků a sdílejte rozvrhy se svými blízkými.
+Prohlížejte rozvrhy výpadků proudu pro své adresy, sledujte jejich změny a sdílejte je se svými blízkými.
 
-Funkce:
-• Více adres se skupinami a časy výpadků.
-• Automatické vyplnění adresy na webu DTEK.
-• Ruční nebo automatická aktualizace, ve výchozím nastavení každých 60 minut. Interval můžete změnit nebo automatické aktualizace vypnout v nastavení.
-• Archiv rozvrhů podle data, dostupný i bez internetu.
-• Kopírování rozvrhu jako textu a přenos do telefonu pomocí QR kódu.
-• Volitelné zavírání vyskakovacích oken DTEK.
+Rozšíření umožňuje:
+• Otevřít rozvrh výpadků proudu na regionálním webu DTEK a automaticky vyplnit adresu.
+• Sledovat změny skupin a rozvrhů výpadků pro více adres současně.
+• Automaticky aktualizovat rozvrhy v nastaveném intervalu.
+• Ukládat získané rozvrhy a prohlížet archivy podle data, bez internetu.
+• Kopírovat rozvrh jako text a přenést jej do telefonu pomocí QR kódu.
+• Volitelně zavírat vyskakovací okna na webech DTEK, která brání prohlížení.
 
-Novinky ve verzi 0.8.6:
-• Vylepšili jsme automatický výběr adresy na webu DTEK. Automatická aktualizace nyní pro každou adresu znovu načte stránku stejně jako ruční aktualizace a před výběrem počká na načtení seznamů obcí, ulic a budov.
-• Pokud úspěšně načtený seznam DTEK neobsahuje požadovanou obec, ulici nebo budovu, zobrazí se upozornění pod kartou adresy a příslušným polem formuláře pro přidání či úpravu adresy. Uložené rozvrhy zůstávají dostupné. Adresa se znovu ověří v běžném intervalu nebo ručně, bez opakování každou minutu.
-• Pokud načtení rozvrhu selže kvůli chybě požadavku, rozšíření to zkusí znovu za minutu. V jednom cyklu proběhnou nejvýše tři pokusy včetně prvního. Po třetím neúspěchu začne nový cyklus po intervalu určeném v nastavení a počítadlo pokusů se vynuluje. Úspěšná ruční aktualizace také vynuluje počítadlo a zahájí nový běžný interval.
-• Po automatické aktualizaci zůstane stránka DTEK na poslední načtené adrese a jejím regionu. Na původní adresu se již nevrací. Rozšíření při aktualizaci nepřepíná aktivní kartu.
+Novinky ve verzi 1.0.0:
+• Pokud není otevřená karta DTEK, automatická aktualizace vytvoří dočasnou kartu na pozadí a po získání dat ji zavře. Karta, na kterou přepnete, zůstane otevřená. Pokud aktualizaci nelze dokončit automaticky, pokračujte tlačítkem Otevřít.
+• Kliknutím na adresu, obec nebo regionálního provozovatele zobrazíte web DTEK. Shodné hodnoty se nemění a stránka se zbytečně nenačítá znovu.
+• Vylepšené formuláře adres a zprávy: nápovědy a chyby se zobrazují u příslušných údajů. Otevření DTEK při úpravě zachová zadaný text i režim úprav.
+• Výchozí interval automatické aktualizace je 30 minut; dosavadní nastavení zůstává zachováno.
+• Přidána nápověda se stručnými pokyny a odkazy na dokumentaci. Projekt nově používá licenci MIT. Sjednoceno všech jedenáct jazyků rozhraní.
 
 Podporuje DTEK v Kyjevě a v Kyjevské, Dněpropetrovské, Oděské a Doněcké oblasti. Adresy zadávejte ukrajinsky, stejně jako na webu DTEK.
 
-K získání aktuálních rozvrhů je potřeba internet. Automatické aktualizace probíhají přes otevřené karty DTEK, když je prohlížeč spuštěný. Bez internetu lze prohlížet pouze uložené rozvrhy. Chybějící data neznamenají, že nebudou výpadky.
+K získání aktuálních rozvrhů je potřeba internet a spuštěný prohlížeč. Rozšíření používá karty DTEK nebo otevře dočasnou kartu na pozadí. Bez internetu lze prohlížet pouze uložené rozvrhy. Chybějící data neznamenají, že nebudou výpadky.
 
 Adresy, nastavení a rozvrhy se ukládají ve vašem prohlížeči. Rozšíření je neposílá vývojáři a nepoužívá analytiku ani sledování. Pro získání rozvrhu zpracovává adresu web DTEK. QR kódy se vytvářejí místně a o sdílení rozhodujete vy. Archivy se ve výchozím nastavení uchovávají 365 dnů; v nastavení je můžete smazat nebo změnit dobu uchování.
 

@@ -5,6 +5,37 @@ const AutoRefresh = (() => {
   const key = tabId => `automatic-refresh:${tabId}`;
   const attemptsKey = 'automatic-refresh-attempts';
   const generations = new Map();
+  const claimed = new Set();
+  const ownedKey = tabId => `automatic-refresh-owned:${tabId}`;
+  const issueKey = addressId => `automatic-refresh-issue:${addressId}`;
+  async function needsTab(address) {
+    await chrome.storage.session.set({ [issueKey(address.id)]: {
+      revision: address.revision, observedAt: DtekSchedule.lastUpdatedAt(address)
+    } });
+  }
+  async function needsTabs(ids) {
+    const addresses = await AddressSettings.list();
+    const minutes = await preferences();
+    for (const address of addresses) {
+      if (minutes && ids.includes(address.id) && dueAt(address, minutes) <= Date.now()) await needsTab(address);
+    }
+  }
+  async function activated(tabId) {
+    // Remember synchronously: activation may race with the final storage read.
+    claimed.add(tabId);
+    await chrome.storage.session.remove(ownedKey(tabId));
+    await resume(tabId);
+  }
+  async function closeOwned(tabId) {
+    const generation = generations.get(tabId) || 0;
+    const owned = (await chrome.storage.session.get(ownedKey(tabId)))[ownedKey(tabId)];
+    if (!owned) return;
+    try {
+      const tab = await chrome.tabs.get(tabId);
+      if ((generations.get(tabId) || 0) === generation && !claimed.has(tabId) && !tab.active && (validPage(tab.url) || !tab.url || tab.url === 'about:blank')) await chrome.tabs.remove(tabId);
+    } catch { /* The user may already have closed the temporary tab. */ }
+    await chrome.storage.session.remove(ownedKey(tabId));
+  }
   let inFlight = null;
   let resumeRequested = false;
   let configuration = Promise.resolve();
@@ -42,6 +73,7 @@ const AutoRefresh = (() => {
   }
   async function succeeded(address) {
     const attempts = (await chrome.storage.session.get(attemptsKey))[attemptsKey] || {};
+    await chrome.storage.session.remove(issueKey(address.id));
     delete attempts[address.id];
     await chrome.storage.session.set({ [attemptsKey]: attempts });
   }
@@ -62,6 +94,7 @@ const AutoRefresh = (() => {
   async function cancel(tabId) {
     generations.set(tabId, (generations.get(tabId) || 0) + 1);
     await chrome.storage.session.remove(key(tabId));
+    await chrome.storage.session.remove(ownedKey(tabId));
     control(tabId, 'stop-auto-refresh');
   }
   async function preferences() { return (await AddressSettings.loadPreferences()).autoRefreshMinutes; }
@@ -72,7 +105,13 @@ const AutoRefresh = (() => {
         await chrome.alarms.clear(alarmName);
         await chrome.storage.session.remove(attemptsKey);
         const session = await chrome.storage.session.get(null);
-        for (const name of Object.keys(session)) if (name.startsWith('automatic-refresh:')) await cancel(Number(name.split(':')[1]));
+        for (const name of Object.keys(session)) {
+          if (name.startsWith('automatic-refresh-issue:')) await chrome.storage.session.remove(name);
+          if (!name.startsWith('automatic-refresh:')) continue;
+          const tabId = Number(name.split(':')[1]);
+          await closeOwned(tabId);
+          await cancel(tabId);
+        }
         return;
       }
       const addresses = (await AddressSettings.list()).filter(address => DtekSites.get(address.region));
@@ -105,7 +144,8 @@ const AutoRefresh = (() => {
     const deadline = Date.now() + 45000;
     while (current() && Date.now() < deadline) {
       const tab = await chrome.tabs.get(tabId);
-      if (!validPage(tab.url)) return null;
+      if ((!tab.url || tab.url === 'about:blank') && validPage(tab.pendingUrl, region)) { await pause(500); continue; }
+      if (!validPage(tab.url) || tab.frozen) return null;
       const state = await probe(tabId);
       if (!validPage(tab.url, region)) {
         // tabs.update can resolve while url still names the previous document.
@@ -135,13 +175,13 @@ const AutoRefresh = (() => {
     };
     const load = async (region, address) => {
       const latest = await chrome.tabs.get(tab.id);
-      if (!validPage(latest.url, job.region) || !current() || !await preferences()) return false;
-      state = latest.discarded ? null : await probe(tab.id);
-      if ((!latest.discarded && !idle(state)) || await AddressSetup.forPage(tab.id, latest.url)) return false;
+      if ((!(job.creating && (!latest.url || latest.url === 'about:blank')) && !validPage(latest.url, job.region)) || !current() || !await preferences()) return false;
+      state = latest.discarded || job.creating ? null : await probe(tab.id);
+      if ((!latest.discarded && !job.creating && !idle(state)) || await AddressSetup.forPage(tab.id, latest.url)) return false;
       job.region = region;
       job.loading = true;
       if (!await persist() || address && !await bind(address)) return false;
-      if (!current() || !latest.discarded && !idle(await probe(tab.id))) return false;
+      if (!current() || !latest.discarded && !job.creating && !idle(await probe(tab.id))) return false;
       if (validPage(latest.url, region)) await chrome.tabs.reload(tab.id);
       else await chrome.tabs.update(tab.id, { url: DtekSites.get(region).url });
       const loaded = await ready(tab.id, region, current, state?.pageToken || null);
@@ -149,6 +189,7 @@ const AutoRefresh = (() => {
       if (!idle(loaded)) return false;
       state = loaded;
       job.loading = false;
+      delete job.creating;
       return persist();
     };
     try {
@@ -161,16 +202,21 @@ const AutoRefresh = (() => {
           job.remaining.shift(); if (!await persist()) return; continue;
         }
         const latest = await chrome.tabs.get(tab.id);
-        if (!validPage(latest.url, job.region)) { await cancel(tab.id); return; }
-        if (latest.frozen || latest.status === 'loading') return;
-        state = latest.discarded ? null : await probe(tab.id);
-        if ((!latest.discarded && !idle(state)) || await AddressSetup.forPage(tab.id, latest.url)) return;
+        if (!(job.creating && (!latest.url || latest.url === 'about:blank')) && !validPage(latest.url, job.region)) { await cancel(tab.id); return; }
+        if (latest.frozen) {
+          try {
+            await chrome.tabs.reload(tab.id);
+            if (!await ready(tab.id, job.region, current, null)) { await needsTabs(job.remaining); return; }
+          } catch { await needsTabs(job.remaining); return; }
+        } else if (!job.creating && latest.status === 'loading') return;
+        state = latest.discarded || job.creating ? null : await probe(tab.id);
+        if ((!latest.discarded && !job.creating && !idle(state)) || await AddressSetup.forPage(tab.id, latest.url)) return;
         await recordAttempt(saved);
         try {
           // Use the same fresh-document path as manual refresh for every address.
           // Reusing a form can leave pending site requests and dependent house
           // suggestions from its previous address.
-          if (!await load(saved.region, saved)) return;
+          if (!await load(saved.region, saved)) { if (current()) await needsTabs(job.remaining); return; }
           const fresh = (await AddressSettings.list()).find(address => address.id === saved.id);
           // Shared group archives can acquire a fresh timestamp from another
           // address. Only skip selection if this document also shows our address.
@@ -191,7 +237,14 @@ const AutoRefresh = (() => {
         if (!await persist()) return;
       }
       if (current()) await chrome.storage.session.remove(key(tab.id));
-    } finally { control(tab.id, 'end-auto-refresh'); }
+    } finally {
+      control(tab.id, 'end-auto-refresh');
+      const owned = (await chrome.storage.session.get(ownedKey(tab.id)))[ownedKey(tab.id)];
+      if (owned && current()) {
+        await chrome.storage.session.remove(key(tab.id));
+        await closeOwned(tab.id);
+      }
+    }
   }
   async function work(resumeOnly) {
     const minutes = await preferences();
@@ -205,17 +258,39 @@ const AutoRefresh = (() => {
     for (const [name, job] of Object.entries(session)) {
       if (!name.startsWith('automatic-refresh:')) continue;
       const tabId = Number(name.split(':')[1]);
-      const tab = tabs.find(tab => tab.id === tabId);
-      if (job.version !== 3 || !tab || !validPage(tab.url, job.region) && !(job.loading && validPage(tab.pendingUrl, job.region))) { await cancel(tabId); continue; }
+      let tab = tabs.find(tab => tab.id === tabId);
+      if (!tab && job.creating) {
+        try {
+          const pending = await chrome.tabs.get(tabId);
+          if (!pending.url || pending.url === 'about:blank') { tab = pending; tabs.push(tab); }
+        } catch { /* The temporary tab was closed. */ }
+      }
+      if (job.version !== 3 || !tab || !validPage(tab.url, job.region) && !(job.loading && validPage(tab.pendingUrl, job.region)) && !(job.creating && (!tab.url || tab.url === 'about:blank'))) { await cancel(tabId); continue; }
       reserved.add(tabId);
       job.remaining.forEach(id => queued.add(id));
-      try { if (validPage(tab.url, job.region)) await refreshTab(tab, job); }
+      try { if (validPage(tab.url, job.region) || job.creating) await refreshTab(tab, job); }
       catch (error) { console.warn('UA Shutdowns: automatic refresh stopped for a tab.', error); }
     }
     if (resumeOnly) return;
     const due = addresses.filter(address => DtekSites.get(address.region) && !queued.has(address.id) &&
       dueAt(address, minutes, session[attemptsKey] || {}) <= Date.now());
     if (!due.length) return;
+    if (!tabs.length) {
+      let tab;
+      try {
+        tab = await chrome.tabs.create({ url: 'about:blank', active: false });
+        if (!Number.isInteger(tab?.id)) throw new Error('No tab was created');
+        await chrome.storage.session.set({ [ownedKey(tab.id)]: true });
+        const job = { version: 3, region: due[0].region, remaining: due.map(address => address.id), creating: true };
+        await chrome.storage.session.set({ [key(tab.id)]: job });
+        await refreshTab(tab, job);
+      } catch (error) {
+        await needsTabs(due.map(address => address.id));
+        if (tab?.id != null) { await closeOwned(tab.id); await cancel(tab.id); }
+        console.warn('UA Shutdowns: background tab could not refresh schedules.', error);
+      }
+      return;
+    }
     const candidates = [];
     for (const tab of tabs) {
       if (reserved.has(tab.id)) continue;
@@ -252,7 +327,7 @@ const AutoRefresh = (() => {
       const { tab } = candidate;
       const job = { version: 3, region: DtekSites.forUrl(tab.url).id, remaining: candidate.ids };
       await chrome.storage.session.set({ [key(tab.id)]: job });
-      if (candidate.unavailable && !tab.discarded) continue;
+      if (candidate.unavailable && !tab.discarded && !tab.frozen) continue;
       try { await refreshTab(tab, job); }
       catch (error) { console.warn('UA Shutdowns: automatic refresh stopped for a tab.', error); }
     }
@@ -269,12 +344,23 @@ const AutoRefresh = (() => {
   async function resume(tabId) {
     if ((await chrome.storage.session.get(key(tabId)))[key(tabId)]) void run(true).catch(() => {});
   }
+  async function openAddress(address, { preferAddress = false, viewOnly = false, viewScope = 'address', viewQueue = '' } = {}) {
+    const session = await chrome.storage.session.get(null);
+    for (const [name, job] of Object.entries(session)) {
+      if (name.startsWith('automatic-refresh:') && job.remaining?.includes(address.id)) {
+        const tabId = Number(name.split(':')[1]);
+        claimed.add(tabId);
+        await cancel(tabId);
+      }
+    }
+    return AddressNavigation.navigate(address, { activate: true, preferAddress, viewOnly, viewScope, viewQueue });
+  }
   async function updated(tabId, change) {
     if (change.url) {
       const job = (await chrome.storage.session.get(key(tabId)))[key(tabId)];
       if (!job?.loading || !validPage(change.url, job.region)) await cancel(tabId);
     }
-    if (change.status === 'complete') await resume(tabId);
+    if (change.status === 'complete' || change.frozen === false) await resume(tabId);
   }
-  return { alarmName, key, configure, run, resume, cancel, updated };
+  return { alarmName, key, configure, run, resume, cancel, updated, activated, openAddress };
 })();

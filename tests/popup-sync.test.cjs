@@ -5,11 +5,17 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 
-async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl, modalOpen = false, url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavailable = false, uiLocale = 'uk', interfaceLanguage, failLanguageSave = false, house = '17', pageFields = null, draft = null, navigationError = false, captureResult = true, returnToList = false, popupOffer = false, observedAt, autoRefreshMinutes, scheduleLines = [[[60, 120]]], lookupField = null, previewResult = null } = {}) {
+async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl, modalOpen = false, url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavailable = false, uiLocale = 'uk', interfaceLanguage, failLanguageSave = false, house = '17', pageFields = null, draft = null, navigationError = false, captureResult = true, returnToList = false, popupOffer = false, observedAt, autoRefreshMinutes, scheduleLines = [[[60, 120]]], lookupField = null, refreshIssue = null, previewResult = null, extraAddresses = [], formContext = null, refreshIssueRecords = {}, clipboardWrite = null } = {}) {
   class Element {
     constructor() { this.children = []; this.value = ''; this.dataset = {}; this.hidden = false; this.events = new Map(); this.attributes = new Map(); this.style = {}; this.scrollHeight = 200; }
     insertBefore(child, before) { this.children = this.children.filter(item => item !== child); const index = this.children.indexOf(before); this.children.splice(index < 0 ? this.children.length : index, 0, child); }
-    append(...children) { this.children.push(...children); }
+    append(...children) {
+      for (const child of children) {
+        if (child.parentElement) child.parentElement.children = child.parentElement.children.filter(item => item !== child);
+        child.parentElement = this;
+        this.children.push(child);
+      }
+    }
     replaceChildren(...children) { this.children = children; }
     setAttribute(name, value) { this.attributes.set(name, String(value)); }
     getAttribute(name) { return this.attributes.get(name) ?? null; }
@@ -31,7 +37,7 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
     querySelectorAll: () => []
   };
   const date = '2026-11-19';
-  const data = { interfaceLanguage, scheduleData: fixtureState([{ id: 'fixture', region: 'krem', city: 'Обухів', street: 'Миру', house, queue: '5.2', schedules: { [date]: { date, lines: scheduleLines, queue: '5.2' } } }]) };
+  const data = { interfaceLanguage, scheduleData: fixtureState([{ id: 'fixture', region: 'krem', city: 'Обухів', street: 'Миру', house, queue: '5.2', schedules: { [date]: { date, lines: scheduleLines, queue: '5.2' } } }, ...extraAddresses]) };
   if (lookupField) data.addressLookupResults = { fixture: { revision: 1, field: lookupField, checkedAt: Date.UTC(2026, 10, 19, 12) } };
   if (observedAt !== undefined) Object.values(data.scheduleData.archives)[0].days[date][0].observedAt = observedAt;
   data.popupOfferPending = popupOffer;
@@ -42,6 +48,9 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
   const navigation = [];
   const session = draft ? { 'address-add-draft': structuredClone(draft) } : {};
   if (returnToList) session.addressListAfterAdd = 7;
+  if (refreshIssue) session['automatic-refresh-issue:fixture'] = structuredClone(refreshIssue);
+  if (formContext) session['address-form-context'] = structuredClone(formContext);
+  for (const [id, issue] of Object.entries(refreshIssueRecords)) session['automatic-refresh-issue:' + id] = structuredClone(issue);
   let closed = false;
   let activated;
   let storageChanged;
@@ -60,7 +69,7 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
       },
       onChanged: { addListener(fn) { storageChanged = fn; } }
     },
-    runtime: { onMessage: { addListener(fn) { messageListener = fn; } }, async sendMessage(message) {
+    runtime: { getManifest: () => JSON.parse(readFileSync(require.resolve('../manifest.json'), 'utf8')), onMessage: { addListener(fn) { messageListener = fn; } }, async sendMessage(message) {
       navigation.push(structuredClone(message));
       if (navigationError) return { ok: false };
       if (message.type === 'capture-new-address') return { ok: true, captured: captureResult };
@@ -84,18 +93,24 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
       }
     }
   };
+  const clipboard = { async writeText(value) { if (clipboardWrite) await clipboardWrite(value); } };
   const source = ['dtek-sites.js', 'dtek-schedule.js', 'address-identity.js', 'address-settings.js', 'address-navigation.js', 'address-setup.js', 'popup.js']
     .map(file => readFileSync(require.resolve('../' + file), 'utf8')).join('\n');
-  vm.runInNewContext(i18nFixtureSource(uiLocale) + '\n' + source, { chrome, document, URL, Intl, window: { close() { closed = true; } }, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
+  vm.runInNewContext(i18nFixtureSource(uiLocale) + '\n' + source, { chrome, document, URL, Intl, navigator: { clipboard }, window: { close() { closed = true; } }, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
     Date: class extends Date { static now() { return Date.UTC(2026, 10, 19, 12); } } });
   const drain = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
   await drain();
-  return { calls, previews, navigation, session, modal(value) { modalOpen = value; messageListener({ type: 'refresh-popup-notice' }, {}, () => {}); }, activatePage(value) { pageFields = value; activated?.(); }, storageChanged: (...args) => storageChanged(...args), get closed() { return closed; }, drain, elements, data, document, chrome };
+  return { calls, previews, navigation, session, clipboard, modal(value) { modalOpen = value; messageListener({ type: 'refresh-popup-notice' }, {}, () => {}); }, activatePage(value) { pageFields = value; activated?.(); }, storageChanged: (...args) => storageChanged(...args), get closed() { return closed; }, drain, elements, data, document, chrome };
 }
 
 function renderedText(p) {
   const visit = element => [element.textContent || '', ...element.children.map(visit)].join(' ');
   return visit(p.elements.get('address-list'));
+}
+
+function addressNotices(p) {
+  return p.elements.get('address-list').children.flatMap(group => group.children)
+    .filter(node => node.className?.split(' ').includes('address-feedback'));
 }
 
 test('opening the popup on a DTEK page preserves saved intervals and their update time', async () => {
@@ -160,7 +175,8 @@ test('language save failure restores selector and leaves the displayed language 
   await select.dispatch('change');
   assert.equal(select.value, 'system');
   assert.equal(p.document.documentElement.lang, 'uk');
-  assert.equal(p.elements.get('status').dataset.error, 'true');
+  assert.equal(p.elements.get('settings-save-error').hidden, false);
+  assert.equal(p.elements.get('status').textContent, '');
 });
 
 
@@ -403,7 +419,10 @@ test('a navigation failure leaves the saved address available and explains how t
   assert.equal(p.data.scheduleData.addresses.length, 2);
   assert.equal(p.closed, false);
   assert.equal(p.elements.get('home-view').hidden, false);
-  assert.match(p.elements.get('status').textContent, /Адресу збережено/);
+  const feedback = addressNotices(p).find(node => node.dataset.addressId === p.data.scheduleData.addresses[1].id);
+  assert.match(feedback.textContent, /Адресу збережено, але не вдалося відкрити графік/);
+  assert.equal(feedback.dataset.tone, 'error');
+  assert.equal(p.elements.get('status').textContent, '');
 });
 
 test('a late page snapshot never replaces address text the user has already entered', async () => {
@@ -493,7 +512,7 @@ test('typing while the regional website invitation stays the same does not redra
   assert.equal(p.session['address-add-draft'].fields.city, 'Одеса');
 });
 
-test('the same lookup error stays visible during another lookup and on field blur', async () => {
+test('an address lookup failure appears under the house and leaves the regional invitation hidden', async () => {
   const p = await popup({ unavailable: true, pageFields: pageAddress });
   await p.elements.get('add-address').dispatch('click'); await p.drain();
   let previews = 0;
@@ -504,7 +523,9 @@ test('the same lookup error stays visible during another lookup and on field blu
   };
   p.elements.get('house').value = '42'; await p.elements.get('house').dispatch('input');
   await new Promise(resolve => setTimeout(resolve, 400)); await p.drain();
-  assert.equal(p.elements.get('address-site-offer').hidden, false);
+  assert.equal(p.elements.get('address-site-offer').hidden, true);
+  assert.equal(p.elements.get('house-lookup-issue').hidden, false);
+  assert.match(p.elements.get('house-lookup-issue').textContent, /Не вдалося знайти адресу/);
   const writes = noticeMutations(p);
   await p.elements.get('house').dispatch('change');
   p.elements.get('house').value = '43'; await p.elements.get('house').dispatch('input');
@@ -557,7 +578,7 @@ test('returning after new-address navigation shows the list before a pending pop
   assert.equal(p.data.popupOfferPending, true);
 });
 
-test('address text is not clickable and the refresh timestamp performs the previous address action', async () => {
+test('the address row opens viewing while the refresh timestamp keeps its refresh action', async () => {
   const observedAt = Date.UTC(2026, 10, 19, 9, 7);
   const p = await popup({ unavailable: true, observedAt });
   const row = addressCards(p)[0], info = row.children[0];
@@ -571,6 +592,10 @@ test('address text is not clickable and the refresh timestamp performs the previ
   assert.equal(refresh.children[1].dateTime, new Date(observedAt).toISOString());
   assert.equal(refresh.children[1].textContent, new Intl.DateTimeFormat('uk-UA', { hour: '2-digit', minute: '2-digit' }).format(new Date(observedAt)));
   assert.match(refresh.title, /Оновлено:/);
+  const view = info.children[1].children[0];
+  assert.equal(view.className, 'address-view');
+  assert.equal(view.children.length, 2);
+  assert.match(view.getAttribute('aria-label'), /Обухів, Миру, 17/);
   await refresh.dispatch('click'); await p.drain();
   assert.equal(p.navigation.length, 1);
   assert.equal(p.navigation[0].type, 'open-address');
@@ -588,6 +613,10 @@ test('address text is not clickable and the refresh timestamp performs the previ
   const timestamp = addressCards(p)[0].children[0].children[2].children[0].children[1];
   assert.equal(timestamp.dateTime, new Date(saved.observedAt).toISOString());
   assert.equal(p.closed, false);
+  await addressCards(p)[0].children[0].children[1].children[0].dispatch('click'); await p.drain();
+  assert.equal(p.navigation[1].type, 'view-address');
+  assert.equal(p.navigation[1].addressId, 'fixture');
+  assert.equal(p.closed, true);
 });
 
 test('queue records without a retrieval timestamp keep an available refresh action', async () => {
@@ -605,11 +634,12 @@ test('the queue follows the city in lowercase while refresh stays below the stre
     const info = addressCards(p)[0].children[0];
     assert.equal(info.children[0].className, 'address-city');
     assert.equal(info.children[0].children[0].textContent, 'Обухів');
-    assert.equal(info.children[0].children[1].className, 'address-queue');
+    assert.ok(info.children[0].children[1].className.split(' ').includes('address-queue'));
     assert.equal(info.children[0].children[1].textContent, queueLabel);
+    assert.equal(info.children[0].children[1].events.has('click'), false);
     assert.equal(info.children[0].title, undefined);
-    assert.equal(info.children[1].children[0].textContent, 'Миру');
-    assert.equal(info.children[1].children[1].textContent, ', 17');
+    assert.equal(info.children[1].children[0].children[0].textContent, 'Миру');
+    assert.equal(info.children[1].children[0].children[1].textContent, ', 17');
     assert.equal(info.children[1].title, undefined);
     assert.equal(info.children[2].children.length, 1);
     assert.equal(info.children[2].children[0].className, 'address-refresh');
@@ -635,32 +665,32 @@ test('outage intervals contain only their time ranges', async () => {
   assert.ok(intervals.every(interval => interval.children.length === 0));
 });
 
-test('automatic refresh starts enabled at 60 minutes and validates changes', async () => {
+test('automatic refresh starts enabled at 30 minutes and validates changes', async () => {
   const p = await popup({ unavailable: true });
   const checkbox = p.elements.get('auto-refresh-enabled');
   const interval = p.elements.get('auto-refresh-minutes');
   const panel = p.elements.get('auto-refresh-settings');
   assert.equal(checkbox.checked, true);
   assert.equal(panel.hidden, false);
-  assert.equal(interval.value, 60);
-  interval.value = '30'; await interval.dispatch('change');
-  assert.equal(p.data.autoRefreshMinutes, 30);
+  assert.equal(interval.value, 30);
+  interval.value = '45'; await interval.dispatch('change');
+  assert.equal(p.data.autoRefreshMinutes, 45);
   interval.value = '1.5'; await interval.dispatch('change');
-  assert.equal(p.data.autoRefreshMinutes, 30);
+  assert.equal(p.data.autoRefreshMinutes, 45);
   assert.equal(interval.getAttribute('aria-invalid'), 'true');
   checkbox.checked = false; await checkbox.dispatch('change');
   assert.equal(p.data.autoRefreshMinutes, 0);
   assert.equal(panel.hidden, true);
 });
 
-test('an explicitly disabled automatic refresh stays disabled and reenables at 60 minutes', async () => {
+test('an explicitly disabled automatic refresh stays disabled and reenables at 30 minutes', async () => {
   const p = await popup({ unavailable: true, autoRefreshMinutes: 0 });
   const checkbox = p.elements.get('auto-refresh-enabled');
   assert.equal(checkbox.checked, false);
   assert.equal(p.elements.get('auto-refresh-settings').hidden, true);
-  assert.equal(p.elements.get('auto-refresh-minutes').value, 60);
+  assert.equal(p.elements.get('auto-refresh-minutes').value, 30);
   checkbox.checked = true; await checkbox.dispatch('change');
-  assert.equal(p.data.autoRefreshMinutes, 60);
+  assert.equal(p.data.autoRefreshMinutes, 30);
 });
 
 
@@ -792,3 +822,698 @@ test('a successful draft lookup clears its hint while the addition form stays op
   await p.drain();
   assert.equal(p.elements.get('house-lookup-issue').hidden, true);
 });
+
+
+test('an automatic refresh issue offers Open under its address and delegates continuation to the worker', async () => {
+  const observedAt = Date.UTC(2026, 10, 19, 10);
+  const p = await popup({ observedAt, autoRefreshMinutes: 60, refreshIssue: { revision: 1, observedAt } });
+  const notice = p.elements.get('address-list').children[0].children.find(child => child.className?.includes('address-refresh-issue'));
+  assert.ok(notice);
+  assert.match(notice.children[0].textContent, /Не вдалось автоматично оновити/);
+  const button = notice.children[1];
+  assert.equal(button.textContent, 'Відкрити');
+  await button.dispatch('click'); await p.drain();
+  assert.ok(p.navigation.some(message => message.type === 'open-auto-refresh-address' && message.addressId === 'fixture'));
+  p.storageChanged({ 'automatic-refresh-issue:fixture': { oldValue: { revision: 1, observedAt } } }, 'session');
+  await p.drain();
+  assert.doesNotMatch(renderedText(p), /Не вдалось автоматично оновити/);
+});
+
+test('automatic refresh issues disappear after new data or address changes and stay hidden when disabled', async () => {
+  const observedAt = Date.UTC(2026, 10, 19, 10);
+  for (const options of [
+    { refreshIssue: { revision: 1, observedAt: observedAt - 1 }, autoRefreshMinutes: 60 },
+    { refreshIssue: { revision: 2, observedAt }, autoRefreshMinutes: 60 },
+    { refreshIssue: { revision: 1, observedAt }, autoRefreshMinutes: 0 }
+  ]) {
+    const p = await popup({ observedAt, ...options });
+    assert.doesNotMatch(renderedText(p), /Не вдалось автоматично оновити/);
+  }
+});
+
+
+test('editing offers the regional site and updates the notice when the region changes', async () => {
+  const p = await popup({ url: 'https://example.com/' });
+  editFixture(p); await p.drain();
+  assert.equal(p.elements.get('address-site-offer').hidden, false);
+  assert.match(p.elements.get('address-site-message').textContent, /Київська/);
+  assert.equal(p.elements.get('open-address-site').hidden, false);
+  p.elements.get('region').value = 'oem';
+  await p.elements.get('region').dispatch('change'); await p.drain();
+  assert.match(p.elements.get('address-site-message').textContent, /Одеська/);
+  assert.deepEqual(p.previews, []);
+  assert.equal(p.session['address-add-draft'], undefined);
+  p.activatePage({ ...pageAddress, region: 'oem' }); await p.drain();
+  assert.equal(p.elements.get('address-site-offer').hidden, true);
+});
+
+test('opening the site from editing stages current fields and preserves the saved address', async () => {
+  const p = await popup({ url: 'https://example.com/' });
+  const before = JSON.stringify(p.data.scheduleData);
+  editFixture(p); await p.drain();
+  p.elements.get('house').value = '22';
+  await p.elements.get('house').dispatch('input'); await p.drain();
+  await p.elements.get('open-address-site').dispatch('click'); await p.drain();
+  const request = p.navigation.find(message => message.type === 'open-address-setup');
+  assert.equal(request.editingId, 'fixture');
+  assert.equal(request.editingRevision, 1);
+  assert.equal(request.fields.house, '22');
+  assert.equal(p.session['address-add-draft'].editingId, 'fixture');
+  assert.equal(JSON.stringify(p.data.scheduleData), before);
+});
+
+test('failed site navigation in editing shows the retry notice with Open', async () => {
+  const p = await popup({ url: 'https://example.com/', navigationError: true });
+  editFixture(p); await p.drain();
+  await p.elements.get('open-address-site').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('address-site-offer').hidden, false);
+  assert.match(p.elements.get('address-site-message').textContent, /Не вдалося зв’язатися/);
+  assert.equal(p.elements.get('open-address-site').hidden, false);
+});
+
+test('returning from the site restores editing, empty fields and its missing-field notice', async () => {
+  const fields = { region: 'krem', city: 'Обухів', street: 'Нова', house: '' };
+  const p = await popup({ pageFields: { ...pageAddress, house: '99' }, draft: {
+    fields, resume: true, tabId: 7, editingId: 'fixture', editingRevision: 1,
+    lookupIssue: { field: 'street', fields }
+  } });
+  assert.equal(p.elements.get('screen-title').textContent, 'Редагування адреси');
+  assert.equal(p.elements.get('house').value, '');
+  assert.equal(p.elements.get('street').value, 'Нова');
+  assert.equal(p.elements.get('delete-address').hidden, false);
+  assert.equal(p.elements.get('save-address').disabled, false);
+  assert.equal(p.elements.get('street-lookup-issue').hidden, false);
+  assert.match(p.elements.get('street-lookup-issue').textContent, /Цієї вулиці/);
+  assert.equal(p.session['address-add-draft'].editingId, 'fixture');
+  assert.deepEqual(p.previews, []);
+});
+
+test('an outdated editing draft cannot become a new address or overwrite newer edits', async () => {
+  const p = await popup({ draft: { fields: pageAddress, resume: true, editingId: 'fixture', editingRevision: 2 } });
+  assert.equal(p.elements.get('home-view').hidden, false);
+  assert.equal(p.elements.get('form-view').hidden, true);
+  const feedback = addressNotices(p).find(node => node.dataset.addressId === 'fixture');
+  assert.match(feedback.textContent, /Адресу змінено/);
+  assert.equal(feedback.dataset.tone, 'warning');
+  assert.equal(p.elements.get('status').textContent, '');
+  assert.equal(p.session['address-add-draft'], undefined);
+  assert.equal(p.data.scheduleData.addresses.length, 1);
+});
+
+test('all missing address components in additions use the same field notices as editing', async () => {
+  for (const [field, message] of [['city', 'Цього населеного пункту'], ['street', 'Цієї вулиці'], ['house', 'Цього будинку']]) {
+    const p = await popup({ pageFields: pageAddress, previewResult: { ok: false, missingField: field, notFound: true } });
+    await p.elements.get('add-address').dispatch('click'); await p.drain();
+    p.elements.get(field).value = 'Немає';
+    await p.elements.get(field).dispatch('input');
+    await new Promise(resolve => setTimeout(resolve, 400)); await p.drain();
+    assert.equal(p.elements.get(field + '-lookup-issue').hidden, false);
+    assert.ok(p.elements.get(field + '-lookup-issue').textContent.includes(message));
+    assert.equal(p.elements.get('address-site-offer').hidden, true);
+  }
+});
+
+
+test('a site connection failure during lookup keeps the Open retry action available', async () => {
+  const p = await popup({ pageFields: pageAddress, previewResult: { ok: false } });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  p.elements.get('house').value = '42';
+  await p.elements.get('house').dispatch('input');
+  await new Promise(resolve => setTimeout(resolve, 400)); await p.drain();
+  assert.match(p.elements.get('address-site-message').textContent, /Не вдалося зв’язатися/);
+  assert.equal(p.elements.get('open-address-site').hidden, false);
+});
+
+
+test('a duplicate addition shows its error under the house and clears it when any address component changes', async () => {
+  const fields = { region: 'krem', city: 'Обухів', street: 'Миру', house: '17' };
+  for (const key of Object.keys(fields)) {
+    const p = await popup({ url: 'https://example.com/', draft: { fields, resume: true } });
+    await p.elements.get('address-form').dispatch('submit'); await p.drain();
+    assert.equal(p.elements.get('form-view').hidden, false);
+    assert.equal(p.elements.get('house-lookup-issue').hidden, false);
+    assert.equal(p.elements.get('house-lookup-issue').textContent, 'Таку адресу вже додано.');
+    assert.equal(p.elements.get('status').textContent, '');
+    assert.equal(p.data.scheduleData.addresses.length, 1);
+    p.elements.get(key).value = key === 'region' ? 'oem' : fields[key] + ' інше';
+    await p.elements.get(key).dispatch('input'); await p.drain();
+    assert.equal(p.elements.get('house-lookup-issue').hidden, true);
+    await p.elements.get('nav-back').dispatch('click'); await p.drain();
+  }
+});
+
+test('a duplicate edit returns from confirmation to the house field without changing saved addresses', async () => {
+  const p = await popup({ url: 'https://example.com/' });
+  const first = p.data.scheduleData.addresses[0];
+  p.data.scheduleData.addresses.push({ ...first, id: 'another', house: '18' });
+  p.data.scheduleData.histories.another = {};
+  const before = JSON.stringify(p.data.scheduleData);
+  editFixture(p); await p.drain();
+  p.elements.get('house').value = '18';
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  assert.equal(p.elements.get('identity-confirm-view').hidden, false);
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('form-view').hidden, false);
+  assert.equal(p.elements.get('house').value, '18');
+  assert.equal(p.elements.get('house-lookup-issue').hidden, false);
+  assert.equal(p.elements.get('house-lookup-issue').textContent, 'Таку адресу вже додано.');
+  assert.equal(p.elements.get('status').textContent, '');
+  assert.equal(JSON.stringify(p.data.scheduleData), before);
+});
+
+
+test('empty fields are validated together inline, and entering each value clears only its own warning', async () => {
+  const p = await popup({ url: 'https://example.com/' });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  const expected = { region: 'Оберіть регіональне представництво.', city: 'Вкажіть населений пункт.',
+    street: 'Вкажіть вулицю.', house: 'Вкажіть номер будинку.' };
+  for (const [field, message] of Object.entries(expected)) {
+    assert.equal(p.elements.get(field + '-lookup-issue').hidden, false);
+    assert.equal(p.elements.get(field + '-lookup-issue').textContent, message);
+    assert.equal(p.elements.get(field).getAttribute('aria-invalid'), 'true');
+  }
+  assert.equal(p.elements.get('status').textContent, '');
+  assert.equal(p.data.scheduleData.addresses.length, 1);
+  p.elements.get('region').value = 'krem';
+  await p.elements.get('region').dispatch('change'); await p.drain();
+  assert.equal(p.elements.get('region-lookup-issue').hidden, true);
+  assert.equal(p.elements.get('city-lookup-issue').hidden, false);
+  p.elements.get('city').value = 'Нове місто';
+  await p.elements.get('city').dispatch('input'); await p.drain();
+  assert.equal(p.elements.get('city-lookup-issue').hidden, true);
+  assert.equal(p.elements.get('street-lookup-issue').hidden, false);
+  await p.elements.get('nav-back').dispatch('click'); await p.drain();
+});
+
+test('each missing field is validated independently in both forms, including whitespace-only input', async () => {
+  const values = { region: 'krem', city: 'Обухів', street: 'Миру', house: '99' };
+  for (const editing of [false, true]) {
+    for (const field of ['city', 'street', 'house']) {
+      const p = await popup({ url: 'https://example.com/', ...(editing ? {} : { draft: { fields: values, resume: true } }) });
+      if (editing) { editFixture(p); await p.drain(); }
+      p.elements.get(field).value = '   ';
+      await p.elements.get('address-form').dispatch('submit'); await p.drain();
+      for (const other of ['city', 'street', 'house']) assert.equal(p.elements.get(other + '-lookup-issue').hidden, other !== field);
+      assert.equal(p.elements.get('status').textContent, '');
+      assert.equal(p.elements.get('identity-confirm-view').hidden, true);
+    }
+  }
+});
+
+test('ambiguous localities show their warning under the city instead of the general status', async () => {
+  const fields = { region: 'krem', city: 'Тестове', street: 'Нова', house: '99' };
+  const p = await popup({ url: 'https://example.com/', draft: { fields, resume: true }, extraAddresses: [
+    { ...fields, id: 'city-address', city: 'м. Тестове', house: '1' },
+    { ...fields, id: 'village-address', city: 'с. Тестове', house: '1' }
+  ] });
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  assert.equal(p.elements.get('city-lookup-issue').hidden, false);
+  assert.match(p.elements.get('city-lookup-issue').textContent, /кілька населених пунктів/);
+  assert.equal(p.elements.get('house-lookup-issue').hidden, true);
+  assert.equal(p.elements.get('status').textContent, '');
+  assert.equal(p.data.scheduleData.addresses.length, 3);
+});
+
+test('technical save errors and conflict warnings are placed above the confirmation buttons with different tones', async () => {
+  const p = await popup({ url: 'https://example.com/' });
+  editFixture(p); await p.drain();
+  p.elements.get('house').value = '18';
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  const write = p.chrome.storage.local.set;
+  p.chrome.storage.local.set = async () => { throw Error('Storage unavailable'); };
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('status').parentElement, p.elements.get('identity-form-feedback'));
+  assert.equal(p.elements.get('status').dataset.tone, 'error');
+  p.chrome.storage.local.set = write;
+  p.data.scheduleData.addresses[0].revision++;
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('status').parentElement, p.elements.get('identity-form-feedback'));
+  assert.equal(p.elements.get('status').dataset.tone, 'warning');
+  assert.match(p.elements.get('status').textContent, /Адресу змінено/);
+});
+
+test('an address deleted while editing shows a warning above the confirmation buttons', async () => {
+  const p = await popup({ url: 'https://example.com/' });
+  editFixture(p); await p.drain();
+  p.elements.get('house').value = '18';
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  p.data.scheduleData.addresses = [];
+  p.data.scheduleData.histories = {};
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('status').parentElement, p.elements.get('identity-form-feedback'));
+  assert.equal(p.elements.get('status').dataset.tone, 'warning');
+  assert.equal(p.elements.get('status').textContent, 'Адресу вже видалено.');
+});
+
+test('saving progress remains neutral and appears above the form buttons while storage is pending', async () => {
+  const values = { region: 'krem', city: 'Нове місто', street: 'Нова', house: '99' };
+  const p = await popup({ url: 'https://example.com/', draft: { fields: values, resume: true } });
+  let release;
+  let pending = true;
+  const write = p.chrome.storage.local.set;
+  p.chrome.storage.local.set = async value => {
+    if (pending) { pending = false; await new Promise(resolve => { release = resolve; }); }
+    await write(value);
+  };
+  const saving = p.elements.get('address-form').dispatch('submit');
+  await p.drain();
+  assert.equal(p.elements.get('status').textContent, 'Збереження…');
+  assert.equal(p.elements.get('status').dataset.tone, 'neutral');
+  assert.equal(p.elements.get('status').parentElement, p.elements.get('address-form-feedback'));
+  release(); await saving; await p.drain();
+});
+
+
+test('opening a site from editing and reopening a replaced draft retains editing and updates the same address', async () => {
+  const first = await popup({ url: 'https://example.com/' });
+  editFixture(first); await first.drain();
+  first.elements.get('house').value = '22';
+  await first.elements.get('house').dispatch('input'); await first.drain();
+  await first.elements.get('open-address-site').dispatch('click'); await first.drain();
+  const context = first.session['address-form-context'];
+  assert.equal(context.editingId, 'fixture');
+  const fields = structuredClone(context.fields);
+  // Reopen after a worker writes the page fields without the editing metadata.
+  const reopened = await popup({ pageFields: fields, formContext: context,
+    draft: { fields, tabId: 7, resume: true, reopen: false } });
+  assert.equal(reopened.elements.get('screen-title').textContent, 'Редагування адреси');
+  assert.equal(reopened.elements.get('delete-address').hidden, false);
+  assert.equal(reopened.elements.get('house').value, '22');
+  await reopened.elements.get('address-form').dispatch('submit'); await reopened.drain();
+  await reopened.elements.get('confirm-address-correction').dispatch('click'); await reopened.drain();
+  assert.equal(reopened.data.scheduleData.addresses.length, 1);
+  assert.equal(reopened.data.scheduleData.addresses[0].id, 'fixture');
+  assert.equal(reopened.data.scheduleData.addresses[0].house, '22');
+  assert.equal(reopened.session['address-form-context'], undefined);
+});
+
+test('an editing context for other fields cannot change a new-address form into editing', async () => {
+  const fields = { region: 'krem', city: 'Обухів', street: 'Нова', house: '99' };
+  const p = await popup({ url: 'https://example.com/', draft: { fields, resume: true },
+    formContext: { fields: { ...fields, house: '22' }, editingId: 'fixture', editingRevision: 1 } });
+  assert.equal(p.elements.get('screen-title').textContent, 'Додавання адреси');
+  assert.equal(p.elements.get('delete-address').hidden, true);
+});
+
+
+test('automatic refresh shows at most one opening notice per region and keeps its action on an affected address', async () => {
+  const issue = { revision: 1, observedAt: null };
+  const p = await popup({ autoRefreshMinutes: 60, refreshIssueRecords: {
+    fixture: issue, second: issue, third: issue, odessa: issue
+  }, extraAddresses: [
+    { id: 'second', region: 'krem', city: 'Обухів', street: 'Нова', house: '22' },
+    { id: 'third', region: 'krem', city: 'Обухів', street: 'Нова', house: '23' },
+    { id: 'odessa', region: 'oem', city: 'Одеса', street: 'Миру', house: '1' }
+  ] });
+  const groups = p.elements.get('address-list').children;
+  const notices = group => group.children.filter(child => child.className?.includes('address-refresh-issue'));
+  assert.equal(groups.length, 2);
+  for (const group of groups) assert.equal(notices(group).length, 1);
+  await notices(groups[0])[0].children[1].dispatch('click'); await p.drain();
+  assert.equal(p.navigation.at(-1).addressId, 'fixture');
+  p.storageChanged({ 'automatic-refresh-issue:fixture': { oldValue: issue } }, 'session'); await p.drain();
+  const updated = p.elements.get('address-list').children;
+  for (const group of updated) assert.equal(notices(group).length, 1);
+  await notices(updated[0])[0].children[1].dispatch('click'); await p.drain();
+  assert.equal(p.navigation.at(-1).addressId, 'second');
+  p.storageChanged({
+    'automatic-refresh-issue:second': { oldValue: issue },
+    'automatic-refresh-issue:third': { oldValue: issue }
+  }, 'session'); await p.drain();
+  const finalGroups = p.elements.get('address-list').children;
+  assert.equal(notices(finalGroups[0]).length, 0);
+  assert.equal(notices(finalGroups[1]).length, 1);
+});
+
+
+test('opening progress and errors appear directly after the requested address card', async () => {
+  const p = await popup({ extraAddresses: [{ id: 'second', region: 'krem', city: 'Обухів', street: 'Нова', house: '22' }] });
+  let release;
+  p.chrome.runtime.sendMessage = () => new Promise(resolve => { release = resolve; });
+  const card = addressCards(p)[1];
+  const refresh = card.children[0].children[2].children[0];
+  const opening = refresh.dispatch('click'); await p.drain();
+  let notice = addressNotices(p)[0];
+  assert.equal(notice.dataset.addressId, 'second');
+  assert.equal(notice.textContent, 'Відкриття графіка…');
+  let siblings = notice.parentElement.children;
+  assert.equal(siblings[siblings.indexOf(notice) - 1].className, 'address-card');
+  assert.equal(p.elements.get('status').textContent, '');
+  release({ ok: false }); await opening; await p.drain();
+  notice = addressNotices(p)[0];
+  assert.equal(notice.dataset.addressId, 'second');
+  assert.equal(notice.textContent, 'Не вдалося відкрити графік. Спробуйте ще раз.');
+  assert.equal(notice.dataset.tone, 'error');
+  siblings = notice.parentElement.children;
+  assert.equal(siblings[siblings.indexOf(notice) - 1], addressCards(p)[1]);
+});
+
+test('successful saving shows feedback only under the saved address', async () => {
+  const p = await popup({ pageFields: pageAddress });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  const savedId = p.data.scheduleData.addresses[1].id;
+  const notices = addressNotices(p);
+  assert.equal(notices.length, 1);
+  assert.equal(notices[0].dataset.addressId, savedId);
+  assert.equal(notices[0].textContent, 'Адресу збережено.');
+  assert.equal(notices[0].dataset.tone, 'neutral');
+  assert.equal(p.elements.get('status').textContent, '');
+});
+
+test('an invalid date uses the date feedback area and clears after selecting a valid day', async () => {
+  const p = await popup();
+  p.elements.get('schedule-date').value = '31.02.2026';
+  await p.elements.get('schedule-date').dispatch('input');
+  await p.elements.get('schedule-date').dispatch('change'); await p.drain();
+  assert.equal(p.elements.get('date-feedback').hidden, false);
+  assert.match(p.elements.get('date-feedback').textContent, /Введіть дійсну дату/);
+  assert.equal(p.elements.get('status').textContent, '');
+  assert.equal(addressNotices(p).length, 0);
+  await p.elements.get('date-today').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('date-feedback').hidden, true);
+  assert.equal(p.elements.get('schedule-date').getAttribute('aria-invalid'), null);
+});
+
+test('an editing conflict without a remaining address card falls back to the general home feedback', async () => {
+  const p = await popup({ draft: { fields: pageAddress, resume: true, editingId: 'deleted-address', editingRevision: 1 } });
+  assert.equal(addressNotices(p).length, 0);
+  assert.match(p.elements.get('status').textContent, /Адресу змінено/);
+  assert.equal(p.elements.get('status').parentElement, p.elements.get('home-feedback'));
+  assert.equal(p.elements.get('status').dataset.tone, 'warning');
+});
+
+
+test('copy success is shown in the share feedback area and disappears after exactly three seconds', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup();
+  await addressCards(p)[0].children[2].children[0].dispatch('click'); await p.drain();
+  await p.elements.get('copy-shared-schedule').dispatch('click'); await p.drain();
+  const notice = p.elements.get('share-copy-status');
+  assert.equal(notice.hidden, false);
+  assert.equal(notice.textContent, 'Графік скопійовано.');
+  assert.equal(notice.dataset.tone, 'neutral');
+  assert.equal(p.elements.get('status').textContent, '');
+  t.mock.timers.tick(2999); await p.drain();
+  assert.equal(notice.hidden, false);
+  t.mock.timers.tick(1); await p.drain();
+  assert.equal(notice.hidden, true);
+  assert.equal(notice.textContent, '');
+});
+
+test('copy errors use the red share feedback and cannot be cleared by an earlier success timer', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup();
+  await addressCards(p)[0].children[2].children[0].dispatch('click'); await p.drain();
+  await p.elements.get('copy-shared-schedule').dispatch('click'); await p.drain();
+  t.mock.timers.tick(1000);
+  p.clipboard.writeText = async () => { throw Error('Clipboard unavailable'); };
+  await p.elements.get('copy-shared-schedule').dispatch('click'); await p.drain();
+  t.mock.timers.tick(5000); await p.drain();
+  const notice = p.elements.get('share-copy-status');
+  assert.equal(notice.hidden, false);
+  assert.equal(notice.textContent, 'Не вдалося скопіювати графік. Спробуйте ще раз.');
+  assert.equal(notice.dataset.tone, 'error');
+  assert.equal(p.elements.get('status').textContent, '');
+});
+
+test('finishing a copy after leaving the share screen cannot show a stale message', async () => {
+  let release;
+  const p = await popup({ clipboardWrite: () => new Promise(resolve => { release = resolve; }) });
+  await addressCards(p)[0].children[2].children[0].dispatch('click'); await p.drain();
+  const copying = p.elements.get('copy-shared-schedule').dispatch('click'); await p.drain();
+  await p.elements.get('nav-back').dispatch('click'); await p.drain();
+  release(); await copying; await p.drain();
+  assert.equal(p.elements.get('share-copy-status').hidden, true);
+  assert.equal(p.elements.get('status').textContent, '');
+});
+
+
+test('settings saved feedback disappears after three seconds', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup();
+  await p.elements.get('open-settings').dispatch('click');
+  p.elements.get('auto-close-popups').checked = false;
+  await p.elements.get('auto-close-popups').dispatch('change'); await p.drain();
+  assert.equal(p.elements.get('status').textContent, 'Налаштування збережено.');
+  t.mock.timers.tick(2999); await p.drain();
+  assert.equal(p.elements.get('status').textContent, 'Налаштування збережено.');
+  t.mock.timers.tick(1); await p.drain();
+  assert.equal(p.elements.get('status').textContent, '');
+});
+
+test('Save retries the intended value for each setting even after its control has rolled back', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  for (const [control, property, value, storedKey, expected] of [
+    ['interface-language', 'value', 'en', 'interfaceLanguage', 'en'],
+    ['auto-close-popups', 'checked', false, 'autoClosePopups', false],
+    ['auto-refresh-minutes', 'value', '42', 'autoRefreshMinutes', 42],
+    ['archive-retention-days', 'value', '90', 'archiveRetentionDays', 90]
+  ]) {
+    const p = await popup();
+    await p.elements.get('open-settings').dispatch('click');
+    const write = p.chrome.storage.local.set;
+    p.chrome.storage.local.set = async () => { throw Error('Storage unavailable'); };
+    p.elements.get(control)[property] = value;
+    await p.elements.get(control).dispatch('change'); await p.drain();
+    assert.equal(p.elements.get('settings-save-error').hidden, false);
+    assert.equal(p.elements.get('status').textContent, '');
+    p.chrome.storage.local.set = write;
+    await p.elements.get('retry-settings-save').dispatch('click'); await p.drain();
+    assert.equal(p.data[storedKey], expected);
+    assert.equal(p.elements.get('settings-save-error').hidden, true);
+    assert.match(p.elements.get('status').textContent, /saved|збережено/);
+    await p.elements.get('nav-back').dispatch('click'); await p.drain();
+  }
+});
+
+test('a failed settings save cannot be hidden by the previous success timer', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup();
+  await p.elements.get('open-settings').dispatch('click');
+  p.elements.get('auto-close-popups').checked = false;
+  await p.elements.get('auto-close-popups').dispatch('change'); await p.drain();
+  t.mock.timers.tick(1000);
+  p.chrome.storage.local.set = async () => { throw Error('Storage unavailable'); };
+  p.elements.get('auto-refresh-minutes').value = '42';
+  await p.elements.get('auto-refresh-minutes').dispatch('change'); await p.drain();
+  t.mock.timers.tick(5000); await p.drain();
+  assert.equal(p.elements.get('settings-save-error').hidden, false);
+  assert.equal(p.elements.get('status').textContent, '');
+});
+
+test('invalid settings values use the warnings attached to their own fields', async () => {
+  const p = await popup();
+  await p.elements.get('open-settings').dispatch('click');
+  for (const [field, value, message] of [
+    ['auto-refresh-minutes', '1.5', 'Вкажіть ціле число від 1 до 1440 хвилин.'],
+    ['archive-retention-days', '0', 'Введіть цілу кількість днів, не меншу за 1.']
+  ]) {
+    p.elements.get(field).value = value;
+    await p.elements.get(field).dispatch('change'); await p.drain();
+    assert.equal(p.elements.get(field + '-issue').hidden, false);
+    assert.equal(p.elements.get(field + '-issue').textContent, message);
+    assert.equal(p.elements.get('status').textContent, '');
+    assert.equal(p.elements.get('settings-save-error').hidden, true);
+  }
+});
+
+test('settings can retry a save even if reading the previous preference also fails', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup();
+  await p.elements.get('open-settings').dispatch('click');
+  const read = p.chrome.storage.local.get;
+  const write = p.chrome.storage.local.set;
+  p.chrome.storage.local.get = async () => { throw Error('Storage unavailable'); };
+  p.chrome.storage.local.set = async () => { throw Error('Storage unavailable'); };
+  p.elements.get('auto-refresh-minutes').value = '42';
+  await p.elements.get('auto-refresh-minutes').dispatch('change'); await p.drain();
+  assert.equal(p.elements.get('settings-save-error').hidden, false);
+  p.chrome.storage.local.get = read;
+  p.chrome.storage.local.set = write;
+  await p.elements.get('retry-settings-save').dispatch('click'); await p.drain();
+  assert.equal(p.data.autoRefreshMinutes, 42);
+  await p.elements.get('nav-back').dispatch('click'); await p.drain();
+});
+
+test('failed archive opening stays in settings, and background reading failures need no archive navigation', async () => {
+  const p = await popup();
+  await p.elements.get('open-settings').dispatch('click');
+  p.chrome.storage.local.get = async () => { throw Error('Storage unavailable'); };
+  await p.elements.get('open-archives').dispatch('click'); await p.drain();
+  assert.equal(p.elements.get('settings-view').hidden, false);
+  assert.equal(p.elements.get('archives-view').hidden, true);
+  assert.equal(p.elements.get('status').textContent, 'Не вдалося прочитати архів графіків.');
+  assert.equal(p.elements.get('status').parentElement, p.elements.get('settings-feedback'));
+  assert.equal(p.elements.get('status').dataset.inline, 'true');
+  assert.equal(p.elements.get('status').dataset.tone, 'error');
+  p.storageChanged({ scheduleData: { newValue: {} } }, 'local'); await p.drain();
+  assert.equal(p.elements.get('settings-view').hidden, false);
+  assert.equal(p.elements.get('status').textContent, 'Не вдалося оновити графіки. Спробуйте відкрити розширення ще раз.');
+  assert.equal(p.elements.get('status').parentElement, p.elements.get('settings-feedback'));
+});
+
+
+test('archive deletion success appears in the archive feedback and disappears after three seconds', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup();
+  await p.elements.get('open-settings').dispatch('click');
+  await p.elements.get('open-archives').dispatch('click'); await p.drain();
+  await p.elements.get('archive-list').children[0].children[1].children[2].children[0].dispatch('click');
+  await p.elements.get('confirm-archive-delete').dispatch('click'); await p.drain();
+  const notice = p.elements.get('status');
+  assert.equal(notice.textContent, 'Архів графіків видалено.');
+  assert.equal(notice.parentElement, p.elements.get('archives-feedback'));
+  assert.equal(notice.dataset.inline, 'true');
+  assert.equal(notice.dataset.tone, 'neutral');
+  t.mock.timers.tick(1000);
+  p.storageChanged({ scheduleData: { newValue: p.data.scheduleData } }, 'local'); await p.drain();
+  t.mock.timers.tick(1999); await p.drain();
+  assert.equal(notice.textContent, 'Архів графіків видалено.');
+  t.mock.timers.tick(1); await p.drain();
+  assert.equal(notice.textContent, '');
+});
+
+test('archive deletion and refresh failures use inline error feedback and survive an older success timeout', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup();
+  await p.elements.get('open-settings').dispatch('click');
+  await p.elements.get('open-archives').dispatch('click'); await p.drain();
+  await p.elements.get('archive-list').children[0].children[1].children[2].children[0].dispatch('click');
+  const write = p.chrome.storage.local.set;
+  p.chrome.storage.local.set = async () => { throw Error('Storage unavailable'); };
+  await p.elements.get('confirm-archive-delete').dispatch('click'); await p.drain();
+  const notice = p.elements.get('status');
+  assert.equal(notice.textContent, 'Не вдалося видалити архів. Спробуйте ще раз.');
+  assert.equal(notice.parentElement, p.elements.get('archive-delete-feedback'));
+  assert.equal(notice.dataset.inline, 'true');
+  assert.equal(notice.dataset.tone, 'error');
+  p.chrome.storage.local.set = write;
+  await p.elements.get('confirm-archive-delete').dispatch('click'); await p.drain();
+  t.mock.timers.tick(1000);
+  p.chrome.storage.local.get = async () => { throw Error('Storage unavailable'); };
+  p.storageChanged({ scheduleData: { newValue: {} } }, 'local'); await p.drain();
+  assert.equal(notice.parentElement, p.elements.get('archives-feedback'));
+  assert.equal(notice.dataset.inline, 'true');
+  assert.equal(notice.dataset.tone, 'error');
+  t.mock.timers.tick(5000); await p.drain();
+  assert.equal(notice.textContent, 'Не вдалося оновити графіки. Спробуйте відкрити розширення ще раз.');
+});
+
+
+test('popup offer save failures appear inline above its buttons for both choices', async () => {
+  for (const button of ['accept-popup-offer', 'dismiss-popup-offer']) {
+    const p = await popup({ popupOffer: true });
+    assert.equal(p.elements.get('popup-offer-view').hidden, false);
+    p.chrome.storage.local.set = async () => { throw Error('Storage unavailable'); };
+    await p.elements.get(button).dispatch('click'); await p.drain();
+    const notice = p.elements.get('status');
+    assert.equal(notice.parentElement, p.elements.get('popup-offer-feedback'));
+    assert.equal(notice.dataset.inline, 'true');
+    assert.equal(notice.dataset.tone, 'error');
+    assert.match(notice.textContent, /Не вдалося зберегти/);
+    assert.equal(p.elements.get('popup-offer-view').hidden, false);
+  }
+});
+
+test('successful address deletion feedback disappears after three seconds', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup();
+  editFixture(p); await p.drain();
+  await p.elements.get('delete-address').dispatch('click');
+  await p.elements.get('confirm-delete').dispatch('click'); await p.drain();
+  const notice = p.elements.get('status');
+  assert.equal(p.elements.get('home-view').hidden, false);
+  assert.equal(notice.textContent, 'Адресу видалено. Архіви черг збережено.');
+  assert.equal(notice.parentElement, p.elements.get('home-feedback'));
+  t.mock.timers.tick(2999); await p.drain();
+  assert.equal(notice.textContent, 'Адресу видалено. Архіви черг збережено.');
+  t.mock.timers.tick(1); await p.drain();
+  assert.equal(notice.textContent, '');
+});
+
+
+test('viewing closes the popup only after navigation has started successfully', async () => {
+  const p = await popup();
+  let release;
+  p.chrome.runtime.sendMessage = () => new Promise(resolve => { release = resolve; });
+  const viewing = addressCards(p)[0].children[0].children[1].children[0].dispatch('click');
+  await p.drain();
+  assert.equal(p.closed, false);
+  assert.equal(addressNotices(p)[0].textContent, 'Відкриття графіка…');
+  release({ ok: true }); await viewing; await p.drain();
+  assert.equal(p.closed, true);
+});
+
+test('failed viewing keeps the popup open and shows the address error', async () => {
+  const p = await popup({ navigationError: true });
+  await addressCards(p)[0].children[0].children[1].children[0].dispatch('click'); await p.drain();
+  assert.equal(p.closed, false);
+  const notice = addressNotices(p)[0];
+  assert.equal(notice.dataset.addressId, 'fixture');
+  assert.equal(notice.textContent, 'Не вдалося відкрити графік. Спробуйте ще раз.');
+  assert.equal(notice.dataset.tone, 'error');
+});
+
+
+for (const viewScope of ['region', 'city']) {
+  test(`the ${viewScope} link requests scoped viewing and closes the popup`, async () => {
+    const p = await popup({ unavailable: true });
+    const info = addressCards(p)[0].children[0];
+    const control = viewScope === 'region' ? p.elements.get('address-list').children[0].children[0].children[0] :
+      info.children[0].children[viewScope === 'city' ? 0 : 2];
+    assert.ok(control.className.includes('address-component-view'));
+    await control.dispatch('click'); await p.drain();
+    assert.equal(p.navigation.length, 1);
+    assert.equal(p.navigation[0].type, 'view-address');
+    assert.equal(p.navigation[0].addressId, 'fixture');
+    assert.equal(p.navigation[0].viewScope, viewScope);
+    assert.equal(p.closed, true);
+  });
+}
+
+test('the displayed archive queue is plain text without a viewing action', async () => {
+  const p = await popup({ unavailable: true });
+  p.data.scheduleData = fixtureState([{ id: 'fixture', region: 'krem', city: 'Обухів', street: 'Миру', house: '17', queue: '5.2',
+    schedules: { '2026-11-18': { date: '2026-11-18', queue: '2.1', lines: [[[60, 120]]] } } }]);
+  p.storageChanged({ scheduleData: { newValue: structuredClone(p.data.scheduleData) } }, 'local');
+  await p.drain();
+  await p.elements.get('date-previous').dispatch('click'); await p.drain();
+  const queue = addressCards(p)[0].children[0].children[0].children[1];
+  assert.equal(queue.textContent, ', черга 2.1');
+  assert.equal(queue.className, 'address-queue');
+  assert.equal(queue.events.has('click'), false);
+  await queue.dispatch('click'); await p.drain();
+  assert.equal(p.navigation.length, 0);
+  assert.equal(p.closed, false);
+});
+
+
+for (const [uiLocale, title, suffix, anchor] of [['uk', 'Довідка', '.uk', 'як-користуватися'], ['en', 'Help', '', 'how-to-use']]) {
+  test(`help shows the installed version and localized documentation, then returns home (${uiLocale})`, async () => {
+    const p = await popup({ unavailable: true, uiLocale });
+    await p.elements.get('open-help').dispatch('click'); await p.drain();
+    assert.equal(p.elements.get('help-view').hidden, false);
+    assert.equal(p.elements.get('home-view').hidden, true);
+    assert.equal(p.elements.get('screen-title').textContent, title);
+    const project = p.elements.get('help-project').children;
+    assert.ok(project.includes(p.elements.get('help-source-link')));
+    assert.ok(project.includes(p.elements.get('help-developer-link')));
+    assert.ok(project.some(part => part.textContent.includes('MIT')));
+    assert.equal(p.elements.get('help-source-link').textContent, uiLocale === 'uk' ? 'відкритим кодом' : 'open source');
+    assert.equal(p.elements.get('help-developer-link').textContent, uiLocale === 'uk' ? 'Юрій Апостол' : 'Yuriy Apostol');
+    const version = JSON.parse(readFileSync(require.resolve('../manifest.json'), 'utf8')).version;
+    assert.ok(p.elements.get('header-brand').textContent.includes(version));
+    if (uiLocale === 'uk') assert.equal(p.elements.get('header-brand').textContent, `UA Shutdowns: DTEK. Версія: ${version}`);
+    assert.equal(p.elements.get('help-guide-link').href, `https://github.com/yuriyapostol/ua-shutdowns/blob/main/README${suffix}.md#${anchor}`);
+    assert.equal(p.elements.get('help-privacy-link').href, `https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY${suffix}.md`);
+    assert.equal(p.elements.get('help-changelog-link').href, `https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG${suffix}.md`);
+    assert.equal(p.elements.get('nav-back').hidden, false);
+    assert.equal(p.navigation.length, 0);
+    await p.elements.get('nav-back').dispatch('click'); await p.drain();
+    assert.equal(p.elements.get('help-view').hidden, true);
+    assert.equal(p.elements.get('header-brand').textContent, 'UA Shutdowns: DTEK');
+    assert.equal(p.elements.get('home-view').hidden, false);
+  });
+}

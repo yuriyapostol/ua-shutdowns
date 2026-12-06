@@ -27,7 +27,7 @@
   },
   "address_delete_confirmation_question": {
     "message": "Retirer l’adresse « $ADDRESS$ » de la liste ?",
-    "description": "Section : Gestion des adresses. Commande ou indication : « Retirer l’adresse « $ADDRESS$ » de la liste ? ».",
+    "description": "Question au-dessus de l’explication et du bouton de suppression de l’adresse. ADDRESS est l’adresse complète.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -173,7 +173,7 @@
   },
   "address_list_outage_group_label": {
     "message": "Groupe $GROUP$",
-    "description": "Section : Gestion des adresses. Commande ou indication : « Groupe $GROUP$ ». Le groupe désigne le groupe de coupure DTEK ; la ligne désigne l’alimentation électrique du bâtiment. Les adresses restent en ukrainien.",
+    "description": "Groupe de coupure près de la localité, texte sans lien. GROUP est un numéro de groupe DTEK, par exemple 5.2.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "L’adresse est introuvable sur le site. Vérifiez la localité, la rue et le bâtiment.",
-    "description": "Formulaire de nouvelle adresse : un élément saisi ne correspond exactement à aucune valeur sur DTEK."
+    "description": "Message sous le numéro de bâtiment lors de l’ajout ou de la modification d’une adresse introuvable sur DTEK."
   },
   "address_setup_open_action": {
     "message": "Ouvrir",
-    "description": "Bouton ouvrant le site des plannings DTEK lors de l’ajout d’une adresse."
+    "description": "Bouton ouvrant le site DTEK lors de l’ajout et de la modification d’adresses."
   },
   "address_setup_open_hint": {
-    "message": "Ouvrez le site DTEK pour $REGION$ afin d’obtenir le planning.",
-    "description": "Invitation à ouvrir le site régional dans le formulaire de nouvelle adresse. REGION est le nom traduit de la région.",
+    "message": "Ouvrez le site DTEK pour $REGION$ afin d’obtenir les données.",
+    "description": "Invitation à ouvrir le site régional lors de l’ajout ou de la modification. REGION est le nom traduit de la région.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -269,7 +269,7 @@
   },
   "address_setup_unavailable": {
     "message": "Impossible de se connecter au site DTEK. Essayez de l’ouvrir à nouveau.",
-    "description": "Formulaire de nouvelle adresse : le site régional ou son script de page est inaccessible."
+    "description": "Erreur de connexion à DTEK lors de l’ajout ou de la modification d’adresses."
   },
   "address_storage_record_invalid_error": {
     "message": "L’enregistrement de l’adresse est corrompu.",
@@ -314,8 +314,8 @@
     "description": "Action de suppression d’une archive de plannings et son nom accessible."
   },
   "archive_delete_error": {
-    "message": "Impossible de supprimer les archives. Réessayez.",
-    "description": "Section : Archives des groupes. Message d’erreur : « Impossible de supprimer les archives. Réessayez. »."
+    "message": "Impossible de supprimer l’archive. Réessayez.",
+    "description": "Section : Archives des groupes. Message d’erreur : « Impossible de supprimer l’archive. Réessayez. »."
   },
   "archive_delete_warning": {
     "message": "Les plannings seront également supprimés de l’historique de toutes les adresses liées. Cette action est irréversible.",
@@ -594,8 +594,8 @@
     "description": "Section : Fermeture automatique des fenêtres surgissantes. Titre de l’écran : « Fermer automatiquement les fenêtres surgissantes du planning »."
   },
   "schedule_archive_read_error": {
-    "message": "Impossible de lire les archives des plannings.",
-    "description": "Section : Plannings des coupures et partage. Message d’erreur : « Impossible de lire les archives des plannings. »."
+    "message": "Impossible de lire l’archive des plannings.",
+    "description": "Section : Plannings des coupures et partage. Message d’erreur : « Impossible de lire l’archive des plannings. »."
   },
   "schedule_date_accessible_label": {
     "message": "Coupures le $DATE$",
@@ -817,7 +817,7 @@
   },
   "settings_auto_refresh_label": {
     "message": "Actualiser automatiquement les plannings",
-    "description": "Case d’actualisation automatique via les onglets DTEK ouverts ; activée par défaut toutes les 60 minutes."
+    "description": "Case d’actualisation automatique des plannings. Activée par défaut avec un intervalle de 30 minutes."
   },
   "settings_language_label": {
     "message": "Langue de l’interface",
@@ -837,7 +837,7 @@
   },
   "settings_save_error": {
     "message": "Impossible d’enregistrer les paramètres. Réessayez.",
-    "description": "Section : Paramètres. Message d’erreur : « Impossible d’enregistrer les paramètres. Réessayez. »."
+    "description": "Erreur d’enregistrement des paramètres de langue, d’actualisation, d’archives ou de fermeture des fenêtres."
   },
   "settings_save_success": {
     "message": "Paramètres enregistrés.",
@@ -860,7 +860,7 @@
     "description": "Case pour fermer automatiquement toutes les fenêtres surgissantes DTEK pendant la consultation des plannings."
   },
   "popup_notice_close_action": {
-    "message": "Fermer la fenêtre",
+    "message": "Fermer",
     "description": "Action pour fermer une fois la fenêtre surgissante DTEK actuelle sans modifier les préférences."
   },
   "popup_notice_close_error": {
@@ -878,5 +878,109 @@
   "address_street_missing": {
     "message": "Cette rue ne figure pas dans la liste de DTEK.",
     "description": "Message sous la fiche d’adresse ou le champ correspondant lorsque la liste DTEK est chargée mais ne contient pas la valeur demandée. Ce n’est pas une erreur réseau."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Impossible d’actualiser automatiquement le planning. Pour continuer l’actualisation, ouvrez un nouvel onglet avec le site DTEK.",
+    "description": "Message sous une adresse après l’échec de l’actualisation automatique. Le bouton voisin ouvre un nouvel onglet DTEK pour terminer l’actualisation."
+  },
+  "address_city_required": {
+    "message": "Saisissez la ville ou la localité.",
+    "description": "Validation sous le champ de localité vide du formulaire d’adresse."
+  },
+  "address_street_required": {
+    "message": "Saisissez la rue.",
+    "description": "Validation sous le champ de rue vide du formulaire d’adresse."
+  },
+  "address_house_required": {
+    "message": "Saisissez le numéro du bâtiment.",
+    "description": "Validation sous le champ de numéro de bâtiment vide du formulaire d’adresse."
+  },
+  "settings_save_action": {
+    "message": "Enregistrer",
+    "description": "Bouton près d’une erreur d’enregistrement des paramètres. Réessaie d’enregistrer exactement la valeur ayant échoué."
+  },
+  "address_view_site_action": {
+    "message": "Voir sur le site DTEK",
+    "description": "Infobulle et nom accessible pour afficher une localité ou un opérateur régional sur le site DTEK."
+  },
+  "help_screen_title": {
+    "message": "Aide",
+    "description": "Titre de l’aide, infobulle et nom accessible du bouton d’information."
+  },
+  "help_summary": {
+    "message": "Plannings des coupures de courant pour vos adresses : mises à jour automatiques depuis les sites DTEK, archives et partage.",
+    "description": "Description brève des fonctions au début de l’aide."
+  },
+  "help_usage_heading": {
+    "message": "Utilisation",
+    "description": "Titre des instructions brèves dans l’aide."
+  },
+  "help_add_hint": {
+    "message": "Cliquez sur « + », choisissez votre opérateur régional et ajoutez votre adresse en ukrainien.",
+    "description": "Première étape de l’aide : ajouter une adresse en ukrainien."
+  },
+  "help_view_hint": {
+    "message": "Choisissez une date au-dessus de la liste des adresses pour voir le planning de ce jour. Les plannings enregistrés sont accessibles hors ligne.",
+    "description": "Deuxième étape de l’aide : choisir une date et consulter les plannings enregistrés hors ligne."
+  },
+  "help_update_hint": {
+    "message": "Les plannings se mettent à jour automatiquement. Pour une mise à jour manuelle, cliquez sur l’icône sous l’adresse.",
+    "description": "Troisième étape de l’aide : actualisation automatique et manuelle des plannings."
+  },
+  "help_share_hint": {
+    "message": "Cliquez sur le bouton de partage près d’une adresse pour copier le planning ou l’envoyer sur votre téléphone.",
+    "description": "Quatrième étape de l’aide : copier un planning ou l’envoyer au téléphone."
+  },
+  "help_privacy_link": {
+    "message": "Confidentialité",
+    "description": "Lien de l’aide vers la politique de confidentialité du dépôt."
+  },
+  "help_changelog_link": {
+    "message": "Historique des modifications",
+    "description": "Lien de l’aide vers l’historique des modifications du dépôt."
+  },
+  "help_issues_link": {
+    "message": "Signaler un problème",
+    "description": "Lien de l’aide pour signaler un problème sur GitHub."
+  },
+  "help_links_label": {
+    "message": "Documentation et assistance",
+    "description": "Nom accessible des liens de documentation et d’assistance dans l’aide."
+  },
+  "help_guide_link": {
+    "message": "Instructions détaillées",
+    "description": "Lien vers les instructions détaillées du README en ukrainien ou en anglais."
+  },
+  "help_version_text": {
+    "message": "Version : $version$",
+    "description": "Version dans l’en-tête de l’aide, sans date. VERSION provient de manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Projet $source$ sous licence MIT. Développeur : $developer$.",
+    "description": "Texte de l’aide sur MIT et le développeur. SOURCE mène au dépôt, DEVELOPER au profil GitHub. Conserver les deux paramètres.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "open source"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Yuriy Apostol"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "open source",
+    "description": "Mots sur le code ouvert qui renvoient au dépôt dans l’aide."
+  },
+  "help_developer_name": {
+    "message": "Yuriy Apostol",
+    "description": "Nom du développeur renvoyant au profil GitHub dans l’aide."
   }
 }

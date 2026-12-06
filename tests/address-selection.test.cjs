@@ -16,6 +16,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
   houses = ['17А'], delay = 0, houseListDelay = 0, listState = 'ready', readyAt = 0, limit = Infinity, storageDelay = 0, storageError = false,
   hostname = 'www.dtek-krem.com.ua', fragment = '', savedAddresses, selectedId = null, queue = 'GPV1.1',
   preferredOwner = null, navigationIntent = false, automaticNavigation = false, showAddresses = false, watch = false, scheduleDays = [], rootReady = true, saveDelay = 0, failFirstSave = false,
+  initialFields = null, clearDependentFields = false, houseQueues = null, inputQueueAttribute = true, viewScope = null, viewQueue = '',
   address = { city: 'Обухів', street: 'Миру', house: '17 А' } } = {}) {
   let now = watch ? Date.UTC(2026, 10, 15, 12) : 0;
   let houseChoicesReadyAt = Infinity;
@@ -49,7 +50,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
   };
   const inputs = ids.map((id, index) => ({
     id, value: '', disabled: index > (isKyiv ? 1 : 0),
-    getAttribute: name => index === 2 && name === 'data-key-group' ? queue : null,
+    getAttribute: name => index === 2 && name === 'data-key-group' && inputQueueAttribute ? (houseQueues?.[inputs[index].value] ?? queue) : null,
     classList: { contains: () => !inputs[index].disabled },
     oninput() {},
     dispatchEvent(event) {
@@ -62,18 +63,25 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
         children: (index === 2 && now < houseChoicesReadyAt ? [] : choices[index]).filter(value => value.toLocaleLowerCase('uk').includes(query)).slice(0, limit)
           .map(value => ({
             tagName: 'DIV', textContent: value.toLocaleLowerCase('uk'),
-            querySelector: () => ({ value, getAttribute: name => index === 2 && name === 'data-key-group' ? queue : null }),
+            querySelector: () => ({ value, getAttribute: name => index === 2 && name === 'data-key-group' ? (houseQueues?.[value] ?? queue) : null }),
             dispatchEvent() {
               inputs[index].value = value;
               clicks.push([id, value]);
               lists.clear();
               if (index === 1) houseChoicesReadyAt = now + houseListDelay;
-              if (index < 2) schedule(() => { inputs[index + 1].disabled = false; }, delay);
+              if (index < 2) {
+                if (clearDependentFields) for (const input of inputs.slice(index + 1)) { input.value = ''; input.disabled = true; }
+                schedule(() => { inputs[index + 1].disabled = false; }, delay);
+              }
             }
           }))
       });
     }
   }));
+  if (initialFields) {
+    for (const input of inputs) { input.value = initialFields[input.id] || ''; input.disabled = false; }
+    if (initialFields.street) houseChoicesReadyAt = now;
+  }
   const coordination = new EventTarget();
   coordination.addEventListener('ua-shutdowns-list-query', event => {
     const request = JSON.parse(event.detail);
@@ -130,7 +138,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       }
       assert.equal(message.type, 'get-page-address');
       const takeOwnership = navigationIntent; navigationIntent = false;
-      return { ok: true, takeOwnership, automatic: automaticNavigation, showAddresses, address: await context.AddressSettings.forPage(location.href, selectedId ?? message.legacyAddressId) };
+      return { ok: true, takeOwnership, automatic: automaticNavigation, showAddresses, viewScope, viewQueue, address: await context.AddressSettings.forPage(location.href, selectedId ?? message.legacyAddressId) };
     } }, storage: { local: { async get() {
       if (storageDelay) await new Promise(resolve => schedule(resolve, storageDelay));
       if (storageError) throw new Error('Storage unavailable');
@@ -978,4 +986,141 @@ test('finishing a batch continues watching the last loaded address without resel
   p.replaceSchedules([{ ...day, lines: [[[180, 240]]] }]); p.notifySchedule(); await p.finish();
   assert.equal(p.messages.at(-1).address.id, 'last');
   assert.deepEqual(p.messages.at(-1).schedules[0].lines, [[[180, 240]]]);
+});
+
+
+test('viewing an already selected address makes no selections or schedule writes', async () => {
+  const initialFields = { city: 'м. Обухів', street: 'вул. Миру', house_num: '17A' };
+  const p = page({ address: null, initialFields }); await p.finish();
+  const before = p.messages.length;
+  const viewing = p.send({ type: 'view-address-page', address: { id: 'saved', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' } },
+    { url: 'chrome-extension://fixture/background.js' });
+  await p.finish();
+  assert.equal((await viewing).ok, true);
+  assert.deepEqual(p.clicks, []);
+  assert.deepEqual(p.searches, []);
+  assert.equal(p.messages.length, before);
+});
+
+test('viewing changes only the first differing component and its dependent fields', async () => {
+  const wanted = { id: 'saved', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+  for (const [initialFields, expected] of [
+    [{ city: 'м. Обухів', street: 'вул. Миру', house_num: '16' }, ['house_num']],
+    [{ city: 'м. Обухів', street: 'вул. Нова', house_num: '17 А' }, ['street', 'house_num']],
+    [{ city: 'м. Ірпінь', street: 'вул. Миру', house_num: '17 А' }, ['city', 'street', 'house_num']]
+  ]) {
+    const p = page({ address: null, initialFields, clearDependentFields: true }); await p.finish();
+    const viewing = p.send({ type: 'view-address-page', address: wanted },
+      { url: 'chrome-extension://fixture/background.js' });
+    await p.finish();
+    assert.equal((await viewing).ok, true);
+    assert.deepEqual(p.clicks.map(([field]) => field), expected);
+    assert.deepEqual(p.inputs.map(input => input.value), ['м. Обухів', 'вул. Миру', '17А']);
+    assert.equal(p.messages.some(message => message.type === 'save-address-queue'), false);
+    assert.equal(p.warnings.length, 0);
+  }
+});
+
+test('viewing validates the regional operator and sender before changing any fields', async () => {
+  const p = page({ address: null }); await p.finish();
+  const address = { id: 'saved', region: 'oem', city: 'Одеса', street: 'Миру', house: '17' };
+  assert.equal((await p.send({ type: 'view-address-page', address }, { url: 'chrome-extension://fixture/background.js' })).ok, false);
+  assert.equal((await p.send({ type: 'view-address-page', address: { ...address, region: 'krem' } })).ok, false);
+  assert.deepEqual(p.clicks, []);
+});
+
+
+test('viewing a Kyiv building keeps its fixed city and street intact', async () => {
+  const p = page({ address: null, hostname: 'www.dtek-kem.com.ua',
+    initialFields: { street: 'вул. Хрещатик', house_num: '21' }, streets: ['вул. Хрещатик'], houses: ['22'] });
+  await p.finish();
+  const viewing = p.send({ type: 'view-address-page', address: { id: 'kyiv', region: 'kem', city: 'Київ', street: 'Хрещатик', house: '22' } },
+    { url: 'chrome-extension://fixture/background.js' });
+  await p.finish();
+  assert.equal((await viewing).ok, true);
+  assert.deepEqual(p.clicks, [['house_num', '22']]);
+  assert.equal(p.messages.some(message => message.type === 'save-address-queue'), false);
+});
+
+test('a view request waits for an in-progress selection before changing only its different building', async () => {
+  const p = page({ delay: 100, houses: ['17А', '22'] });
+  const viewing = p.send({ type: 'view-address-page', address: { id: 'next', region: 'krem', city: 'Обухів', street: 'Миру', house: '22' } },
+    { url: 'chrome-extension://fixture/background.js' });
+  await p.finish();
+  assert.equal((await viewing).ok, true);
+  assert.deepEqual(p.clicks, [['city', 'м. Обухів'], ['street', 'вул. Миру'], ['house_num', '17А'], ['house_num', '22']]);
+  assert.equal(p.messages.filter(message => message.type === 'save-address-queue').length, 1);
+});
+
+const viewAddress = { id: 'saved', region: 'krem', city: 'Обухів', street: 'Миру', house: '17 А' };
+const worker = { url: 'chrome-extension://fixture/background.js' };
+
+test('locality viewing selects only the locality and leaves dependent fields empty', async () => {
+  const p = page({ address: null, initialFields: { city: 'м. Ірпінь', street: 'вул. Нова', house_num: '16' }, clearDependentFields: true });
+  await p.finish();
+  const viewing = p.send({ type: 'view-address-page', address: viewAddress, viewScope: 'city' }, worker);
+  await p.finish();
+  assert.equal((await viewing).ok, true);
+  assert.deepEqual(p.clicks, [['city', 'м. Обухів']]);
+  assert.deepEqual(p.inputs.map(input => input.value), ['м. Обухів', '', '']);
+  assert.equal(p.messages.some(message => message.type === 'save-address-queue'), false);
+});
+
+for (const viewScope of ['region', 'city', 'queue']) {
+  test(`matching ${viewScope} viewing leaves a different street and house unchanged`, async () => {
+    const p = page({ address: null, initialFields: { city: 'м. Обухів', street: 'вул. Нова', house_num: '16' } });
+    await p.finish();
+    const viewing = p.send({ type: 'view-address-page', address: viewAddress, viewScope, viewQueue: '1.1' }, worker);
+    await p.finish();
+    assert.equal((await viewing).ok, true);
+    assert.deepEqual(p.clicks, []);
+    assert.deepEqual(p.searches, []);
+  });
+}
+
+for (const [initialFields, expected] of [
+  [{ city: 'м. Обухів', street: 'вул. Миру', house_num: '16' }, ['house_num']],
+  [{ city: 'м. Обухів', street: 'вул. Нова', house_num: '16' }, ['street', 'house_num']],
+  [{ city: 'м. Ірпінь', street: 'вул. Нова', house_num: '16' }, ['city', 'street', 'house_num']]
+]) {
+  test(`queue viewing changes only the suffix starting at ${expected[0]}`, async () => {
+    const p = page({ address: null, initialFields, clearDependentFields: true, houseQueues: { '16': 'GPV2.1', '17А': 'GPV1.1' } });
+    await p.finish();
+    const viewing = p.send({ type: 'view-address-page', address: viewAddress, viewScope: 'queue', viewQueue: '1.1' }, worker);
+    await p.finish();
+    assert.equal((await viewing).ok, true);
+    assert.deepEqual(p.clicks.map(([field]) => field), expected);
+    const state = await p.send({ type: 'read-address-page' }, worker);
+    assert.equal(state.queue, '1.1');
+    assert.equal(p.messages.some(message => message.type === 'save-address-queue'), false);
+  });
+}
+
+test('queue viewing reports a changed queue instead of claiming success or guessing another house', async () => {
+  const p = page({ address: null, queue: 'GPV2.1', initialFields: { city: 'м. Обухів', street: 'вул. Миру', house_num: '17А' } });
+  await p.finish();
+  const viewing = p.send({ type: 'view-address-page', address: viewAddress, viewScope: 'queue', viewQueue: '1.1' }, worker);
+  await p.finish();
+  assert.equal((await viewing).ok, false);
+  assert.deepEqual(p.clicks, [['house_num', '17А']]);
+});
+
+for (const [viewScope, expected] of [['region', []], ['city', ['city']], ['queue', ['city', 'street', 'house_num']]]) {
+  test(`a newly loaded page respects the persisted ${viewScope} viewing scope`, async () => {
+    const p = page({ viewScope, viewQueue: '1.1' });
+    await p.finish();
+    assert.deepEqual(p.clicks.map(([field]) => field), expected);
+    assert.equal(p.messages.some(message => message.type === 'save-address-queue'), false);
+  });
+}
+
+test('queue viewing can read the selected house option when the site does not copy its group to the input', async () => {
+  const p = page({ address: null, inputQueueAttribute: false,
+    initialFields: { city: 'м. Обухів', street: 'вул. Миру', house_num: '16' } });
+  await p.finish();
+  const viewing = p.send({ type: 'view-address-page', address: viewAddress, viewScope: 'queue', viewQueue: '1.1' }, worker);
+  await p.finish();
+  assert.equal((await viewing).ok, true);
+  assert.deepEqual(p.clicks, [['house_num', '17А']]);
+  assert.equal((await p.send({ type: 'read-address-page' }, worker)).queue, '1.1');
 });

@@ -27,7 +27,7 @@
   },
   "address_delete_confirmation_question": {
     "message": "Usunąć adres „$ADDRESS$” z listy?",
-    "description": "Sekcja: Zarządzanie adresami. Element sterujący lub wskazówka: „Usunąć adres „$ADDRESS$” z listy?”.",
+    "description": "Pytanie nad objaśnieniem i przyciskiem usunięcia adresu. ADDRESS to pełny adres.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -173,7 +173,7 @@
   },
   "address_list_outage_group_label": {
     "message": "Grupa $GROUP$",
-    "description": "Sekcja: Zarządzanie adresami. Element sterujący lub wskazówka: „Grupa $GROUP$”. Grupa oznacza grupę wyłączeń DTEK; linia oznacza linię zasilania budynku. Adresy pozostają w języku ukraińskim.",
+    "description": "Grupa wyłączeń obok miejscowości, zwykły tekst bez łącza. GROUP to numer grupy DTEK, na przykład 5.2.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "Nie znaleziono adresu na stronie. Sprawdź miejscowość, ulicę i budynek.",
-    "description": "Formularz nowego adresu: wpisany element nie ma dokładnego odpowiednika na stronie DTEK."
+    "description": "Komunikat pod numerem budynku przy dodawaniu lub edycji adresu nieznalezionego na DTEK."
   },
   "address_setup_open_action": {
     "message": "Otwórz",
-    "description": "Przycisk otwierający stronę harmonogramów DTEK podczas dodawania adresu."
+    "description": "Przycisk otwierający stronę DTEK w formularzach dodawania i edycji adresów."
   },
   "address_setup_open_hint": {
-    "message": "Otwórz stronę DTEK dla regionu $REGION$, aby pobrać harmonogram.",
-    "description": "Zachęta do otwarcia strony regionalnej w formularzu nowego adresu. REGION to przetłumaczona nazwa regionu.",
+    "message": "Otwórz stronę DTEK dla regionu $REGION$, aby pobrać dane.",
+    "description": "Propozycja otwarcia strony regionalnej podczas dodawania i edycji. REGION to przetłumaczona nazwa regionu.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -269,7 +269,7 @@
   },
   "address_setup_unavailable": {
     "message": "Nie udało się połączyć ze stroną DTEK. Spróbuj otworzyć ją ponownie.",
-    "description": "Formularz nowego adresu: strona regionalna lub jej skrypt jest niedostępny."
+    "description": "Błąd połączenia z DTEK przy dodawaniu lub edycji adresów."
   },
   "address_storage_record_invalid_error": {
     "message": "Zapis adresu jest uszkodzony.",
@@ -817,7 +817,7 @@
   },
   "settings_auto_refresh_label": {
     "message": "Automatycznie odświeżaj harmonogramy",
-    "description": "Pole automatycznego odświeżania przez otwarte karty DTEK; domyślnie włączone co 60 minut."
+    "description": "Pole automatycznej aktualizacji harmonogramów. Domyślnie włączone z odstępem 30 minut."
   },
   "settings_language_label": {
     "message": "Język interfejsu",
@@ -837,7 +837,7 @@
   },
   "settings_save_error": {
     "message": "Nie udało się zapisać ustawień. Spróbuj ponownie.",
-    "description": "Sekcja: Ustawienia. Komunikat błędu: „Nie udało się zapisać ustawień. Spróbuj ponownie.”."
+    "description": "Błąd zapisu ustawień języka, automatycznej aktualizacji, archiwów lub zamykania okien."
   },
   "settings_save_success": {
     "message": "Ustawienia zapisane.",
@@ -860,7 +860,7 @@
     "description": "Pole automatycznego zamykania wszystkich okien DTEK podczas przeglądania harmonogramów."
   },
   "popup_notice_close_action": {
-    "message": "Zamknij okno",
+    "message": "Zamknij",
     "description": "Jednorazowe zamknięcie bieżącego okna DTEK bez zmiany ustawień."
   },
   "popup_notice_close_error": {
@@ -878,5 +878,109 @@
   "address_street_missing": {
     "message": "Tej ulicy nie ma na liście DTEK.",
     "description": "Komunikat pod kartą adresu lub odpowiednim polem formularza, gdy lista DTEK została poprawnie załadowana, ale nie zawiera szukanej wartości. To nie jest błąd sieci."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Nie udało się automatycznie zaktualizować harmonogramu. Aby kontynuować aktualizację, otwórz nową kartę ze stroną DTEK.",
+    "description": "Komunikat pod adresem po nieudanej automatycznej aktualizacji. Przycisk obok otwiera nową kartę DTEK, aby dokończyć aktualizację."
+  },
+  "address_city_required": {
+    "message": "Wpisz miasto lub miejscowość.",
+    "description": "Walidacja pod pustym polem miejscowości w formularzu adresu."
+  },
+  "address_street_required": {
+    "message": "Wpisz ulicę.",
+    "description": "Walidacja pod pustym polem ulicy w formularzu adresu."
+  },
+  "address_house_required": {
+    "message": "Wpisz numer budynku.",
+    "description": "Walidacja pod pustym polem numeru budynku w formularzu adresu."
+  },
+  "settings_save_action": {
+    "message": "Zapisz",
+    "description": "Przycisk obok błędu zapisu ustawień. Ponawia zapis dokładnie tej wartości, której nie udało się zapisać."
+  },
+  "address_view_site_action": {
+    "message": "Zobacz na stronie DTEK",
+    "description": "Podpowiedź i nazwa dostępna dla czytników ekranu: podgląd miejscowości lub operatora regionalnego na stronie DTEK."
+  },
+  "help_screen_title": {
+    "message": "Pomoc",
+    "description": "Tytuł pomocy oraz podpowiedź i nazwa przycisku informacji dla czytników ekranu."
+  },
+  "help_summary": {
+    "message": "Harmonogramy wyłączeń prądu dla Twoich adresów: automatyczne aktualizacje ze stron DTEK, archiwa i udostępnianie.",
+    "description": "Krótki opis funkcji na początku pomocy."
+  },
+  "help_usage_heading": {
+    "message": "Jak korzystać",
+    "description": "Nagłówek krótkiej instrukcji w pomocy."
+  },
+  "help_add_hint": {
+    "message": "Kliknij „+”, wybierz operatora regionalnego i dodaj adres po ukraińsku.",
+    "description": "Pierwszy krok pomocy: dodanie adresu po ukraińsku."
+  },
+  "help_view_hint": {
+    "message": "Wybierz datę nad listą adresów, aby zobaczyć harmonogram na dany dzień. Zapisane harmonogramy są dostępne offline.",
+    "description": "Drugi krok pomocy: wybór daty i przeglądanie zapisanych harmonogramów offline."
+  },
+  "help_update_hint": {
+    "message": "Harmonogramy aktualizują się automatycznie. Aby odświeżyć je ręcznie, kliknij ikonę pod adresem.",
+    "description": "Trzeci krok pomocy: automatyczna i ręczna aktualizacja harmonogramów."
+  },
+  "help_share_hint": {
+    "message": "Kliknij przycisk udostępniania obok adresu, aby skopiować harmonogram lub przesłać go na telefon.",
+    "description": "Czwarty krok pomocy: kopiowanie harmonogramu lub wysyłanie na telefon."
+  },
+  "help_privacy_link": {
+    "message": "Prywatność",
+    "description": "Łącze z pomocy do polityki prywatności w repozytorium."
+  },
+  "help_changelog_link": {
+    "message": "Historia zmian",
+    "description": "Łącze z pomocy do historii zmian w repozytorium."
+  },
+  "help_issues_link": {
+    "message": "Zgłoś problem",
+    "description": "Łącze z pomocy do zgłaszania problemów na GitHubie."
+  },
+  "help_links_label": {
+    "message": "Dokumentacja i pomoc",
+    "description": "Dostępna nazwa łączy do dokumentacji i wsparcia w pomocy."
+  },
+  "help_guide_link": {
+    "message": "Pełna instrukcja",
+    "description": "Łącze do szczegółowej instrukcji README po ukraińsku lub angielsku."
+  },
+  "help_version_text": {
+    "message": "Wersja: $version$",
+    "description": "Wersja w nagłówku pomocy, bez daty. VERSION pochodzi z manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Projekt z $source$ na licencji MIT. Programista: $developer$.",
+    "description": "Tekst pomocy o MIT i programiście. SOURCE to łącze do repozytorium, DEVELOPER do profilu GitHub. Zachowaj oba znaczniki.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "otwartym kodem źródłowym"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Yuriy Apostol"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "otwartym kodem źródłowym",
+    "description": "Słowa o otwartym kodzie źródłowym odsyłające w pomocy do repozytorium."
+  },
+  "help_developer_name": {
+    "message": "Yuriy Apostol",
+    "description": "Imię i nazwisko programisty z łączem do profilu GitHub w pomocy."
   }
 }

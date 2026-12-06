@@ -27,7 +27,7 @@
   },
   "address_delete_confirmation_question": {
     "message": "Ștergi adresa „$ADDRESS$” din listă?",
-    "description": "Întrebarea deasupra casetei de bifare și a butonului de ștergere. ADDRESS este adresa completă.",
+    "description": "Întrebare deasupra explicației și a butonului de ștergere a adresei. ADDRESS este adresa completă.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -173,7 +173,7 @@
   },
   "address_list_outage_group_label": {
     "message": "Grupa $GROUP$",
-    "description": "Grupa de întrerupere afișată sub adresă. GROUP este codul grupei DTEK, nu o poziție într-un șir de așteptare.",
+    "description": "Grupa de întrerupere lângă localitate, text fără legătură. GROUP este un număr de grupă DTEK, de exemplu 5.2.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "Adresa nu a fost găsită pe site. Verifică localitatea, strada și numărul clădirii.",
-    "description": "Formularul adresei noi: o componentă introdusă nu are corespondent exact pe site-ul DTEK."
+    "description": "Mesaj sub numărul clădirii la adăugarea sau editarea unei adrese negăsite pe DTEK."
   },
   "address_setup_open_action": {
     "message": "Deschide",
-    "description": "Butonul de deschidere a site-ului cu programul la adăugarea unei adrese."
+    "description": "Buton pentru deschiderea site-ului DTEK în formularele de adăugare și editare a adreselor."
   },
   "address_setup_open_hint": {
-    "message": "Deschide site-ul DTEK pentru regiunea „$REGION$” pentru a obține programul.",
-    "description": "Invitația de a deschide site-ul regional în formularul adresei noi. REGION este numele tradus al regiunii.",
+    "message": "Deschide site-ul DTEK pentru regiunea „$REGION$” pentru a obține datele.",
+    "description": "Invitație de a deschide site-ul regional la adăugare și editare. REGION este numele tradus al regiunii.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -269,7 +269,7 @@
   },
   "address_setup_unavailable": {
     "message": "Nu s-a putut realiza conexiunea cu site-ul DTEK. Încearcă să-l deschizi din nou.",
-    "description": "Formularul adresei noi: site-ul regional sau scriptul paginii nu este accesibil."
+    "description": "Eroare de conexiune la DTEK la adăugarea sau editarea adreselor."
   },
   "address_storage_record_invalid_error": {
     "message": "Înregistrarea adresei este coruptă.",
@@ -817,7 +817,7 @@
   },
   "settings_auto_refresh_label": {
     "message": "Actualizează automat programele",
-    "description": "Caseta actualizării prin filele DTEK deschise; activată implicit la un interval de 60 de minute."
+    "description": "Casetă de actualizare automată a programelor. Activată implicit cu un interval de 30 de minute."
   },
   "settings_language_label": {
     "message": "Limba interfeței",
@@ -837,7 +837,7 @@
   },
   "settings_save_error": {
     "message": "Nu s-au putut salva setările. Încearcă din nou.",
-    "description": "Eroare la salvarea preferinței de închidere a ferestrelor."
+    "description": "Eroare la salvarea setărilor de limbă, actualizare automată, arhive sau închidere a ferestrelor."
   },
   "settings_save_success": {
     "message": "Setările au fost salvate.",
@@ -860,7 +860,7 @@
     "description": "Caseta pentru închiderea automată a tuturor ferestrelor DTEK la consultarea programelor."
   },
   "popup_notice_close_action": {
-    "message": "Închide fereastra",
+    "message": "Închide",
     "description": "Acțiunea de închidere a ferestrei DTEK curente fără schimbarea preferințelor."
   },
   "popup_notice_close_error": {
@@ -878,5 +878,109 @@
   "address_street_missing": {
     "message": "Această stradă nu se află în lista DTEK.",
     "description": "Mesaj sub cardul adresei sau câmpul corespunzător când lista DTEK s-a încărcat cu succes, dar valoarea solicitată lipsește. Nu este o eroare de rețea."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Nu s-a putut actualiza automat programul. Pentru a continua actualizarea, deschide o filă nouă cu site-ul DTEK.",
+    "description": "Mesaj sub adresă când actualizarea automată eșuează. Butonul alăturat deschide o filă DTEK nouă pentru a finaliza actualizarea."
+  },
+  "address_city_required": {
+    "message": "Introdu localitatea.",
+    "description": "Validare sub câmpul de localitate gol din formularul adresei."
+  },
+  "address_street_required": {
+    "message": "Introdu strada.",
+    "description": "Validare sub câmpul de stradă gol din formularul adresei."
+  },
+  "address_house_required": {
+    "message": "Introdu numărul clădirii.",
+    "description": "Validare sub câmpul de număr al clădirii gol din formularul adresei."
+  },
+  "settings_save_action": {
+    "message": "Salvează",
+    "description": "Buton lângă eroarea de salvare a setărilor. Reîncearcă salvarea exact a valorii care a eșuat."
+  },
+  "address_view_site_action": {
+    "message": "Vezi pe site-ul DTEK",
+    "description": "Indiciu și nume accesibil pentru consultarea unei localități sau a unui operator regional pe site-ul DTEK."
+  },
+  "help_screen_title": {
+    "message": "Ajutor",
+    "description": "Titlul ajutorului, indiciul și numele accesibil al butonului de informații."
+  },
+  "help_summary": {
+    "message": "Programe de întreruperi de curent pentru adresele tale: actualizări automate de pe site-urile DTEK, arhive și distribuire.",
+    "description": "Descriere scurtă a funcțiilor la începutul ajutorului."
+  },
+  "help_usage_heading": {
+    "message": "Cum se utilizează",
+    "description": "Titlul instrucțiunilor scurte din ajutor."
+  },
+  "help_add_hint": {
+    "message": "Apasă „+”, alege operatorul regional și adaugă adresa în ucraineană.",
+    "description": "Primul pas din ajutor: adăugarea unei adrese în ucraineană."
+  },
+  "help_view_hint": {
+    "message": "Alege o dată deasupra listei de adrese pentru a vedea programul acelei zile. Programele salvate sunt disponibile offline.",
+    "description": "Al doilea pas din ajutor: alegerea datei și consultarea programelor salvate offline."
+  },
+  "help_update_hint": {
+    "message": "Programele se actualizează automat. Pentru actualizare manuală, apasă pictograma de sub adresă.",
+    "description": "Al treilea pas din ajutor: actualizarea automată și manuală a programelor."
+  },
+  "help_share_hint": {
+    "message": "Apasă butonul de distribuire de lângă adresă pentru a copia programul sau a-l trimite pe telefon.",
+    "description": "Al patrulea pas din ajutor: copierea unui program sau trimiterea pe telefon."
+  },
+  "help_privacy_link": {
+    "message": "Confidențialitate",
+    "description": "Legătură din ajutor spre politica de confidențialitate din depozit."
+  },
+  "help_changelog_link": {
+    "message": "Istoricul modificărilor",
+    "description": "Legătură din ajutor spre istoricul modificărilor din depozit."
+  },
+  "help_issues_link": {
+    "message": "Raportează o problemă",
+    "description": "Legătură din ajutor pentru raportarea unei probleme pe GitHub."
+  },
+  "help_links_label": {
+    "message": "Documentație și asistență",
+    "description": "Numele accesibil al legăturilor de documentație și asistență din ajutor."
+  },
+  "help_guide_link": {
+    "message": "Instrucțiuni complete",
+    "description": "Legătură spre instrucțiunile detaliate README în ucraineană sau engleză."
+  },
+  "help_version_text": {
+    "message": "Versiune: $version$",
+    "description": "Versiunea în antetul ajutorului, fără dată. VERSION provine din manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Proiect cu $source$ sub licența MIT. Dezvoltator: $developer$.",
+    "description": "Textul din ajutor despre MIT și dezvoltator. SOURCE duce la depozit, DEVELOPER la profilul GitHub. Păstrează ambii substituenți.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "sursă deschisă"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Yuriy Apostol"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "sursă deschisă",
+    "description": "Cuvinte despre codul deschis care duc la depozit în ajutor."
+  },
+  "help_developer_name": {
+    "message": "Yuriy Apostol",
+    "description": "Numele dezvoltatorului cu legătură spre profilul GitHub în ajutor."
   }
 }

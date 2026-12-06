@@ -2,6 +2,19 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 1.0.0 — 2026-12-06
+
+- When no DTEK tabs are open, automatic refresh creates a temporary background tab and closes it after receiving data. If the user switches to that tab, it stays open. When a tab cannot be opened or restored, an Open button lets the user complete the update; the notice appears at most once per regional operator.
+- Reduced the default automatic refresh interval to 30 minutes. Previously saved intervals and disabled automatic refresh remain unchanged.
+- Added viewing on the DTEK website by clicking an address, locality or regional operator heading. If the required values are already selected, the tab is simply activated without reloading. Otherwise, only the first different component and the necessary dependent fields are selected: locality viewing stops at the locality, and regional viewing opens its page without entering an address. The extension popup closes after successful opening; errors stay below the relevant address.
+- Aligned the add and edit address forms: both offer to open DTEK when needed, empty fields are validated separately, and errors and warnings appear beside the relevant fields or above the buttons. Opening the website during editing preserves entered data and returns to editing rather than adding an address.
+- Standardized notice styling and placement across the home screen, address forms, Settings, archives and schedule sharing: warnings have yellow backgrounds and errors have pale red backgrounds. Address notices appear below their cards, date errors below the date controls, and copy results below the text and above the QR code. Shortened the DTEK popup close button label and placed the automatic closing checkbox below the notice text.
+- Settings saved, schedule copied, address deleted and archive deleted confirmations now disappear after three seconds. Failed settings saves have a retry button that saves the same attempted value.
+- Added a Help screen with an information button before Settings: brief instructions, the current version, developer details and links to the repository, documentation and support.
+- Licensed the project under MIT. Added LICENSE, license references in the READMEs, package metadata and Help, and inclusion in release archives; third-party components retain their own licenses.
+- Reviewed all eleven interface languages against Ukrainian: updated automatic refresh notices, Help terminology and forms of address. Translated remaining English translator descriptions into each catalog’s language and corrected outdated context; locale validation now rejects English descriptions copied verbatim into non-English catalogs. Updated documentation and data handling descriptions.
+- Store screenshot capture rejects black images, including those produced after the desktop locks, before replacing existing images.
+
 ## 0.8.6 — 2026-12-04
 
 - Automatic refresh now loads a fresh document for each address, as manual refresh does, and binds the address before navigation, including for discarded tabs. A fresh shared group archive timestamp no longer replaces verification of the address actually selected on the page.

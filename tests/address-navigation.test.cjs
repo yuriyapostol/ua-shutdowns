@@ -16,6 +16,7 @@ function page(tab, initial = {}, otherTabs = []) {
   const session = structuredClone(initial);
   const addresses = [first, address];
   const selected = [];
+  const pageFields = new Map();
   const chrome = { storage: {
     local: { async get() { return { scheduleData: fixtureState(addresses) }; } },
     session: {
@@ -25,7 +26,14 @@ function page(tab, initial = {}, otherTabs = []) {
     }
   }, runtime: { id: 'fixture', async sendMessage(message) { calls.push(message); return { ok: true }; } },
   windows: { async update(id, options) { calls.push({ type: 'focus-window', id, ...options }); } }, tabs: {
-    async sendMessage(id, message) { calls.push({ type: 'claim', id, message: structuredClone(message) }); return { ok: true, pageToken: 'old-document' }; },
+    async sendMessage(id, message) {
+      if (message.type === 'read-address-page') { calls.push({ type: 'read', id }); return pageFields.has(id) ? { ok: true, fields: structuredClone(pageFields.get(id)), queue: pageFields.get(id).queue } : { ok: false }; }
+      if (message.type === 'view-address-page') {
+        calls.push({ type: 'view', id, address: structuredClone(message.address) });
+        selected.push(await api.forTab(id, [tab, ...otherTabs].find(item => item?.id === id).url));
+        return { ok: true };
+      }
+      calls.push({ type: 'claim', id, message: structuredClone(message) }); return { ok: true, pageToken: 'old-document' }; },
     async query(options) { return [...(tab ? [tab] : []), ...(options.active ? [] : otherTabs)]; },
     async create(options) { calls.push({ type: 'create', ...options }); return { id: 9 }; },
     async update(id, options) {
@@ -38,8 +46,8 @@ function page(tab, initial = {}, otherTabs = []) {
     },
     async remove(id) { calls.push({ type: 'remove', id }); }
   } };
-  const api = vm.runInNewContext(i18nFixtureSource() + '\n' + source + '\nAddressNavigation;', { URL, URLSearchParams, chrome, console });
-  return { api, calls, session, selected, chrome, addresses };
+  const api = vm.runInNewContext(i18nFixtureSource() + '\n' + source + '\nAddressNavigation;', { URL, URLSearchParams, chrome, console, setTimeout, clearTimeout });
+  return { api, calls, session, selected, chrome, addresses, pageFields };
 }
 
 test('opens a clean URL and stores the selection before a new page can read it', async () => {
@@ -237,4 +245,126 @@ test('new-address setup can still open its form in a foreground tab', async () =
   const p = page({ id: 1, url: 'https://example.com' });
   await p.api.navigate(address, { showAddresses: true });
   assert.equal(p.calls[0].active, true);
+});
+
+
+test('explicit refresh recovery activates and reloads an existing frozen DTEK tab', async () => {
+  const p = page({ id: 1, windowId: 3, url: 'https://example.com/' }, {},
+    [{ id: 7, windowId: 3, url: target, active: false, frozen: true }]);
+  await p.api.navigate(address, { activate: true });
+  assert.deepEqual(p.calls, [
+    { type: 'update', id: 7, active: true },
+    { type: 'focus-window', id: 3, focused: true },
+    { type: 'reload', id: 7 }
+  ]);
+  assert.equal(p.selected[0].id, address.id);
+});
+
+
+test('viewing an address prefers its existing page over a different address in the active DTEK tab', async () => {
+  const p = page({ id: 1, windowId: 3, url: target }, {}, [
+    { id: 7, windowId: 5, url: target, active: false }
+  ]);
+  p.pageFields.set(1, first);
+  p.pageFields.set(7, address);
+  await p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true });
+  assert.ok(p.calls.some(call => call.type === 'update' && call.id === 7 && call.active === true));
+  assert.ok(p.calls.some(call => call.type === 'focus-window' && call.id === 5 && call.focused));
+  assert.equal(p.calls.some(call => call.type === 'reload'), false);
+  assert.equal(p.calls.some(call => call.type === 'reload' && call.id === 1), false);
+  assert.equal(p.selected[0].id, address.id);
+});
+
+test('viewing a sleeping address uses its remembered tab before another region', async () => {
+  const p = page({ id: 1, windowId: 3, url: 'https://www.dtek-krem.com.ua/ua/shutdowns' },
+    { 'address-for-tab:7': { id: address.id, region: address.region } },
+    [{ id: 7, windowId: 3, url: target, active: false, discarded: true }]);
+  await p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true });
+  assert.equal(p.calls.some(call => call.type === 'reload'), false);
+  assert.equal(p.calls.some(call => call.type === 'create'), false);
+  assert.ok(p.calls.some(call => call.type === 'update' && call.id === 7 && call.active));
+  assert.equal(p.session[key(7)].pending, true);
+});
+
+
+test('viewing preserves the current schedule URL and document, including query and hash', async () => {
+  const url = target + '?view=day#today';
+  const p = page({ id: 7, windowId: 3, url });
+  p.pageFields.set(7, address);
+  await p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true });
+  assert.equal(p.calls.some(call => call.type === 'reload' || call.url), false);
+  assert.equal(p.calls.some(call => call.type === 'claim'), false);
+  assert.equal(p.session[key(7)].pending, undefined);
+  assert.equal(p.selected[0].id, address.id);
+  assert.ok(p.calls.some(call => call.type === 'view' && call.id === 7));
+});
+
+test('viewing another region changes the URL and binds the address before loading', async () => {
+  const p = page({ id: 7, windowId: 3, url: 'https://www.dtek-krem.com.ua/ua/shutdowns' });
+  await p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true });
+  assert.ok(p.calls.some(call => call.type === 'update' && call.url === target));
+  assert.equal(p.calls.some(call => call.type === 'reload'), false);
+  assert.equal(p.selected[0].id, address.id);
+});
+
+test('viewing never silently reloads an existing page when its content script cannot answer', async () => {
+  const p = page({ id: 7, windowId: 3, url: target }, { [key(7)]: { id: 'first', region: 'oem' } });
+  const original = structuredClone(p.session);
+  p.chrome.tabs.sendMessage = async () => { throw Error('Page unavailable'); };
+  await assert.rejects(p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true }), /Page unavailable/);
+  assert.equal(p.calls.some(call => call.type === 'reload' || call.url), false);
+  assert.deepEqual(p.session, original);
+});
+
+
+test('viewing creates a selected tab when no DTEK page exists', async () => {
+  const p = page({ id: 1, windowId: 3, url: 'https://example.com/' });
+  await p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true });
+  assert.ok(p.calls.some(call => call.type === 'create' && call.active));
+  assert.ok(p.calls.some(call => call.type === 'update' && call.url === target));
+  assert.equal(p.calls.some(call => call.type === 'reload'), false);
+  assert.equal(p.selected[0].id, address.id);
+});
+
+test('a frozen page without a readable state can still be activated for viewing', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = page({ id: 7, windowId: 3, url: target }, { [key(7)]: { id: address.id, region: address.region } });
+  const send = p.chrome.tabs.sendMessage;
+  p.chrome.tabs.sendMessage = (id, message) => message.type === 'read-address-page' ? new Promise(() => {}) : send(id, message);
+  const viewing = p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true });
+  for (let index = 0; index < 100; index++) await Promise.resolve();
+  t.mock.timers.tick(1500);
+  await viewing;
+  assert.ok(p.calls.some(call => call.type === 'update' && call.id === 7 && call.active));
+  assert.equal(p.calls.some(call => call.type === 'reload'), false);
+});
+
+for (const viewScope of ['city', 'queue']) {
+  test(`${viewScope} viewing prefers an already matching target even at another street`, async () => {
+    const p = page({ id: 1, windowId: 3, url: target }, {}, [{ id: 7, windowId: 5, url: target }]);
+    p.pageFields.set(1, { ...address, city: 'Інше місто', queue: '2.1' });
+    p.pageFields.set(7, { ...address, street: 'Інша', house: '99', queue: '1.1' });
+    await p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true, viewScope, viewQueue: '1.1' });
+    assert.ok(p.calls.some(call => call.type === 'update' && call.id === 7 && call.active));
+    assert.equal(p.calls.some(call => call.type === 'reload' || call.url), false);
+    assert.equal(p.session[key(7)].viewScope, viewScope);
+  });
+}
+
+for (const viewScope of ['region', 'city', 'queue']) {
+  test(`${viewScope} viewing persists its stopping point before loading another regional site`, async () => {
+    const p = page({ id: 7, windowId: 3, url: 'https://www.dtek-krem.com.ua/ua/shutdowns' });
+    await p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true, viewScope, viewQueue: '1.1' });
+    assert.ok(p.calls.some(call => call.url === target));
+    assert.equal(p.session[key(7)].viewScope, viewScope);
+    assert.equal(p.session[key(7)].pending, true);
+    if (viewScope === 'queue') assert.equal(p.session[key(7)].viewQueue, '1.1');
+  });
+}
+
+test('regional viewing does not read address fields or reload the matching regional page', async () => {
+  const p = page({ id: 7, windowId: 3, url: target });
+  await p.api.navigate(address, { activate: true, preferAddress: true, viewOnly: true, viewScope: 'region' });
+  assert.equal(p.calls.some(call => call.type === 'read' || call.type === 'reload' || call.url), false);
+  assert.ok(p.calls.some(call => call.type === 'update' && call.id === 7 && call.active));
 });

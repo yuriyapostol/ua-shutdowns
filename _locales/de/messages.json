@@ -27,7 +27,7 @@
   },
   "address_delete_confirmation_question": {
     "message": "Adresse „$ADDRESS$“ aus der Liste entfernen?",
-    "description": "Bereich: Adressenverwaltung. Bedienelement oder Hinweis: „Adresse „$ADDRESS$“ aus der Liste entfernen?“.",
+    "description": "Frage über der Erklärung und der Schaltfläche zum Löschen der Adresse. ADDRESS ist die vollständige Adresse.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -173,7 +173,7 @@
   },
   "address_list_outage_group_label": {
     "message": "Gruppe $GROUP$",
-    "description": "Bereich: Adressenverwaltung. Bedienelement oder Hinweis: „Gruppe $GROUP$“. Die Gruppe bezeichnet die DTEK-Abschaltgruppe; die Leitung bezeichnet die Stromversorgung des Gebäudes. Adressen bleiben auf Ukrainisch.",
+    "description": "Abschaltgruppe neben dem Ort, reiner Text ohne Navigation. GROUP ist eine DTEK-Gruppennummer, etwa 5.2.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "Die Adresse wurde auf der Website nicht gefunden. Prüfen Sie Ort, Straße und Hausnummer.",
-    "description": "Formular für neue Adressen: Ein eingegebener Adressteil hat keine genaue Entsprechung auf der DTEK-Website."
+    "description": "Meldung unter dem Hausnummernfeld beim Hinzufügen oder Bearbeiten einer auf DTEK nicht gefundenen Adresse."
   },
   "address_setup_open_action": {
     "message": "Öffnen",
-    "description": "Schaltfläche zum Öffnen der DTEK-Zeitplanseite beim Hinzufügen einer Adresse."
+    "description": "Schaltfläche zum Öffnen der DTEK-Website beim Hinzufügen und Bearbeiten von Adressen."
   },
   "address_setup_open_hint": {
-    "message": "Öffnen Sie die DTEK-Website für $REGION$, um den Zeitplan abzurufen.",
-    "description": "Aufforderung zum Öffnen der regionalen Website im Adressformular. REGION ist der übersetzte Regionsname.",
+    "message": "Öffnen Sie die DTEK-Website für $REGION$, um die Daten abzurufen.",
+    "description": "Aufforderung zum Öffnen der regionalen Website beim Hinzufügen und Bearbeiten. REGION ist der übersetzte Regionsname.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -269,7 +269,7 @@
   },
   "address_setup_unavailable": {
     "message": "Keine Verbindung zur DTEK-Website. Versuchen Sie, sie erneut zu öffnen.",
-    "description": "Formular für neue Adressen: Die regionale Website oder ihr Seitenskript ist nicht erreichbar."
+    "description": "Verbindungsfehler mit der DTEK-Website beim Hinzufügen und Bearbeiten von Adressen."
   },
   "address_storage_record_invalid_error": {
     "message": "Der Adresseintrag ist beschädigt.",
@@ -817,7 +817,7 @@
   },
   "settings_auto_refresh_label": {
     "message": "Zeitpläne automatisch aktualisieren",
-    "description": "Kontrollkästchen für automatische Aktualisierung über offene DTEK-Tabs; standardmäßig aktiv mit 60 Minuten Intervall."
+    "description": "Kontrollkästchen für automatische Zeitplanaktualisierung. Standardmäßig mit 30 Minuten Intervall aktiviert."
   },
   "settings_language_label": {
     "message": "Sprache der Oberfläche",
@@ -837,7 +837,7 @@
   },
   "settings_save_error": {
     "message": "Einstellungen konnten nicht gespeichert werden. Versuchen Sie es erneut.",
-    "description": "Bereich: Einstellungen. Fehlermeldung: „Einstellungen konnten nicht gespeichert werden. Versuchen Sie es erneut.“."
+    "description": "Fehler beim Speichern von Sprache, automatischer Aktualisierung, Archiven oder Popup-Einstellungen."
   },
   "settings_save_success": {
     "message": "Einstellungen gespeichert.",
@@ -860,7 +860,7 @@
     "description": "Kontrollkästchen zum automatischen Schließen aller DTEK-Popups beim Betrachten der Zeitpläne."
   },
   "popup_notice_close_action": {
-    "message": "Fenster schließen",
+    "message": "Schließen",
     "description": "Einmaliges Schließen des aktuellen DTEK-Popups ohne Änderung der Einstellungen."
   },
   "popup_notice_close_error": {
@@ -878,5 +878,109 @@
   "address_street_missing": {
     "message": "Diese Straße ist nicht in der DTEK-Liste enthalten.",
     "description": "Hinweis unter der Adresskarte oder dem zugehörigen Formularfeld, wenn die DTEK-Liste erfolgreich geladen wurde, aber der gesuchte Eintrag fehlt. Kein Netzwerkfehler."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Der Zeitplan konnte nicht automatisch aktualisiert werden. Öffnen Sie einen neuen Tab mit der DTEK-Website, um die Aktualisierung fortzusetzen.",
+    "description": "Hinweis unter einer Adresse bei fehlgeschlagener automatischer Aktualisierung. Die Schaltfläche daneben öffnet einen neuen DTEK-Tab zum Abschließen der Aktualisierung."
+  },
+  "address_city_required": {
+    "message": "Geben Sie die Stadt oder den Ort ein.",
+    "description": "Prüfmeldung unter dem leeren Ortsfeld im Adressformular."
+  },
+  "address_street_required": {
+    "message": "Geben Sie die Straße ein.",
+    "description": "Prüfmeldung unter dem leeren Straßenfeld im Adressformular."
+  },
+  "address_house_required": {
+    "message": "Geben Sie die Hausnummer ein.",
+    "description": "Prüfmeldung unter dem leeren Hausnummernfeld im Adressformular."
+  },
+  "settings_save_action": {
+    "message": "Speichern",
+    "description": "Schaltfläche neben einem Speicherfehler der Einstellungen. Speichert denselben fehlgeschlagenen Wert erneut."
+  },
+  "address_view_site_action": {
+    "message": "Auf der DTEK-Website ansehen",
+    "description": "Hinweis und zugänglicher Name zum Anzeigen eines Orts oder regionalen Betreibers auf der DTEK-Website."
+  },
+  "help_screen_title": {
+    "message": "Hilfe",
+    "description": "Titel der Hilfe sowie Hinweis und zugänglicher Name der Informationsschaltfläche."
+  },
+  "help_summary": {
+    "message": "Stromausfallpläne für Ihre Adressen: automatische Updates von DTEK-Websites, Archive und Teilen.",
+    "description": "Kurze Funktionsbeschreibung am Anfang der Hilfe."
+  },
+  "help_usage_heading": {
+    "message": "Verwendung",
+    "description": "Überschrift der Kurzanleitung in der Hilfe."
+  },
+  "help_add_hint": {
+    "message": "Klicken Sie auf „+“, wählen Sie Ihren regionalen Betreiber und geben Sie Ihre Adresse auf Ukrainisch ein.",
+    "description": "Erster Hilfeschritt: eine Adresse auf Ukrainisch hinzufügen."
+  },
+  "help_view_hint": {
+    "message": "Wählen Sie über der Adressliste ein Datum, um den Plan für diesen Tag zu sehen. Gespeicherte Pläne sind offline verfügbar.",
+    "description": "Zweiter Hilfeschritt: Datum auswählen und gespeicherte Zeitpläne offline ansehen."
+  },
+  "help_update_hint": {
+    "message": "Pläne werden automatisch aktualisiert. Klicken Sie für ein manuelles Update auf das Symbol unter der Adresse.",
+    "description": "Dritter Hilfeschritt: automatische und manuelle Aktualisierung der Zeitpläne."
+  },
+  "help_share_hint": {
+    "message": "Klicken Sie auf die Teilen-Schaltfläche neben einer Adresse, um den Plan zu kopieren oder auf Ihr Telefon zu senden.",
+    "description": "Vierter Hilfeschritt: Zeitplan kopieren oder an ein Telefon senden."
+  },
+  "help_privacy_link": {
+    "message": "Datenschutz",
+    "description": "Hilfelink zur Datenschutzerklärung im Repository."
+  },
+  "help_changelog_link": {
+    "message": "Änderungsverlauf",
+    "description": "Hilfelink zum Änderungsverlauf im Repository."
+  },
+  "help_issues_link": {
+    "message": "Problem melden",
+    "description": "Hilfelink zum Melden eines Problems auf GitHub."
+  },
+  "help_links_label": {
+    "message": "Dokumentation und Support",
+    "description": "Zugänglicher Name der Dokumentations- und Supportlinks in der Hilfe."
+  },
+  "help_guide_link": {
+    "message": "Ausführliche Anleitung",
+    "description": "Link zur ausführlichen README-Anleitung auf Ukrainisch oder Englisch."
+  },
+  "help_version_text": {
+    "message": "Version: $version$",
+    "description": "Version im Hilfekopf ohne Datum. VERSION stammt aus manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Ein $source$ unter der MIT-Lizenz. Entwickler: $developer$.",
+    "description": "Hilfetext über MIT und den Entwickler. SOURCE verlinkt das Repository, DEVELOPER das GitHub-Profil. Beide Platzhalter beibehalten.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "Open-Source-Projekt"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Yuriy Apostol"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "Open-Source-Projekt",
+    "description": "Wörter zum offenen Quellcode mit Link zum Repository in der Hilfe."
+  },
+  "help_developer_name": {
+    "message": "Yuriy Apostol",
+    "description": "Entwicklername mit Link zum GitHub-Profil in der Hilfe."
   }
 }

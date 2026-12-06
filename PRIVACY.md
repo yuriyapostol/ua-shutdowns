@@ -2,7 +2,7 @@
 
 **English** · [Українська](PRIVACY.uk.md)
 
-Last updated: 4 December 2026. Applies to the current UA Shutdowns data handling.
+Last updated: 6 December 2026. Applies to the current UA Shutdowns data handling.
 
 UA Shutdowns is an independent Chrome extension maintained by Yuriy Apostol. It is not an official DTEK product.
 
@@ -16,11 +16,11 @@ The extension helps you retrieve, view, archive and share power outage schedules
 - Address lookup results: whether the requested locality, street or building was missing from a successfully loaded DTEK list, and the check time.
 - Locally generated identifiers and address-to-schedule links. Temporary tab identifiers and address selections associate an open DTEK tab with the selected address.
 
-It recognizes supported DTEK pages by their tab URLs. Automatic refresh is initially enabled every 60 minutes and can be changed or disabled in Settings. It retrieves saved addresses’ schedules through already open DTEK schedule pages. It does not build a browsing-history archive or track visits to unrelated websites. When enabled, popup closing examines and dismisses obstructing popups on supported schedule pages.
+It recognizes supported DTEK pages by their tab URLs. Automatic refresh is initially enabled every 30 minutes and can be changed or disabled in Settings. It retrieves saved addresses’ schedules through DTEK schedule pages. If none are open, it opens a temporary background tab and closes it after refreshing; a tab you visit stays open. If opening or waking a tab fails, a notice lets you open the page to finish updating. It does not build a browsing-history archive or track visits to unrelated websites. When enabled, popup closing examines and dismisses obstructing popups on supported schedule pages.
 
 ## Local storage and access
 
-Addresses, preferences, schedule history and missing-entry notices are stored in Chrome's local extension storage on your device. Temporary tab selections, automatic refresh jobs and retry counters, and unfinished new address drafts use session storage. Temporary technical identifiers for page coordination are also kept in the DTEK page’s session storage. The extension does not use Chrome storage sync, a developer-operated backend, analytics, advertising trackers or telemetry. It does not send your saved addresses or schedules to the developer.
+Addresses, preferences, schedule history and missing-entry notices are stored in Chrome's local extension storage on your device. Temporary tab selections, automatic refresh jobs, temporary tab ownership, tab-opening notices and retry counters, and unfinished address forms use session storage. If you open DTEK while editing an address, the staged fields and address revision are kept there so editing can resume without changing the saved address. Temporary technical identifiers for page coordination are also kept in the DTEK page’s session storage. The extension does not use Chrome storage sync, a developer-operated backend, analytics, advertising trackers or telemetry. It does not send your saved addresses or schedules to the developer.
 
 Local storage is managed by Chrome; UA Shutdowns does not add its own encryption layer. Access to your device or browser profile may expose locally stored information.
 

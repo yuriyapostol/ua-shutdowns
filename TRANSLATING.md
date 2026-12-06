@@ -34,7 +34,7 @@ The catalog is standard [Chrome messages.json](https://developer.chrome.com/docs
 ```
 
 - `message`: translated text shown to the user.
-- `description`: context for translators, not displayed in the interface.
+- `description`: context for translators, not displayed in the interface. Validation rejects English descriptions copied verbatim into non-English catalogs; review the meaning and language of other descriptions manually.
 - `placeholders`: named dynamic values. Preserve their `content` (`$1`, `$2`, etc.); examples show what values look like. You may reorder named placeholders in the translated sentence. Keep every placeholder definition, even when a language's message does not use all of them.
 
 Do not translate stored address values or address examples. Users must enter addresses in Ukrainian, as on the DTEK website, even when the interface is in another language; otherwise, the address will not be found. Keep this requirement explicit when translating `address_form_language_hint`. “Group” means the DTEK outage queue identifier (for example, 5.2), not a waiting line. “Line” means a building's electricity supply line.

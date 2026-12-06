@@ -43,6 +43,7 @@ function setup(initial = {}, options = {}) {
         if (saved.ok) pageState.fields = structuredClone(message.address);
         return saved;
       }
+      if (message.type === 'view-address-page' && options.onView) return options.onView(message);
       if (message.type === 'capture-address-schedule') {
         calls.push({ capture: id, addressId: message.address.id, pageToken: message.pageToken });
         return options.capture || { ok: true, queue: '4.2', schedules: [{ date: '2026-11-15', lines: [[]] }] };
@@ -50,11 +51,11 @@ function setup(initial = {}, options = {}) {
       return { ok: true, pageToken: 'old-document' };
     }, onRemoved: { addListener(fn) { chrome.onRemoved = fn; } },
       async get(id) { assert.equal(id, 7); return { id, windowId: 3, url, active: options.active !== false }; },
-      async query() { return [{ id: 7, url }]; },
+      async query() { return [{ id: 7, windowId: 3, url }]; },
       async update(id, details) { calls.push({ id, ...details }); },
       async reload(id) { calls.push({ reload: id }); if (options.automatic) pageState.pageToken += ':reloaded'; }
     },
-    windows: { async get(id) { assert.equal(id, 3); return { focused: options.focused !== false }; } },
+    windows: { async update(id, options) { calls.push({ windowId: id, ...options }); }, async get(id) { assert.equal(id, 3); return { focused: options.focused !== false }; } },
     action: { async openPopup(details) {
       if (options.fail) throw new Error('Popup blocked');
       calls.push(details.windowId);
@@ -350,4 +351,91 @@ test('a detection updates an open extension without reopening or replacing its s
   assert.deepEqual(p.calls, []);
   assert.equal(p.data.popupOfferPending, true);
   assert.equal(p.data.popupOfferAutoOpened, false);
+});
+
+
+test('Open on a refresh issue selects the DTEK tab and completes saving the requested address', async () => {
+  const p = setup({ addresses: savedAddresses });
+  p.sessionData['automatic-refresh:7'] = { version: 3, region: 'krem', remaining: ['second'] };
+  p.sessionData['automatic-refresh-owned:7'] = true;
+  assert.equal((await p.send(popupSender, { type: 'open-auto-refresh-address', addressId: 'second' })).ok, true);
+  assert.deepEqual(p.calls, [{ id: 7, active: true }, { windowId: 3, focused: true }, { reload: 7 }, 3]);
+  assert.equal(p.sessionData['automatic-refresh-owned:7'], undefined);
+  const selected = await p.send(sender, { type: 'get-page-address', pageToken: 'new-document' });
+  assert.equal(selected.address.id, 'second');
+  assert.equal(selected.takeOwnership, true);
+  const schedule = { date: '2026-12-05', lines: [[[150, 780]]] };
+  assert.equal((await p.send(sender, { type: 'save-address-queue', address: selected.address, queue: '4.2', schedule })).ok, true);
+  const archive = Object.values(p.data.scheduleData.archives).find(item => item.queue === '4.2');
+  assert.deepEqual(archive.days[schedule.date][0].lines, schedule.lines);
+});
+
+
+test('a blocked action popup does not fail refresh recovery or lose the address selection', async () => {
+  const p = setup({ addresses: savedAddresses }, { fail: true });
+  const result = await p.send(popupSender, { type: 'open-auto-refresh-address', addressId: 'second' });
+  assert.equal(result.ok, true);
+  assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'new-document' })).address.id, 'second');
+  assert.equal(p.warnings.length, 1);
+});
+
+test('refresh recovery does not open the popup if the user has switched away', async () => {
+  const p = setup({ addresses: savedAddresses }, { active: false });
+  assert.equal((await p.send(popupSender, { type: 'open-auto-refresh-address', addressId: 'second' })).ok, true);
+  assert.equal(p.calls.includes(3), false);
+});
+
+
+test('opening an editing form stages its identity and rejects an outdated revision', async () => {
+  const p = setup({ addresses: savedAddresses });
+  const fields = { region: 'krem', city: 'Обухів', street: 'Миру', house: '22' };
+  assert.equal((await p.send(popupSender, { type: 'open-address-setup', fields, editingId: 'second', editingRevision: 1 })).ok, true);
+  assert.equal(p.sessionData['address-add-draft'].editingId, 'second');
+  const stored = JSON.stringify(p.sessionData['address-add-draft']);
+  assert.equal((await p.send(popupSender, { type: 'open-address-setup', fields, editingId: 'second', editingRevision: 2 })).ok, false);
+  assert.equal(JSON.stringify(p.sessionData['address-add-draft']), stored);
+});
+
+
+test('viewing an address activates its DTEK page without reopening the extension popup', async () => {
+  const p = setup({ addresses: savedAddresses });
+  assert.equal((await p.send(popupSender, { type: 'view-address', addressId: 'second' })).ok, true);
+  assert.deepEqual(p.calls, [{ id: 7, active: true }, { windowId: 3, focused: true }]);
+  const selected = await p.send(sender, { type: 'get-page-address', pageToken: 'new-document' });
+  assert.equal(selected.address.id, 'second');
+  assert.equal(selected.takeOwnership, false);
+  assert.equal((await p.send(sender, { type: 'address-schedule-ready', addressId: 'second' })).ok, false);
+  assert.equal(p.calls.includes(3), false);
+  assert.equal(await p.send(sender, { type: 'view-address', addressId: 'second' }), null);
+});
+
+for (const viewScope of ['region', 'city', 'queue']) {
+  test(`scoped ${viewScope} viewing forwards intent and lets the content script read worker state without deadlock`, async () => {
+    const p = setup({ addresses: savedAddresses });
+    let requested;
+    p.options.onView = async message => {
+      requested = message;
+      const response = await p.send(sender, { type: 'get-page-address', pageToken: 'existing-page' });
+      assert.equal(response.viewScope, viewScope);
+      if (viewScope === 'queue') assert.equal(response.viewQueue, '4.2');
+      return { ok: true };
+    };
+    const result = await p.send(popupSender, { type: 'view-address', addressId: 'second', viewScope, viewQueue: '4.2' });
+    assert.equal(result.ok, true);
+    assert.equal(requested.viewScope, viewScope);
+    assert.equal(p.calls.includes(3), false);
+  });
+}
+
+test('invalid view scopes and unknown queues never start navigation', async () => {
+  const p = setup({ addresses: savedAddresses });
+  for (const intent of [{ viewScope: 'unknown' }, { viewScope: 'queue', viewQueue: '' }, { viewScope: 'queue', viewQueue: 'oops' }]) {
+    assert.equal((await p.send(popupSender, { type: 'view-address', addressId: 'second', ...intent })).ok, false);
+  }
+  assert.deepEqual(p.calls, []);
+});
+
+test('a queue selection failure is returned to the popup', async () => {
+  const p = setup({ addresses: savedAddresses }, { onView: async () => ({ ok: false }) });
+  assert.equal((await p.send(popupSender, { type: 'view-address', addressId: 'second', viewScope: 'queue', viewQueue: '4.2' })).ok, false);
 });

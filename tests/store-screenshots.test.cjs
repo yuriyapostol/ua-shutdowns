@@ -76,6 +76,18 @@ test('PNG validation reads real store image dimensions and rejects other data', 
   assert.throws(() => pngSize(Buffer.from('not a PNG')));
 });
 
+test('black captures from a locked desktop are rejected before replacing store screenshots', async () => {
+  const { verifyCaptureContent } = await script;
+  for (const stdout of ['0', '0.0001', '', 'invalid', '2']) {
+    await assert.rejects(verifyCaptureContent('/tmp/capture.png', async () => ({ stdout })), /Unlock the desktop/);
+  }
+  await verifyCaptureContent('/tmp/capture.png', async (command, args) => {
+    assert.equal(command, 'convert');
+    assert.deepEqual(args, ['/tmp/capture.png', '-format', '%[fx:mean]', 'info:']);
+    return { stdout: '0.92' };
+  });
+});
+
 class FakeSocket extends EventTarget {
   sent = [];
   send(data) { this.sent.push(JSON.parse(data)); }

@@ -107,17 +107,20 @@ test('validation discovers added locales and rejects missing context or broken p
       'address-navigation.js', 'background.js', 'dtek-content-script.js', 'dtek-schedule.js', 'dtek-sites.js', '_locales']) {
       cpSync(resolve(__dirname, '..', filename), join(root, filename), { recursive: true });
     }
-    const french = structuredClone(catalogs.en);
+    const french = structuredClone(catalogs.fr);
     french.locale_language.message = 'fr';
     french.locale_format.message = 'fr-FR';
     mkdirSync(join(root, '_locales/fr'), { recursive: true });
     const save = () => writeFileSync(join(root, '_locales/fr/messages.json'), JSON.stringify(french));
     save();
     assert.ok(checkLocales(root).languages.includes('fr'));
+    french.schedule_share_copy_error.description = catalogs.en.schedule_share_copy_error.description;
+    save();
+    assert.throws(() => checkLocales(root), /translate the English description/);
     delete french.schedule_share_copy_error.description;
     save();
     assert.throws(() => checkLocales(root), /missing translator description/);
-    french.schedule_share_copy_error.description = 'Clipboard copy failure on the sharing screen.';
+    french.schedule_share_copy_error.description = catalogs.fr.schedule_share_copy_error.description;
     french.schedule_share_address_accessible_label.message = 'Schedule $MISSING$';
     save();
     assert.throws(() => checkLocales(root), /undefined placeholder MISSING/);

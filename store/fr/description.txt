@@ -1,22 +1,23 @@
-Enregistrez vos adresses, consultez les heures de coupure et partagez les plannings avec vos proches.
+Consultez les plannings des coupures de courant pour vos adresses, suivez leurs changements et partagez-les avec vos proches.
 
-Fonctionnalités :
-• Plusieurs adresses avec leurs groupes et heures de coupure.
-• Saisie automatique de l’adresse sur le site DTEK.
-• Actualisation manuelle ou automatique, toutes les 60 minutes par défaut. Modifiez l’intervalle ou désactivez l’actualisation automatique dans les paramètres.
-• Archives par date, accessibles aussi hors connexion.
-• Copie des plannings en texte ou transfert sur votre téléphone par code QR.
-• Fermeture facultative des fenêtres surgissantes DTEK.
+L’extension vous permet de :
+• Ouvrir le planning des coupures de courant sur le site régional DTEK et remplir automatiquement l’adresse.
+• Suivre les changements de groupes et de plannings de coupures pour plusieurs adresses à la fois.
+• Actualiser automatiquement les plannings à l’intervalle configuré.
+• Enregistrer les plannings reçus et consulter les archives par date, sans connexion à internet.
+• Copier le planning sous forme de texte et le transférer au téléphone par code QR.
+• Fermer, si vous le souhaitez, les fenêtres surgissantes des sites DTEK qui gênent la consultation.
 
-Nouveautés de la version 0.8.6 :
-• La sélection automatique des adresses sur le site de DTEK a été améliorée. Pour chaque adresse, la mise à jour automatique recharge désormais la page, comme la mise à jour manuelle, et attend que les listes des localités, rues et bâtiments soient prêtes avant de faire la sélection.
-• Si une liste DTEK est chargée correctement mais ne contient pas la localité, la rue ou le bâtiment recherché, un message apparaît sous la fiche de l’adresse et le champ correspondant du formulaire d’ajout ou de modification. Les plannings enregistrés restent disponibles. L’adresse est vérifiée à nouveau à l’intervalle habituel ou manuellement, sans nouvelle tentative chaque minute.
-• Si une erreur de requête empêche le chargement du planning, l’extension réessaie après une minute. Chaque cycle comprend au maximum trois tentatives, en comptant la première. Après le troisième échec, un nouveau cycle commence après l’intervalle défini dans les paramètres, avec le compteur de tentatives remis à zéro. Une mise à jour manuelle réussie remet également le compteur à zéro et relance l’intervalle habituel.
-• Après la mise à jour automatique, la page DTEK reste sur la dernière adresse chargée et sa région. Elle ne revient plus à l’adresse initiale. L’extension ne change pas l’onglet actif pendant la mise à jour.
+Nouveautés de la version 1.0.0 :
+• Si aucun onglet DTEK n’est ouvert, l’actualisation automatique crée un onglet temporaire en arrière-plan et le ferme après réception des données. Si vous y accédez, il reste ouvert. Si l’actualisation ne peut pas se terminer automatiquement, utilisez le bouton Ouvrir pour continuer.
+• Cliquez sur une adresse, une localité ou un opérateur régional pour l’afficher sur le site DTEK. Les valeurs identiques restent inchangées et la page n’est pas rechargée inutilement.
+• Formulaires et messages améliorés : les indications et erreurs apparaissent près des données concernées. Ouvrir DTEK pendant la modification conserve le texte saisi et le mode de modification.
+• L’intervalle d’actualisation automatique par défaut est de 30 minutes ; les paramètres existants sont conservés.
+• Ajout d’une aide avec des instructions brèves et des liens vers la documentation. Le projet utilise désormais la licence MIT. Les onze langues de l’interface ont été harmonisées.
 
 Compatible avec DTEK à Kyiv et dans les régions de Kyiv, Dnipropetrovsk, Odesa et Donetsk. Saisissez les adresses en ukrainien, comme sur le site DTEK.
 
-Une connexion est nécessaire pour obtenir de nouveaux plannings. L’actualisation automatique utilise les onglets DTEK ouverts lorsque le navigateur fonctionne. Hors connexion, seuls les plannings enregistrés sont disponibles. L’absence de données ne signifie pas l’absence de coupures.
+Une connexion et un navigateur ouvert sont nécessaires pour obtenir de nouveaux plannings. L’extension utilise les onglets DTEK ou ouvre un onglet temporaire en arrière-plan. Hors connexion, seuls les plannings enregistrés sont disponibles. L’absence de données ne signifie pas l’absence de coupures.
 
 Les adresses, paramètres et plannings restent dans votre navigateur. L’extension ne les envoie pas au développeur et n’utilise ni outils d’analyse ni suivi. Le site DTEK traite votre adresse pour fournir les plannings. Les codes QR sont créés localement et vous choisissez quand partager. Les archives sont conservées 365 jours par défaut ; vous pouvez les supprimer ou modifier cette durée dans les paramètres.
 

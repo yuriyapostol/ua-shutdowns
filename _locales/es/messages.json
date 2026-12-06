@@ -27,7 +27,7 @@
   },
   "address_delete_confirmation_question": {
     "message": "¿Eliminar la dirección «$ADDRESS$» de la lista?",
-    "description": "Sección: Gestión de direcciones. Control o indicación: «¿Eliminar la dirección «$ADDRESS$» de la lista?».",
+    "description": "Pregunta sobre la explicación y el botón para eliminar la dirección. ADDRESS es la dirección completa.",
     "placeholders": {
       "address": {
         "content": "$1",
@@ -173,7 +173,7 @@
   },
   "address_list_outage_group_label": {
     "message": "Grupo $GROUP$",
-    "description": "Sección: Gestión de direcciones. Control o indicación: «Grupo $GROUP$». El grupo es el grupo de cortes de DTEK; la línea es la alimentación eléctrica del edificio. Las direcciones se mantienen en ucraniano.",
+    "description": "Grupo de cortes junto a la localidad, como texto sin enlace. GROUP es un número de grupo de DTEK, por ejemplo 5.2.",
     "placeholders": {
       "group": {
         "content": "$1",
@@ -243,15 +243,15 @@
   },
   "address_setup_not_found": {
     "message": "No se encontró la dirección en el sitio. Compruebe la localidad, la calle y el edificio.",
-    "description": "Formulario de dirección nueva: un componente introducido no tiene coincidencia exacta en DTEK."
+    "description": "Mensaje bajo el número del edificio al añadir o editar una dirección que no se encuentra en DTEK."
   },
   "address_setup_open_action": {
     "message": "Abrir",
-    "description": "Botón para abrir la web de horarios DTEK al añadir una dirección."
+    "description": "Botón para abrir el sitio de DTEK en los formularios de añadir y editar direcciones."
   },
   "address_setup_open_hint": {
-    "message": "Abra el sitio de DTEK para $REGION$ para obtener el horario.",
-    "description": "Invitación a abrir la web regional en el formulario de dirección nueva. REGION es el nombre traducido de la región.",
+    "message": "Abra el sitio de DTEK para $REGION$ para obtener los datos.",
+    "description": "Invitación a abrir el sitio regional al añadir o editar una dirección. REGION es el nombre traducido de la región.",
     "placeholders": {
       "region": {
         "content": "$1",
@@ -269,7 +269,7 @@
   },
   "address_setup_unavailable": {
     "message": "No se pudo conectar con el sitio de DTEK. Intente abrirlo de nuevo.",
-    "description": "Formulario de dirección nueva: la web regional o su script de página no responde."
+    "description": "Error de conexión con DTEK al añadir o editar una dirección."
   },
   "address_storage_record_invalid_error": {
     "message": "El registro de la dirección está dañado.",
@@ -817,7 +817,7 @@
   },
   "settings_auto_refresh_label": {
     "message": "Actualizar los horarios automáticamente",
-    "description": "Casilla de actualización automática mediante pestañas DTEK abiertas; activada por defecto cada 60 minutos."
+    "description": "Casilla de actualización automática de horarios. Activada de forma predeterminada con un intervalo de 30 minutos."
   },
   "settings_language_label": {
     "message": "Idioma de la interfaz",
@@ -837,7 +837,7 @@
   },
   "settings_save_error": {
     "message": "No se pudo guardar la configuración. Inténtelo de nuevo.",
-    "description": "Sección: Configuración. Mensaje de error: «No se pudo guardar la configuración. Inténtelo de nuevo.»."
+    "description": "Error al guardar ajustes de idioma, actualización automática, archivos o cierre de ventanas."
   },
   "settings_save_success": {
     "message": "Configuración guardada.",
@@ -860,7 +860,7 @@
     "description": "Casilla para cerrar automáticamente todas las ventanas de DTEK al consultar horarios."
   },
   "popup_notice_close_action": {
-    "message": "Cerrar ventana",
+    "message": "Cerrar",
     "description": "Acción para cerrar la ventana DTEK actual una vez, sin cambiar las preferencias."
   },
   "popup_notice_close_error": {
@@ -878,5 +878,109 @@
   "address_street_missing": {
     "message": "Esta calle no figura en la lista de DTEK.",
     "description": "Aviso debajo de la tarjeta de dirección o del campo correspondiente cuando la lista de DTEK se ha cargado correctamente pero falta el valor solicitado. No es un error de red."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "No se pudo actualizar el horario automáticamente. Para continuar la actualización, abra una pestaña nueva con el sitio de DTEK.",
+    "description": "Aviso bajo una dirección cuando falla la actualización automática. El botón contiguo abre una pestaña nueva de DTEK para completar la actualización."
+  },
+  "address_city_required": {
+    "message": "Introduzca la ciudad o localidad.",
+    "description": "Validación bajo el campo de localidad vacío del formulario de dirección."
+  },
+  "address_street_required": {
+    "message": "Introduzca la calle.",
+    "description": "Validación bajo el campo de calle vacío del formulario de dirección."
+  },
+  "address_house_required": {
+    "message": "Introduzca el número del edificio.",
+    "description": "Validación bajo el campo de número de edificio vacío del formulario de dirección."
+  },
+  "settings_save_action": {
+    "message": "Guardar",
+    "description": "Botón junto al error al guardar la configuración. Reintenta guardar exactamente el valor que falló."
+  },
+  "address_view_site_action": {
+    "message": "Ver en el sitio web de DTEK",
+    "description": "Ayuda y nombre accesible para ver una localidad o un operador regional en el sitio de DTEK."
+  },
+  "help_screen_title": {
+    "message": "Ayuda",
+    "description": "Título de Ayuda, texto de ayuda y nombre accesible del botón de información."
+  },
+  "help_summary": {
+    "message": "Horarios de cortes de luz para sus direcciones: actualizaciones automáticas de los sitios de DTEK, archivos y uso compartido.",
+    "description": "Descripción breve de las funciones al inicio de Ayuda."
+  },
+  "help_usage_heading": {
+    "message": "Cómo usar",
+    "description": "Encabezado de las instrucciones breves en Ayuda."
+  },
+  "help_add_hint": {
+    "message": "Pulse «+», elija su operador regional y añada su dirección en ucraniano.",
+    "description": "Primer paso de Ayuda: añadir una dirección en ucraniano."
+  },
+  "help_view_hint": {
+    "message": "Elija una fecha encima de la lista de direcciones para ver el horario de ese día. Los horarios guardados están disponibles sin conexión.",
+    "description": "Segundo paso de Ayuda: elegir una fecha y consultar horarios guardados sin conexión."
+  },
+  "help_update_hint": {
+    "message": "Los horarios se actualizan automáticamente. Para actualizar uno manualmente, pulse el icono bajo la dirección.",
+    "description": "Tercer paso de Ayuda: actualización automática y manual de horarios."
+  },
+  "help_share_hint": {
+    "message": "Pulse el botón de compartir junto a una dirección para copiar el horario o enviarlo a su teléfono.",
+    "description": "Cuarto paso de Ayuda: copiar un horario o enviarlo al teléfono."
+  },
+  "help_privacy_link": {
+    "message": "Privacidad",
+    "description": "Enlace desde Ayuda a la política de privacidad del repositorio."
+  },
+  "help_changelog_link": {
+    "message": "Historial de cambios",
+    "description": "Enlace desde Ayuda al historial de cambios del repositorio."
+  },
+  "help_issues_link": {
+    "message": "Informar de un problema",
+    "description": "Enlace desde Ayuda para informar de un problema en GitHub."
+  },
+  "help_links_label": {
+    "message": "Documentación y asistencia",
+    "description": "Nombre accesible de los enlaces a documentación y asistencia en Ayuda."
+  },
+  "help_guide_link": {
+    "message": "Instrucciones completas",
+    "description": "Enlace a las instrucciones detalladas de README en ucraniano o inglés."
+  },
+  "help_version_text": {
+    "message": "Versión: $version$",
+    "description": "Versión en la cabecera de Ayuda, sin fecha. VERSION procede de manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Proyecto de $source$ bajo la licencia MIT. Desarrollador: $developer$.",
+    "description": "Texto de Ayuda sobre MIT y el desarrollador. SOURCE enlaza al repositorio y DEVELOPER al perfil de GitHub. Conserve ambos marcadores.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "código abierto"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Yuriy Apostol"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "código abierto",
+    "description": "Palabras sobre el código abierto que enlazan al repositorio en Ayuda."
+  },
+  "help_developer_name": {
+    "message": "Yuriy Apostol",
+    "description": "Nombre del desarrollador que enlaza al perfil de GitHub en Ayuda."
   }
 }

@@ -9,7 +9,7 @@ const address = (id, region = 'krem', observedAt = null) => ({ id, region, city:
 const tab = (id, region = 'krem', active = false) => ({ id, active, status: 'complete', url: `https://www.dtek-${region}.com.ua/ua/shutdowns` });
 const plain = value => JSON.parse(JSON.stringify(value));
 function fixture({ minutes = 60, addresses = [address('1'), address('2')], tabs, states = {}, session = {}, draft = false, refresh,
-  delayedReload = false, delayedNavigation = false, bootstrap = false, onLoad } = {}) {
+  delayedReload = false, delayedNavigation = false, bootstrap = false, onLoad, createBlocked = false, staysFrozen = false, hideBlankUrl = false, navigationBlocked = false } = {}) {
   const data = structuredClone(session);
   const calls = [];
   const warnings = [];
@@ -23,6 +23,7 @@ function fixture({ minutes = 60, addresses = [address('1'), address('2')], tabs,
   function loaded(id) {
     const currentTab = open.find(tab => tab.id === id);
     currentTab.discarded = false;
+    if (!staysFrozen) currentTab.frozen = false;
     const current = state.get(id);
     current.pageToken += ':loaded';
     if (bootstrap) {
@@ -44,11 +45,12 @@ function fixture({ minutes = 60, addresses = [address('1'), address('2')], tabs,
     } },
     tabs: {
       async query(details) { calls.push(['query', details]); return structuredClone(open); },
-      async get(id) { const item = open.find(tab => tab.id === id); if (!item) throw new Error('Closed tab'); return structuredClone(item); },
+      async get(id) { const item = open.find(tab => tab.id === id); if (!item) throw new Error('Closed tab'); const result = structuredClone(item); if (hideBlankUrl && result.url === 'about:blank') delete result.url; return result; },
       async reload(id) { calls.push(['reload', id]); if (delayedReload) setTimeout(() => loaded(id), 1); else loaded(id); },
       async update(id, details) {
         assert.deepEqual(Object.keys(details), ['url'], 'Never select or activate a tab');
         calls.push(['navigate', id, details.url]);
+        if (navigationBlocked) throw new Error('Navigation blocked');
         const currentTab = open.find(tab => tab.id === id);
         const commit = () => {
           currentTab.url = details.url;
@@ -61,7 +63,16 @@ function fixture({ minutes = 60, addresses = [address('1'), address('2')], tabs,
         else commit();
         await api.updated(id, { url: details.url });
       },
-      async create() { assert.fail('Must never create a tab'); },
+      async create(details) {
+        calls.push(['create', structuredClone(details)]);
+        if (createBlocked) throw new Error('Tab creation blocked');
+        assert.equal(details.active, false);
+        const created = { id: 99, windowId: 1, url: details.url, active: false, status: 'complete' };
+        open.push(created);
+        state.set(99, { owner: true, busy: false, editing: false, fields: {}, pageToken: 'created' });
+        return structuredClone(created);
+      },
+      async remove(id) { calls.push(['remove', id]); open.splice(open.findIndex(tab => tab.id === id), 1); },
       async sendMessage(id, message) {
         const current = state.get(id);
         if (message.type === 'auto-refresh-state') return structuredClone(current);
@@ -238,11 +249,60 @@ test('changes region only as a last fallback and stays on the loaded region', as
   assert.deepEqual(f.warnings, []);
 });
 
-test('never navigates an unrelated website or creates a tab when no DTEK page is open', async () => {
-  const f = fixture({ tabs: [{ id: 10, url: 'https://example.org/' }] });
+test('creates an inactive temporary tab and closes it after refreshing every overdue address', async () => {
+  const f = fixture({ tabs: [{ id: 10, url: 'https://example.org/', active: true }],
+    addresses: [address('1'), address('2', 'oem')] });
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [[99, '1'], [99, '2']]);
+  assert.deepEqual(f.calls.filter(([type]) => type === 'create'), [['create', { url: 'about:blank', active: false }]]);
+  assert.deepEqual(f.calls.filter(([type]) => type === 'remove'), [['remove', 99]]);
+  assert.equal(f.open[0].url, 'https://example.org/');
+  assert.equal(f.open[0].active, true);
+  assert.equal(f.data['automatic-refresh-owned:99'], undefined);
+  assert.equal(f.data[f.api.key(99)], undefined);
+  assert.deepEqual(f.warnings, []);
+});
+
+test('keeps a temporary tab if the user visits it, even after switching away again', async () => {
+  const f = fixture({ tabs: [], refresh: async ({ api }) => {
+    await api.activated(99);
+    return { ok: true };
+  } });
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [[99, '1'], [99, '2']]);
+  assert.equal(f.calls.some(([type]) => type === 'remove'), false);
+  assert.equal(f.open.length, 1);
+});
+
+test('blocked tab creation leaves an actionable issue for each overdue address', async () => {
+  const f = fixture({ tabs: [], createBlocked: true });
+  await f.api.run();
+  for (const item of f.addresses) {
+    assert.equal(f.data['automatic-refresh-issue:' + item.id].observedAt, null);
+  }
+  assert.deepEqual(f.refreshed(), []);
+});
+
+test('reloads a frozen tab without activating it and leaves existing tabs open', async () => {
+  const f = fixture(); f.open[0].frozen = true;
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2']]);
+  assert.equal(f.calls.some(([type]) => ['create', 'remove'].includes(type)), false);
+  assert.equal(f.open[0].active, false);
+});
+
+test('a tab that stays frozen exposes issues and resumes after the user opens it', async () => {
+  const f = fixture({ staysFrozen: true }); f.open[0].frozen = true;
   await f.api.run();
   assert.deepEqual(f.refreshed(), []);
-  assert.equal(f.calls.some(([type]) => ['reload', 'navigate'].includes(type)), false);
+  assert.ok(f.data['automatic-refresh-issue:1']);
+  assert.ok(f.data['automatic-refresh-issue:2']);
+  f.open[0].frozen = false;
+  await f.api.activated(7);
+  await f.api.run(true);
+  assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2']]);
+  assert.equal(f.data['automatic-refresh-issue:1'], undefined);
+  assert.equal(f.data['automatic-refresh-issue:2'], undefined);
 });
 
 test('does not bypass an exact address tab that is currently being edited', async () => {
@@ -386,4 +446,59 @@ test('keeps the final region URL instead of restoring the original URL', async (
   await f.api.run();
   assert.equal(f.open[0].url, 'https://www.dtek-oem.com.ua/ua/shutdowns');
   assert.deepEqual(f.warnings, []);
+});
+
+
+test('worker restart remembers temporary tab ownership and closes the resumed tab', async () => {
+  const f = fixture({ addresses: [address('1')], session: {
+    'automatic-refresh:7': { version: 3, region: 'krem', remaining: ['1'] },
+    'automatic-refresh-owned:7': true
+  } });
+  await f.worker().run();
+  assert.deepEqual(f.refreshed(), [[7, '1']]);
+  assert.deepEqual(f.calls.filter(([type]) => type === 'remove'), [['remove', 7]]);
+});
+
+test('visiting a temporary tab persists the decision to keep it across worker restart', async () => {
+  const f = fixture({ session: { 'automatic-refresh-owned:7': true } });
+  await f.api.activated(7);
+  f.data['automatic-refresh:7'] = { version: 3, region: 'krem', remaining: ['1', '2'] };
+  await f.worker().run();
+  assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2']]);
+  assert.equal(f.calls.some(([type]) => type === 'remove'), false);
+});
+
+test('resumes a temporary tab interrupted before its first DTEK navigation', async () => {
+  const f = fixture({ tabs: [{ id: 7, url: 'about:blank', active: false }], session: {
+    'automatic-refresh:7': { version: 3, region: 'krem', remaining: ['1', '2'], creating: true },
+    'automatic-refresh-owned:7': true
+  } });
+  await f.worker().run();
+  assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2']]);
+  assert.deepEqual(f.calls.filter(([type]) => type === 'remove'), [['remove', 7]]);
+});
+
+test('delayed initial navigation waits for the new background document', async () => {
+  const f = fixture({ tabs: [], delayedNavigation: true });
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [[99, '1'], [99, '2']]);
+  assert.equal(f.calls.some(([type]) => type === 'remove'), true);
+  assert.deepEqual(f.warnings, []);
+});
+
+
+test('a newly created blank tab can omit its URL without the tabs permission', async () => {
+  const f = fixture({ tabs: [], hideBlankUrl: true, delayedNavigation: true });
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [[99, '1'], [99, '2']]);
+  assert.deepEqual(f.warnings, []);
+});
+
+test('failed initial navigation closes the temporary blank tab and offers manual opening', async () => {
+  const f = fixture({ tabs: [], hideBlankUrl: true, navigationBlocked: true });
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), []);
+  assert.equal(f.open.length, 0);
+  assert.ok(f.data['automatic-refresh-issue:1']);
+  assert.ok(f.data['automatic-refresh-issue:2']);
 });

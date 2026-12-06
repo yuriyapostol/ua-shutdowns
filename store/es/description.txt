@@ -1,24 +1,25 @@
-Guarda tus direcciones, consulta las horas de los cortes y comparte los horarios con tus seres queridos.
+Consulte los horarios de cortes de luz para sus direcciones, siga los cambios y compártalos con sus seres queridos.
 
-Funciones:
-• Varias direcciones con sus grupos y horas de corte.
-• Introducción automática de la dirección en el sitio de DTEK.
-• Actualización manual o automática, cada 60 minutos por defecto. Cambia el intervalo o desactiva la actualización automática en los ajustes.
-• Archivo por fechas, disponible también sin conexión.
-• Copia los horarios como texto o pásalos al teléfono con un código QR.
-• Cierre opcional de ventanas emergentes de DTEK.
+La extensión le permite:
+• Abrir el horario de cortes de luz en el sitio regional de DTEK e introducir la dirección automáticamente.
+• Seguir los cambios en los grupos y horarios de cortes para varias direcciones a la vez.
+• Actualizar los horarios automáticamente según el intervalo configurado.
+• Guardar los horarios recibidos y consultar los archivos por fecha, sin conexión a internet.
+• Copiar el horario como texto y transferirlo al teléfono mediante un código QR.
+• Cerrar, si lo desea, las ventanas emergentes de los sitios de DTEK que impiden la consulta.
 
-Novedades de la versión 0.8.6:
-• Hemos mejorado la selección automática de direcciones en el sitio de DTEK. Para cada dirección, la actualización automática vuelve a cargar la página, igual que la manual, y espera a que estén disponibles las listas de localidades, calles y edificios antes de elegir los datos.
-• Si una lista de DTEK se carga correctamente pero no contiene la localidad, calle o edificio solicitado, la extensión muestra un aviso debajo de la tarjeta de dirección y del campo correspondiente al añadir o editar una dirección. Los horarios guardados siguen disponibles. La dirección se comprueba de nuevo en el intervalo habitual o manualmente, sin reintentos cada minuto.
-• Si un error de solicitud impide cargar el horario, la extensión vuelve a intentarlo al cabo de un minuto. Cada ciclo permite un máximo de tres intentos, incluido el inicial. Tras el tercer fallo, comienza un nuevo ciclo después del intervalo indicado en Ajustes, con el contador de intentos a cero. Una actualización manual correcta también reinicia el contador y el intervalo habitual.
-• Tras la actualización automática, la página de DTEK permanece en la última dirección cargada y su región. Ya no vuelve a la dirección inicial. La extensión no cambia el foco de las pestañas durante la actualización.
+Novedades de la versión 1.0.0:
+• Si no hay pestañas de DTEK abiertas, la actualización automática crea una pestaña temporal en segundo plano y la cierra tras recibir los datos. Si cambia a esa pestaña, permanece abierta. Si la actualización no puede terminar automáticamente, utilice el botón Abrir para continuar.
+• Pulse una dirección, localidad u operador regional para verlo en el sitio de DTEK. Los valores que coinciden se conservan y la página no se recarga innecesariamente.
+• Formularios y avisos mejorados: las indicaciones y los errores aparecen junto a los datos correspondientes. Abrir DTEK durante la edición conserva el texto y el modo de edición.
+• El intervalo predeterminado de actualización automática es de 30 minutos; se conservan los ajustes existentes.
+• Se ha añadido Ayuda con instrucciones breves y enlaces a la documentación. El proyecto ahora utiliza la licencia MIT. Se han revisado los once idiomas de la interfaz.
 
-Compatible con DTEK en Kyiv y las regiones de Kyiv, Dnipropetrovsk, Odesa y Donetsk. Introduce las direcciones en ucraniano, como en el sitio de DTEK.
+Compatible con DTEK en Kyiv y las regiones de Kyiv, Dnipropetrovsk, Odesa y Donetsk. Introduzca las direcciones en ucraniano, como en el sitio de DTEK.
 
-Necesitas internet para obtener horarios nuevos. La actualización automática funciona a través de pestañas abiertas de DTEK mientras el navegador está en marcha. Sin conexión solo puedes consultar horarios guardados. La falta de datos no significa que no haya cortes.
+Para obtener horarios nuevos se necesita internet y un navegador en ejecución. La extensión utiliza pestañas de DTEK o abre una pestaña temporal en segundo plano. Sin conexión solo se pueden consultar horarios guardados. La falta de datos no significa que no haya cortes.
 
-Las direcciones, los ajustes y los horarios permanecen en tu navegador. La extensión no los envía al desarrollador ni utiliza herramientas de análisis o seguimiento. El sitio de DTEK procesa tu dirección para obtener el horario. Los códigos QR se generan localmente y tú decides cuándo compartir. Los archivos se conservan 365 días por defecto; puedes eliminarlos o cambiar el plazo en los ajustes.
+Las direcciones, los ajustes y los horarios permanecen en su navegador. La extensión no los envía al desarrollador ni utiliza herramientas de análisis o seguimiento. El sitio de DTEK procesa su dirección para obtener el horario. Los códigos QR se generan localmente y usted decide cuándo compartir. Los archivos se conservan 365 días por defecto; puede eliminarlos o cambiar el plazo en Configuración.
 
 Proyecto independiente, no es una extensión oficial de DTEK.
 

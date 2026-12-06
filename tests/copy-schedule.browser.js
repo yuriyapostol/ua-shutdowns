@@ -37,7 +37,7 @@ async () => {
   copy.click();
   await wait(() => copiedSchedules.length === 1);
   assert(copiedSchedules[0] === DtekSchedule.toText(address, DtekSites.get(address.region), DtekSchedule.forDate(address, selectedDate)), 'Copy must use this address and schedule date');
-  await wait(() => document.getElementById('status').textContent === 'Графік скопійовано.');
+  await wait(() => document.getElementById('share-copy-status').textContent === 'Графік скопійовано.');
   assert(copiedSchedules[0] === text, 'Copied text must match the preview');
   const edited = text + '\nУточнення: перевірте оновлення графіка.';
   editor.value = edited;
@@ -65,7 +65,7 @@ async () => {
   navigator.clipboard.writeText = async () => { throw new Error('Clipboard unavailable'); };
   refreshedCards.find(item => !item.querySelector('.share-schedule').disabled).querySelector('.share-schedule').click();
   copy.click();
-  await wait(() => document.getElementById('status').dataset.error === 'true');
+  await wait(() => document.getElementById('share-copy-status').dataset.tone === 'error');
   assert(copiedSchedules.length === 2, 'A failed copy must not report success');
   navigator.clipboard.writeText = write;
   document.getElementById('nav-back').click();

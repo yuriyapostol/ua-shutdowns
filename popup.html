@@ -20,21 +20,26 @@
     <header>
       <img src="images/icon.svg" width="36" height="36" alt="">
       <div class="header-text">
-        <p class="brand">UA Shutdowns: DTEK</p>
+        <p id="header-brand" class="brand">UA Shutdowns: DTEK</p>
         <div class="screen-heading">
           <button id="nav-back" class="back" type="button" aria-label="На головну" title="На головну" hidden data-i18n-title="navigation_back_to_home" data-i18n-aria-label="navigation_back_to_home"><img src="images/arrow-back.svg" width="24" height="24" alt="" aria-hidden="true"></button>
           <h1 id="screen-title" data-i18n="home_screen_title">Графік відключень світла</h1>
         </div>
       </div>
+      <button id="open-help" class="header-settings header-help" type="button" aria-label="Довідка" title="Довідка" disabled data-i18n-title="help_screen_title" data-i18n-aria-label="help_screen_title"><img src="images/info.svg" width="24" height="24" alt="" aria-hidden="true"></button>
       <button id="open-settings" class="header-settings" type="button" aria-label="Налаштування" title="Налаштування" disabled data-i18n-title="settings_screen_title" data-i18n-aria-label="settings_screen_title"><img src="images/settings.svg" width="24" height="24" alt="" aria-hidden="true"></button>
     </header>
-    <aside id="popup-notice" class="address-site-offer popup-notice" hidden aria-live="polite">
-      <p class="explanation" data-i18n="popup_notice_description">На сайті ДТЕК спливаюче вікно перекриває сторінку. Закрити його?</p>
-      <label id="popup-notice-auto-close-option" class="checkbox-row" for="popup-notice-auto-close" hidden>
-        <input id="popup-notice-auto-close" type="checkbox">
-        <span data-i18n="popup_notice_checkbox">Закривати всі спливаючі вікна при перегляді графіків</span>
-      </label>
-      <button id="close-site-popup" type="button" data-i18n="popup_notice_close_action">Закрити вікно</button>
+    <aside id="popup-notice" class="address-lookup-issue popup-notice" hidden aria-live="polite">
+      <div class="address-refresh-issue popup-notice-row">
+        <div class="popup-notice-content">
+          <span data-i18n="popup_notice_description">На сайті ДТЕК спливаюче вікно перекриває сторінку. Закрити його?</span>
+          <label id="popup-notice-auto-close-option" class="checkbox-row" for="popup-notice-auto-close" hidden>
+            <input id="popup-notice-auto-close" type="checkbox">
+            <span data-i18n="popup_notice_checkbox">Закривати всі спливаючі вікна при перегляді графіків</span>
+          </label>
+        </div>
+        <button id="close-site-popup" type="button" data-i18n="popup_notice_close_action">Закрити</button>
+      </div>
     </aside>
     <section id="home-view" aria-labelledby="screen-title">
       <div class="date-shortcuts" role="group" aria-label="Швидкий вибір дати" data-i18n-aria-label="date_shortcuts_accessible_label">
@@ -46,7 +51,7 @@
         <div class="schedule-date-nav" role="group" aria-label="Дата графіка" data-i18n-aria-label="date_input_accessible_label">
           <button id="date-previous" class="date-step" type="button" aria-label="Попередній день" disabled data-i18n-aria-label="date_previous_day_action"><img src="images/keyboard-arrow-left.svg" width="24" height="24" alt="" aria-hidden="true"></button>
           <div id="schedule-date-control" class="schedule-date-field">
-            <input id="schedule-date" type="text" aria-expanded="false" aria-controls="date-calendar" inputmode="numeric" aria-label="Дата графіка, ДД.ММ.РРРР" placeholder="ДД.ММ.РРРР" autocomplete="off" spellcheck="false" disabled>
+            <input id="schedule-date" aria-describedby="date-feedback" type="text" aria-expanded="false" aria-controls="date-calendar" inputmode="numeric" aria-label="Дата графіка, ДД.ММ.РРРР" placeholder="ДД.ММ.РРРР" autocomplete="off" spellcheck="false" disabled>
             <button id="date-picker-toggle" type="button" aria-label="Відкрити календар" aria-expanded="false" aria-controls="date-calendar" disabled data-i18n-aria-label="date_calendar_open_action"><img src="images/calendar.svg" width="24" height="24" alt="" aria-hidden="true"></button>
           </div>
           <button id="date-next" class="date-step" type="button" aria-label="Наступний день" disabled data-i18n-aria-label="date_next_day_action"><img src="images/keyboard-arrow-right.svg" width="24" height="24" alt="" aria-hidden="true"></button>
@@ -67,8 +72,10 @@
           <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Дні місяця" data-i18n-aria-label="date_calendar_days_accessible_label"></div>
         </section>
       </div>
+      <p id="date-feedback" class="feedback-message" data-tone="error" role="status" aria-live="polite" hidden></p>
       <div id="address-list"></div>
       <p id="empty-state" class="empty explanation" hidden data-i18n="address_list_empty_hint">Додайте адресу і слідкуйте за графіком відключень.</p>
+      <div id="home-feedback"><p id="status" role="status" aria-live="polite" data-inline="true" data-tone="neutral" data-i18n="application_loading_status">Завантаження…</p></div>
       <div class="home-actions">
         <button id="add-address" class="home-action" type="button" aria-label="Додати адресу" title="Додати адресу" disabled data-i18n-title="address_add_action" data-i18n-aria-label="address_add_action"><img src="images/add-2.svg" width="24" height="24" alt="" aria-hidden="true"></button>
       </div>
@@ -78,20 +85,22 @@
         <textarea id="share-text" class="share-text" rows="3" aria-label="Текст графіка для поширення" autocomplete="off" spellcheck="false" data-i18n-aria-label="schedule_share_text_accessible_label"></textarea>
         <button id="copy-shared-schedule" class="share-copy" type="button" aria-label="Копіювати графік відключень" title="Копіювати графік відключень" data-i18n-title="schedule_share_copy_action" data-i18n-aria-label="schedule_share_copy_action"><img src="images/content-copy.svg" width="24" height="24" alt="" aria-hidden="true"></button>
       </div>
+      <p id="share-copy-status" class="feedback-message share-copy-status" role="status" aria-live="polite" hidden></p>
       <div id="share-qr" class="share-qr"></div>
       <p id="share-qr-status" class="explanation" role="status" hidden></p>
       <p class="share-hint" data-i18n="schedule_share_phone_scan_hint">Відскануйте QR-код камерою телефона, щоб отримати текст графіка.</p>
     </section>
     <section id="form-view" aria-labelledby="screen-title" hidden>
-      <form id="address-form" autocomplete="off">
+      <form id="address-form" autocomplete="off" novalidate>
         <fieldset id="address-fields" disabled>
           <div class="field-title" data-i18n="address_form_regional_operator_label">Регіональне представництво ДТЕК</div>
           <div class="select-field">
-            <select id="region" name="region" aria-label="Регіональне представництво ДТЕК" autocomplete="off" required data-i18n-aria-label="address_form_regional_operator_label"><option value="" data-i18n="address_form_region_not_selected">Не задане</option></select>
+            <select id="region" name="region" aria-describedby="region-lookup-issue address-site-message" aria-label="Регіональне представництво ДТЕК" autocomplete="off" required data-i18n-aria-label="address_form_regional_operator_label"><option value="" data-i18n="address_form_region_not_selected">Не задане</option></select>
             <span class="select-placeholder" aria-hidden="true" data-i18n="address_form_region_placeholder">Виберіть представництво</span>
           </div>
-          <div id="address-site-offer" class="address-site-offer" hidden>
-            <p id="address-site-message" class="explanation" role="status" aria-live="polite"></p>
+          <p id="region-lookup-issue" class="field-lookup-issue" role="status" aria-live="polite" hidden></p>
+          <div id="address-site-offer" class="address-lookup-issue address-refresh-issue address-form-site-issue" hidden>
+            <span id="address-site-message" role="status" aria-live="polite"></span>
             <button id="open-address-site" type="button" data-i18n="address_setup_open_action">Відкрити</button>
           </div>
           <div class="field-title" data-i18n="address_form_city_label">Місто / населений пункт</div>
@@ -104,6 +113,7 @@
           <input id="house" name="house" aria-describedby="address-language-hint house-lookup-issue" type="text" aria-label="Будинок" required autocomplete="off" placeholder="Введіть номер будинку" data-i18n-aria-label="address_form_building_label" data-i18n-placeholder="address_form_building_placeholder">
           <p id="house-lookup-issue" class="field-lookup-issue" role="status" aria-live="polite" hidden></p>
           <p id="address-language-hint" class="explanation" data-i18n="address_form_language_hint">Вводьте адресу українською, як на сайті ДТЕК, незалежно від мови інтерфейсу. Інакше адресу не буде знайдено.</p>
+          <div id="address-form-feedback"></div>
           <div class="form-actions">
             <button id="save-address" class="home-action" type="submit" aria-label="Зберегти адресу" title="Зберегти адресу" disabled data-i18n-title="address_form_save_action" data-i18n-aria-label="address_form_save_action"><img src="images/check.svg" width="24" height="24" alt="" aria-hidden="true"></button>
             <button id="delete-address" class="home-action" type="button" aria-label="Видалити адресу" title="Видалити адресу" hidden data-i18n-title="address_form_delete_action" data-i18n-aria-label="address_form_delete_action"><img src="images/delete.svg" width="24" height="24" alt="" aria-hidden="true"></button>
@@ -117,6 +127,7 @@
         <dt data-i18n="address_identity_before">Було</dt><dd id="identity-before"></dd>
         <dt data-i18n="address_identity_after">Стало</dt><dd id="identity-after"></dd>
       </dl>
+      <div id="identity-form-feedback"></div>
       <div class="home-actions">
         <button id="confirm-address-correction" class="neutral-button" type="button" data-i18n="address_identity_correction">Уточнюю адресу</button>
         <button id="confirm-address-replacement" class="neutral-button" type="button" data-i18n="address_identity_replacement">Це інше місце</button>
@@ -126,12 +137,14 @@
     <section id="delete-view" aria-labelledby="screen-title" hidden>
       <p id="delete-address-summary"></p>
       <p id="delete-address-archive-hint" class="explanation"></p>
+      <div id="delete-form-feedback"></div>
       <div class="form-actions">
         <button id="confirm-delete" class="delete-confirm-action" type="button"><img src="images/delete.svg" width="24" height="24" alt="" aria-hidden="true"><span data-i18n="address_delete_confirm_action">Видалити</span></button>
       </div>
     </section>
     <section id="popup-offer-view" aria-labelledby="screen-title" hidden>
       <p class="explanation" data-i18n="popup_offer_description">На сайті ДТЕК виявлено спливаюче вікно, що перекриває сторінку. Увімкнути автоматичне закриття таких вікон?</p>
+      <div id="popup-offer-feedback"></div>
       <div class="home-actions">
         <button id="accept-popup-offer" type="button" disabled data-i18n="popup_offer_enable_action">Увімкнути</button>
         <button id="dismiss-popup-offer" type="button" disabled data-i18n="popup_offer_dismiss_action">Не вмикати</button>
@@ -141,11 +154,13 @@
     <section id="archives-view" aria-labelledby="screen-title" hidden>
       <p class="explanation" data-i18n="archives_description">Графіки за населеними пунктами й чергами. Вулиці та будинки тут не зберігаються.</p>
       <div id="archive-list"></div>
+      <div id="archives-feedback"></div>
     </section>
     <section id="archive-delete-view" aria-labelledby="screen-title" hidden>
       <p id="archive-delete-summary"></p>
       <p class="explanation" data-i18n="archive_delete_warning">Графіки буде видалено також з історії всіх пов’язаних адрес. Цю дію не можна скасувати.</p>
       <button id="confirm-archive-delete" class="delete-confirm-action" type="button"><img src="images/delete.svg" width="24" height="24" alt="" aria-hidden="true"><span data-i18n="address_delete_confirm_action">Видалити</span></button>
+      <div id="archive-delete-feedback"></div>
     </section>
     <section id="settings-view" aria-labelledby="screen-title" hidden>
       <div id="interface-language-title" class="field-title" data-i18n="settings_language_label">Мова інтерфейсу</div>
@@ -162,15 +177,38 @@
       </label>
       <div id="auto-refresh-settings" hidden>
         <div id="auto-refresh-minutes-title" class="field-title" data-i18n="settings_auto_refresh_interval_label">Інтервал оновлення (хвилин)</div>
-        <input id="auto-refresh-minutes" type="number" min="1" max="1440" step="1" value="60" required aria-labelledby="auto-refresh-minutes-title" aria-describedby="auto-refresh-hint">
+        <input id="auto-refresh-minutes" type="number" min="1" max="1440" step="1" value="30" required aria-labelledby="auto-refresh-minutes-title" aria-describedby="auto-refresh-hint auto-refresh-minutes-issue">
         <p id="auto-refresh-hint" class="explanation field-hint" data-i18n="settings_auto_refresh_hint">Відлік для кожної адреси — від останнього оновлення.</p>
+        <p id="auto-refresh-minutes-issue" class="field-lookup-issue settings-field-issue" role="status" aria-live="polite" hidden></p>
       </div>
       <div id="archive-retention-days-title" class="field-title" data-i18n="settings_archive_retention_label">Тривалість зберігання архівів (днів)</div>
-      <input id="archive-retention-days" name="archiveRetentionDays" type="number" min="1" step="1" value="365" required aria-labelledby="archive-retention-days-title" aria-describedby="archive-retention-hint" disabled>
+      <input id="archive-retention-days" name="archiveRetentionDays" type="number" min="1" step="1" value="365" required aria-labelledby="archive-retention-days-title" aria-describedby="archive-retention-hint archive-retention-days-issue" disabled>
       <p id="archive-retention-hint" class="explanation field-hint" data-i18n="settings_archive_retention_hint">Старіші дані автоматично видаляються без можливості відновити.</p>
+      <p id="archive-retention-days-issue" class="field-lookup-issue settings-field-issue" role="status" aria-live="polite" hidden></p>
       <button id="open-archives" class="settings-archives" type="button" data-i18n="archives_title">Архіви графіків</button>
+      <div id="settings-save-error" class="feedback-message address-refresh-issue settings-save-error" data-tone="error" role="status" aria-live="polite" hidden>
+        <span data-i18n="settings_save_error">Не вдалося зберегти налаштування. Спробуйте ще раз.</span>
+        <button id="retry-settings-save" type="button" data-i18n="settings_save_action">Зберегти</button>
+      </div>
+      <div id="settings-feedback"></div>
     </section>
-    <p id="status" role="status" aria-live="polite" data-i18n="application_loading_status">Завантаження…</p>
+    <section id="help-view" class="help" aria-labelledby="screen-title" hidden>
+      <p class="help-summary"><span data-i18n="help_summary">Графіки відключень світла для ваших адрес: автоматичне оновлення з сайтів ДТЕК, архіви та поширення.</span> <span id="help-project">Проєкт з <a id="help-source-link" href="https://github.com/yuriyapostol/ua-shutdowns" target="_blank" rel="noopener noreferrer" data-i18n="help_source_link">відкритим кодом</a> під ліцензією MIT. Розробник: <a id="help-developer-link" href="https://github.com/yuriyapostol" target="_blank" rel="noopener noreferrer" data-i18n="help_developer_name">Юрій Апостол</a>.</span></p>
+      <h2 data-i18n="help_usage_heading">Як користуватись</h2>
+      <ol class="help-steps">
+        <li><span data-i18n="help_add_hint">Натисніть «+», оберіть представництво та додайте адресу українською.</span></li>
+        <li><span data-i18n="help_view_hint">Оберіть дату над списком адрес, щоб переглянути графік на потрібний день. Збережені графіки можна переглядати без інтернету.</span></li>
+        <li><span data-i18n="help_update_hint">Графіки оновлюються автоматично. Для оновлення вручну натисніть значок під адресою.</span></li>
+        <li><span data-i18n="help_share_hint">Натисніть кнопку поширення біля адреси, щоб скопіювати графік або передати його на телефон.</span></li>
+      </ol>
+      <p class="help-guide"><a id="help-guide-link" href="https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.uk.md#як-користуватися" target="_blank" rel="noopener noreferrer" data-i18n="help_guide_link">Докладна інструкція</a></p>
+      <nav class="help-links" aria-label="Документація та підтримка" data-i18n-aria-label="help_links_label">
+        <a id="help-privacy-link" href="https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.uk.md" target="_blank" rel="noopener noreferrer" data-i18n="help_privacy_link">Конфіденційність</a>
+        <a id="help-changelog-link" href="https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.uk.md" target="_blank" rel="noopener noreferrer" data-i18n="help_changelog_link">Історія змін</a>
+        <a href="https://github.com/yuriyapostol/ua-shutdowns/issues" target="_blank" rel="noopener noreferrer" data-i18n="help_issues_link">Повідомити про проблему</a>
+      </nav>
+    </section>
+    <div id="popup-status"></div>
     <footer class="project-footer">
       <a href="https://github.com/yuriyapostol/ua-shutdowns" title="@yuriyapostol/ua-shutdowns" target="_blank" rel="noopener noreferrer"><img src="images/github.svg" width="18" height="18" alt="" aria-hidden="true"><span data-i18n="footer_github_project_link">Проєкт на GitHub</span></a>
     </footer>

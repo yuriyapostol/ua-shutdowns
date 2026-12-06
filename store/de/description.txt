@@ -1,22 +1,23 @@
-Speichern Sie Ihre Adressen, prüfen Sie Abschaltzeiten und teilen Sie Pläne mit Familie und Freunden.
+Sehen Sie sich Stromausfallpläne für Ihre Adressen an, verfolgen Sie Änderungen und teilen Sie die Pläne mit Familie und Freunden.
 
-Funktionen:
-• Mehrere Adressen mit Abschaltungsgruppen und Zeiten.
-• Automatische Adresseingabe auf der DTEK-Website.
-• Manuelle oder automatische Aktualisierung, standardmäßig alle 60 Minuten. Das Intervall lässt sich in den Einstellungen ändern oder die Automatik ausschalten.
-• Planarchiv nach Datum, auch offline verfügbar.
-• Pläne als Text kopieren oder per QR-Code aufs Smartphone übertragen.
-• Auf Wunsch DTEK-Pop-ups schließen.
+Mit der Erweiterung können Sie:
+• Den Stromausfallplan auf der regionalen DTEK-Website öffnen und die Adresse automatisch eingeben lassen.
+• Änderungen an Abschaltgruppen und Zeitplänen für mehrere Adressen gleichzeitig verfolgen.
+• Zeitpläne automatisch im eingestellten Intervall aktualisieren.
+• Empfangene Zeitpläne speichern und Archive nach Datum durchsuchen, auch ohne Internet.
+• Einen Zeitplan als Text kopieren und per QR-Code auf Ihr Telefon übertragen.
+• Auf Wunsch Popups auf DTEK-Websites schließen, die die Ansicht verdecken.
 
-Neu in 0.8.6:
-• Die automatische Adressauswahl auf der DTEK-Website wurde verbessert. Wie bei der manuellen Aktualisierung wird die Seite jetzt für jede Adresse neu geladen. Vor der Auswahl wartet die Erweiterung, bis die Listen der Orte, Straßen und Gebäude bereitstehen.
-• Fehlt der gesuchte Ort, die Straße oder das Gebäude in einer erfolgreich geladenen DTEK-Liste, erscheint ein Hinweis unter der Adresskarte und dem entsprechenden Feld beim Hinzufügen oder Bearbeiten einer Adresse. Gespeicherte Zeitpläne bleiben verfügbar. Die Adresse wird im normalen Intervall oder manuell erneut geprüft, ohne minütliche Wiederholungen.
-• Kann ein Zeitplan wegen eines Anfragefehlers nicht geladen werden, versucht es die Erweiterung nach einer Minute erneut. Pro Durchlauf gibt es einschließlich des ersten Versuchs höchstens drei Versuche. Nach dem dritten Fehlschlag beginnt nach dem in den Einstellungen festgelegten Intervall ein neuer Durchlauf mit zurückgesetztem Versuchszähler. Auch eine erfolgreiche manuelle Aktualisierung setzt den Zähler zurück und startet das normale Intervall neu.
-• Nach der automatischen Aktualisierung bleibt die DTEK-Seite bei der zuletzt geladenen Adresse und deren Region. Sie kehrt nicht mehr zur ursprünglichen Adresse zurück. Der Tab-Fokus wird während der Aktualisierung nicht gewechselt.
+Neu in 1.0.0:
+• Wenn kein DTEK-Tab geöffnet ist, erstellt die automatische Aktualisierung einen temporären Hintergrundtab und schließt ihn nach dem Datenempfang. Wechseln Sie zu diesem Tab, bleibt er geöffnet. Kann die Aktualisierung nicht automatisch abgeschlossen werden, hilft die Schaltfläche Öffnen.
+• Klicken Sie auf eine Adresse, einen Ort oder einen regionalen Betreiber, um die DTEK-Website anzuzeigen. Passende Werte bleiben unverändert und die Seite wird nicht unnötig neu geladen.
+• Verbesserte Adressformulare und Meldungen: Hinweise und Fehler erscheinen bei den jeweiligen Daten. Das Öffnen von DTEK beim Bearbeiten erhält Eingaben und Bearbeitungsmodus.
+• Das Standardintervall für automatische Aktualisierungen beträgt 30 Minuten; bisherige Einstellungen bleiben erhalten.
+• Neue Hilfe mit kurzen Anleitungen und Dokumentationslinks. Das Projekt steht jetzt unter der MIT-Lizenz. Alle elf Oberflächensprachen wurden abgeglichen.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 
-Neue Pläne benötigen Internetzugang. Automatische Aktualisierungen erfolgen über offene DTEK-Tabs, während der Browser läuft. Offline sind nur gespeicherte Pläne verfügbar. Fehlende Daten bedeuten nicht, dass es keine Abschaltungen gibt.
+Neue Zeitpläne benötigen Internetzugang und einen laufenden Browser. Die Erweiterung verwendet DTEK-Tabs oder öffnet einen temporären Hintergrundtab. Offline sind nur gespeicherte Zeitpläne verfügbar. Fehlende Daten bedeuten nicht, dass es keine Abschaltungen gibt.
 
 Adressen, Einstellungen und Pläne bleiben in Ihrem Browser. Die Erweiterung sendet sie nicht an den Entwickler und nutzt weder Analysewerkzeuge noch Tracking. Zum Abrufen eines Plans verarbeitet die DTEK-Website Ihre Adresse. QR-Codes werden lokal erstellt; Sie entscheiden, wann Sie etwas teilen. Archive bleiben standardmäßig 365 Tage gespeichert. In den Einstellungen können Sie sie löschen oder die Aufbewahrungsdauer ändern.
 
