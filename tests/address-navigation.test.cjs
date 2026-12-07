@@ -178,6 +178,31 @@ test('manual pages use the regional default and region mismatches never use anot
   assert.equal(await p.api.forTab(5, 'https://example.com'), null);
 });
 
+test('manual pages use the first address in saved order for every regional site', async () => {
+  const regions = ['kem', 'krem', 'dnem', 'oem', 'dem'];
+  const p = page();
+  const regional = (region, suffix) => ({ ...first, id: `${region}-${suffix}`, region,
+    city: region === 'kem' ? 'Київ' : first.city, house: suffix === 'first' ? '1' : '2' });
+  // Interleave regions: the global first address is not every region's default.
+  p.addresses.splice(0, p.addresses.length,
+    ...regions.map(region => regional(region, 'first')),
+    ...regions.map(region => regional(region, 'second')));
+  for (const [index, region] of regions.entries()) {
+    for (const host of [`dtek-${region}.com.ua`, `www.dtek-${region}.com.ua`]) {
+      const url = `https://${host}/ua/shutdowns`;
+      assert.equal((await p.api.forTab(index + 10, url)).id, `${region}-first`);
+    }
+  }
+  // Future list reordering must change defaults without a separate preferred ID.
+  p.addresses.reverse();
+  for (const [index, region] of regions.entries()) {
+    const url = `https://www.dtek-${region}.com.ua/ua/shutdowns`;
+    assert.equal((await p.api.forTab(index + 10, url)).id, `${region}-second`);
+  }
+  p.addresses.splice(0, p.addresses.length);
+  assert.equal(await p.api.forTab(10, target), null);
+});
+
 test('migrates old link selections once and keeps a newer internal selection', async () => {
   const p = page();
   assert.equal((await p.api.forTab(4, target, address.id)).id, address.id);
