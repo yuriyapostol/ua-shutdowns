@@ -982,5 +982,21 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Nom du développeur renvoyant au profil GitHub dans l’aide."
+  },
+  "address_actions_menu": {
+    "message": "Actions sur l’adresse",
+    "description": "Menu des actions et ordre des adresses enregistrées."
+  },
+  "address_move_down": {
+    "message": "Déplacer vers le bas",
+    "description": "Menu des actions et ordre des adresses enregistrées."
+  },
+  "address_move_error": {
+    "message": "Impossible de déplacer l’adresse.",
+    "description": "Menu des actions et ordre des adresses enregistrées."
+  },
+  "address_move_up": {
+    "message": "Déplacer vers le haut",
+    "description": "Menu des actions et ordre des adresses enregistrées."
   }
 }

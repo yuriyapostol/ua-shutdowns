@@ -424,3 +424,9 @@ h1:focus { outline: none; }
 .help-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; }
 
 .help-guide { margin: 0; }
+
+.address-menu { position: fixed; z-index: 100; min-width: 190px; max-width: calc(100vw - 16px); padding: 5px; border: 1px solid #cfcfcf; border-radius: 10px; background: #fff; box-shadow: 0 5px 20px #00101826; }
+.address-menu[hidden] { display: none; }
+.address-menu button { display: block; width: 100%; padding: 10px 12px; text-align: start; border-radius: 6px; background: transparent; }
+.address-menu button:not(:disabled):hover { background: #ffe300; }
+.address-menu .address-menu-delete { color: #b42318; }

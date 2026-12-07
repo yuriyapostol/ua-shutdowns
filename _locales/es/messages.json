@@ -982,5 +982,21 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Nombre del desarrollador que enlaza al perfil de GitHub en Ayuda."
+  },
+  "address_actions_menu": {
+    "message": "Acciones de dirección",
+    "description": "Menú de acciones y orden de las direcciones guardadas."
+  },
+  "address_move_down": {
+    "message": "Mover hacia abajo",
+    "description": "Menú de acciones y orden de las direcciones guardadas."
+  },
+  "address_move_error": {
+    "message": "No se pudo mover la dirección.",
+    "description": "Menú de acciones y orden de las direcciones guardadas."
+  },
+  "address_move_up": {
+    "message": "Mover hacia arriba",
+    "description": "Menú de acciones y orden de las direcciones guardadas."
   }
 }

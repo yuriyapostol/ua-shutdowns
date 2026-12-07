@@ -982,5 +982,21 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Imię i nazwisko programisty z łączem do profilu GitHub w pomocy."
+  },
+  "address_actions_menu": {
+    "message": "Działania na adresie",
+    "description": "Menu działań i kolejność zapisanych adresów."
+  },
+  "address_move_down": {
+    "message": "Przenieś w dół",
+    "description": "Menu działań i kolejność zapisanych adresów."
+  },
+  "address_move_error": {
+    "message": "Nie udało się przenieść adresu.",
+    "description": "Menu działań i kolejność zapisanych adresów."
+  },
+  "address_move_up": {
+    "message": "Przenieś w górę",
+    "description": "Menu działań i kolejność zapisanych adresów."
   }
 }

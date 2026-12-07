@@ -982,5 +982,21 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Meno vývojára odkazujúce v pomocníkovi na profil GitHub."
+  },
+  "address_actions_menu": {
+    "message": "Akcie adresy",
+    "description": "Ponuka akcií a poradie uložených adries."
+  },
+  "address_move_down": {
+    "message": "Presunúť nadol",
+    "description": "Ponuka akcií a poradie uložených adries."
+  },
+  "address_move_error": {
+    "message": "Adresu sa nepodarilo presunúť.",
+    "description": "Ponuka akcií a poradie uložených adries."
+  },
+  "address_move_up": {
+    "message": "Presunúť nahor",
+    "description": "Ponuka akcií a poradie uložených adries."
   }
 }

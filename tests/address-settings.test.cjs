@@ -491,3 +491,24 @@ test('automatic refresh defaults to 30 minutes and retains explicit disabled pre
   assert.equal(data.autoClosePopups, true);
   assert.equal(data.archiveRetentionDays, 90);
 });
+
+
+test('moving addresses preserves profiles and archives and changes the regional default', async () => {
+  const { api, data } = setup();
+  const a = await api.upsert(address);
+  const other = await api.upsert({ ...address, region: 'oem', city: 'Одеса' });
+  const b = await api.upsert({ ...address, house: '22' });
+  await api.saveQueue(a, '5.2', day());
+  const before = structuredClone(data.scheduleData);
+  assert.equal(await api.move(a.id, -1), false);
+  assert.equal(await api.move(b.id, 1), false);
+  assert.equal(await api.move(other.id, -1), false);
+  assert.equal(await api.move(b.id, -1), true);
+  assert.deepEqual(data.scheduleData.addresses, [before.addresses[2], before.addresses[1], before.addresses[0]]);
+  for (const key of ['archives', 'histories', 'localities']) assert.deepEqual(data.scheduleData[key], before[key]);
+  assert.equal((await setup(data).api.forPage('https://www.dtek-krem.com.ua/ua/shutdowns')).id, b.id);
+  assert.equal(await api.move(b.id, 1), true);
+  assert.deepEqual(data.scheduleData, before);
+  assert.equal(await api.move('deleted', 1), false);
+  await assert.rejects(api.move(a.id, 0));
+});

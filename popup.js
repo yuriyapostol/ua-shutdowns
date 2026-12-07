@@ -9,6 +9,26 @@
   const byId = id => document.getElementById(id);
   const fields = Object.fromEntries(['region', 'city', 'street', 'house'].map(field => [field, byId(field)]));
   const views = ['home', 'form', 'delete', 'settings', 'popup-offer', 'share', 'archives', 'archive-delete', 'identity-confirm', 'help'];
+  let addressMenu = null;
+  function closeAddressMenu(focus = false) {
+    if (!addressMenu) return;
+    const { panel, button } = addressMenu;
+    panel.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    addressMenu = null;
+    if (focus) button.focus();
+  }
+  async function moveAddress(address, direction) {
+    if (busy) return;
+    closeAddressMenu();
+    setBusy(true);
+    try {
+      await AddressSettings.move(address.id, direction);
+      addresses = await AddressSettings.list();
+      render();
+    } catch { status(I18n.t('address_move_error'), true); }
+    finally { setBusy(false); addressRows.get(address.id)?.button.focus(); }
+  }
   let originalAddress = null;
   let pendingAddress = null;
   let archiveItems = [];
@@ -143,7 +163,7 @@
   }
   function setBusy(value) {
     busy = value;
-    if (value) closeCalendar(false);
+    if (value) { closeCalendar(false); closeAddressMenu(); }
     for (const control of document.querySelectorAll('button, input, select, textarea, fieldset')) {
       control.disabled = value || control.dataset.available === 'false';
     }
@@ -161,6 +181,7 @@
     byId('save-address').setAttribute('aria-label', label);
   }
   function show(view, title) {
+    closeAddressMenu();
     if (view !== 'settings') clearSettingsFailure();
     shareCopyRequest++;
     shareCopyStatus();
@@ -197,6 +218,7 @@
     return element;
   }
   function render() {
+    closeAddressMenu();
     if (!dateDraft) byId('schedule-date').value = I18n.formatDate(selectedDate);
     const today = DtekSchedule.dateKey();
     const shortcut = selectedDate === today ? 'today' : selectedDate === DtekSchedule.shiftDate(today, 1) ? 'tomorrow' : 'other';
@@ -285,8 +307,10 @@
         const button = make('button', 'edit-address');
         button.type = 'button';
         button.disabled = busy;
-        button.title = I18n.t('address_list_edit_address_tooltip');
-        button.setAttribute('aria-label', I18n.t('address_list_edit_accessible_label', [`${address.city}, ${address.street}, ${address.house}`]));
+        button.title = I18n.t('address_actions_menu');
+        button.setAttribute('aria-label', `${button.title}: ${address.city}, ${address.street}, ${address.house}`);
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-controls', `address-menu-${address.id}`);
         const icon = make('img');
         icon.src = 'images/edit.svg';
         icon.alt = '';
@@ -294,7 +318,42 @@
         icon.height = 24;
         icon.setAttribute('aria-hidden', 'true');
         button.append(icon);
-        button.addEventListener('click', () => edit(address));
+        const panel = make('div', 'address-menu');
+        panel.id = `address-menu-${address.id}`;
+        panel.hidden = true;
+        panel.setAttribute('role', 'group');
+        panel.setAttribute('aria-label', button.title);
+        const index = items.indexOf(address);
+        const entries = [
+          ['edit', 'address_list_edit_address_tooltip', () => edit(address), false],
+          ['up', 'address_move_up', () => moveAddress(address, -1), index === 0],
+          ['down', 'address_move_down', () => moveAddress(address, 1), index === items.length - 1],
+          ['delete', 'address_form_delete_action', () => { edit(address); confirmAddressDeletion(); }, false]
+        ];
+        for (const [action, label, run, unavailable] of entries) {
+          const item = make('button', `address-menu-${action}`, I18n.t(label));
+          item.type = 'button';
+          item.dataset.available = String(!unavailable);
+          item.disabled = busy || unavailable;
+          item.addEventListener('click', () => { closeAddressMenu(); return run(); });
+          panel.append(item);
+        }
+        button.addEventListener('click', () => {
+          if (busy) return;
+          const wasOpen = addressMenu?.button === button;
+          closeAddressMenu();
+          if (wasOpen) return;
+          closeCalendar(false);
+          for (const item of panel.children) item.disabled = item.dataset.available === 'false';
+          panel.hidden = false;
+          button.setAttribute('aria-expanded', 'true');
+          addressMenu = { panel, button };
+          const rect = button.getBoundingClientRect();
+          const bounds = panel.getBoundingClientRect();
+          panel.style.left = Math.max(8, Math.min(rect.right - bounds.width, document.documentElement.clientWidth - bounds.width - 8)) + 'px';
+          panel.style.top = Math.max(8, Math.min(rect.bottom + 4, document.documentElement.clientHeight - bounds.height - 8)) + 'px';
+          panel.children[0].focus();
+        });
         const outages = make('div', 'address-outages');
         outages.setAttribute('aria-label', I18n.t('schedule_date_accessible_label', [I18n.formatDate(selectedDate)]));
         const available = DtekSchedule.isValid(schedule);
@@ -323,9 +382,9 @@
         shareIcon.setAttribute('aria-hidden', 'true');
         share.append(shareIcon);
         share.addEventListener('click', () => { void shareSchedule(address, region, schedule); });
-        actions.append(share, button);
+        actions.append(share, button, panel);
         row.append(info, outages, actions);
-        addressRows.set(address.id, { row, address });
+        addressRows.set(address.id, { row, address, button });
         section.append(row);
         const feedback = addressFeedback.get(address.id);
         if (feedback) {
@@ -706,11 +765,13 @@
   }
   byId('calendar-month').addEventListener('change', changeCalendarMonth);
   byId('calendar-year').addEventListener('change', changeCalendarMonth);
-  document.defaultView?.addEventListener('resize', positionCalendar);
+  document.defaultView?.addEventListener('resize', () => { closeAddressMenu(); positionCalendar(); });
   document.addEventListener('scroll', event => {
+    if (!addressMenu?.panel.contains(event.target)) closeAddressMenu();
     if (!byId('date-calendar').contains(event.target)) positionCalendar();
   }, true);
   document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && addressMenu) { event.preventDefault(); closeAddressMenu(true); }
     if (event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey && !byId('date-calendar').hidden) {
       const controls = [...byId('date-calendar').querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled)')]
         .filter(control => control.tabIndex >= 0);
@@ -729,9 +790,11 @@
     }
   });
   document.addEventListener('click', event => {
+    if (addressMenu && !addressMenu.panel.contains(event.target) && !addressMenu.button.contains(event.target)) closeAddressMenu();
     if (!byId('date-calendar').hidden && !event.target.closest('#date-calendar, #schedule-date-control, #date-other')) closeCalendar(false);
   });
   document.addEventListener('focusin', event => {
+    if (addressMenu && !addressMenu.panel.contains(event.target) && !addressMenu.button.contains(event.target)) closeAddressMenu();
     if (!byId('date-calendar').hidden && !event.target.closest('#date-calendar, #schedule-date-control, #date-other')) closeCalendar(false);
   });
   function regionChanged() {
@@ -1123,7 +1186,7 @@
       void saveAddress(pendingAddress, newIdentity);
     });
   }
-  byId('delete-address').addEventListener('click', () => {
+  function confirmAddressDeletion() {
     if (busy || !editingId) return;
     const address = addresses.find(item => item.id === editingId);
     if (!address) return;
@@ -1132,7 +1195,8 @@
       ? I18n.t('address_delete_archive_retention_hint', [address.queue])
       : I18n.t('address_delete_archive_retention_unknown_hint');
     show('delete', I18n.t('address_delete_screen_title'));
-  });
+  }
+  byId('delete-address').addEventListener('click', confirmAddressDeletion);
   byId('confirm-delete').addEventListener('click', async () => {
     if (busy || !editingId || byId('delete-view').hidden) return;
     setBusy(true);

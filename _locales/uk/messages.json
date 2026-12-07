@@ -982,5 +982,21 @@
   "help_developer_name": {
     "message": "Юрій Апостол",
     "description": "Ім’я розробника в довідці, що посилається на профіль GitHub."
+  },
+  "address_actions_menu": {
+    "message": "Дії з адресою",
+    "description": "Меню дій та зміна порядку збережених адрес."
+  },
+  "address_move_down": {
+    "message": "Перемістити вниз",
+    "description": "Меню дій та зміна порядку збережених адрес."
+  },
+  "address_move_error": {
+    "message": "Не вдалося перемістити адресу.",
+    "description": "Меню дій та зміна порядку збережених адрес."
+  },
+  "address_move_up": {
+    "message": "Перемістити вгору",
+    "description": "Меню дій та зміна порядку збережених адрес."
   }
 }

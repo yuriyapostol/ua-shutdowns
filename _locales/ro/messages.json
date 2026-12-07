@@ -982,5 +982,21 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Numele dezvoltatorului cu legătură spre profilul GitHub în ajutor."
+  },
+  "address_actions_menu": {
+    "message": "Acțiuni pentru adresă",
+    "description": "Meniu de acțiuni și ordinea adreselor salvate."
+  },
+  "address_move_down": {
+    "message": "Mută în jos",
+    "description": "Meniu de acțiuni și ordinea adreselor salvate."
+  },
+  "address_move_error": {
+    "message": "Adresa nu a putut fi mutată.",
+    "description": "Meniu de acțiuni și ordinea adreselor salvate."
+  },
+  "address_move_up": {
+    "message": "Mută în sus",
+    "description": "Meniu de acțiuni și ordinea adreselor salvate."
   }
 }

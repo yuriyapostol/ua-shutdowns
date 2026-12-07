@@ -982,5 +982,21 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Naam van de ontwikkelaar met link naar het GitHub-profiel in Help."
+  },
+  "address_actions_menu": {
+    "message": "Adresacties",
+    "description": "Actiemenu en volgorde van opgeslagen adressen."
+  },
+  "address_move_down": {
+    "message": "Omlaag verplaatsen",
+    "description": "Actiemenu en volgorde van opgeslagen adressen."
+  },
+  "address_move_error": {
+    "message": "Het adres kon niet worden verplaatst.",
+    "description": "Actiemenu en volgorde van opgeslagen adressen."
+  },
+  "address_move_up": {
+    "message": "Omhoog verplaatsen",
+    "description": "Actiemenu en volgorde van opgeslagen adressen."
   }
 }

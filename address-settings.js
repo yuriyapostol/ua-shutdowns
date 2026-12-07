@@ -273,6 +273,21 @@ const AddressSettings = (() => {
         return ScheduleStorage.materialize(state, saved);
       });
     },
+    async move(id, direction) {
+      if (![1, -1].includes(direction)) throw new Error('Invalid move direction');
+      return locked(async () => {
+        const state = await readState();
+        const index = state.addresses.findIndex(item => item.id === id);
+        if (index < 0) return false;
+        const region = state.addresses[index].region;
+        let target = index + direction;
+        while (target >= 0 && target < state.addresses.length && state.addresses[target].region !== region) target += direction;
+        if (target < 0 || target >= state.addresses.length) return false;
+        [state.addresses[index], state.addresses[target]] = [state.addresses[target], state.addresses[index]];
+        await writeState(state);
+        return true;
+      });
+    },
     async remove(id) {
       return locked(async () => {
         const state = await readState();

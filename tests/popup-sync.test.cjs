@@ -215,7 +215,8 @@ test('calendar renders all days, switches months and selects leap day in both in
 function editFixture(p) {
   const visit = element => [element, ...element.children.flatMap(visit)];
   const edit = visit(p.elements.get('address-list')).find(element => element.className === 'edit-address');
-  return edit.dispatch('click');
+  edit.dispatch('click');
+  return visit(p.elements.get('address-list')).find(element => element.className === 'address-menu-edit').dispatch('click');
 }
 
 test('formatting edits save directly; type changes ask, allow cancellation and preserve the draft', async () => {
@@ -365,7 +366,7 @@ test('editing a saved address ignores the active page and does not send previews
   const p = await popup({ unavailable: true, pageFields: pageAddress });
   const section = p.elements.get('address-list').children[0];
   const row = section.children[1];
-  await row.children[2].children[1].dispatch('click');
+  await editFixture(p);
   await p.drain();
   assert.equal(p.elements.get('house').value, '17');
   assert.equal(p.elements.get('street').value, 'Миру');
@@ -1517,3 +1518,32 @@ for (const [uiLocale, title, suffix, anchor] of [['uk', 'Довідка', '.uk',
     assert.equal(p.elements.get('home-view').hidden, false);
   });
 }
+
+
+test('address actions menu moves within its region, persists order and confirms deletion', async () => {
+  const p = await popup({ extraAddresses: [
+    { id: 'other', region: 'oem', city: 'Одеса', street: 'Миру', house: '2' },
+    { id: 'second', region: 'krem', city: 'Обухів', street: 'Нова', house: '22' }
+  ] });
+  const actions = card => card.children[2];
+  const menu = card => actions(card).children[2];
+  let card = addressCards(p)[0];
+  assert.equal(menu(card).hidden, true);
+  await actions(card).children[1].dispatch('click');
+  assert.equal(menu(card).hidden, false);
+  assert.equal(menu(card).children.length, 4);
+  assert.equal(menu(card).children[1].disabled, true);
+  assert.equal(menu(card).children[2].disabled, false);
+  assert.equal(p.elements.get('form-view').hidden, true);
+  await menu(card).children[2].dispatch('click'); await p.drain();
+  assert.deepEqual(p.data.scheduleData.addresses.map(item => item.id), ['second', 'other', 'fixture']);
+  assert.equal(addressCards(p)[0].children[0].children[1].children[0].children[0].textContent, 'Нова');
+  card = addressCards(p)[0];
+  assert.equal(menu(card).children[1].disabled, true);
+  await actions(card).children[1].dispatch('click');
+  await menu(card).children[3].dispatch('click');
+  assert.equal(p.elements.get('delete-view').hidden, false);
+  assert.equal(p.data.scheduleData.addresses.length, 3);
+  await p.elements.get('confirm-delete').dispatch('click'); await p.drain();
+  assert.deepEqual(p.data.scheduleData.addresses.map(item => item.id), ['other', 'fixture']);
+});
