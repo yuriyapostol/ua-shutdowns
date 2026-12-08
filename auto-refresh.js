@@ -170,7 +170,9 @@ const AutoRefresh = (() => {
     let state;
     const bind = async address => {
       if (!current()) return false;
-      await chrome.storage.session.set({ [AddressNavigation.key(tab.id)]: { id: address.id, region: address.region } });
+      await chrome.storage.session.set({ [AddressNavigation.key(tab.id)]: {
+        id: address.id, region: address.region, pending: true, previousPageToken: state?.pageToken || null
+      } });
       return current();
     };
     const load = async (region, address) => {

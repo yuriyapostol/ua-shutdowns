@@ -8,12 +8,11 @@ Rozšírenie umožňuje:
 • Kopírovať rozvrh ako text a preniesť ho do telefónu pomocou QR kódu.
 • Voliteľne zatvárať vyskakovacie okná na weboch DTEK, ktoré bránia prezeraniu.
 
-Novinky vo verzii 1.0.0:
-• Ak nie je otvorená karta DTEK, automatická aktualizácia vytvorí dočasnú kartu na pozadí a po získaní údajov ju zatvorí. Karta, na ktorú prepnete, zostane otvorená. Ak aktualizáciu nemožno dokončiť automaticky, pokračujte tlačidlom Otvoriť.
-• Kliknutím na adresu, obec alebo regionálneho prevádzkovateľa zobrazíte web DTEK. Zhodné hodnoty sa nemenia a stránka sa zbytočne nenačítava znova.
-• Vylepšené formuláre adries a správy: pokyny a chyby sa zobrazujú pri príslušných údajoch. Otvorenie DTEK počas úpravy zachová zadaný text aj režim úprav.
-• Predvolený interval automatickej aktualizácie je 30 minút; doterajšie nastavenia zostávajú zachované.
-• Pridaný pomocník so stručnými pokynmi a odkazmi na dokumentáciu. Projekt teraz používa licenciu MIT. Zjednotených všetkých jedenásť jazykov rozhrania.
+Novinky vo verzii 1.1.0:
+• Pridaná ponuka adresy na úpravu, zmenu poradia a odstránenie.
+• Pridaná krátka textová šablóna na zdieľanie rozvrhu.
+• Po obnovení webu sa opäť vyplní prvá adresa regiónu.
+• Aktualizovaný vzhľad a spresnené preklady.
 
 Podporuje DTEK v Kyjeve a v Kyjevskej, Dnepropetrovskej, Odeskej a Doneckej oblasti. Adresy zadávajte v ukrajinčine, rovnako ako na webe DTEK.
 

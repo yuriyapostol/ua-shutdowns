@@ -75,13 +75,13 @@ const I18n = (() => {
         [type, match[index + 1].padStart(type === 'year' ? 4 : 2, '0')]));
       return `${values.year}-${values.month}-${values.day}`;
     }
-    function sharedDate(date) {
+    function sharedDate(date, compact = false) {
       const day = new Date(date + 'T12:00:00Z');
       const formatter = new Intl.DateTimeFormat(locale, { ...dateOptions, day: 'numeric', month: 'long', year: 'numeric' });
       const parts = formatter.formatToParts(day);
       const part = name => parts.find(item => item.type === name).value;
-      const fullDate = new Intl.DateTimeFormat(locale, { ...dateOptions, dateStyle: 'full' }).format(day);
-      return t('schedule_share_date_text', [fullDate, t('schedule_share_weekday_' + day.getUTCDay()),
+      const fullDate = new Intl.DateTimeFormat(locale, { ...dateOptions, ...(compact ? { weekday: 'long', month: 'long', day: 'numeric' } : { dateStyle: 'full' }) }).format(day);
+      return t(compact ? 'schedule_share_short_date_text' : 'schedule_share_date_text', [fullDate, t('schedule_share_weekday_' + day.getUTCDay()),
         part('day'), part('month'), part('year')]);
     }
     function localizeDocument(root = document) {

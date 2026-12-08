@@ -296,8 +296,8 @@
     "description": "Section : Archives des groupes. Commande ou indication : « Retour »."
   },
   "archive_counts": {
-    "message": "Jours : $DAYS$ (entrées : $RECORDS$)",
-    "description": "Résumé de l’archive : nombre de dates distinctes de plannings, suivi du nombre total de versions enregistrées entre parenthèses.",
+    "message": "Jours : $DAYS$\nEntrées : $RECORDS$",
+    "description": "Résumé de l’archive sur deux lignes : dates distinctes des programmes et nombre total de versions enregistrées.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -356,8 +356,8 @@
     }
   },
   "archives_description": {
-    "message": "Plannings par localité et groupe de coupure. Aucune rue ni aucun bâtiment n’est enregistré ici. Plusieurs groupes peuvent partager un planning avec plusieurs lignes d’alimentation.",
-    "description": "Section : Archives des groupes. Commande ou indication : « Plannings par localité et groupe de coupure. Aucune rue ni aucun bâtiment n’est enregistré ici. Plusieurs groupes peuvent partager un planning avec plusieurs lignes d’alimentation. »."
+    "message": "Les archives des programmes sont liées aux localités et aux groupes de coupures. Les adresses ne sont pas conservées dans les archives ; seules les adresses actuelles sont affichées ici.",
+    "description": "Introduction des archives : les programmes sont liés aux localités et groupes ; les adresses affichées proviennent de la liste actuelle, pas des versions archivées."
   },
   "archives_empty": {
     "message": "Aucun planning enregistré.",
@@ -563,7 +563,7 @@
   },
   "navigation_back_to_address_edit": {
     "message": "Retour à la modification de l’adresse",
-    "description": "Section : Navigation. Commande ou indication : « Retour à la modification de l’adresse »."
+    "description": "Infobulle et nom accessible du retour au formulaire de modification depuis la confirmation du changement d’adresse."
   },
   "navigation_back_to_home": {
     "message": "Retour à l’accueil",
@@ -735,31 +735,31 @@
   },
   "schedule_share_weekday_0": {
     "message": "dimanche",
-    "description": "Section : Plannings des coupures et partage. Commande ou indication : « dimanche »."
+    "description": "Expression du jour pour $WEEKDAY$ dans schedule_share_date_text ou schedule_share_short_date_text ; peut inclure la préposition nécessaire."
   },
   "schedule_share_weekday_1": {
     "message": "lundi",
-    "description": "Section : Plannings des coupures et partage. Commande ou indication : « lundi »."
+    "description": "Expression du jour pour $WEEKDAY$ dans schedule_share_date_text ou schedule_share_short_date_text ; peut inclure la préposition nécessaire."
   },
   "schedule_share_weekday_2": {
     "message": "mardi",
-    "description": "Section : Plannings des coupures et partage. Commande ou indication : « mardi »."
+    "description": "Expression du jour pour $WEEKDAY$ dans schedule_share_date_text ou schedule_share_short_date_text ; peut inclure la préposition nécessaire."
   },
   "schedule_share_weekday_3": {
     "message": "mercredi",
-    "description": "Section : Plannings des coupures et partage. Commande ou indication : « mercredi »."
+    "description": "Expression du jour pour $WEEKDAY$ dans schedule_share_date_text ou schedule_share_short_date_text ; peut inclure la préposition nécessaire."
   },
   "schedule_share_weekday_4": {
     "message": "jeudi",
-    "description": "Section : Plannings des coupures et partage. Commande ou indication : « jeudi »."
+    "description": "Expression du jour pour $WEEKDAY$ dans schedule_share_date_text ou schedule_share_short_date_text ; peut inclure la préposition nécessaire."
   },
   "schedule_share_weekday_5": {
     "message": "vendredi",
-    "description": "Section : Plannings des coupures et partage. Commande ou indication : « vendredi »."
+    "description": "Expression du jour pour $WEEKDAY$ dans schedule_share_date_text ou schedule_share_short_date_text ; peut inclure la préposition nécessaire."
   },
   "schedule_share_weekday_6": {
     "message": "samedi",
-    "description": "Section : Plannings des coupures et partage. Commande ou indication : « samedi »."
+    "description": "Expression du jour pour $WEEKDAY$ dans schedule_share_date_text ou schedule_share_short_date_text ; peut inclure la préposition nécessaire."
   },
   "schedule_storage_save_error": {
     "message": "Impossible d’enregistrer le planning.",
@@ -982,5 +982,73 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Nom du développeur renvoyant au profil GitHub dans l’aide."
+  },
+  "address_menu_delete": {
+    "message": "Supprimer",
+    "description": "Option du menu de l’adresse ouvrant la confirmation sans supprimer immédiatement l’adresse."
+  },
+  "address_menu_edit": {
+    "message": "Modifier",
+    "description": "Option du menu de l’adresse ouvrant le formulaire de modification."
+  },
+  "address_menu_move_down": {
+    "message": "Descendre",
+    "description": "Déplace l’adresse d’une position vers le bas dans sa région ; option masquée pour la dernière adresse."
+  },
+  "address_menu_move_error": {
+    "message": "Impossible de déplacer l’adresse. Réessayez.",
+    "description": "Erreur lors de l’enregistrement du nouvel ordre des adresses après un déplacement."
+  },
+  "address_menu_move_up": {
+    "message": "Monter",
+    "description": "Déplace l’adresse d’une position vers le haut dans sa région ; option masquée pour la première adresse."
+  },
+  "address_menu_title": {
+    "message": "Actions sur l’adresse",
+    "description": "Infobulle du bouton des actions sur l’adresse ; le nom accessible est complété par l’adresse entière."
+  },
+  "schedule_share_template_previous": {
+    "message": "Modèle de texte précédent",
+    "description": "Infobulle et nom accessible du bouton du modèle de texte précédent ; masqué sur le premier modèle."
+  },
+  "schedule_share_template_next": {
+    "message": "Modèle de texte suivant",
+    "description": "Infobulle et nom accessible du bouton du modèle de texte suivant ; masqué sur le dernier modèle."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Coupures de courant le $DATE$ :",
+    "description": "Titre du programme court sans lieu ni groupe de coupures. DATE est une date localisée sans année.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Date du modèle court sans année. FULL_DATE exclut déjà l’année ; WEEKDAY, DAY et MONTH permettent d’adapter la grammaire. Les paramètres inutilisés, dont YEAR, sont conservés volontairement.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "lundi 23 novembre 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "lundi"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "novembre"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
   }
 }

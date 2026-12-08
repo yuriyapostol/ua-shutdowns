@@ -6,6 +6,15 @@ const vm = require('node:vm');
 const source = readFileSync(require.resolve('../dtek-schedule.js'), 'utf8');
 const api = vm.runInNewContext(i18nFixtureSource() + '\n' + source + '\nDtekSchedule;', { Intl, Date });
 const plain = value => JSON.parse(JSON.stringify(value));
+test('compact sharing uses the requested date without place, queue or year and retains all supply lines', () => {
+  const address = { city: 'Обухів', queue: '4.2' };
+  const region = { name: 'Київська область' };
+  const schedule = { date: '2026-12-08', lines: [[[150, 390], [720, 1110]]] };
+  assert.equal(api.toText(address, region, schedule, { compact: true }),
+    'Відключення світла у вівторок, 8 грудня:\n02:30 – 06:30\n12:00 – 18:30');
+  assert.equal(api.toText(address, region, { ...schedule, lines: [[], [[0, 1440]]] }, { compact: true }),
+    'Відключення світла у вівторок, 8 грудня:\nЛінія 1:\nБез відключень\nЛінія 2:\n00:00 – 24:00');
+});
 const slots = (overrides = {}) => Array.from({ length: 24 }, (_, hour) =>
   ({ start: hour * 60, end: (hour + 1) * 60, state: overrides[hour] || 'yes' }));
 

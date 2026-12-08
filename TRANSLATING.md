@@ -57,6 +57,8 @@ Date formats and calendar weeks must follow the user’s locale, including its r
 
 `schedule_share_date_text` normally uses `$FULL_DATE$`, formatted automatically for the locale. If the language needs a custom grammatical date, use `$WEEKDAY$`, `$DAY$`, `$MONTH$` and `$YEAR$`. In that case translate `schedule_share_weekday_0` through `_6` for the sentence, starting with Sunday. Ukrainian uses these to preserve phrases such as “у вівторок”. Month names are supplied by `Intl` in a full date context.
 
+`schedule_share_short_date_text` uses the same placeholders, but its `$FULL_DATE$` omits the year. Keep `$YEAR$` defined for catalog consistency without using it in the short message. Keep the terminology and grammatical date phrasing of `schedule_share_short_text_header` consistent with the full template, omitting the place and outage group. Check both templates with actual dates, not just the isolated message strings.
+
 `dtek_region_<id>_name` and `dtek_operator_<id>_name` are display names. `dtek_region_<id>_short` is the region name used in shared text.
 
 ## Add a Chrome Web Store language

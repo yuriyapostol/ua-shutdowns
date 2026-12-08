@@ -20,6 +20,7 @@
   const addressRows = new Map();
   const addressFeedback = new Map();
   let editingId = null;
+  let addressMenu = null;
   let initialFields = {};
   let busy = true;
   let cityBeforeKyiv = '';
@@ -29,6 +30,8 @@
   let calendarOpener;
   let restoringCalendarFocus = false;
   let sharingText = '';
+  let shareTemplates = [];
+  let shareTemplateIndex = 0;
   let shareRequest = 0;
   let shareQrTimer;
   let shareCopyTimer;
@@ -132,9 +135,15 @@
     placeStatus();
   }
   function addressStatus(addressId, key = '', error = false, tone = error ? 'error' : 'neutral') {
-    if (key) addressFeedback.set(addressId, { key, tone });
+    const feedback = { key, tone };
+    if (key) addressFeedback.set(addressId, feedback);
     else addressFeedback.delete(addressId);
     if (!byId('home-view').hidden) render();
+    if (key === 'address_save_success') setTimeout(() => {
+      if (addressFeedback.get(addressId) !== feedback) return;
+      addressFeedback.delete(addressId);
+      addressRows.get(addressId)?.feedback?.remove();
+    }, 3000);
   }
   function dateStatus(message = '') {
     const notice = byId('date-feedback');
@@ -143,7 +152,7 @@
   }
   function setBusy(value) {
     busy = value;
-    if (value) closeCalendar(false);
+    if (value) { closeCalendar(false); closeAddressMenu(false); }
     for (const control of document.querySelectorAll('button, input, select, textarea, fieldset')) {
       control.disabled = value || control.dataset.available === 'false';
     }
@@ -161,6 +170,7 @@
     byId('save-address').setAttribute('aria-label', label);
   }
   function show(view, title) {
+    closeAddressMenu(false);
     if (view !== 'settings') clearSettingsFailure();
     shareCopyRequest++;
     shareCopyStatus();
@@ -175,7 +185,7 @@
     placeStatus();
     placePopupNotice();
     byId('nav-back').hidden = view === 'home';
-    const backLabel = view.startsWith('archive') ? I18n.t('archive_back') : ['delete', 'identity-confirm'].includes(view) ? I18n.t('navigation_back_to_address_edit') : I18n.t('navigation_back_to_home');
+    const backLabel = view.startsWith('archive') ? I18n.t('archive_back') : view === 'identity-confirm' ? I18n.t('navigation_back_to_address_edit') : I18n.t('navigation_back_to_home');
     byId('nav-back').setAttribute('aria-label', backLabel);
     byId('nav-back').title = backLabel;
     byId('header-brand').textContent = 'UA Shutdowns: DTEK' + (view === 'help' ? '. ' +
@@ -196,7 +206,94 @@
     if (text !== undefined) element.textContent = text;
     return element;
   }
+  function makeIcon(name, size = 24) {
+    const icon = make('span', `ui-icon icon-${name}`);
+    icon.setAttribute('aria-hidden', 'true');
+    if (size !== 24) { icon.style.width = `${size}px`; icon.style.height = `${size}px`; }
+    return icon;
+  }
+  function closeAddressMenu(restoreFocus = true) {
+    if (!addressMenu) return;
+    const { menu, opener } = addressMenu;
+    addressMenu = null;
+    menu.remove();
+    opener.setAttribute('aria-expanded', 'false');
+    opener.removeAttribute('aria-controls');
+    if (restoreFocus && opener.isConnected) opener.focus();
+  }
+  function openAddressMenu(address, opener) {
+    if (busy) return;
+    const same = addressMenu?.opener === opener;
+    closeAddressMenu(false);
+    if (same) return;
+    closeCalendar(false);
+    const menu = make('div', 'address-menu');
+    menu.id = 'address-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', opener.getAttribute('aria-label'));
+    const items = addresses.filter(item => item.region === address.region);
+    const index = items.findIndex(item => item.id === address.id);
+    const actions = [
+      ['address_menu_edit', 'edit', () => edit(address), true],
+      ['address_menu_move_up', 'arrow-up', () => moveAddress(address, -1), index > 0],
+      ['address_menu_move_down', 'arrow-down', () => moveAddress(address, 1), index < items.length - 1],
+      ['address_menu_delete', 'delete', () => requestAddressDeletion(address), true]
+    ];
+    for (const [key, iconName, action, available] of actions) {
+      if (!available) continue;
+      const item = make('button', key === 'address_menu_delete' ? 'address-menu-delete' : '');
+      const icon = makeIcon(iconName);
+      item.append(icon, make('span', '', I18n.t(key)));
+      item.type = 'button';
+      item.setAttribute('role', 'menuitem');
+      item.tabIndex = -1;
+      item.addEventListener('click', () => { closeAddressMenu(); action(); });
+      menu.append(item);
+    }
+    addressMenu = { menu, opener };
+    opener.setAttribute('aria-expanded', 'true');
+    opener.setAttribute('aria-controls', menu.id);
+    document.body.append(menu);
+    const bounds = opener.getBoundingClientRect();
+    menu.style.left = `${Math.max(8, Math.min(bounds.right - menu.offsetWidth, window.innerWidth - menu.offsetWidth - 8))}px`;
+    menu.style.top = `${Math.max(8, Math.min(bounds.bottom + 4, window.innerHeight - menu.offsetHeight - 8))}px`;
+    menu.querySelector('button:not(:disabled)').focus();
+  }
+  async function moveAddress(address, direction) {
+    if (busy) return;
+    status();
+    setBusy(true);
+    try {
+      await AddressSettings.move(address.id, direction);
+      addresses = await AddressSettings.list();
+      render();
+    } catch { status(I18n.t('address_menu_move_error'), true); }
+    finally {
+      setBusy(false);
+      addressRows.get(address.id)?.row.querySelector('.edit-address').focus();
+    }
+  }
+  document.addEventListener('pointerdown', event => {
+    if (addressMenu && !addressMenu.menu.contains(event.target) && !addressMenu.opener.contains(event.target)) closeAddressMenu(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (addressMenu && !addressMenu.menu.contains(event.target) && event.target !== addressMenu.opener) closeAddressMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (!addressMenu) return;
+    if (event.key === 'Escape') { event.preventDefault(); closeAddressMenu(); return; }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const items = [...addressMenu.menu.querySelectorAll('button:not(:disabled)')];
+    const index = items.indexOf(document.activeElement);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 :
+      (index + (event.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
+    items[next].focus();
+  });
+  window.addEventListener('resize', () => closeAddressMenu(false));
+  document.addEventListener('scroll', () => closeAddressMenu(false), true);
   function render() {
+    closeAddressMenu(false);
     if (!dateDraft) byId('schedule-date').value = I18n.formatDate(selectedDate);
     const today = DtekSchedule.dateKey();
     const shortcut = selectedDate === today ? 'today' : selectedDate === DtekSchedule.shiftDate(today, 1) ? 'tomorrow' : 'other';
@@ -269,12 +366,7 @@
         refresh.title = lastUpdated;
         refresh.setAttribute('aria-label', `${I18n.t(region.id ? 'address_refresh_action' : 'address_list_select_region_action')}: ${address.city}, ${address.street}, ${address.house}. ${lastUpdated}`);
         const refreshIcon = make('span', 'address-refresh-icon');
-        const refreshImage = make('img');
-        refreshImage.src = 'images/refresh.svg';
-        refreshImage.alt = '';
-        refreshImage.width = 20;
-        refreshImage.height = 20;
-        refreshImage.setAttribute('aria-hidden', 'true');
+        const refreshImage = makeIcon('refresh', 20);
         refreshIcon.append(refreshImage);
         const timestamp = make(label ? 'time' : 'span', 'address-refresh-time', label || I18n.t('address_last_updated_unknown'));
         if (label) timestamp.dateTime = new Date(updatedAt).toISOString();
@@ -285,16 +377,13 @@
         const button = make('button', 'edit-address');
         button.type = 'button';
         button.disabled = busy;
-        button.title = I18n.t('address_list_edit_address_tooltip');
-        button.setAttribute('aria-label', I18n.t('address_list_edit_accessible_label', [`${address.city}, ${address.street}, ${address.house}`]));
-        const icon = make('img');
-        icon.src = 'images/edit.svg';
-        icon.alt = '';
-        icon.width = 24;
-        icon.height = 24;
-        icon.setAttribute('aria-hidden', 'true');
+        button.title = I18n.t('address_menu_title');
+        button.setAttribute('aria-label', `${button.title}: ${address.city}, ${address.street}, ${address.house}`);
+        button.setAttribute('aria-haspopup', 'menu');
+        button.setAttribute('aria-expanded', 'false');
+        const icon = makeIcon('more');
         button.append(icon);
-        button.addEventListener('click', () => edit(address));
+        button.addEventListener('click', () => openAddressMenu(address, button));
         const outages = make('div', 'address-outages');
         outages.setAttribute('aria-label', I18n.t('schedule_date_accessible_label', [I18n.formatDate(selectedDate)]));
         const available = DtekSchedule.isValid(schedule);
@@ -315,12 +404,7 @@
         share.disabled = busy || !available;
         share.title = available ? I18n.t('schedule_share_screen_title') : I18n.t('schedule_share_unavailable_tooltip');
         share.setAttribute('aria-label', I18n.t('schedule_share_address_accessible_label', [I18n.formatDate(selectedDate), `${address.city}, ${address.street}, ${address.house}`]));
-        const shareIcon = make('img');
-        shareIcon.src = 'images/share.svg';
-        shareIcon.alt = '';
-        shareIcon.width = 24;
-        shareIcon.height = 24;
-        shareIcon.setAttribute('aria-hidden', 'true');
+        const shareIcon = makeIcon('share');
         share.append(shareIcon);
         share.addEventListener('click', () => { void shareSchedule(address, region, schedule); });
         actions.append(share, button);
@@ -335,6 +419,7 @@
           notice.dataset.tone = feedback.tone;
           notice.dataset.addressId = address.id;
           section.append(notice);
+          addressRows.get(address.id).feedback = notice;
         }
         const refreshIssue = refreshIssues['automatic-refresh-issue:' + address.id];
         if (!refreshNoticeShown && refreshIssue && refreshIssue.revision === address.revision &&
@@ -381,12 +466,15 @@
   function shareSchedule(address, region, schedule) {
     if (busy) return;
     try {
-      sharingText = DtekSchedule.toText(address, region, schedule);
+      shareTemplates = [DtekSchedule.toText(address, region, schedule), DtekSchedule.toText(address, region, schedule, { compact: true })];
+      shareTemplateIndex = 0;
+      sharingText = shareTemplates[0];
     } catch {
       status(I18n.t('schedule_share_schedule_missing_error'), true);
       return;
     }
     byId('share-text').value = sharingText;
+    updateShareTemplateButtons();
     show('share', I18n.t('schedule_share_screen_title'));
     resizeShareText();
     updateShareQr();
@@ -398,6 +486,25 @@
     notice.dataset.tone = error ? 'error' : 'neutral';
     notice.hidden = !message;
     if (message && !error) shareCopyTimer = setTimeout(() => shareCopyStatus(), 3000);
+  }
+  function updateShareTemplateButtons() {
+    byId('share-template-previous').hidden = shareTemplateIndex === 0;
+    byId('share-template-next').hidden = shareTemplateIndex >= shareTemplates.length - 1;
+  }
+  for (const [id, direction] of [['share-template-previous', -1], ['share-template-next', 1]]) {
+    byId(id).addEventListener('click', () => {
+      const next = shareTemplateIndex + direction;
+      if (busy || byId('share-view').hidden || next < 0 || next >= shareTemplates.length) return;
+      shareTemplates[shareTemplateIndex] = byId('share-text').value;
+      shareTemplateIndex = next;
+      byId('share-text').value = shareTemplates[next];
+      shareCopyRequest++;
+      shareCopyStatus();
+      updateShareTemplateButtons();
+      resizeShareText();
+      updateShareQr();
+      byId(direction === 1 ? 'share-template-previous' : 'share-template-next').focus();
+    });
   }
   function resizeShareText() {
     const input = byId('share-text');
@@ -956,7 +1063,6 @@
     setupFields = JSON.stringify(formFields());
     initialFields = Object.fromEntries(Object.entries(fields).map(([name, input]) => [name, address?.[name] ?? input.value]));
     updateSaveButton();
-    byId('delete-address').hidden = !editingId;
     show('form', editingId ? I18n.t('address_edit_screen_title') : I18n.t('address_add_screen_title'));
     refreshFieldIssue();
     if (!address) void initializeAddition(seed, setupEpoch);
@@ -1003,7 +1109,7 @@
     if (!byId('archive-delete-view').hidden) { void openArchives(); return; }
     if (!byId('archives-view').hidden) { show('settings', I18n.t('settings_screen_title')); return; }
     if (!byId('popup-offer-view').hidden) void dismissPopupOffer();
-    else if (!byId('delete-view').hidden || !byId('identity-confirm-view').hidden) show('form', I18n.t('address_edit_screen_title'));
+    else if (!byId('identity-confirm-view').hidden) show('form', I18n.t('address_edit_screen_title'));
     else {
       home();
     }
@@ -1123,16 +1229,15 @@
       void saveAddress(pendingAddress, newIdentity);
     });
   }
-  byId('delete-address').addEventListener('click', () => {
-    if (busy || !editingId) return;
-    const address = addresses.find(item => item.id === editingId);
-    if (!address) return;
+  function requestAddressDeletion(address) {
+    if (busy) return;
+    editingId = address.id;
     byId('delete-address-summary').textContent = I18n.t('address_delete_confirmation_question', [`${address.city}, ${address.street}, ${address.house}`]);
     byId('delete-address-archive-hint').textContent = address.queue
       ? I18n.t('address_delete_archive_retention_hint', [address.queue])
       : I18n.t('address_delete_archive_retention_unknown_hint');
     show('delete', I18n.t('address_delete_screen_title'));
-  });
+  }
   byId('confirm-delete').addEventListener('click', async () => {
     if (busy || !editingId || byId('delete-view').hidden) return;
     setBusy(true);
@@ -1303,21 +1408,31 @@
       for (const item of items) {
         const row = make('article', 'address-card');
         const summary = make('div', 'archive-info');
-        summary.append(make('span', 'address-city', item.locality.name),
-          make('span', 'address-queue', I18n.t('address_list_outage_group_label', [item.queue || '—'])));
+        const heading = make('div', 'archive-heading');
+        const city = make('span', 'archive-city-name', item.locality.name);
+        city.title = item.locality.name;
+        const queue = I18n.t('address_list_outage_group_label', [item.queue || '—'])
+          .replace(/^./u, letter => letter.toLocaleLowerCase(I18n.locale));
+        heading.append(city, make('span', 'address-queue', `, ${queue}`));
+        const linkedAddresses = make('div', 'archive-addresses');
+        for (const address of item.addresses) {
+          const label = make('span', 'archive-address', `${address.street}, ${address.house}`);
+          label.title = `${address.city}, ${address.street}, ${address.house}`;
+          linkedAddresses.append(label);
+        }
+        if (!item.addresses.length) linkedAddresses.textContent = '—';
+        summary.append(heading, linkedAddresses);
         const days = Object.values(item.days);
-        const counts = make('div', 'address-outages archive-counts', I18n.t('archive_counts', [String(days.length), String(days.reduce((count, versions) => count + versions.length, 0))]));
+        const counts = make('div', 'address-outages archive-counts');
+        for (const line of I18n.t('archive_counts', [String(days.length), String(days.reduce((count, versions) => count + versions.length, 0))]).split('\n')) {
+          counts.append(make('span', '', line));
+        }
         const actions = make('div', 'address-actions');
         const button = make('button', 'edit-address delete-archive');
         button.type = 'button';
         button.title = I18n.t('archive_delete_action');
         button.setAttribute('aria-label', I18n.t('archive_delete_action') + ': ' + archiveLabel(item));
-        const icon = make('img');
-        icon.src = 'images/delete.svg';
-        icon.width = 24;
-        icon.height = 24;
-        icon.alt = '';
-        icon.setAttribute('aria-hidden', 'true');
+        const icon = makeIcon('delete');
         button.append(icon);
         button.addEventListener('click', () => {
           if (busy) return;

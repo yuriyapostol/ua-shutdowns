@@ -8,12 +8,11 @@ Met de extensie kun je:
 • Een schema als tekst kopiëren en met een QR-code naar je telefoon overbrengen.
 • Desgewenst pop-ups op DTEK-websites sluiten die het bekijken hinderen.
 
-Nieuw in versie 1.0.0:
-• Als er geen DTEK-tabbladen open zijn, opent automatisch vernieuwen een tijdelijk achtergrondtabblad en sluit het na ontvangst van de gegevens. Een tabblad waarnaar je overschakelt blijft open. Kan de update niet automatisch worden voltooid, gebruik dan de knop Openen.
-• Klik op een adres, plaats of regionale netbeheerder om de DTEK-website te bekijken. Overeenkomende waarden blijven ongewijzigd en de pagina wordt niet onnodig opnieuw geladen.
-• Verbeterde adresformulieren en meldingen: aanwijzingen en fouten staan bij de bijbehorende gegevens. DTEK openen tijdens het bewerken behoudt je invoer en de bewerkingsmodus.
-• Het standaardinterval voor automatisch vernieuwen is 30 minuten; bestaande instellingen blijven behouden.
-• Help toegevoegd met korte instructies en documentatielinks. Het project gebruikt nu de MIT-licentie. Alle elf interfacetalen zijn op elkaar afgestemd.
+Nieuw in versie 1.1.0:
+• Adresmenu toegevoegd voor bewerken, herschikken en verwijderen.
+• Kort tekstsjabloon toegevoegd om schema’s te delen.
+• Na het herladen van de website wordt weer het eerste adres van de regio ingevuld.
+• Vormgeving bijgewerkt en vertalingen verbeterd.
 
 Ondersteunt DTEK in Kyiv en de oblasten Kyiv, Dnipropetrovsk, Odesa en Donetsk. Voer adressen in het Oekraïens in, zoals op de DTEK-website.
 

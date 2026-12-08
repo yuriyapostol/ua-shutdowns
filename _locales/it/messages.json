@@ -296,8 +296,8 @@
     "description": "Sezione: Archivi dei gruppi. Comando o indicazione: «Indietro»."
   },
   "archive_counts": {
-    "message": "Giorni: $DAYS$ (voci: $RECORDS$)",
-    "description": "Riepilogo dell’archivio: numero di date distinte dei programmi, seguito dal totale delle versioni salvate tra parentesi.",
+    "message": "Giorni: $DAYS$\nVoci: $RECORDS$",
+    "description": "Riepilogo dell’archivio su due righe: date distinte dei programmi e totale delle versioni salvate.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -356,8 +356,8 @@
     }
   },
   "archives_description": {
-    "message": "Programmi per località e gruppo di interruzione. Qui non vengono salvati né vie né edifici. Più gruppi possono condividere un programma con più linee di alimentazione.",
-    "description": "Sezione: Archivi dei gruppi. Comando o indicazione: «Programmi per località e gruppo di interruzione. Qui non vengono salvati vie o edifici. Più gruppi possono condividere un programma con più linee di alimentazione.»."
+    "message": "Gli archivi dei programmi sono associati a località e gruppi di interruzione. Gli indirizzi non vengono memorizzati negli archivi; qui vengono mostrati solo quelli attuali.",
+    "description": "Introduzione degli archivi: i programmi appartengono a località e gruppi; gli indirizzi mostrati provengono dall’elenco attuale, non dalle versioni archiviate."
   },
   "archives_empty": {
     "message": "Nessun programma salvato.",
@@ -563,7 +563,7 @@
   },
   "navigation_back_to_address_edit": {
     "message": "Torna alla modifica dell’indirizzo",
-    "description": "Sezione: Navigazione. Comando o indicazione: «Torna alla modifica dell’indirizzo»."
+    "description": "Suggerimento e nome accessibile per tornare al modulo di modifica dalla conferma del cambiamento di indirizzo."
   },
   "navigation_back_to_home": {
     "message": "Torna alla pagina iniziale",
@@ -712,7 +712,7 @@
     "description": "Sezione: Programmi delle interruzioni e condivisione. Etichetta accessibile: «Testo del programma da condividere»."
   },
   "schedule_share_text_header": {
-    "message": "Interruzioni di corrente il $DATE$ ($PLACE$, gruppo $GROUP$):",
+    "message": "Interruzioni di corrente $DATE$ ($PLACE$, gruppo $GROUP$):",
     "description": "Sezione: Programmi delle interruzioni e condivisione. Comando o indicazione: «Interruzioni di corrente il $DATE$ ($PLACE$, gruppo $GROUP$):».",
     "placeholders": {
       "date": {
@@ -735,31 +735,31 @@
   },
   "schedule_share_weekday_0": {
     "message": "domenica",
-    "description": "Sezione: Programmi delle interruzioni e condivisione. Comando o indicazione: «domenica»."
+    "description": "Espressione del giorno per $WEEKDAY$ in schedule_share_date_text o schedule_share_short_date_text; può includere la preposizione necessaria."
   },
   "schedule_share_weekday_1": {
     "message": "lunedì",
-    "description": "Sezione: Programmi delle interruzioni e condivisione. Comando o indicazione: «lunedì»."
+    "description": "Espressione del giorno per $WEEKDAY$ in schedule_share_date_text o schedule_share_short_date_text; può includere la preposizione necessaria."
   },
   "schedule_share_weekday_2": {
     "message": "martedì",
-    "description": "Sezione: Programmi delle interruzioni e condivisione. Comando o indicazione: «martedì»."
+    "description": "Espressione del giorno per $WEEKDAY$ in schedule_share_date_text o schedule_share_short_date_text; può includere la preposizione necessaria."
   },
   "schedule_share_weekday_3": {
     "message": "mercoledì",
-    "description": "Sezione: Programmi delle interruzioni e condivisione. Comando o indicazione: «mercoledì»."
+    "description": "Espressione del giorno per $WEEKDAY$ in schedule_share_date_text o schedule_share_short_date_text; può includere la preposizione necessaria."
   },
   "schedule_share_weekday_4": {
     "message": "giovedì",
-    "description": "Sezione: Programmi delle interruzioni e condivisione. Comando o indicazione: «giovedì»."
+    "description": "Espressione del giorno per $WEEKDAY$ in schedule_share_date_text o schedule_share_short_date_text; può includere la preposizione necessaria."
   },
   "schedule_share_weekday_5": {
     "message": "venerdì",
-    "description": "Sezione: Programmi delle interruzioni e condivisione. Comando o indicazione: «venerdì»."
+    "description": "Espressione del giorno per $WEEKDAY$ in schedule_share_date_text o schedule_share_short_date_text; può includere la preposizione necessaria."
   },
   "schedule_share_weekday_6": {
     "message": "sabato",
-    "description": "Sezione: Programmi delle interruzioni e condivisione. Comando o indicazione: «sabato»."
+    "description": "Espressione del giorno per $WEEKDAY$ in schedule_share_date_text o schedule_share_short_date_text; può includere la preposizione necessaria."
   },
   "schedule_storage_save_error": {
     "message": "Impossibile salvare il programma.",
@@ -982,5 +982,73 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Nome dello sviluppatore collegato al profilo GitHub nella guida."
+  },
+  "address_menu_delete": {
+    "message": "Elimina",
+    "description": "Voce del menu dell’indirizzo che apre la conferma senza eliminare subito l’indirizzo."
+  },
+  "address_menu_edit": {
+    "message": "Modifica",
+    "description": "Voce del menu dell’indirizzo che apre il modulo di modifica."
+  },
+  "address_menu_move_down": {
+    "message": "Sposta giù",
+    "description": "Sposta l’indirizzo di una posizione verso il basso nella sua regione; nascosta per l’ultimo indirizzo."
+  },
+  "address_menu_move_error": {
+    "message": "Impossibile spostare l’indirizzo. Riprova.",
+    "description": "Errore durante il salvataggio del nuovo ordine degli indirizzi dopo uno spostamento."
+  },
+  "address_menu_move_up": {
+    "message": "Sposta su",
+    "description": "Sposta l’indirizzo di una posizione verso l’alto nella sua regione; nascosta per il primo indirizzo."
+  },
+  "address_menu_title": {
+    "message": "Azioni indirizzo",
+    "description": "Suggerimento del pulsante delle azioni dell’indirizzo; il nome accessibile include l’indirizzo completo."
+  },
+  "schedule_share_template_previous": {
+    "message": "Modello di testo precedente",
+    "description": "Suggerimento e nome accessibile del pulsante del modello di testo precedente; nascosto sul primo modello."
+  },
+  "schedule_share_template_next": {
+    "message": "Modello di testo successivo",
+    "description": "Suggerimento e nome accessibile del pulsante del modello di testo successivo; nascosto sull’ultimo modello."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Interruzioni di corrente $DATE$:",
+    "description": "Titolo del programma breve senza località né gruppo di interruzione. DATE è una data localizzata senza anno.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Data del modello breve senza anno. FULL_DATE esclude già l’anno; WEEKDAY, DAY e MONTH permettono di adattare la grammatica. I segnaposto inutilizzati, incluso YEAR, sono mantenuti intenzionalmente.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "lunedì 23 novembre 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "lunedì"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "novembre"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
   }
 }

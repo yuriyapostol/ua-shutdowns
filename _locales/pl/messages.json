@@ -296,8 +296,8 @@
     "description": "Sekcja: Archiwa grup. Element sterujący lub wskazówka: „Wstecz”."
   },
   "archive_counts": {
-    "message": "Dni: $DAYS$ (wpisy: $RECORDS$)",
-    "description": "Podsumowanie archiwum: liczba różnych dat harmonogramów oraz łączna liczba zapisanych wersji w nawiasach.",
+    "message": "Dni: $DAYS$\nWpisy: $RECORDS$",
+    "description": "Podsumowanie archiwum w dwóch wierszach: liczba różnych dat harmonogramów i łączna liczba zapisanych wersji.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -356,8 +356,8 @@
     }
   },
   "archives_description": {
-    "message": "Harmonogramy według miejscowości i grup wyłączeń. Ulice ani numery budynków nie są tu zapisywane. Kilka grup może mieć wspólny harmonogram z kilkoma liniami zasilania.",
-    "description": "Sekcja: Archiwa grup. Element sterujący lub wskazówka: „Harmonogramy według miejscowości i grup wyłączeń. Ulice ani numery budynków nie są tu zapisywane. Kilka grup może mieć wspólny harmonogram z kilkoma liniami zasilania.”."
+    "message": "Archiwa harmonogramów są powiązane z miejscowościami i grupami wyłączeń. Adresy nie są przechowywane w archiwach; tutaj wyświetlane są tylko aktualne.",
+    "description": "Opis archiwów: harmonogramy należą do miejscowości i grup; wyświetlane adresy pochodzą z aktualnej listy, a nie z zapisów archiwalnych."
   },
   "archives_empty": {
     "message": "Brak zapisanych harmonogramów.",
@@ -563,7 +563,7 @@
   },
   "navigation_back_to_address_edit": {
     "message": "Wróć do edycji adresu",
-    "description": "Sekcja: Nawigacja. Element sterujący lub wskazówka: „Wróć do edycji adresu”."
+    "description": "Podpowiedź i nazwa dostępności powrotu do formularza edycji z potwierdzenia zmiany adresu."
   },
   "navigation_back_to_home": {
     "message": "Wróć do strony głównej",
@@ -735,31 +735,31 @@
   },
   "schedule_share_weekday_0": {
     "message": "niedziela",
-    "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „niedziela”."
+    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
   },
   "schedule_share_weekday_1": {
     "message": "poniedziałek",
-    "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „poniedziałek”."
+    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
   },
   "schedule_share_weekday_2": {
     "message": "wtorek",
-    "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „wtorek”."
+    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
   },
   "schedule_share_weekday_3": {
     "message": "środa",
-    "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „środa”."
+    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
   },
   "schedule_share_weekday_4": {
     "message": "czwartek",
-    "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „czwartek”."
+    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
   },
   "schedule_share_weekday_5": {
     "message": "piątek",
-    "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „piątek”."
+    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
   },
   "schedule_share_weekday_6": {
     "message": "sobota",
-    "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „sobota”."
+    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
   },
   "schedule_storage_save_error": {
     "message": "Nie udało się zapisać harmonogramu.",
@@ -982,5 +982,73 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Imię i nazwisko programisty z łączem do profilu GitHub w pomocy."
+  },
+  "address_menu_delete": {
+    "message": "Usuń",
+    "description": "Pozycja menu adresu otwierająca potwierdzenie bez natychmiastowego usuwania adresu."
+  },
+  "address_menu_edit": {
+    "message": "Edytuj",
+    "description": "Pozycja menu adresu otwierająca formularz edycji."
+  },
+  "address_menu_move_down": {
+    "message": "Przenieś w dół",
+    "description": "Przenosi adres o jedną pozycję niżej w jego regionie; ukryta dla ostatniego adresu."
+  },
+  "address_menu_move_error": {
+    "message": "Nie udało się przenieść adresu. Spróbuj ponownie.",
+    "description": "Błąd zapisywania nowej kolejności adresów po przeniesieniu."
+  },
+  "address_menu_move_up": {
+    "message": "Przenieś w górę",
+    "description": "Przenosi adres o jedną pozycję wyżej w jego regionie; ukryta dla pierwszego adresu."
+  },
+  "address_menu_title": {
+    "message": "Działania adresu",
+    "description": "Podpowiedź przycisku działań adresu; nazwa dostępności jest uzupełniana pełnym adresem."
+  },
+  "schedule_share_template_previous": {
+    "message": "Poprzedni szablon tekstu",
+    "description": "Podpowiedź i nazwa dostępności przycisku poprzedniego szablonu tekstu; ukryty przy pierwszym szablonie."
+  },
+  "schedule_share_template_next": {
+    "message": "Następny szablon tekstu",
+    "description": "Podpowiedź i nazwa dostępności przycisku następnego szablonu tekstu; ukryty przy ostatnim szablonie."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Wyłączenia prądu na $DATE$:",
+    "description": "Nagłówek krótkiego harmonogramu bez miejscowości i grupy wyłączeń. DATE to zlokalizowana data bez roku.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Data krótkiego szablonu bez roku. FULL_DATE już nie zawiera roku; WEEKDAY, DAY i MONTH pozwalają dostosować gramatykę. Nieużywane znaczniki, w tym YEAR, zachowano celowo.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "poniedziałek, 23 listopada 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "poniedziałek"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "listopad"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
   }
 }

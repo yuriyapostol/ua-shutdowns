@@ -68,7 +68,9 @@ Enter addresses in Ukrainian, as they appear on the DTEK website, regardless of 
 
 ### Edit an address
 
-Click the pencil next to an address, make your changes and click **Save**.
+Click the three-dot button next to an address and choose **Edit**. Make your changes and click **Save**.
+
+The same menu contains **Move up**, **Move down** and **Delete**. Moving an address changes its saved order within its region. Unavailable directions are hidden: the first address has no Move up action, the last has no Move down action, and a region with one address has neither.
 
 Changes to case, spaces, or adding/removing a street or locality type save directly, keeping the group and schedules. For example, `17 А` → `17 а`.
 
@@ -87,9 +89,9 @@ In Settings, choose Ukrainian, English, German, French, Spanish, Italian, Polish
 
 The extension receives data from open DTEK schedule pages. To update an address’s schedule, click the refresh icon or timestamp at the bottom of its card and wait for the website to load the data. This shows the latest loading time from the saved outage-group records, independent of the selected day, with a date for earlier days and a year when different from the current year. If no update time is known, the button shows “Not updated”. Only previously saved schedules are available offline.
 
-When you open a regional DTEK website directly, the extension fills the first saved address for that region, following the address list order. A tab explicitly opened for a particular address keeps that selection, including during schedule refreshes. If the region has no saved addresses, nothing is filled automatically.
+When you open a regional DTEK website directly, the extension fills the first saved address for that region, following the address list order. Clicking an address for viewing opens it in the current document without changing the saved order or the next automatic fill. A normal page reload fills the region’s first address again. An explicit schedule refresh opens its requested address once. If the region has no saved addresses, nothing is filled automatically.
 
-To view an address on the DTEK website, click its street and building row. The extension prefers that address’s tab, then a tab for the same regional operator, then another DTEK tab; if none are open, it creates one. The tab is activated for viewing. If the address already matches, the page and fields are left as they are. Otherwise, only the first different component and its dependent fields are selected: building; street and building; or locality, street and building. A different regional operator opens its own page. Once viewing starts, the extension popup closes; if opening the address fails, it stays open with an error message. Use the refresh icon or reload the page when you want a fresh update.
+To view an address on the DTEK website, click its street and building row. The extension prefers that address’s tab, then a tab for the same regional operator, then another DTEK tab; if none are open, it creates one. The tab is activated for viewing. If the address already matches, the page and fields are left as they are. Otherwise, only the first different component and its dependent fields are selected: building; street and building; or locality, street and building. A different regional operator opens its own page. Once viewing starts, the extension popup closes; if opening the address fails, it stays open with an error message. Use the refresh icon to update that particular address; a normal page reload fills the region’s first address.
 
 Click a locality to show it on the website: matching localities leave the fields unchanged; otherwise, only the locality is selected, without a street or building. Click a regional operator heading to open its page without entering an address. These actions also activate the tab and close the extension popup after successful opening.
 
@@ -109,9 +111,9 @@ Tabs unloaded from memory (`discarded`) are reloaded in the background without c
 
 ### Archives and deletion
 
-Schedules are kept for **365 days** by default. Change the retention period in days in **Settings**. Older schedule dates and their links in address histories are removed when stored schedules are read or saved; changing the period applies immediately. Under **Settings → Schedule archives**, cards grouped by region show the locality, outage group, saved day count and total record count (including different versions). Use the trash icon to delete an archive, with confirmation.
+Schedules are kept for **365 days** by default. Change the retention period in days in **Settings**. Older schedule dates and their links in address histories are removed when stored schedules are read or saved; changing the period applies immediately. Under **Settings → Schedule archives**, cards are grouped by region. The locality and outage group share one line, with current linked addresses below, one per line. Long names are truncated; hover to see the full text. Saved day count and total record count, including different versions, are shown separately. Archives belong to localities and outage groups; displayed streets and buildings come from the current address list and are not stored in archive records. Use the trash icon to delete an archive, with confirmation.
 
-To delete an address, open it for editing and click the trash icon. Its street and building are removed; group archives remain. For a new or re-added address, saved schedules appear after its group is confirmed on the website. Each date shows the version with the latest received timestamp; if all versions lack timestamps, the last entry in the list is used. Timestamp ties also use the last entry. Previous versions remain in the archive.
+To delete an address, choose **Delete** from its three-dot menu on the home screen and confirm. The editing screen has no delete button. Its street and building are removed; group archives remain. For a new or re-added address, saved schedules appear after its group is confirmed on the website. Each date shows the version with the latest received timestamp; if all versions lack timestamps, the last entry in the list is used. Timestamp ties also use the last entry. Previous versions remain in the archive.
 
 Storage schema 2 keeps only address/date links to an `archiveId` in `histories`, without a reference to a specific schedule version. This preserves the history of previous address groups and regions; the latest version is selected from the linked archive. Schema 1 is not converted automatically.
 
@@ -121,7 +123,9 @@ Delete an archive separately in Settings, with confirmation. This also removes i
 
 Click **Share schedule** next to an address. On the sharing screen, copy the text or scan the QR code with your phone camera.
 
-You can edit the text before copying it. The QR code will also contain the edited text; the saved schedule remains unchanged.
+Below the copy button, arrow buttons switch templates: left for the previous template, right for the next. An unavailable arrow is hidden. Sharing starts with the full template, which includes the year, locality, region and outage group. The compact template contains only the weekday, date without the year, and outage intervals. Multiple supply lines remain separate.
+
+You can edit the text before copying it. Edits to each template are preserved when switching while the sharing screen is open. Copying and the QR code use the current text; the saved schedule remains unchanged.
 
 ### Close popups
 

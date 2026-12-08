@@ -296,8 +296,8 @@
     "description": "Tlačidlo návratu z obrazovky archívu."
   },
   "archive_counts": {
-    "message": "Dní: $DAYS$ (záznamov: $RECORDS$)",
-    "description": "Súhrn archívu: počet rôznych dátumov rozvrhov a v zátvorkách celkový počet uložených verzií.",
+    "message": "Dní: $DAYS$\nZáznamov: $RECORDS$",
+    "description": "Súhrn archívu v dvoch riadkoch: počet rôznych dátumov rozvrhov a celkový počet uložených verzií.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -356,8 +356,8 @@
     }
   },
   "archives_description": {
-    "message": "Rozvrhy podľa obcí a skupín výpadkov. Ulice a čísla domov sa tu neukladajú. Viacero skupín môže mať spoločný rozvrh s viacerými napájacími vedeniami.",
-    "description": "Vysvetlenie archívov podľa obce a skupiny: neukladajú ulice ani domy; viac skupín môže zdieľať rozvrh s viacerými napájacími vedeniami."
+    "message": "Archívy rozvrhov sú priradené k obciam a skupinám odstávok. Adresy sa v archívoch neukladajú a tu sa zobrazujú iba aktuálne.",
+    "description": "Úvod archívov: rozvrhy patria obciam a skupinám odstávok; zobrazené adresy pochádzajú z aktuálneho zoznamu, nie z archívnych záznamov."
   },
   "archives_empty": {
     "message": "Žiadne uložené rozvrhy.",
@@ -563,7 +563,7 @@
   },
   "navigation_back_to_address_edit": {
     "message": "Späť na úpravu adresy",
-    "description": "Pomocný text a prístupný názov návratu z vymazania na úpravu adresy."
+    "description": "Pomocný text a prístupný názov návratu k formuláru úpravy z potvrdenia zmeny adresy."
   },
   "navigation_back_to_home": {
     "message": "Na hlavnú obrazovku",
@@ -735,31 +735,31 @@
   },
   "schedule_share_weekday_0": {
     "message": "nedeľa",
-    "description": "Vyjadrenie dňa „nedeľa“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
   },
   "schedule_share_weekday_1": {
     "message": "pondelok",
-    "description": "Vyjadrenie dňa „pondelok“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
   },
   "schedule_share_weekday_2": {
     "message": "utorok",
-    "description": "Vyjadrenie dňa „utorok“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
   },
   "schedule_share_weekday_3": {
     "message": "streda",
-    "description": "Vyjadrenie dňa „streda“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
   },
   "schedule_share_weekday_4": {
     "message": "štvrtok",
-    "description": "Vyjadrenie dňa „štvrtok“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
   },
   "schedule_share_weekday_5": {
     "message": "piatok",
-    "description": "Vyjadrenie dňa „piatok“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
   },
   "schedule_share_weekday_6": {
     "message": "sobota",
-    "description": "Vyjadrenie dňa „sobota“ vo vlastnom formáte zdieľaného dátumu. Použije sa iba s $WEEKDAY$ v schedule_share_date_text; môže obsahovať predložku."
+    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
   },
   "schedule_storage_save_error": {
     "message": "Rozvrh sa nepodarilo uložiť.",
@@ -982,5 +982,73 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Meno vývojára odkazujúce v pomocníkovi na profil GitHub."
+  },
+  "address_menu_delete": {
+    "message": "Odstrániť",
+    "description": "Položka ponuky adresy otvárajúca potvrdenie odstránenia bez okamžitého vymazania adresy."
+  },
+  "address_menu_edit": {
+    "message": "Upraviť",
+    "description": "Položka ponuky adresy otvárajúca formulár úpravy."
+  },
+  "address_menu_move_down": {
+    "message": "Posunúť nadol",
+    "description": "Posunutie adresy o jednu pozíciu nižšie v jej regióne; pri poslednej adrese je položka skrytá."
+  },
+  "address_menu_move_error": {
+    "message": "Adresu sa nepodarilo presunúť. Skúste to znova.",
+    "description": "Chyba ukladania nového poradia adries po presunutí."
+  },
+  "address_menu_move_up": {
+    "message": "Posunúť nahor",
+    "description": "Posunutie adresy o jednu pozíciu vyššie v jej regióne; pri prvej adrese je položka skrytá."
+  },
+  "address_menu_title": {
+    "message": "Akcie adresy",
+    "description": "Pomocný text tlačidla akcií adresy; prístupný názov je doplnený celou adresou."
+  },
+  "schedule_share_template_previous": {
+    "message": "Predchádzajúca šablóna textu",
+    "description": "Pomocný text a prístupný názov tlačidla predchádzajúcej textovej šablóny; pri prvej šablóne je skryté."
+  },
+  "schedule_share_template_next": {
+    "message": "Ďalšia šablóna textu",
+    "description": "Pomocný text a prístupný názov tlačidla ďalšej textovej šablóny; pri poslednej šablóne je skryté."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Výpadky prúdu — $DATE$:",
+    "description": "Nadpis krátkeho rozvrhu bez miesta a skupiny odstávok. DATE je lokalizovaný dátum bez roka.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Dátum krátkej šablóny bez roka. FULL_DATE už neobsahuje rok; WEEKDAY, DAY a MONTH umožňujú vlastnú gramatiku. Nepoužité zástupné symboly vrátane YEAR sú zachované zámerne.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
   }
 }

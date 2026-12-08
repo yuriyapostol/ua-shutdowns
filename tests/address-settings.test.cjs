@@ -22,6 +22,29 @@ function setup(initial = {}, now = Date.UTC(2026, 10, 25, 12)) {
 }
 const plain = value => JSON.parse(JSON.stringify(value));
 
+test('moving an address persists regional order without changing profiles or archives', async () => {
+  const { api, data } = setup();
+  const first = await api.upsert(address);
+  const other = await api.upsert({ ...address, region: 'oem' });
+  const second = await api.upsert({ ...address, house: '23' });
+  const third = await api.upsert({ ...address, house: '24' });
+  await api.saveQueue(first, '4.2', day());
+  const before = structuredClone(data.scheduleData);
+  await api.move(first.id, -1);
+  assert.deepEqual(data.scheduleData, before, 'First address cannot move up');
+  await api.move(first.id, 1);
+  assert.deepEqual((await setup(data).api.list()).map(item => item.id), [second.id, other.id, first.id, third.id]);
+  assert.deepEqual(data.scheduleData.archives, before.archives);
+  assert.deepEqual(data.scheduleData.histories, before.histories);
+  assert.deepEqual(data.scheduleData.addresses.find(item => item.id === first.id), before.addresses[0]);
+  await Promise.all([api.move(first.id, 1), api.move(first.id, 1)]);
+  assert.deepEqual((await api.list()).map(item => item.id), [second.id, other.id, third.id, first.id]);
+  await api.move(first.id, -1);
+  assert.deepEqual((await api.list()).map(item => item.id), [second.id, other.id, first.id, third.id]);
+  await assert.rejects(api.move('deleted', 1));
+  await assert.rejects(api.move(first.id, 0));
+});
+
 test('missing address parts persist separately from schedules and clear on success or editing', async () => {
   const { api, data } = setup();
   const saved = await api.upsert(address);
@@ -168,6 +191,24 @@ test('multiple shared versions restore the latest schedule for a new address', a
   await api.remove(first.id);
   const other = await api.upsert(address); await api.saveQueue(other, '4.2');
   assert.deepEqual(plain((await api.list())[0].schedules[today].lines), [[]]);
+});
+test('archives list current and historical linked addresses once and exclude unrelated or deleted profiles', async () => {
+  const { api } = setup();
+  const first = await api.upsert(address);
+  const second = await api.upsert({ ...address, house: '23' });
+  const unrelated = await api.upsert({ ...address, city: 'Ірпінь' });
+  await api.saveQueue(first, '4.2', day());
+  await api.saveQueue(second, '4.2');
+  await api.saveQueue(unrelated, '4.2', day());
+  await api.saveQueue(first, '5.2', day('2026-11-26'));
+  const linked = async () => (await api.archives()).find(item => item.locality.name === address.city && item.queue === '4.2');
+  assert.deepEqual((await linked()).addresses.map(item => item.id), [first.id, second.id]);
+  assert.equal((await linked()).addressCount, 2);
+  await api.remove(first.id);
+  assert.deepEqual((await linked()).addresses.map(item => item.id), [second.id]);
+  await api.remove(second.id);
+  assert.equal((await linked()).addresses.length, 0);
+  assert.equal((await linked()).addressCount, 0);
 });
 test('reading existing data selects by timestamp, then list order, and fills missing history days without writes', async () => {
   for (const times of [[300, 100, 200], [null, null, null], [300, null, 200], [100, 300, 300], [0, null, null]]) {

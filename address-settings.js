@@ -227,6 +227,20 @@ const AddressSettings = (() => {
   };
   return {
     list: () => locked(list),
+    async move(id, direction) {
+      if (direction !== -1 && direction !== 1) throw new Error('Invalid address direction');
+      return locked(async () => {
+        const state = await readState();
+        const index = state.addresses.findIndex(item => item.id === id);
+        if (index < 0) throw new Error(I18n.t('address_save_already_deleted_error'));
+        const region = state.addresses[index].region;
+        let target = index + direction;
+        while (target >= 0 && target < state.addresses.length && state.addresses[target].region !== region) target += direction;
+        if (target < 0 || target >= state.addresses.length) return;
+        [state.addresses[index], state.addresses[target]] = [state.addresses[target], state.addresses[index]];
+        await writeState(state);
+      });
+    },
     async saveLookupResult(address, field = null) {
       if (field !== null && !lookupField(field)) throw new Error('Invalid lookup field');
       return locked(async () => {
@@ -313,11 +327,11 @@ const AddressSettings = (() => {
     async archives() {
       return locked(async () => {
         const state = await readState();
-        return Object.values(state.archives).map(item => ({ ...item,
-          locality: state.localities[item.localityId],
-          addressCount: state.addresses.filter(address => Object.values(state.histories[address.id] || {}).some(ref => ref.archiveId === item.id) ||
-            address.localityId === item.localityId && address.queueVerified && address.queue === item.queue).length
-        })).sort((a, b) => a.locality.region.localeCompare(b.locality.region) || a.locality.name.localeCompare(b.locality.name, 'uk') || a.queue.localeCompare(b.queue));
+        return Object.values(state.archives).map(item => {
+          const addresses = state.addresses.filter(address => Object.values(state.histories[address.id] || {}).some(ref => ref.archiveId === item.id) ||
+            address.localityId === item.localityId && address.queueVerified && address.queue === item.queue);
+          return { ...item, locality: state.localities[item.localityId], addresses, addressCount: addresses.length };
+        }).sort((a, b) => a.locality.region.localeCompare(b.locality.region) || a.locality.name.localeCompare(b.locality.name, 'uk') || a.queue.localeCompare(b.queue));
       });
     },
     async removeArchive(id) {

@@ -10,10 +10,13 @@ async () => {
   const original = (await AddressSettings.list()).find(item => item.id === 'fixture-1');
   const oldSnapshotCount = (await AddressSettings.archives()).reduce((count, archive) => count + Object.values(archive.days).flat().length, 0);
   const findCard = () => [...document.querySelectorAll('.address-card')].find(item => item.querySelector('strong').textContent === `${original.street}, ${original.house}`);
-  findCard().querySelector('.edit-address').click();
-  el('delete-address').click(); el('nav-back').click();
+  const remove = () => {
+    findCard().querySelector('.edit-address').click();
+    document.querySelector('#address-menu [role=menuitem]:last-child').click();
+  };
+  remove(); el('nav-back').click();
   assert((await AddressSettings.list()).some(item => item.id === original.id), 'Cancel preserves address');
-  el('delete-address').click(); el('confirm-delete').click();
+  remove(); el('confirm-delete').click();
   await wait(() => !el('home-view').hidden && !el('add-address').disabled);
   assert(!(await AddressSettings.list()).some(item => item.id === original.id), 'Address removed');
   assert(!previewData.scheduleData.histories[original.id], 'Private links removed');

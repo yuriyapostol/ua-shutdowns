@@ -296,8 +296,8 @@
     "description": "Bereich: Gruppenarchive. Bedienelement oder Hinweis: „Zurück“."
   },
   "archive_counts": {
-    "message": "Tage: $DAYS$ (Einträge: $RECORDS$)",
-    "description": "Archivübersicht: Anzahl verschiedener Tage mit gespeicherten Zeitplänen, gefolgt von der Gesamtzahl gespeicherter Versionen in Klammern.",
+    "message": "Tage: $DAYS$\nEinträge: $RECORDS$",
+    "description": "Archivübersicht in zwei Zeilen: verschiedene Tage mit gespeicherten Zeitplänen und Gesamtzahl gespeicherter Versionen.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -356,8 +356,8 @@
     }
   },
   "archives_description": {
-    "message": "Zeitpläne nach Ort und Abschaltgruppe. Straßen und Hausnummern werden hier nicht gespeichert. Mehrere Gruppen können einen Zeitplan mit mehreren Versorgungsleitungen teilen.",
-    "description": "Bereich: Gruppenarchive. Bedienelement oder Hinweis: „Zeitpläne nach Ort und Abschaltgruppe. Straßen und Hausnummern werden hier nicht gespeichert. Mehrere Gruppen können einen Zeitplan mit mehreren Versorgungsleitungen teilen.“."
+    "message": "Zeitplanarchive sind Orten und Abschaltgruppen zugeordnet. Adressen werden nicht in den Archiven gespeichert; hier werden nur aktuelle Adressen angezeigt.",
+    "description": "Archiveinleitung: Zeitpläne gehören zu Orten und Abschaltgruppen; angezeigte Adressen stammen aus der aktuellen Liste, nicht aus Archivaufnahmen."
   },
   "archives_empty": {
     "message": "Keine gespeicherten Zeitpläne.",
@@ -563,7 +563,7 @@
   },
   "navigation_back_to_address_edit": {
     "message": "Zurück zur Adressbearbeitung",
-    "description": "Bereich: Navigation. Bedienelement oder Hinweis: „Zurück zur Adressbearbeitung“."
+    "description": "Hinweis und barrierefreier Name für die Rückkehr zum Bearbeitungsformular aus der Bestätigung einer Adressänderung."
   },
   "navigation_back_to_home": {
     "message": "Zur Startseite",
@@ -735,31 +735,31 @@
   },
   "schedule_share_weekday_0": {
     "message": "Sonntag",
-    "description": "Bereich: Stromausfallpläne und Teilen. Bedienelement oder Hinweis: „Sonntag“."
+    "description": "Wochentagsausdruck für $WEEKDAY$ in schedule_share_date_text oder schedule_share_short_date_text; kann eine erforderliche Präposition enthalten."
   },
   "schedule_share_weekday_1": {
     "message": "Montag",
-    "description": "Bereich: Stromausfallpläne und Teilen. Bedienelement oder Hinweis: „Montag“."
+    "description": "Wochentagsausdruck für $WEEKDAY$ in schedule_share_date_text oder schedule_share_short_date_text; kann eine erforderliche Präposition enthalten."
   },
   "schedule_share_weekday_2": {
     "message": "Dienstag",
-    "description": "Bereich: Stromausfallpläne und Teilen. Bedienelement oder Hinweis: „Dienstag“."
+    "description": "Wochentagsausdruck für $WEEKDAY$ in schedule_share_date_text oder schedule_share_short_date_text; kann eine erforderliche Präposition enthalten."
   },
   "schedule_share_weekday_3": {
     "message": "Mittwoch",
-    "description": "Bereich: Stromausfallpläne und Teilen. Bedienelement oder Hinweis: „Mittwoch“."
+    "description": "Wochentagsausdruck für $WEEKDAY$ in schedule_share_date_text oder schedule_share_short_date_text; kann eine erforderliche Präposition enthalten."
   },
   "schedule_share_weekday_4": {
     "message": "Donnerstag",
-    "description": "Bereich: Stromausfallpläne und Teilen. Bedienelement oder Hinweis: „Donnerstag“."
+    "description": "Wochentagsausdruck für $WEEKDAY$ in schedule_share_date_text oder schedule_share_short_date_text; kann eine erforderliche Präposition enthalten."
   },
   "schedule_share_weekday_5": {
     "message": "Freitag",
-    "description": "Bereich: Stromausfallpläne und Teilen. Bedienelement oder Hinweis: „Freitag“."
+    "description": "Wochentagsausdruck für $WEEKDAY$ in schedule_share_date_text oder schedule_share_short_date_text; kann eine erforderliche Präposition enthalten."
   },
   "schedule_share_weekday_6": {
     "message": "Samstag",
-    "description": "Bereich: Stromausfallpläne und Teilen. Bedienelement oder Hinweis: „Samstag“."
+    "description": "Wochentagsausdruck für $WEEKDAY$ in schedule_share_date_text oder schedule_share_short_date_text; kann eine erforderliche Präposition enthalten."
   },
   "schedule_storage_save_error": {
     "message": "Der Zeitplan konnte nicht gespeichert werden.",
@@ -982,5 +982,73 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Entwicklername mit Link zum GitHub-Profil in der Hilfe."
+  },
+  "address_menu_delete": {
+    "message": "Löschen",
+    "description": "Menüeintrag zum Öffnen der Löschbestätigung, ohne die Adresse sofort zu löschen."
+  },
+  "address_menu_edit": {
+    "message": "Bearbeiten",
+    "description": "Menüeintrag zum Öffnen des Formulars zur Adressbearbeitung."
+  },
+  "address_menu_move_down": {
+    "message": "Nach unten verschieben",
+    "description": "Verschiebt die Adresse innerhalb ihrer Region eine Position nach unten; bei der letzten Adresse ausgeblendet."
+  },
+  "address_menu_move_error": {
+    "message": "Die Adresse konnte nicht verschoben werden. Versuche es erneut.",
+    "description": "Fehler beim Speichern der neuen Adressreihenfolge nach dem Verschieben."
+  },
+  "address_menu_move_up": {
+    "message": "Nach oben verschieben",
+    "description": "Verschiebt die Adresse innerhalb ihrer Region eine Position nach oben; bei der ersten Adresse ausgeblendet."
+  },
+  "address_menu_title": {
+    "message": "Adressaktionen",
+    "description": "Hinweis der Schaltfläche für Adressaktionen; der barrierefreie Name wird um die vollständige Adresse ergänzt."
+  },
+  "schedule_share_template_previous": {
+    "message": "Vorherige Textvorlage",
+    "description": "Hinweis und barrierefreier Name der vorherigen Textvorlage; bei der ersten Vorlage ausgeblendet."
+  },
+  "schedule_share_template_next": {
+    "message": "Nächste Textvorlage",
+    "description": "Hinweis und barrierefreier Name der nächsten Textvorlage; bei der letzten Vorlage ausgeblendet."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Stromausfälle am $DATE$:",
+    "description": "Überschrift des kurzen Zeitplans ohne Ort und Abschaltgruppe. DATE ist ein lokalisiertes Datum ohne Jahr.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Datum der kurzen Vorlage ohne Jahr. FULL_DATE enthält bereits kein Jahr; WEEKDAY, DAY und MONTH ermöglichen eigene Grammatik. Unbenutzte Platzhalter einschließlich YEAR bleiben absichtlich erhalten.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Montag, 23. November 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "Montag"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "November"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
   }
 }

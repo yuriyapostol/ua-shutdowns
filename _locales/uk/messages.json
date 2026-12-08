@@ -296,8 +296,8 @@
     "description": "Кнопка повернення з екрана архіву."
   },
   "archive_counts": {
-    "message": "Днів: $DAYS$ (записів: $RECORDS$)",
-    "description": "Підсумок архіву: кількість різних дат графіків і загальна кількість збережених версій у дужках.",
+    "message": "Днів: $DAYS$\nЗаписів: $RECORDS$",
+    "description": "Підсумок архіву у двох рядках: кількість різних дат графіків і загальна кількість збережених версій.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -356,8 +356,8 @@
     }
   },
   "archives_description": {
-    "message": "Графіки за населеними пунктами й чергами. Вулиці та будинки тут не зберігаються. Кілька черг можуть мати спільний графік із кількома лініями.",
-    "description": "Пояснення архівів за населеним пунктом і чергою: вулиці й будинки не зберігаються; кілька черг можуть мати спільний графік із кількома лініями живлення."
+    "message": "Архіви графіків прив'язані до населених пунктів і черг. Адреси в архівах не зберігаються і тут відображені лише поточні.",
+    "description": "Пояснення над архівами: графіки зберігаються за населеним пунктом і чергою; показані адреси беруться з поточного списку, а не з архівних знімків."
   },
   "archives_empty": {
     "message": "Збережених графіків немає.",
@@ -563,7 +563,7 @@
   },
   "navigation_back_to_address_edit": {
     "message": "До редагування адреси",
-    "description": "Підказка та назва для читачів екрана на кнопці повернення до редагування з екрана видалення адреси."
+    "description": "Підказка й доступна назва повернення до форми редагування з підтвердження зміни адреси."
   },
   "navigation_back_to_home": {
     "message": "На головну",
@@ -735,31 +735,31 @@
   },
   "schedule_share_weekday_0": {
     "message": "в неділю",
-    "description": "Фраза для неділі у власному форматі дати поширення. Використовується лише тоді, коли schedule_share_date_text містить $WEEKDAY$. Може включати прийменник, потрібний у цій мові."
+    "description": "Фраза дня тижня для $WEEKDAY$ у schedule_share_date_text або schedule_share_short_date_text; за потреби містить прийменник."
   },
   "schedule_share_weekday_1": {
     "message": "в понеділок",
-    "description": "Фраза для понеділка у власному форматі дати поширення. Використовується лише тоді, коли schedule_share_date_text містить $WEEKDAY$. Може включати прийменник, потрібний у цій мові."
+    "description": "Фраза дня тижня для $WEEKDAY$ у schedule_share_date_text або schedule_share_short_date_text; за потреби містить прийменник."
   },
   "schedule_share_weekday_2": {
     "message": "у вівторок",
-    "description": "Фраза для вівторка у власному форматі дати поширення. Використовується лише тоді, коли schedule_share_date_text містить $WEEKDAY$. Може включати прийменник, потрібний у цій мові."
+    "description": "Фраза дня тижня для $WEEKDAY$ у schedule_share_date_text або schedule_share_short_date_text; за потреби містить прийменник."
   },
   "schedule_share_weekday_3": {
     "message": "в середу",
-    "description": "Фраза для середи у власному форматі дати поширення. Використовується лише тоді, коли schedule_share_date_text містить $WEEKDAY$. Може включати прийменник, потрібний у цій мові."
+    "description": "Фраза дня тижня для $WEEKDAY$ у schedule_share_date_text або schedule_share_short_date_text; за потреби містить прийменник."
   },
   "schedule_share_weekday_4": {
     "message": "в четвер",
-    "description": "Фраза для четверга у власному форматі дати поширення. Використовується лише тоді, коли schedule_share_date_text містить $WEEKDAY$. Може включати прийменник, потрібний у цій мові."
+    "description": "Фраза дня тижня для $WEEKDAY$ у schedule_share_date_text або schedule_share_short_date_text; за потреби містить прийменник."
   },
   "schedule_share_weekday_5": {
     "message": "в п’ятницю",
-    "description": "Фраза для п’ятниці у власному форматі дати поширення. Використовується лише тоді, коли schedule_share_date_text містить $WEEKDAY$. Може включати прийменник, потрібний у цій мові."
+    "description": "Фраза дня тижня для $WEEKDAY$ у schedule_share_date_text або schedule_share_short_date_text; за потреби містить прийменник."
   },
   "schedule_share_weekday_6": {
     "message": "в суботу",
-    "description": "Фраза для суботи у власному форматі дати поширення. Використовується лише тоді, коли schedule_share_date_text містить $WEEKDAY$. Може включати прийменник, потрібний у цій мові."
+    "description": "Фраза дня тижня для $WEEKDAY$ у schedule_share_date_text або schedule_share_short_date_text; за потреби містить прийменник."
   },
   "schedule_storage_save_error": {
     "message": "Не вдалося зберегти графік.",
@@ -982,5 +982,73 @@
   "help_developer_name": {
     "message": "Юрій Апостол",
     "description": "Ім’я розробника в довідці, що посилається на профіль GitHub."
+  },
+  "address_menu_delete": {
+    "message": "Видалити",
+    "description": "Пункт меню адреси, який відкриває підтвердження видалення, не видаляючи адресу одразу."
+  },
+  "address_menu_edit": {
+    "message": "Редагувати",
+    "description": "Пункт меню адреси, який відкриває форму редагування."
+  },
+  "address_menu_move_down": {
+    "message": "Перемістити нижче",
+    "description": "Переміщення адреси на одну позицію нижче в її регіоні; пункт прихований для останньої адреси."
+  },
+  "address_menu_move_error": {
+    "message": "Не вдалося перемістити адресу. Спробуйте ще раз.",
+    "description": "Помилка збереження нового порядку адрес після переміщення."
+  },
+  "address_menu_move_up": {
+    "message": "Перемістити вище",
+    "description": "Переміщення адреси на одну позицію вище в її регіоні; пункт прихований для першої адреси."
+  },
+  "address_menu_title": {
+    "message": "Дії з адресою",
+    "description": "Підказка кнопки додаткових дій адреси; назва для читачів екрана доповнюється повною адресою."
+  },
+  "schedule_share_template_previous": {
+    "message": "Попередній шаблон тексту",
+    "description": "Підказка й доступна назва кнопки попереднього шаблону тексту; кнопка прихована на першому шаблоні."
+  },
+  "schedule_share_template_next": {
+    "message": "Наступний шаблон тексту",
+    "description": "Підказка й доступна назва кнопки наступного шаблону тексту; кнопка прихована на останньому шаблоні."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Відключення світла $DATE$:",
+    "description": "Заголовок короткого тексту графіка без місця й черги. DATE — локалізована дата без року.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$WEEKDAY$, $DAY$ $MONTH$",
+    "description": "Дата короткого шаблону без року. FULL_DATE вже не містить року; для української граматики використовуйте WEEKDAY, DAY і MONTH. Невикористані підстановки, включно з YEAR, збережено навмисно.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
   }
 }

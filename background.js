@@ -152,7 +152,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       await I18n.init();
       const draft = await AddressSetup.forPage(sender.tab.id, sender.url);
       if (draft) { sendResponse({ ok: true, draft: draft.fields, takeOwnership: draft.reopen === true }); return; }
-      const address = await AddressNavigation.forTab(sender.tab.id, sender.url, message.legacyAddressId);
+      const address = await AddressNavigation.forTab(sender.tab.id, sender.url, message.legacyAddressId, message.pageToken);
       const takeOwnership = !!address && await AddressNavigation.takeOwnership(sender.tab.id, sender.url, message.pageToken);
       const key = AddressNavigation.key(sender.tab.id);
       const session = await chrome.storage.session.get([key, AutoRefresh.key(sender.tab.id)]);

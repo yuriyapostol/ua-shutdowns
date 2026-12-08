@@ -118,12 +118,14 @@ const DtekSchedule = (() => {
     return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
   }
 
-  function toText(address, region, schedule = address.schedule || forDate(address, dateKey())) {
+  function toText(address, region, schedule = address.schedule || forDate(address, dateKey()), { compact = false } = {}) {
     if (!isValid(schedule) || !region) throw new Error(I18n.t('schedule_share_schedule_missing_error'));
     const regionName = region.id ? I18n.t('dtek_region_' + region.id + '_short') : region.name.replace(/ область$/, ' обл.');
     const place = [...new Set([regionName, address.city])].join(', ');
     const queue = schedule.queue === undefined ? address.queue : schedule.queue;
-    const header = I18n.t('schedule_share_text_header', [I18n.sharedDate(schedule.date), place, queue || '—']);
+    const header = compact
+      ? I18n.t('schedule_share_short_text_header', [I18n.sharedDate(schedule.date, true)])
+      : I18n.t('schedule_share_text_header', [I18n.sharedDate(schedule.date), place, queue || '—']);
     const rows = [header];
     schedule.lines.forEach((line, index) => {
       if (schedule.lines.length > 1) rows.push(I18n.t('schedule_supply_line_label', [String(index + 1)]) + ':');

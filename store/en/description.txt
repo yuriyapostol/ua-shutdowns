@@ -8,12 +8,11 @@ With this extension, you can:
 • Copy a schedule as text and transfer it to your phone with a QR code.
 • Optionally close popups on DTEK websites that obstruct viewing.
 
-New in 1.0.0:
-• Automatic refresh creates a temporary DTEK tab in the background when none are open and closes it after receiving data. A tab you switch to stays open. If the update cannot finish automatically, use the Open button to continue.
-• Click an address, locality or regional operator to view it on the DTEK website. Matching values stay unchanged and the page is not reloaded unnecessarily.
-• Improved address forms and notices: hints and errors appear near the relevant data, and opening DTEK while editing preserves your input and editing mode.
-• Automatic refresh defaults to 30 minutes; existing settings are preserved.
-• Added Help with brief instructions and documentation links. The project is now MIT-licensed. Aligned all eleven interface languages.
+New in 1.1.0:
+• Added an address menu for editing, reordering and deleting addresses.
+• Added a compact schedule text template for sharing.
+• Reloading the website fills the region’s first address again.
+• Updated the interface styling and refined translations.
 
 Supports DTEK in Kyiv and the Kyiv, Dnipropetrovsk, Odesa and Donetsk regions. Enter addresses in Ukrainian, as on the DTEK website.
 

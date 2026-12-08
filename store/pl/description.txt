@@ -8,12 +8,11 @@ Rozszerzenie pozwala:
 • Kopiować harmonogram jako tekst i przesyłać go na telefon za pomocą kodu QR.
 • Opcjonalnie zamykać wyskakujące okna na stronach DTEK, które utrudniają przeglądanie.
 
-Nowości w wersji 1.0.0:
-• Jeśli nie ma otwartych kart DTEK, automatyczna aktualizacja tworzy tymczasową kartę w tle i zamyka ją po odebraniu danych. Karta, na którą przejdziesz, pozostaje otwarta. Jeśli aktualizacja nie może zakończyć się automatycznie, użyj przycisku Otwórz.
-• Kliknij adres, miejscowość lub operatora regionalnego, aby zobaczyć stronę DTEK. Zgodne wartości pozostają bez zmian, a strona nie jest niepotrzebnie przeładowywana.
-• Ulepszone formularze i komunikaty: wskazówki oraz błędy pojawiają się przy odpowiednich danych. Otwarcie DTEK podczas edycji zachowuje wpisany tekst i tryb edycji.
-• Domyślny odstęp automatycznej aktualizacji wynosi 30 minut; wcześniejsze ustawienia są zachowane.
-• Dodano pomoc z krótką instrukcją i łączami do dokumentacji. Projekt jest teraz na licencji MIT. Ujednolicono wszystkie jedenaście języków interfejsu.
+Nowości w wersji 1.1.0:
+• Dodano menu do edycji, zmiany kolejności i usuwania adresów.
+• Dodano krótki szablon tekstu do udostępniania harmonogramu.
+• Po odświeżeniu strony ponownie uzupełniany jest pierwszy adres regionu.
+• Odświeżono wygląd i poprawiono tłumaczenia.
 
 Obsługuje DTEK w Kijowie oraz obwodach kijowskim, dniepropetrowskim, odeskim i donieckim. Wpisuj adresy po ukraińsku, tak jak na stronie DTEK.
 

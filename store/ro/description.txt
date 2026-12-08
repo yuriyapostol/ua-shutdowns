@@ -8,12 +8,11 @@ Extensia îți permite:
 • Să copiezi programul ca text și să-l transferi pe telefon prin cod QR.
 • Să închizi, dacă dorești, ferestrele pop-up de pe site-urile DTEK care împiedică vizualizarea.
 
-Noutăți în versiunea 1.0.0:
-• Dacă nu există file DTEK deschise, actualizarea automată creează o filă temporară în fundal și o închide după primirea datelor. Dacă treci la acea filă, rămâne deschisă. Dacă actualizarea nu se poate încheia automat, folosește butonul Deschide pentru a continua.
-• Apasă o adresă, o localitate sau un operator regional pentru a vedea site-ul DTEK. Valorile care corespund rămân neschimbate și pagina nu se reîncarcă inutil.
-• Formulare și mesaje îmbunătățite: indicațiile și erorile apar lângă datele relevante. Deschiderea DTEK în timpul editării păstrează textul introdus și modul de editare.
-• Intervalul implicit de actualizare automată este de 30 de minute; setările existente se păstrează.
-• Ajutor nou cu instrucțiuni scurte și legături spre documentație. Proiectul folosește acum licența MIT. Au fost armonizate toate cele unsprezece limbi ale interfeței.
+Noutăți în versiunea 1.1.0:
+• Meniu nou pentru editarea, reordonarea și ștergerea adreselor.
+• Șablon de text scurt pentru distribuirea programelor.
+• Reîncărcarea site-ului completează din nou prima adresă a regiunii.
+• Aspect actualizat și traduceri îmbunătățite.
 
 Funcționează cu DTEK în Kiev și în regiunile Kiev, Dnipropetrovsk, Odesa și Donețk. Introdu adresele în ucraineană, ca pe site-ul DTEK.
 

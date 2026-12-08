@@ -22,6 +22,9 @@ function checkLocales(root = projectRoot) {
   const base = catalogs[manifest.default_locale];
   if (!base) fail('Missing default locale catalog');
   const keys = Object.keys(base).sort();
+  const sourceDescriptions = ['en', 'uk'].filter(locale => catalogs[locale]).map(locale => ({
+    locale, descriptions: new Set(Object.values(catalogs[locale]).map(entry => entry.description))
+  }));
   const signature = entry => Object.entries(entry.placeholders || {})
     .map(([name, value]) => [name.toLowerCase(), value.content]).sort();
   for (const [locale, catalog] of Object.entries(catalogs)) {
@@ -31,8 +34,10 @@ function checkLocales(root = projectRoot) {
       if (!/^[a-z][a-z0-9_]*$/.test(key)) fail(`${context}: use descriptive snake_case keys`);
       if (typeof entry.message !== 'string' || !entry.message.trim()) fail(`${context}: empty message`);
       if (typeof entry.description !== 'string' || !entry.description.trim()) fail(`${context}: missing translator description`);
-      if (locale.split('_')[0] !== 'en' && catalogs.en && entry.description === catalogs.en[key]?.description) {
-        fail(`${context}: translate the English description into the catalog language`);
+      for (const source of sourceDescriptions) {
+        if (locale.split('_')[0] !== source.locale && source.descriptions.has(entry.description)) {
+          fail(`${context}: translate the ${source.locale === 'en' ? 'English' : 'Ukrainian'} description into the catalog language`);
+        }
       }
       if (Object.keys(entry).some(field => !['message', 'description', 'placeholders'].includes(field))) fail(`${context}: unsupported field`);
       if (/\$[1-9]/.test(entry.message)) fail(`${context}: use named placeholders in message text`);

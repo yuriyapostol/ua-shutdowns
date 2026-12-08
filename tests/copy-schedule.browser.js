@@ -13,8 +13,8 @@ async () => {
   const share = card.querySelector('.share-schedule');
   const actions = card.querySelector('.address-actions');
   assert(actions.children[0] === share && actions.children[1].classList.contains('edit-address'), 'Share must be above edit');
-  assert(share.querySelector('img').getAttribute('src') === 'images/share.svg', 'Share icon must match');
-  assert(actions.children[1].querySelector('img').getAttribute('src') === 'images/edit.svg', 'Edit icon must match');
+  assert(share.querySelector('.ui-icon').classList.contains('icon-share'), 'Share icon must match');
+  assert(actions.children[1].querySelector('.ui-icon').classList.contains('icon-more'), 'Address menu icon must match');
   assert(!share.disabled, 'A current schedule can be shared');
   share.click();
   assert(!document.getElementById('share-view').hidden, 'Share must open its own page');
@@ -33,7 +33,7 @@ async () => {
   assert(editor.value === text && document.querySelector('#share-qr svg').outerHTML === qrSnapshot,
     'A storage update must not change the text while its QR code is being shared');
   const copy = document.getElementById('copy-shared-schedule');
-  assert(copy.querySelector('img').getAttribute('src') === 'images/content-copy.svg', 'Copy button must retain its icon');
+  assert(copy.querySelector('.ui-icon').classList.contains('icon-content-copy'), 'Copy button must retain its icon');
   copy.click();
   await wait(() => copiedSchedules.length === 1);
   assert(copiedSchedules[0] === DtekSchedule.toText(address, DtekSites.get(address.region), DtekSchedule.forDate(address, selectedDate)), 'Copy must use this address and schedule date');

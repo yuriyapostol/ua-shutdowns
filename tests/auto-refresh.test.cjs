@@ -26,6 +26,12 @@ function fixture({ minutes = 60, addresses = [address('1'), address('2')], tabs,
     if (!staysFrozen) currentTab.frozen = false;
     const current = state.get(id);
     current.pageToken += ':loaded';
+    const selection = data['address-for-tab:' + id];
+    if (selection?.pending) {
+      delete selection.pending;
+      delete selection.previousPageToken;
+      selection.pageToken = current.pageToken;
+    }
     if (bootstrap) {
       const saved = addresses.find(item => item.id === data['address-for-tab:' + id]?.id);
       if (saved) { current.fields = structuredClone(saved); saved.schedule.observedAt = clock; }
@@ -419,7 +425,7 @@ test('leaves the final saved address selected instead of restoring unsaved page 
   const f = fixture({ states: { 7: { fields: original } } }); await f.api.run();
   assert.deepEqual(f.refreshed(), [[7, '1'], [7, '2']]);
   assert.equal(f.state.get(7).fields.house, '2');
-  assert.deepEqual(plain(f.data['address-for-tab:7']), { id: '2', region: 'krem' });
+  assert.deepEqual(plain(f.data['address-for-tab:7']), { id: '2', region: 'krem', pageToken: f.state.get(7).pageToken });
   assert.equal(f.calls.some(([, , message]) => message?.restore), false);
 });
 

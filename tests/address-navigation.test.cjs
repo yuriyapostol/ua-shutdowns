@@ -251,7 +251,7 @@ test('navigation intent is consumed by the new document only and never returns o
   assert.equal(await p.api.takeOwnership(4, 'https://www.dtek-krem.com.ua/ua/shutdowns', 'new-document'), false);
   assert.equal(await p.api.takeOwnership(4, target, 'new-document'), true);
   assert.equal(await p.api.takeOwnership(4, target, 'later-document'), false);
-  assert.deepEqual(p.session[key(4)], { id: address.id, region: address.region });
+  assert.deepEqual(p.session[key(4)], { id: address.id, region: address.region, pageToken: 'new-document' });
 });
 
 test('manual refresh reloads sleeping tabs without messaging or activating them', async () => {

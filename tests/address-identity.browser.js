@@ -8,7 +8,7 @@ async () => {
     throw Error('UI operation did not finish');
   };
   const original = (await AddressSettings.list())[0];
-  const edit = address => [...document.querySelectorAll('.address-card')].find(card => card.querySelector('strong').textContent === `${address.street}, ${address.house}`).querySelector('.edit-address').click();
+  const edit = address => { [...document.querySelectorAll('.address-card')].find(card => card.querySelector('strong').textContent === `${address.street}, ${address.house}`).querySelector('.edit-address').click(); document.querySelector('#address-menu [role=menuitem]').click(); };
   const submit = () => el('address-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
   const home = () => !el('home-view').hidden && !el('add-address').disabled;
   edit(original);

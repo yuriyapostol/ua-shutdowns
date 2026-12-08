@@ -117,6 +117,12 @@ test('validation discovers added locales and rejects missing context or broken p
     french.schedule_share_copy_error.description = catalogs.en.schedule_share_copy_error.description;
     save();
     assert.throws(() => checkLocales(root), /translate the English description/);
+    french.schedule_share_copy_error.description = catalogs.en.help_summary.description;
+    save();
+    assert.throws(() => checkLocales(root), /translate the English description/);
+    french.schedule_share_copy_error.description = catalogs.uk.schedule_share_copy_error.description;
+    save();
+    assert.throws(() => checkLocales(root), /translate the Ukrainian description/);
     delete french.schedule_share_copy_error.description;
     save();
     assert.throws(() => checkLocales(root), /missing translator description/);
@@ -129,12 +135,18 @@ test('validation discovers added locales and rejects missing context or broken p
 
 test('every catalog has working date input and sharing text without unresolved placeholders', () => {
   for (const [directory, catalog] of Object.entries(catalogs)) {
-    const { i18n } = setup(directory.replaceAll('_', '-'));
+    const { i18n, schedule } = setup(directory.replaceAll('_', '-'));
     assert.equal(i18n.language, catalog.locale_language.message);
     for (const date of ['0001-01-01', '2024-02-29', '2026-11-23', '9999-12-31']) {
       assert.equal(i18n.parseDate(i18n.formatDate(date)), date, directory);
     }
     assert.doesNotMatch(i18n.sharedDate('2026-11-23'), /\$[A-Z_]+\$/, directory);
+    const address = { city: 'Обухів', queue: '4.2' };
+    const day = { date: '2026-12-08', lines: [[[150, 390], [720, 1110]]] };
+    const compact = schedule.toText(address, { id: 'krem' }, day, { compact: true });
+    assert.doesNotMatch(compact, /\$[A-Z_]+\$|2026|Обухів|4\.2/, directory);
+    assert.equal(compact.split('\n').slice(1).join('\n'), '02:30 – 06:30\n12:00 – 18:30', directory);
+    assert.match(schedule.toText(address, { id: 'krem' }, day), /2026.*Обухів.*4\.2/, directory);
   }
 });
 

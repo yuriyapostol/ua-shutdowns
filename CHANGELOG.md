@@ -2,6 +2,16 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 1.1.0 — 2026-12-08
+
+- Added an address menu for editing, moving and deleting addresses. Regional address order is saved; unavailable movement items are hidden. Deletion with confirmation is available from the home screen menu instead of the editing form.
+- A normal DTEK page reload fills the region’s first address again. Viewing another address does not change this default.
+- Added a compact sharing template with the weekday, date without the year and outage times. Arrows below Copy switch between this and the full template. Edits are preserved when switching; copying and the QR code use the current text.
+- Archive cards now show current linked addresses below the locality and outage group. Long names are truncated, with full text available on hover. Day and record counts appear on separate lines.
+- Aligned button and menu styling: transparent buttons highlight on hover, and an open menu’s button stays highlighted. Removed color transitions and updated icons and deletion styling.
+- The “Address saved.” message disappears after three seconds.
+- Clarified translations and string descriptions in all eleven languages. Updated the READMEs, translation guidance and store descriptions.
+
 ## 1.0.0 — 2026-12-06
 
 - When no DTEK tabs are open, automatic refresh creates a temporary background tab and closes it after receiving data. If the user switches to that tab, it stays open. When a tab cannot be opened or restored, an Open button lets the user complete the update; the notice appears at most once per regional operator.

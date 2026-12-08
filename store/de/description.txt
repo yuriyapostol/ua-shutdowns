@@ -8,12 +8,11 @@ Mit der Erweiterung können Sie:
 • Einen Zeitplan als Text kopieren und per QR-Code auf Ihr Telefon übertragen.
 • Auf Wunsch Popups auf DTEK-Websites schließen, die die Ansicht verdecken.
 
-Neu in 1.0.0:
-• Wenn kein DTEK-Tab geöffnet ist, erstellt die automatische Aktualisierung einen temporären Hintergrundtab und schließt ihn nach dem Datenempfang. Wechseln Sie zu diesem Tab, bleibt er geöffnet. Kann die Aktualisierung nicht automatisch abgeschlossen werden, hilft die Schaltfläche Öffnen.
-• Klicken Sie auf eine Adresse, einen Ort oder einen regionalen Betreiber, um die DTEK-Website anzuzeigen. Passende Werte bleiben unverändert und die Seite wird nicht unnötig neu geladen.
-• Verbesserte Adressformulare und Meldungen: Hinweise und Fehler erscheinen bei den jeweiligen Daten. Das Öffnen von DTEK beim Bearbeiten erhält Eingaben und Bearbeitungsmodus.
-• Das Standardintervall für automatische Aktualisierungen beträgt 30 Minuten; bisherige Einstellungen bleiben erhalten.
-• Neue Hilfe mit kurzen Anleitungen und Dokumentationslinks. Das Projekt steht jetzt unter der MIT-Lizenz. Alle elf Oberflächensprachen wurden abgeglichen.
+Neu in 1.1.0:
+• Neues Adressmenü zum Bearbeiten, Sortieren und Löschen.
+• Neue kurze Textvorlage zum Teilen von Zeitplänen.
+• Nach dem Neuladen der Website wird wieder die erste Adresse der Region eingetragen.
+• Gestaltung aktualisiert und Übersetzungen verbessert.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 

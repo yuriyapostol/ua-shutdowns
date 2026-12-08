@@ -32,6 +32,7 @@ async () => {
   const saved = window.previewData.scheduleData.addresses.find(a=>a.house==='45');
   const findCard = house => [...document.querySelectorAll('.address-card')].find(e=>e.querySelector('strong').textContent.endsWith(', '+house));
   findCard('45').querySelector('.edit-address').click();
+  document.querySelector('#address-menu [role=menuitem]').click();
   assert(byId('house').value === '45', 'Edit screen must load current values');
   assert(byId('save-address').disabled, 'An unchanged address must not be saved');
   assert(getComputedStyle(byId('save-address')).backgroundColor === 'rgb(255, 227, 0)', 'An unchanged saved address must have a yellow save button');
@@ -57,18 +58,24 @@ async () => {
   assert(window.navigationCalls[0].addressId===saved.id, 'The worker must receive this exact address ID');
   await wait(()=>!byId('add-address').disabled);
   findCard('46').querySelector('.edit-address').click();
+  document.querySelector('#address-menu [role=menuitem]').click();
   set('house', '46a');
-  byId('delete-address').click();
+  assert(!byId('delete-address'), 'Editing has no delete button');
+  byId('nav-back').click();
+  const remove = () => {
+    findCard('46').querySelector('.edit-address').click();
+    document.querySelector('#address-menu [role=menuitem]:last-child').click();
+  };
+  remove();
   assert(!byId('delete-view').hidden && byId('form-view').hidden, 'Deletion requires a separate screen');
   assert(byId('screen-title').textContent === 'Видалення адреси', 'Deletion screen must have its own heading');
   assert(byId('delete-address-summary').textContent.includes(', 46'), 'Confirmation must identify the saved address');
-  assert(byId('nav-back').getAttribute('aria-label') === 'До редагування адреси', 'Back must describe its destination');
-  assert(byId('confirm-delete').querySelector('img').getAttribute('src') === 'images/delete.svg', 'Confirmation must use the existing delete icon');
+  assert(byId('nav-back').getAttribute('aria-label') === 'На головну', 'Back must describe its destination');
+  assert(byId('confirm-delete').querySelector('.ui-icon').classList.contains('icon-delete'), 'Confirmation must use the existing delete icon');
   byId('nav-back').click();
-  assert(!byId('form-view').hidden && byId('delete-view').hidden, 'Back must return to address editing');
-  assert(byId('house').value === '46a' && !byId('save-address').disabled, 'Returning must preserve the unsaved draft');
+  assert(!byId('home-view').hidden && byId('delete-view').hidden, 'Back must return home');
   assert(window.previewData.scheduleData.addresses.length===4, 'Cancelling must preserve the address');
-  byId('delete-address').click(); byId('confirm-delete').click();
+  remove(); byId('confirm-delete').click();
   await wait(()=>!byId('home-view').hidden);
   assert(window.previewData.scheduleData.addresses.length===3, 'Confirmed deletion must persist');
   assert(!window.previewData.scheduleData.addresses.some(a=>a.id===saved.id), 'The correct address must be removed');
@@ -80,6 +87,7 @@ async () => {
   assert(!byId('auto-close-popups').checked, 'A failed preference save must restore the checkbox');
   byId('nav-back').click();
   findCard('12 А').querySelector('.edit-address').click();
+  document.querySelector('#address-menu [role=menuitem]').click();
   set('house','88'); submit();
   await wait(()=>byId('status').dataset.error==='true' && !byId('nav-back').disabled);
   assert(byId('house').value==='88', 'A failed save must preserve the edit draft');

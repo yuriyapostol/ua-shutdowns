@@ -6,16 +6,28 @@ const AddressNavigation = {
     if (!response?.ok) throw new Error(response?.error || I18n.t('address_navigation_open_error'));
   },
   key: tabId => `address-for-tab:${tabId}`,
-  async forTab(tabId, url, legacyAddressId = null) {
+  async forTab(tabId, url, legacyAddressId = null, pageToken = null) {
     const region = DtekSites.forUrl(url);
     if (!region) return null;
     const key = this.key(tabId);
     let selection = (await chrome.storage.session.get(key))[key];
+    const documentRead = typeof pageToken === 'string' && pageToken.length > 0;
+    // An explicit selection belongs to its document, not to future reloads.
+    // Pending navigation still has to deliver the requested address once.
+    if (documentRead && selection && !selection.pending && selection.pageToken !== pageToken) {
+      await this.forget(tabId);
+      selection = null;
+      legacyAddressId = null;
+    }
     if (!selection && typeof legacyAddressId === 'string') {
       selection = { id: legacyAddressId, region: region.id };
       await chrome.storage.session.set({ [key]: selection });
     }
-    return AddressSettings.forPage(url, selection?.region === region.id ? selection.id : null);
+    const address = await AddressSettings.forPage(url, selection?.region === region.id ? selection.id : null);
+    if (documentRead && address && !selection?.pending && selection?.pageToken !== pageToken) {
+      await chrome.storage.session.set({ [key]: { id: address.id, region: region.id, pageToken } });
+    }
+    return address;
   },
   async takeOwnership(tabId, url, pageToken) {
     const key = this.key(tabId);
@@ -23,7 +35,7 @@ const AddressNavigation = {
     if (!selection?.pending || selection.region !== DtekSites.forUrl(url)?.id ||
         selection.previousPageToken && selection.previousPageToken === pageToken) return false;
     const { pending, previousPageToken, ...saved } = selection;
-    await chrome.storage.session.set({ [key]: saved });
+    await chrome.storage.session.set({ [key]: { ...saved, pageToken } });
     return true;
   },
   async forget(tabId) {
@@ -43,6 +55,7 @@ const AddressNavigation = {
     if (!region) throw new Error(I18n.t('address_navigation_region_required_error'));
     const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
     let tab = activeTab;
+    const pageTokens = new Map();
     if (preferAddress) {
       const candidates = (await chrome.tabs.query({})).filter(item => item.id != null && DtekSites.forUrl(item.url));
       const inCurrentWindow = item => item.windowId === activeTab?.windowId;
@@ -55,6 +68,7 @@ const AddressNavigation = {
           try { page = await this.pageMessage(candidate.id, { type: 'read-address-page' }); }
           catch { /* A sleeping page can still have a remembered address. */ }
         }
+        if (page?.pageToken) pageTokens.set(candidate.id, page.pageToken);
         const selection = session[this.key(candidate.id)];
         if (viewScope === 'region' || (page?.ok && page.fields ?
             AddressIdentity.matchesView(address, { ...page.fields, queue: page.queue }, viewScope, viewQueue) :
@@ -87,6 +101,8 @@ const AddressNavigation = {
         current.pathname === target.pathname && current.search === target.search;
       if (viewOnly && reuse && DtekSites.forUrl(tab.url)?.id === region.id &&
           current.pathname.startsWith('/ua/shutdowns')) {
+        const pageToken = pageTokens.get(tab.id);
+        if (pageToken) await chrome.storage.session.set({ [key]: { id: address.id, region: region.id, pageToken, ...intent } });
         // Activating a discarded tab restores its document automatically. Bind
         // the address first so the restored content script receives the intent.
         if (tab.discarded) await chrome.storage.session.set({ [key]: { id: address.id, region: region.id, pending: true, ...intent } });

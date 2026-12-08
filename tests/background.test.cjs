@@ -53,7 +53,11 @@ function setup(initial = {}, options = {}) {
       async get(id) { assert.equal(id, 7); return { id, windowId: 3, url, active: options.active !== false }; },
       async query() { return [{ id: 7, windowId: 3, url }]; },
       async update(id, details) { calls.push({ id, ...details }); },
-      async reload(id) { calls.push({ reload: id }); if (options.automatic) pageState.pageToken += ':reloaded'; }
+      async reload(id) {
+        calls.push({ reload: id });
+        if (options.automatic) pageState.pageToken += ':reloaded';
+        await options.onReload?.(pageState.pageToken);
+      }
     },
     windows: { async update(id, options) { calls.push({ windowId: id, ...options }); }, async get(id) { assert.equal(id, 3); return { focused: options.focused !== false }; } },
     action: { async openPopup(details) {
@@ -315,6 +319,22 @@ test('automatic refresh can await schedule saves through the worker without bloc
   assert.deepEqual(p.warnings, []);
 });
 
+test('automatic refresh delivers each queued address once, then manual reload uses the first', async () => {
+  const p = setup({ addresses: savedAddresses, autoRefreshMinutes: 15 }, { automatic: { address: savedAddresses[0] } });
+  const selected = [];
+  p.options.onReload = async pageToken => {
+    const response = await p.send(sender, { type: 'get-page-address', pageToken });
+    selected.push(response.address.id);
+    assert.equal(response.automatic, true);
+    assert.equal(response.takeOwnership, true);
+  };
+  await p.refresh();
+  assert.deepEqual(selected, ['first', 'second']);
+  const reloaded = await p.send(sender, { type: 'get-page-address', pageToken: 'manual-reload' });
+  assert.equal(reloaded.address.id, 'first');
+  assert.equal(reloaded.automatic, false);
+});
+
 test('new documents receive automatic selection mode only for their queued address', async () => {
   const p = setup({ addresses: savedAddresses });
   p.sessionData['address-for-tab:7'] = { id: 'first', region: 'krem' };
@@ -402,11 +422,54 @@ test('viewing an address activates its DTEK page without reopening the extension
   assert.equal((await p.send(popupSender, { type: 'view-address', addressId: 'second' })).ok, true);
   assert.deepEqual(p.calls, [{ id: 7, active: true }, { windowId: 3, focused: true }]);
   const selected = await p.send(sender, { type: 'get-page-address', pageToken: 'new-document' });
-  assert.equal(selected.address.id, 'second');
+  assert.equal(selected.address.id, 'first');
   assert.equal(selected.takeOwnership, false);
   assert.equal((await p.send(sender, { type: 'address-schedule-ready', addressId: 'second' })).ok, false);
   assert.equal(p.calls.includes(3), false);
   assert.equal(await p.send(sender, { type: 'view-address', addressId: 'second' }), null);
+});
+
+test('viewing a later address preserves saved order and reloads the first address after worker restart', async () => {
+  const p = setup({ addresses: savedAddresses });
+  const order = p.data.scheduleData.addresses.map(address => address.id);
+  p.options.onView = async message => {
+    assert.equal(message.address.id, 'second');
+    const current = await p.send(sender, { type: 'get-page-address', pageToken: 'old-document' });
+    assert.equal(current.address.id, 'second');
+    assert.equal((await p.send(sender, { type: 'save-address-queue', address: current.address, queue: '4.2' })).ok, true);
+    return { ok: true };
+  };
+  assert.equal((await p.send(popupSender, { type: 'view-address', addressId: 'second' })).ok, true);
+  assert.deepEqual(p.data.scheduleData.addresses.map(address => address.id), order);
+  p.restart();
+  const reloaded = await p.send(sender, { type: 'get-page-address', pageToken: 'reloaded-document' });
+  assert.equal(reloaded.address.id, 'first');
+  assert.equal(reloaded.viewScope, undefined);
+  assert.equal(reloaded.takeOwnership, false);
+  assert.equal((await p.send(sender, { type: 'save-address-queue', address: reloaded.address, queue: '1.1' })).ok, true);
+  assert.equal((await p.send(sender, { type: 'save-address-queue', address: savedAddresses[1], queue: '9.1' })).ok, false);
+});
+
+test('reloads ignore old tab selections and follow the current saved regional order', async () => {
+  const p = setup({ addresses: savedAddresses });
+  p.sessionData['address-for-tab:7'] = { id: 'second', region: 'krem', viewScope: 'city' };
+  const firstLoad = await p.send(sender, { type: 'get-page-address', pageToken: 'first-load' });
+  assert.equal(firstLoad.address.id, 'first');
+  assert.equal(firstLoad.viewScope, undefined);
+  p.data.scheduleData.addresses.reverse();
+  assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'first-load' })).address.id, 'first');
+  assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'next-load' })).address.id, 'second');
+});
+
+test('an explicit navigation selects its address once and later reloads return to the regional default', async () => {
+  const p = setup({ addresses: savedAddresses });
+  assert.equal((await p.send(popupSender, { type: 'open-address', addressId: 'second' })).ok, true);
+  const opened = await p.send(sender, { type: 'get-page-address', pageToken: 'requested-document' });
+  assert.equal(opened.address.id, 'second');
+  assert.equal(opened.takeOwnership, true);
+  p.restart();
+  assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'requested-document' })).address.id, 'second');
+  assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'manual-reload' })).address.id, 'first');
 });
 
 for (const viewScope of ['region', 'city', 'queue']) {
@@ -415,8 +478,8 @@ for (const viewScope of ['region', 'city', 'queue']) {
     let requested;
     p.options.onView = async message => {
       requested = message;
-      const response = await p.send(sender, { type: 'get-page-address', pageToken: 'existing-page' });
-      assert.equal(response.viewScope, viewScope);
+      const response = await p.send(sender, { type: 'get-page-address', pageToken: 'old-document' });
+      assert.equal(response.viewScope, viewScope === 'region' ? undefined : viewScope);
       if (viewScope === 'queue') assert.equal(response.viewQueue, '4.2');
       return { ok: true };
     };
@@ -424,6 +487,10 @@ for (const viewScope of ['region', 'city', 'queue']) {
     assert.equal(result.ok, true);
     assert.equal(requested.viewScope, viewScope);
     assert.equal(p.calls.includes(3), false);
+    const reloaded = await p.send(sender, { type: 'get-page-address', pageToken: 'reloaded-document' });
+    assert.equal(reloaded.address.id, 'first');
+    assert.equal(reloaded.viewScope, undefined);
+    assert.equal(reloaded.viewQueue, undefined);
   });
 }
 

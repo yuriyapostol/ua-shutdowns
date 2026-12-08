@@ -49,8 +49,8 @@ async () => {
   byId('date-today').click();
   date.focus();
   assert(!byId('date-calendar').hidden && document.activeElement === date, 'Focusing the date input must open the calendar and preserve text editing');
-  assert(picker.querySelector('img').getAttribute('src') === 'images/calendar.svg' &&
-    getComputedStyle(picker.querySelector('img')).transform === 'none', 'The calendar icon must stay upright while open');
+  assert(picker.querySelector('.ui-icon').classList.contains('icon-calendar') &&
+    getComputedStyle(picker.querySelector('.ui-icon')).transform === 'none', 'The calendar icon must stay upright while open');
   const settleSelection = () => new Promise(resolve => setTimeout(resolve, 20));
   const assertSelection = (start, end, message) => assert(date.selectionStart === start && date.selectionEnd === end, message);
   date.blur();

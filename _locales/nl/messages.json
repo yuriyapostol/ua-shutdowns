@@ -296,8 +296,8 @@
     "description": "Knop om terug te gaan vanuit het archiefscherm."
   },
   "archive_counts": {
-    "message": "Dagen: $DAYS$ (vermeldingen: $RECORDS$)",
-    "description": "Archiefoverzicht: aantal verschillende schemadatums, met het totale aantal opgeslagen versies tussen haakjes.",
+    "message": "Dagen: $DAYS$\nVermeldingen: $RECORDS$",
+    "description": "Archiefoverzicht op twee regels: verschillende schemadatums en het totale aantal opgeslagen versies.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -356,8 +356,8 @@
     }
   },
   "archives_description": {
-    "message": "Schema’s per plaats en afschakelgroep. Straten en huisnummers worden hier niet opgeslagen. Meerdere groepen kunnen een schema met meerdere voedingslijnen delen.",
-    "description": "Uitleg van archieven per plaats en afschakelgroep: geen straten of huisnummers; meerdere groepen kunnen één schema met meerdere voedingslijnen delen."
+    "message": "Schema-archieven zijn gekoppeld aan plaatsen en afschakelgroepen. Adressen worden niet in de archieven opgeslagen; hier worden alleen de huidige adressen getoond.",
+    "description": "Archiefuitleg: schema’s horen bij plaatsen en afschakelgroepen; getoonde adressen komen uit de huidige lijst, niet uit gearchiveerde versies."
   },
   "archives_empty": {
     "message": "Geen opgeslagen schema’s.",
@@ -563,7 +563,7 @@
   },
   "navigation_back_to_address_edit": {
     "message": "Terug naar adres bewerken",
-    "description": "Tooltip en toegankelijke naam om van adresverwijdering terug te gaan naar adresbewerking."
+    "description": "Knopinfo en toegankelijke naam voor terugkeer naar het bewerkingsformulier vanuit de bevestiging van een adreswijziging."
   },
   "navigation_back_to_home": {
     "message": "Naar het hoofdscherm",
@@ -735,31 +735,31 @@
   },
   "schedule_share_weekday_0": {
     "message": "zondag",
-    "description": "Woordgroep voor zondag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+    "description": "Woordgroep voor $WEEKDAY$ in schedule_share_date_text of schedule_share_short_date_text; kan een vereist voorzetsel bevatten."
   },
   "schedule_share_weekday_1": {
     "message": "maandag",
-    "description": "Woordgroep voor maandag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+    "description": "Woordgroep voor $WEEKDAY$ in schedule_share_date_text of schedule_share_short_date_text; kan een vereist voorzetsel bevatten."
   },
   "schedule_share_weekday_2": {
     "message": "dinsdag",
-    "description": "Woordgroep voor dinsdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+    "description": "Woordgroep voor $WEEKDAY$ in schedule_share_date_text of schedule_share_short_date_text; kan een vereist voorzetsel bevatten."
   },
   "schedule_share_weekday_3": {
     "message": "woensdag",
-    "description": "Woordgroep voor woensdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+    "description": "Woordgroep voor $WEEKDAY$ in schedule_share_date_text of schedule_share_short_date_text; kan een vereist voorzetsel bevatten."
   },
   "schedule_share_weekday_4": {
     "message": "donderdag",
-    "description": "Woordgroep voor donderdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+    "description": "Woordgroep voor $WEEKDAY$ in schedule_share_date_text of schedule_share_short_date_text; kan een vereist voorzetsel bevatten."
   },
   "schedule_share_weekday_5": {
     "message": "vrijdag",
-    "description": "Woordgroep voor vrijdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+    "description": "Woordgroep voor $WEEKDAY$ in schedule_share_date_text of schedule_share_short_date_text; kan een vereist voorzetsel bevatten."
   },
   "schedule_share_weekday_6": {
     "message": "zaterdag",
-    "description": "Woordgroep voor zaterdag in een aangepaste gedeelde datum. Alleen gebruikt met $WEEKDAY$ in schedule_share_date_text; een voorzetsel is toegestaan."
+    "description": "Woordgroep voor $WEEKDAY$ in schedule_share_date_text of schedule_share_short_date_text; kan een vereist voorzetsel bevatten."
   },
   "schedule_storage_save_error": {
     "message": "Het schema kon niet worden opgeslagen.",
@@ -982,5 +982,73 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Naam van de ontwikkelaar met link naar het GitHub-profiel in Help."
+  },
+  "address_menu_delete": {
+    "message": "Verwijderen",
+    "description": "Adresmenuoptie die de bevestiging opent zonder het adres direct te verwijderen."
+  },
+  "address_menu_edit": {
+    "message": "Bewerken",
+    "description": "Adresmenuoptie die het bewerkingsformulier opent."
+  },
+  "address_menu_move_down": {
+    "message": "Omlaag verplaatsen",
+    "description": "Verplaatst het adres één positie omlaag binnen de regio; verborgen voor het laatste adres."
+  },
+  "address_menu_move_error": {
+    "message": "Het adres kon niet worden verplaatst. Probeer het opnieuw.",
+    "description": "Fout bij het opslaan van de nieuwe adresvolgorde na een verplaatsing."
+  },
+  "address_menu_move_up": {
+    "message": "Omhoog verplaatsen",
+    "description": "Verplaatst het adres één positie omhoog binnen de regio; verborgen voor het eerste adres."
+  },
+  "address_menu_title": {
+    "message": "Adresacties",
+    "description": "Knopinfo voor adresacties; de toegankelijke naam wordt aangevuld met het volledige adres."
+  },
+  "schedule_share_template_previous": {
+    "message": "Vorig tekstsjabloon",
+    "description": "Knopinfo en toegankelijke naam van het vorige tekstsjabloon; verborgen bij het eerste sjabloon."
+  },
+  "schedule_share_template_next": {
+    "message": "Volgend tekstsjabloon",
+    "description": "Knopinfo en toegankelijke naam van het volgende tekstsjabloon; verborgen bij het laatste sjabloon."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Stroomonderbrekingen op $DATE$:",
+    "description": "Kop van het korte schema zonder plaats of afschakelgroep. DATE is een gelokaliseerde datum zonder jaar.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Datum van het korte sjabloon zonder jaar. FULL_DATE bevat al geen jaar; WEEKDAY, DAY en MONTH ondersteunen aangepaste grammatica. Ongebruikte plaatsaanduidingen, waaronder YEAR, blijven bewust behouden.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
   }
 }

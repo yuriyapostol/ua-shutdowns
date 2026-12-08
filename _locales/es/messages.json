@@ -296,8 +296,8 @@
     "description": "Sección: Archivos de grupos. Control o indicación: «Volver»."
   },
   "archive_counts": {
-    "message": "Días: $DAYS$ (registros: $RECORDS$)",
-    "description": "Resumen del archivo: número de fechas distintas de horarios, seguido del total de versiones guardadas entre paréntesis.",
+    "message": "Días: $DAYS$\nRegistros: $RECORDS$",
+    "description": "Resumen del archivo en dos líneas: fechas distintas de horarios y total de versiones guardadas.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -356,8 +356,8 @@
     }
   },
   "archives_description": {
-    "message": "Horarios por localidad y grupo de cortes. Aquí no se guardan calles ni edificios. Varios grupos pueden compartir un horario con varias líneas de suministro.",
-    "description": "Sección: Archivos de grupos. Control o indicación: «Horarios por localidad y grupo de cortes. Aquí no se guardan calles ni edificios. Varios grupos pueden compartir un horario con varias líneas de suministro.»."
+    "message": "Los archivos de horarios están vinculados a localidades y grupos de cortes. Las direcciones no se guardan en los archivos; aquí solo se muestran las actuales.",
+    "description": "Introducción de los archivos: los horarios pertenecen a localidades y grupos; las direcciones mostradas proceden de la lista actual, no de versiones archivadas."
   },
   "archives_empty": {
     "message": "No hay horarios guardados.",
@@ -563,7 +563,7 @@
   },
   "navigation_back_to_address_edit": {
     "message": "Volver a editar la dirección",
-    "description": "Sección: Navegación. Control o indicación: «Volver a editar la dirección»."
+    "description": "Indicación y nombre accesible para volver al formulario de edición desde la confirmación del cambio de dirección."
   },
   "navigation_back_to_home": {
     "message": "Volver al inicio",
@@ -735,31 +735,31 @@
   },
   "schedule_share_weekday_0": {
     "message": "domingo",
-    "description": "Sección: Horarios de cortes y uso compartido. Control o indicación: «domingo»."
+    "description": "Expresión del día para $WEEKDAY$ en schedule_share_date_text o schedule_share_short_date_text; puede incluir una preposición necesaria."
   },
   "schedule_share_weekday_1": {
     "message": "lunes",
-    "description": "Sección: Horarios de cortes y uso compartido. Control o indicación: «lunes»."
+    "description": "Expresión del día para $WEEKDAY$ en schedule_share_date_text o schedule_share_short_date_text; puede incluir una preposición necesaria."
   },
   "schedule_share_weekday_2": {
     "message": "martes",
-    "description": "Sección: Horarios de cortes y uso compartido. Control o indicación: «martes»."
+    "description": "Expresión del día para $WEEKDAY$ en schedule_share_date_text o schedule_share_short_date_text; puede incluir una preposición necesaria."
   },
   "schedule_share_weekday_3": {
     "message": "miércoles",
-    "description": "Sección: Horarios de cortes y uso compartido. Control o indicación: «miércoles»."
+    "description": "Expresión del día para $WEEKDAY$ en schedule_share_date_text o schedule_share_short_date_text; puede incluir una preposición necesaria."
   },
   "schedule_share_weekday_4": {
     "message": "jueves",
-    "description": "Sección: Horarios de cortes y uso compartido. Control o indicación: «jueves»."
+    "description": "Expresión del día para $WEEKDAY$ en schedule_share_date_text o schedule_share_short_date_text; puede incluir una preposición necesaria."
   },
   "schedule_share_weekday_5": {
     "message": "viernes",
-    "description": "Sección: Horarios de cortes y uso compartido. Control o indicación: «viernes»."
+    "description": "Expresión del día para $WEEKDAY$ en schedule_share_date_text o schedule_share_short_date_text; puede incluir una preposición necesaria."
   },
   "schedule_share_weekday_6": {
     "message": "sábado",
-    "description": "Sección: Horarios de cortes y uso compartido. Control o indicación: «sábado»."
+    "description": "Expresión del día para $WEEKDAY$ en schedule_share_date_text o schedule_share_short_date_text; puede incluir una preposición necesaria."
   },
   "schedule_storage_save_error": {
     "message": "No se pudo guardar el horario.",
@@ -982,5 +982,73 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Nombre del desarrollador que enlaza al perfil de GitHub en Ayuda."
+  },
+  "address_menu_delete": {
+    "message": "Eliminar",
+    "description": "Opción del menú de dirección que abre la confirmación sin eliminar la dirección de inmediato."
+  },
+  "address_menu_edit": {
+    "message": "Editar",
+    "description": "Opción del menú de dirección que abre el formulario de edición."
+  },
+  "address_menu_move_down": {
+    "message": "Bajar",
+    "description": "Mueve la dirección una posición hacia abajo dentro de su región; se oculta para la última dirección."
+  },
+  "address_menu_move_error": {
+    "message": "No se pudo mover la dirección. Inténtalo de nuevo.",
+    "description": "Error al guardar el nuevo orden de direcciones después de mover una dirección."
+  },
+  "address_menu_move_up": {
+    "message": "Subir",
+    "description": "Mueve la dirección una posición hacia arriba dentro de su región; se oculta para la primera dirección."
+  },
+  "address_menu_title": {
+    "message": "Acciones de dirección",
+    "description": "Indicación del botón de acciones de dirección; el nombre accesible se completa con la dirección completa."
+  },
+  "schedule_share_template_previous": {
+    "message": "Plantilla de texto anterior",
+    "description": "Indicación y nombre accesible del botón de plantilla de texto anterior; se oculta en la primera plantilla."
+  },
+  "schedule_share_template_next": {
+    "message": "Siguiente plantilla de texto",
+    "description": "Indicación y nombre accesible del botón de plantilla de texto siguiente; se oculta en la última plantilla."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Cortes de luz el $DATE$:",
+    "description": "Encabezado del horario breve sin localidad ni grupo de cortes. DATE es una fecha localizada sin año.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Fecha de la plantilla breve sin año. FULL_DATE ya excluye el año; WEEKDAY, DAY y MONTH permiten adaptar la gramática. Los marcadores no utilizados, incluido YEAR, se conservan intencionadamente.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "lunes, 23 de noviembre de 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "lunes"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "noviembre"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
   }
 }

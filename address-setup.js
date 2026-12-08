@@ -99,7 +99,7 @@ const AddressSetup = {
       if (previous) await chrome.storage.session.set({ [key]: previous });
       else await chrome.storage.session.remove(key);
     };
-    await chrome.storage.session.set({ [key]: { id: address.id, region: address.region } });
+    await chrome.storage.session.set({ [key]: { id: address.id, region: address.region, pageToken } });
     let result;
     try {
       result = await chrome.tabs.sendMessage(tabId, {

@@ -296,8 +296,8 @@
     "description": "Button returning from the archive screen."
   },
   "archive_counts": {
-    "message": "Days: $DAYS$ (records: $RECORDS$)",
-    "description": "Archive summary: distinct saved schedule dates, followed by the total number of saved versions in parentheses.",
+    "message": "Days: $DAYS$\nRecords: $RECORDS$",
+    "description": "Archive summary on two lines: distinct saved schedule dates and total saved versions.",
     "placeholders": {
       "days": {
         "content": "$1",
@@ -356,8 +356,8 @@
     }
   },
   "archives_description": {
-    "message": "Schedules by locality and outage group. No streets or buildings are stored here. Multiple groups may share a schedule with multiple supply lines.",
-    "description": "Explains archives by locality and outage group: no streets or buildings are stored; several groups may share a schedule with multiple supply lines."
+    "message": "Schedule archives are linked to localities and outage groups. Addresses are not stored in archives; only current addresses are shown here.",
+    "description": "Archive introduction: schedules belong to localities and outage groups; displayed addresses come from the current saved list, not archive snapshots."
   },
   "archives_empty": {
     "message": "No saved schedules.",
@@ -563,7 +563,7 @@
   },
   "navigation_back_to_address_edit": {
     "message": "Back to address editing",
-    "description": "Back button tooltip and accessible label on the address deletion screen."
+    "description": "Tooltip and accessible name for returning to the editing form from address change confirmation."
   },
   "navigation_back_to_home": {
     "message": "Back to home",
@@ -735,31 +735,31 @@
   },
   "schedule_share_weekday_0": {
     "message": "Sunday",
-    "description": "Weekday phrase for Sunday in the custom shared date. Used only if schedule_share_date_text contains $WEEKDAY$. May include a preposition required by this language."
+    "description": "Weekday phrase for $WEEKDAY$ in schedule_share_date_text or schedule_share_short_date_text; may include a preposition required by the language."
   },
   "schedule_share_weekday_1": {
     "message": "Monday",
-    "description": "Weekday phrase for Monday in the custom shared date. Used only if schedule_share_date_text contains $WEEKDAY$. May include a preposition required by this language."
+    "description": "Weekday phrase for $WEEKDAY$ in schedule_share_date_text or schedule_share_short_date_text; may include a preposition required by the language."
   },
   "schedule_share_weekday_2": {
     "message": "Tuesday",
-    "description": "Weekday phrase for Tuesday in the custom shared date. Used only if schedule_share_date_text contains $WEEKDAY$. May include a preposition required by this language."
+    "description": "Weekday phrase for $WEEKDAY$ in schedule_share_date_text or schedule_share_short_date_text; may include a preposition required by the language."
   },
   "schedule_share_weekday_3": {
     "message": "Wednesday",
-    "description": "Weekday phrase for Wednesday in the custom shared date. Used only if schedule_share_date_text contains $WEEKDAY$. May include a preposition required by this language."
+    "description": "Weekday phrase for $WEEKDAY$ in schedule_share_date_text or schedule_share_short_date_text; may include a preposition required by the language."
   },
   "schedule_share_weekday_4": {
     "message": "Thursday",
-    "description": "Weekday phrase for Thursday in the custom shared date. Used only if schedule_share_date_text contains $WEEKDAY$. May include a preposition required by this language."
+    "description": "Weekday phrase for $WEEKDAY$ in schedule_share_date_text or schedule_share_short_date_text; may include a preposition required by the language."
   },
   "schedule_share_weekday_5": {
     "message": "Friday",
-    "description": "Weekday phrase for Friday in the custom shared date. Used only if schedule_share_date_text contains $WEEKDAY$. May include a preposition required by this language."
+    "description": "Weekday phrase for $WEEKDAY$ in schedule_share_date_text or schedule_share_short_date_text; may include a preposition required by the language."
   },
   "schedule_share_weekday_6": {
     "message": "Saturday",
-    "description": "Weekday phrase for Saturday in the custom shared date. Used only if schedule_share_date_text contains $WEEKDAY$. May include a preposition required by this language."
+    "description": "Weekday phrase for $WEEKDAY$ in schedule_share_date_text or schedule_share_short_date_text; may include a preposition required by the language."
   },
   "schedule_storage_save_error": {
     "message": "Could not save the schedule.",
@@ -982,5 +982,73 @@
   "help_developer_name": {
     "message": "Yuriy Apostol",
     "description": "Developer name linking to the GitHub profile in Help."
+  },
+  "address_menu_delete": {
+    "message": "Delete",
+    "description": "Address menu item opening deletion confirmation without immediately deleting the address."
+  },
+  "address_menu_edit": {
+    "message": "Edit",
+    "description": "Address menu item opening the editing form."
+  },
+  "address_menu_move_down": {
+    "message": "Move down",
+    "description": "Move an address one position lower within its region; hidden for the last address."
+  },
+  "address_menu_move_error": {
+    "message": "Could not move the address. Try again.",
+    "description": "Error saving the new address order after a move."
+  },
+  "address_menu_move_up": {
+    "message": "Move up",
+    "description": "Move an address one position higher within its region; hidden for the first address."
+  },
+  "address_menu_title": {
+    "message": "Address actions",
+    "description": "Tooltip on the address actions button; its accessible name is followed by the full address."
+  },
+  "schedule_share_template_previous": {
+    "message": "Previous text template",
+    "description": "Tooltip and accessible name of the previous text template button; hidden at the first template."
+  },
+  "schedule_share_template_next": {
+    "message": "Next text template",
+    "description": "Tooltip and accessible name of the next text template button; hidden at the last template."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Power outages on $DATE$:",
+    "description": "Compact schedule heading without place or outage group. DATE is a localized date without the year.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Compact template date without the year. FULL_DATE already excludes the year; WEEKDAY, DAY and MONTH support custom grammar. Unused placeholders, including YEAR, are intentionally retained.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
   }
 }

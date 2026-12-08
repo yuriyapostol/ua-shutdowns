@@ -21,12 +21,15 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
     getAttribute(name) { return this.attributes.get(name) ?? null; }
     removeAttribute(name) { this.attributes.delete(name); }
     getBoundingClientRect() { return { top: 100, bottom: 124, left: 100, right: 300, width: 200, height: 200 }; }
+    querySelector() { return this.children.find(child => !child.disabled); }
+    remove() { if (this.parentElement) this.parentElement.children = this.parentElement.children.filter(child => child !== this); }
     addEventListener(type, fn) { this.events.set(type, fn); }
     dispatch(type) { return this.events.get(type)?.({ target: this, currentTarget: this, preventDefault() {} }); }
     focus() {}
   }
   const elements = new Map();
   const document = {
+    body: new Element(),
     documentElement: { clientWidth: 420, clientHeight: 600 },
     getElementById(id) {
       if (!elements.has(id)) elements.set(id, new Element());
@@ -96,7 +99,7 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
   const clipboard = { async writeText(value) { if (clipboardWrite) await clipboardWrite(value); } };
   const source = ['dtek-sites.js', 'dtek-schedule.js', 'address-identity.js', 'address-settings.js', 'address-navigation.js', 'address-setup.js', 'popup.js']
     .map(file => readFileSync(require.resolve('../' + file), 'utf8')).join('\n');
-  vm.runInNewContext(i18nFixtureSource(uiLocale) + '\n' + source, { chrome, document, URL, Intl, navigator: { clipboard }, window: { close() { closed = true; } }, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
+  vm.runInNewContext(i18nFixtureSource(uiLocale) + '\n' + source, { chrome, document, URL, Intl, navigator: { clipboard }, window: { addEventListener() {}, innerWidth: 420, innerHeight: 600, close() { closed = true; } }, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
     Date: class extends Date { static now() { return Date.UTC(2026, 10, 19, 12); } } });
   const drain = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
   await drain();
@@ -215,7 +218,8 @@ test('calendar renders all days, switches months and selects leap day in both in
 function editFixture(p) {
   const visit = element => [element, ...element.children.flatMap(visit)];
   const edit = visit(p.elements.get('address-list')).find(element => element.className === 'edit-address');
-  return edit.dispatch('click');
+  edit.dispatch('click');
+  return p.document.body.children.find(element => element.className === 'address-menu').children[0].dispatch('click');
 }
 
 test('formatting edits save directly; type changes ask, allow cancellation and preserve the draft', async () => {
@@ -308,11 +312,12 @@ test('archive cards group schedules, count days and versions, and require confir
     const row = section.children[1];
     const visit = node => [node.textContent || '', ...node.children.map(visit)].join(' ');
     assert.match(visit(row), /Обухів/);
-    assert.match(visit(row), language === 'uk' ? /Днів: 2 \(записів: 3\)/ : /Days: 2 \(records: 3\)/);
-    assert.doesNotMatch(visit(row), /Миру|17|01:00/);
+    assert.match(visit(row), language === 'uk' ? /Днів: 2\s+Записів: 3/ : /Days: 2\s+Records: 3/);
+    assert.match(visit(row), /Миру, 17/);
+    assert.doesNotMatch(visit(row), /01:00/);
     const button = row.children[2].children[0];
     assert.equal(button.children.length, 1);
-    assert.equal(button.children[0].src, 'images/delete.svg');
+    assert.equal(button.children[0].className, 'ui-icon icon-delete');
     const before = JSON.stringify(p.data);
     await button.dispatch('click');
     assert.equal(el('archive-delete-view').hidden, false);
@@ -363,9 +368,7 @@ test('opening the new address form reads the active page without changing it', a
 
 test('editing a saved address ignores the active page and does not send previews', async () => {
   const p = await popup({ unavailable: true, pageFields: pageAddress });
-  const section = p.elements.get('address-list').children[0];
-  const row = section.children[1];
-  await row.children[2].children[1].dispatch('click');
+  editFixture(p);
   await p.drain();
   assert.equal(p.elements.get('house').value, '17');
   assert.equal(p.elements.get('street').value, 'Миру');
@@ -588,7 +591,7 @@ test('the address row opens viewing while the refresh timestamp keeps its refres
   await info.dispatch('click');
   assert.equal(p.navigation.length, 0);
   assert.equal(refresh.className, 'address-refresh');
-  assert.equal(refresh.children[0].children[0].src, 'images/refresh.svg');
+  assert.equal(refresh.children[0].children[0].className, 'ui-icon icon-refresh');
   assert.equal(refresh.children[1].dateTime, new Date(observedAt).toISOString());
   assert.equal(refresh.children[1].textContent, new Intl.DateTimeFormat('uk-UA', { hour: '2-digit', minute: '2-digit' }).format(new Date(observedAt)));
   assert.match(refresh.title, /Оновлено:/);
@@ -900,7 +903,7 @@ test('returning from the site restores editing, empty fields and its missing-fie
   assert.equal(p.elements.get('screen-title').textContent, 'Редагування адреси');
   assert.equal(p.elements.get('house').value, '');
   assert.equal(p.elements.get('street').value, 'Нова');
-  assert.equal(p.elements.get('delete-address').hidden, false);
+  assert.equal(p.elements.has('delete-address'), false);
   assert.equal(p.elements.get('save-address').disabled, false);
   assert.equal(p.elements.get('street-lookup-issue').hidden, false);
   assert.match(p.elements.get('street-lookup-issue').textContent, /Цієї вулиці/);
@@ -1098,7 +1101,7 @@ test('opening a site from editing and reopening a replaced draft retains editing
   const reopened = await popup({ pageFields: fields, formContext: context,
     draft: { fields, tabId: 7, resume: true, reopen: false } });
   assert.equal(reopened.elements.get('screen-title').textContent, 'Редагування адреси');
-  assert.equal(reopened.elements.get('delete-address').hidden, false);
+  assert.equal(reopened.elements.has('delete-address'), false);
   assert.equal(reopened.elements.get('house').value, '22');
   await reopened.elements.get('address-form').dispatch('submit'); await reopened.drain();
   await reopened.elements.get('confirm-address-correction').dispatch('click'); await reopened.drain();
@@ -1113,7 +1116,7 @@ test('an editing context for other fields cannot change a new-address form into 
   const p = await popup({ url: 'https://example.com/', draft: { fields, resume: true },
     formContext: { fields: { ...fields, house: '22' }, editingId: 'fixture', editingRevision: 1 } });
   assert.equal(p.elements.get('screen-title').textContent, 'Додавання адреси');
-  assert.equal(p.elements.get('delete-address').hidden, true);
+  assert.equal(p.elements.has('delete-address'), false);
 });
 
 
@@ -1169,7 +1172,8 @@ test('opening progress and errors appear directly after the requested address ca
   assert.equal(siblings[siblings.indexOf(notice) - 1], addressCards(p)[1]);
 });
 
-test('successful saving shows feedback only under the saved address', async () => {
+test('successful saving shows feedback only under the saved address and clears it after three seconds', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
   const p = await popup({ pageFields: pageAddress });
   await p.elements.get('add-address').dispatch('click'); await p.drain();
   await p.elements.get('address-form').dispatch('submit'); await p.drain();
@@ -1180,6 +1184,20 @@ test('successful saving shows feedback only under the saved address', async () =
   assert.equal(notices[0].textContent, 'Адресу збережено.');
   assert.equal(notices[0].dataset.tone, 'neutral');
   assert.equal(p.elements.get('status').textContent, '');
+  t.mock.timers.tick(2999); await p.drain();
+  assert.equal(addressNotices(p).length, 1);
+  t.mock.timers.tick(1); await p.drain();
+  assert.equal(addressNotices(p).length, 0);
+});
+
+test('the address saved timer cannot clear a newer schedule opening error', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup({ pageFields: pageAddress, navigationError: true });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  assert.match(addressNotices(p)[0].textContent, /Адресу збережено, але не вдалося відкрити графік/);
+  t.mock.timers.tick(3000); await p.drain();
+  assert.match(addressNotices(p)[0].textContent, /Адресу збережено, але не вдалося відкрити графік/);
 });
 
 test('an invalid date uses the date feedback area and clears after selecting a valid day', async () => {
@@ -1420,8 +1438,9 @@ test('popup offer save failures appear inline above its buttons for both choices
 test('successful address deletion feedback disappears after three seconds', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const p = await popup();
-  editFixture(p); await p.drain();
-  await p.elements.get('delete-address').dispatch('click');
+  const visit = element => [element, ...element.children.flatMap(visit)];
+  visit(p.elements.get('address-list')).find(element => element.className === 'edit-address').dispatch('click');
+  p.document.body.children.find(element => element.className === 'address-menu').children.at(-1).dispatch('click');
   await p.elements.get('confirm-delete').dispatch('click'); await p.drain();
   const notice = p.elements.get('status');
   assert.equal(p.elements.get('home-view').hidden, false);
