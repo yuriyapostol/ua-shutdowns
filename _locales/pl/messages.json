@@ -181,6 +181,10 @@
       }
     }
   },
+  "address_list_outage_group_unknown": {
+    "message": "Grupa nieznana",
+    "description": "Etykieta na karcie adresu, gdy numer grupy wyłączeń nie został jeszcze pobrany."
+  },
   "address_list_select_region_action": {
     "message": "Wybierz region",
     "description": "Sekcja: Zarządzanie adresami. Element sterujący lub wskazówka: „Wybierz region”."

@@ -104,7 +104,7 @@ test('validation discovers added locales and rejects missing context or broken p
   const root = mkdtempSync(join(tmpdir(), 'ua-shutdowns-locales-'));
   try {
     for (const filename of ['manifest.json', 'i18n.js', 'popup.html', 'popup.js', 'address-settings.js',
-      'address-navigation.js', 'background.js', 'dtek-content-script.js', 'dtek-schedule.js', 'dtek-sites.js', '_locales']) {
+      'address-navigation.js', 'background.js', 'dtek-content-script.js', 'dtek-schedule.js', 'dtek-sites.js', 'address-identity.js', 'address-setup.js', 'ui', '_locales']) {
       cpSync(resolve(__dirname, '..', filename), join(root, filename), { recursive: true });
     }
     const french = structuredClone(catalogs.fr);

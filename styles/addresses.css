@@ -1,0 +1,297 @@
+.address-group {
+  margin-bottom: 22px;
+}
+
+.address-group h2 {
+  margin: 0 0 10px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.address-card {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+  overflow: hidden;
+}
+
+/* Keep the home list compact enough for two regional groups. */
+#address-list .address-group {
+  margin-bottom: 20px;
+}
+
+#address-list .address-group h2 {
+  margin-bottom: 8px;
+}
+
+#address-list .address-card {
+  margin-bottom: 6px;
+}
+
+/* .address-card-current is reserved for styling the current DTEK address. */
+#address-list .address-card:hover {
+  border-color: var(--field-border-hover);
+}
+
+.address-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.address-info strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.address-info > span {
+  display: block;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.address-info > .address-city, .address-info .address-street {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.address-city-name, .address-street-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.address-city .address-queue, .address-building {
+  flex: 0 0 auto;
+  white-space: pre;
+}
+
+.address-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin-top: 4px;
+}
+
+.address-info .address-queue {
+  color: var(--color-text-meta);
+}
+
+.address-queue, .address-refresh {
+  font: 400 14px/18px var(--ui-font-family);
+}
+
+.address-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: calc(-4px - 20px / 6);
+  max-width: 100%;
+  min-height: 18px;
+  padding: 0;
+  border-radius: 4px;
+  color: var(--color-text-meta);
+  background: transparent;
+  text-align: start;
+  transition: none;
+}
+
+.address-refresh-icon {
+  display: inline-flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-block: -5px;
+  border-radius: 50%;
+}
+
+.address-refresh-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+  opacity: .65;
+}
+
+.address-refresh-time {
+  font: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.address-refresh:not(:disabled):is(:hover, :focus-visible, :active) {
+  color: var(--color-text);
+  background: transparent;
+}
+
+.address-refresh:not(:disabled):is(:hover, :focus-visible, :active) .address-refresh-icon {
+  background: var(--color-secondary);
+}
+
+.address-refresh:not(:disabled):is(:hover, :focus-visible, :active) .ui-icon {
+  opacity: 1;
+}
+
+.address-outages {
+  flex: 0 0 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-left: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+#address-list .address-outages {
+  flex-basis: 112px;
+  min-width: 0;
+  padding-inline: 1px;
+  align-items: center;
+  text-align: center;
+}
+
+#address-list .address-outages > * {
+  max-width: 100%;
+}
+
+.outage-interval {
+  color: var(--color-black);
+  font-size: 15px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.outage-line {
+  font-weight: 700;
+}
+
+.outage-note {
+  overflow-wrap: anywhere;
+}
+
+.address-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 0 48px;
+  padding: 5px;
+  border-left: 1px solid var(--color-divider);
+}
+
+#address-list .address-actions {
+  flex-basis: 54px;
+  min-width: 0;
+  padding-inline-start: 10px;
+}
+
+.address-menu {
+  position: fixed;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  max-width: calc(100vw - 16px);
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  box-shadow: var(--dropdown-shadow);
+}
+
+.address-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: transparent;
+  text-align: start;
+}
+
+.address-menu button .ui-icon {
+  flex: 0 0 24px;
+}
+
+.address-menu button:not(:disabled):is(:hover, :focus-visible) {
+  background: var(--color-menu-hover);
+  color: var(--color-text);
+}
+
+.address-menu .address-menu-delete:not(:disabled):is(:hover, :focus-visible) {
+  color: var(--color-danger);
+  background: var(--color-danger-surface);
+}
+
+.archive-heading .address-queue {
+  flex: 0 0 auto;
+  white-space: pre;
+}
+
+.address-view {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 20px;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  transition: none;
+}
+
+.address-view:not(:disabled):is(:hover, :focus-visible, :active) {
+  background: transparent;
+  color: inherit;
+}
+
+.address-view:not(:disabled):hover :is(.address-street-name, .address-building),
+.address-refresh:not(:disabled):hover .address-refresh-time {
+  text-decoration: underline;
+}
+
+.address-component-view {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  transition: none;
+}
+
+.address-component-view:not(:disabled):is(:hover, :focus-visible, :active) {
+  background: transparent;
+  color: var(--color-text);
+  text-decoration: underline;
+}

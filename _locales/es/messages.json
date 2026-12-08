@@ -181,6 +181,10 @@
       }
     }
   },
+  "address_list_outage_group_unknown": {
+    "message": "Grupo desconocido",
+    "description": "Etiqueta en la tarjeta de dirección cuando aún no se ha obtenido el número del grupo de cortes."
+  },
   "address_list_select_region_action": {
     "message": "Seleccionar región",
     "description": "Sección: Gestión de direcciones. Control o indicación: «Seleccionar región»."

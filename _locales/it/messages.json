@@ -181,6 +181,10 @@
       }
     }
   },
+  "address_list_outage_group_unknown": {
+    "message": "Gruppo sconosciuto",
+    "description": "Etichetta nella scheda dell’indirizzo quando il numero del gruppo di interruzione non è ancora stato recuperato."
+  },
   "address_list_select_region_action": {
     "message": "Seleziona regione",
     "description": "Sezione: Gestione degli indirizzi. Comando o indicazione: «Seleziona regione»."

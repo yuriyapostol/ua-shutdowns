@@ -181,6 +181,10 @@
       }
     }
   },
+  "address_list_outage_group_unknown": {
+    "message": "Grupă necunoscută",
+    "description": "Etichetă pe cardul adresei atunci când numărul grupei de întrerupere nu a fost încă obținut."
+  },
   "address_list_select_region_action": {
     "message": "Selectează regiunea",
     "description": "Numele accesibil al acțiunii pentru o adresă fără operator regional selectat."

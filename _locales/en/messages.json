@@ -181,6 +181,10 @@
       }
     }
   },
+  "address_list_outage_group_unknown": {
+    "message": "Unknown group",
+    "description": "Label in an address card when its outage group number has not been retrieved yet."
+  },
   "address_list_select_region_action": {
     "message": "Select region",
     "description": "Accessible action label before an address that still needs a regional operator."

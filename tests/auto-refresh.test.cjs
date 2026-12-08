@@ -81,7 +81,10 @@ function fixture({ minutes = 60, addresses = [address('1'), address('2')], tabs,
       async remove(id) { calls.push(['remove', id]); open.splice(open.findIndex(tab => tab.id === id), 1); },
       async sendMessage(id, message) {
         const current = state.get(id);
-        if (message.type === 'auto-refresh-state') return structuredClone(current);
+        if (message.type === 'auto-refresh-state') {
+          if (!current) throw new Error('Could not establish connection. Receiving end does not exist.');
+          return structuredClone(current);
+        }
         calls.push([message.type, id, structuredClone(message)]);
         if (message.type === 'auto-refresh-address') {
           assert.equal(message.pageToken, current.pageToken);
@@ -319,12 +322,37 @@ test('does not bypass an exact address tab that is currently being edited', asyn
   assert.deepEqual(f.refreshed(), [[7, '1']]);
 });
 
-test('another owner, busy selection and an address draft are protected from automatic navigation', async () => {
-  for (const options of [{ states: { 7: { owner: false } } }, { states: { 7: { busy: true } } }, { draft: true }]) {
+test('busy selection, editing in another copy and an address draft defer automatic refresh', async () => {
+  for (const options of [{ states: { 7: { busy: true } } }, { states: { 7: { owner: false, editing: true } } }, { draft: true }]) {
     const f = fixture(options); await f.api.run();
     assert.deepEqual(f.refreshed(), []);
     assert.equal(f.calls.some(([type]) => ['reload', 'navigate'].includes(type)), false);
   }
+});
+
+test('a copy re-enabled without a content script refreshes overdue schedules in a temporary tab', async () => {
+  const f = fixture({ addresses: [address('1'), address('2', 'oem'), address('3', 'krem', now)],
+    session: { 'address-for-tab:7': { id: '1', region: 'krem' } } });
+  f.state.delete(7);
+  await f.api.configure();
+  assert.equal(f.alarms.get(f.api.alarmName).scheduledTime, now + 60000);
+  f.advance(60000);
+  await f.worker().run();
+  assert.deepEqual(f.refreshed(), [[99, '1'], [99, '2']]);
+  assert.equal(f.calls.some(([type, id]) => ['reload', 'navigate', 'remove'].includes(type) && id === 7), false);
+  assert.deepEqual(f.calls.filter(([type]) => type === 'create'), [['create', { url: 'about:blank', active: false }]]);
+  assert.equal(f.data['automatic-refresh-owned:99'], undefined);
+  assert.equal(f.data[f.api.key(99)], undefined);
+  assert.deepEqual(f.warnings, []);
+});
+
+test('another copy owning the exact-address tab does not block this copy’s schedule updates', async () => {
+  const f = fixture({ addresses: [address('1')], states: { 7: { owner: false } } });
+  await f.api.run();
+  assert.deepEqual(f.refreshed(), [[99, '1']]);
+  assert.equal(f.calls.some(([type, id]) => ['reload', 'navigate', 'remove'].includes(type) && id === 7), false);
+  assert.equal(f.state.get(7).owner, false);
+  assert.deepEqual(f.calls.filter(([type]) => type === 'remove'), [['remove', 99]]);
 });
 
 test('hidden-site failures retry on the same schedule and do not block other addresses', async () => {
@@ -429,13 +457,14 @@ test('leaves the final saved address selected instead of restoring unsaved page 
   assert.equal(f.calls.some(([, , message]) => message?.restore), false);
 });
 
-test('does not navigate another region when the same-region page exists but is protected', async () => {
+test('uses a temporary tab when another copy owns the same-region page without borrowing another region', async () => {
   const items = [address('1'), address('2', 'krem', now), address('3', 'oem', now)];
   const f = fixture({ addresses: items, tabs: [tab(7), tab(8, 'oem')],
     states: { 7: { fields: items[1], owner: false } } });
   await f.api.run();
-  assert.deepEqual(f.refreshed(), []);
-  assert.equal(f.calls.some(([type]) => type === 'navigate'), false);
+  assert.deepEqual(f.refreshed(), [[99, '1']]);
+  assert.equal(f.calls.some(([type, id]) => ['reload', 'navigate'].includes(type) && id !== 99), false);
+  assert.deepEqual(f.calls.filter(([type]) => type === 'remove'), [['remove', 99]]);
 });
 
 test('region navigation can finish after tabs.update resolves with the previous document still open', async () => {

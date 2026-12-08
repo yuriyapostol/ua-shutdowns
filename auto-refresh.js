@@ -248,6 +248,21 @@ const AutoRefresh = (() => {
       }
     }
   }
+  async function refreshTemporary(due) {
+    let tab;
+    try {
+      tab = await chrome.tabs.create({ url: 'about:blank', active: false });
+      if (!Number.isInteger(tab?.id)) throw new Error('No tab was created');
+      await chrome.storage.session.set({ [ownedKey(tab.id)]: true });
+      const job = { version: 3, region: due[0].region, remaining: due.map(address => address.id), creating: true };
+      await chrome.storage.session.set({ [key(tab.id)]: job });
+      await refreshTab(tab, job);
+    } catch (error) {
+      await needsTabs(due.map(address => address.id));
+      if (tab?.id != null) { await closeOwned(tab.id); await cancel(tab.id); }
+      console.warn('UA Shutdowns: background tab could not refresh schedules.', error);
+    }
+  }
   async function work(resumeOnly) {
     const minutes = await preferences();
     if (!minutes) return;
@@ -277,22 +292,7 @@ const AutoRefresh = (() => {
     const due = addresses.filter(address => DtekSites.get(address.region) && !queued.has(address.id) &&
       dueAt(address, minutes, session[attemptsKey] || {}) <= Date.now());
     if (!due.length) return;
-    if (!tabs.length) {
-      let tab;
-      try {
-        tab = await chrome.tabs.create({ url: 'about:blank', active: false });
-        if (!Number.isInteger(tab?.id)) throw new Error('No tab was created');
-        await chrome.storage.session.set({ [ownedKey(tab.id)]: true });
-        const job = { version: 3, region: due[0].region, remaining: due.map(address => address.id), creating: true };
-        await chrome.storage.session.set({ [key(tab.id)]: job });
-        await refreshTab(tab, job);
-      } catch (error) {
-        await needsTabs(due.map(address => address.id));
-        if (tab?.id != null) { await closeOwned(tab.id); await cancel(tab.id); }
-        console.warn('UA Shutdowns: background tab could not refresh schedules.', error);
-      }
-      return;
-    }
+    if (!tabs.length) { await refreshTemporary(due); return; }
     const candidates = [];
     for (const tab of tabs) {
       if (reserved.has(tab.id)) continue;
@@ -303,26 +303,35 @@ const AutoRefresh = (() => {
         addresses.find(address => address.id === selection?.id && address.region === DtekSites.forUrl(tab.url).id);
       const blocked = state ? !idle(state) : !unavailable;
       const draft = await AddressSetup.forPage(tab.id, tab.url);
-      candidates.push({ tab, state, original, blocked: blocked || !!draft, unavailable, ids: [] });
+      // A re-enabled copy may have no listener in an existing document.
+      // Another live copy may own it instead. Neither page can serve this
+      // copy, but neither should prevent a refresh in our own temporary tab.
+      const detached = !draft && !unavailable && (!state || !state.owner && !state.busy && !state.editing);
+      candidates.push({ tab, state, original, blocked: blocked || !!draft, detached, unavailable, ids: [] });
     }
     const rank = candidate => Number(candidate.unavailable) * 4 + Number(!!candidate.original) * 2 + Number(candidate.tab.active);
     const choose = list => list.filter(candidate => !candidate.blocked).sort((a, b) => rank(a) - rank(b) || a.ids.length - b.ids.length)[0];
+    const temporary = [];
+    const assign = (list, address) => {
+      const target = choose(list);
+      if (target) target.ids.push(address.id);
+      else if (list.length && list.every(candidate => candidate.detached)) temporary.push(address);
+    };
     // Reserve every exact address tab first, before borrowing any other page.
     const remaining = [];
     for (const address of due) {
       const exact = candidates.filter(candidate => candidate.original?.id === address.id);
-      if (exact.length) { const target = choose(exact); if (target) target.ids.push(address.id); }
+      if (exact.length) assign(exact, address);
       else remaining.push(address);
     }
     const otherRegions = [];
     for (const address of remaining) {
       const sameRegion = candidates.filter(candidate => DtekSites.forUrl(candidate.tab.url).id === address.region);
-      if (tabs.some(tab => DtekSites.forUrl(tab.url).id === address.region)) { const target = choose(sameRegion); if (target) target.ids.push(address.id); }
+      if (tabs.some(tab => DtekSites.forUrl(tab.url).id === address.region)) assign(sameRegion, address);
       else otherRegions.push(address);
     }
     for (const address of otherRegions) {
-      const target = choose(candidates);
-      if (target) target.ids.push(address.id);
+      assign(candidates, address);
     }
     for (const candidate of candidates) {
       if (!candidate.ids.length || !await preferences()) continue;
@@ -333,6 +342,7 @@ const AutoRefresh = (() => {
       try { await refreshTab(tab, job); }
       catch (error) { console.warn('UA Shutdowns: automatic refresh stopped for a tab.', error); }
     }
+    if (temporary.length && await preferences()) await refreshTemporary(temporary);
   }
   function run(resumeOnly = false) {
     if (inFlight) { if (resumeOnly) resumeRequested = true; return inFlight; }

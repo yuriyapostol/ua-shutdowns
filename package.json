@@ -9,7 +9,10 @@
     "vendor:check": "node scripts/vendor-qrcode.cjs check",
     "test": "node --test tests/*.test.cjs && python3 tests/release-notes.test.py",
     "store:sync": "node scripts/store-sync.mjs",
-    "test:store-sync": "node --test tests/store-sync.browser.mjs"
+    "test:store-sync": "node --test tests/store-sync.browser.mjs",
+    "check:source": "node --experimental-vm-modules scripts/check-source.cjs",
+    "check": "npm run check:source && npm run vendor:check && npm test",
+    "test:browser": "node --test tests/popup-ui.browser.mjs tests/address-menu.browser.mjs"
   },
   "dependencies": {
     "qrcode-generator": "github:yuriyapostol/qrcode-generator#v3.4.0"

@@ -8,11 +8,12 @@ L’extension vous permet de :
 • Copier le planning sous forme de texte et le transférer au téléphone par code QR.
 • Fermer, si vous le souhaitez, les fenêtres surgissantes des sites DTEK qui gênent la consultation.
 
-Nouveautés de la version 1.1.0 :
+Nouveautés de la version 1.1.* :
 • Ajout d’un menu pour modifier, réorganiser et supprimer les adresses.
 • Ajout d’un modèle de texte court pour partager les plannings.
 • Le rechargement du site remplit à nouveau la première adresse de la région.
 • Présentation actualisée et traductions améliorées.
+• Amélioration de l’actualisation automatique des plannings.
 
 Compatible avec DTEK à Kyiv et dans les régions de Kyiv, Dnipropetrovsk, Odesa et Donetsk. Saisissez les adresses en ukrainien, comme sur le site DTEK.
 

@@ -8,6 +8,18 @@ const vm = require('node:vm');
 async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl, modalOpen = false, url = 'https://www.dtek-krem.com.ua/ua/shutdowns', unavailable = false, uiLocale = 'uk', interfaceLanguage, failLanguageSave = false, house = '17', pageFields = null, draft = null, navigationError = false, captureResult = true, returnToList = false, popupOffer = false, observedAt, autoRefreshMinutes, scheduleLines = [[[60, 120]]], lookupField = null, refreshIssue = null, previewResult = null, extraAddresses = [], formContext = null, refreshIssueRecords = {}, clipboardWrite = null } = {}) {
   class Element {
     constructor() { this.children = []; this.value = ''; this.dataset = {}; this.hidden = false; this.events = new Map(); this.attributes = new Map(); this.style = {}; this.scrollHeight = 200; }
+    get classList() {
+      return {
+        contains: name => (this.className || '').split(/\s+/).includes(name),
+        toggle: (name, enabled) => {
+          const names = new Set((this.className || '').split(/\s+/).filter(Boolean));
+          if (enabled ?? !names.has(name)) names.add(name);
+          else names.delete(name);
+          this.className = [...names].join(' ');
+          return names.has(name);
+        }
+      };
+    }
     insertBefore(child, before) { this.children = this.children.filter(item => item !== child); const index = this.children.indexOf(before); this.children.splice(index < 0 ? this.children.length : index, 0, child); }
     append(...children) {
       for (const child of children) {
@@ -97,8 +109,9 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
     }
   };
   const clipboard = { async writeText(value) { if (clipboardWrite) await clipboardWrite(value); } };
-  const source = ['dtek-sites.js', 'dtek-schedule.js', 'address-identity.js', 'address-settings.js', 'address-navigation.js', 'address-setup.js', 'popup.js']
-    .map(file => readFileSync(require.resolve('../' + file), 'utf8')).join('\n');
+  const scripts = [...readFileSync(require.resolve('../popup.html'), 'utf8').matchAll(/<script src="([^"]+)"/g)]
+    .map(match => match[1]).filter(file => !['i18n-catalogs.js', 'i18n.js'].includes(file));
+  const source = scripts.map(file => readFileSync(require.resolve('../' + file), 'utf8')).join('\n');
   vm.runInNewContext(i18nFixtureSource(uiLocale) + '\n' + source, { chrome, document, URL, Intl, navigator: { clipboard }, window: { addEventListener() {}, innerWidth: 420, innerHeight: 600, close() { closed = true; } }, setTimeout, clearTimeout, crypto: require('node:crypto').webcrypto,
     Date: class extends Date { static now() { return Date.UTC(2026, 10, 19, 12); } } });
   const drain = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
@@ -538,22 +551,25 @@ test('an address lookup failure appears under the house and leaves the regional 
 });
 
 function addressCards(p) {
-  return p.elements.get('address-list').children.flatMap(section => section.children.filter(row => row.className === 'address-card'));
+  return p.elements.get('address-list').children.flatMap(section => section.children.filter(row => row.classList.contains('address-card')));
 }
 
 test('the address shown on the active DTEK page is marked using its full address', async () => {
   const p = await popup({ unavailable: true, pageFields: { region: 'krem', city: 'м. Обухів', street: 'вул. Миру', house: '17' } });
   const [row] = addressCards(p);
   assert.equal(row.dataset.current, 'true');
+  assert.equal(row.classList.contains('address-card-current'), true);
   assert.equal(row.getAttribute('aria-current'), 'location');
   p.activatePage({ region: 'krem', city: 'м. Обухів', street: 'вул. Миру', house: '18' }); await p.drain();
   assert.equal(row.dataset.current, 'false');
+  assert.equal(row.classList.contains('address-card-current'), false);
   assert.equal(row.getAttribute('aria-current'), null);
   p.activatePage(null); await p.drain();
   assert.equal(row.dataset.current, 'false');
+  assert.equal(row.classList.contains('address-card-current'), false);
 });
 
-test('a newly captured address remains visible and is highlighted in the list', async () => {
+test('a newly captured address remains visible and is marked as current in the list', async () => {
   const p = await popup({ unavailable: true, pageFields: pageAddress });
   await p.elements.get('add-address').dispatch('click'); await p.drain();
   await p.elements.get('address-form').dispatch('submit'); await p.drain();

@@ -1,0 +1,91 @@
+/* SVG masks inherit CSS color; keep the existing black default for button icons. */
+
+.ui-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--icon-color, var(--color-black));
+  background-color: currentColor;
+  mask: var(--icon-image) center / contain no-repeat;
+}
+
+.icon-add-2 {
+  --icon-image: url("../images/add-2.svg");
+}
+
+.icon-arrow-back {
+  --icon-image: url("../images/arrow-back.svg");
+}
+
+.icon-arrow-down {
+  --icon-image: url("../images/arrow-down.svg");
+}
+
+.icon-arrow-forward {
+  --icon-image: url("../images/arrow-forward.svg");
+}
+
+.icon-arrow-up {
+  --icon-image: url("../images/arrow-up.svg");
+}
+
+.icon-calendar {
+  --icon-image: url("../images/calendar.svg");
+}
+
+.icon-check {
+  --icon-image: url("../images/check.svg");
+}
+
+.icon-content-copy {
+  --icon-image: url("../images/content-copy.svg");
+}
+
+.icon-delete {
+  --icon-image: url("../images/delete.svg");
+}
+
+.icon-edit {
+  --icon-image: url("../images/edit.svg");
+}
+
+.icon-info {
+  --icon-image: url("../images/info.svg");
+}
+
+.icon-keyboard-arrow-left {
+  --icon-image: url("../images/keyboard-arrow-left.svg");
+}
+
+.icon-keyboard-arrow-up {
+  --icon-image: url("../images/keyboard-arrow-up.svg");
+}
+
+.icon-keyboard-arrow-down {
+  --icon-image: url("../images/keyboard-arrow-down.svg");
+}
+
+.icon-keyboard-arrow-right {
+  --icon-image: url("../images/keyboard-arrow-right.svg");
+}
+
+.icon-more {
+  --icon-image: url("../images/more.svg");
+}
+
+.icon-refresh {
+  --icon-image: url("../images/refresh.svg");
+}
+
+.icon-settings {
+  --icon-image: url("../images/settings.svg");
+}
+
+.icon-share {
+  --icon-image: url("../images/share.svg");
+}
+
+.icon-github {
+  --icon-image: url("../images/github.svg");
+}

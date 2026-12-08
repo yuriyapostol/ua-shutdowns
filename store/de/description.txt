@@ -8,11 +8,12 @@ Mit der Erweiterung können Sie:
 • Einen Zeitplan als Text kopieren und per QR-Code auf Ihr Telefon übertragen.
 • Auf Wunsch Popups auf DTEK-Websites schließen, die die Ansicht verdecken.
 
-Neu in 1.1.0:
+Neu in 1.1.*:
 • Neues Adressmenü zum Bearbeiten, Sortieren und Löschen.
 • Neue kurze Textvorlage zum Teilen von Zeitplänen.
 • Nach dem Neuladen der Website wird wieder die erste Adresse der Region eingetragen.
 • Gestaltung aktualisiert und Übersetzungen verbessert.
+• Automatische Aktualisierung der Zeitpläne verbessert.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 

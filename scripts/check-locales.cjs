@@ -59,7 +59,11 @@ function checkLocales(root = projectRoot) {
   }
   const sourceFiles = ['popup.js', 'address-settings.js', 'address-navigation.js', 'background.js',
     'dtek-content-script.js', 'dtek-schedule.js', 'i18n.js'];
-  const source = sourceFiles.map(file => readFileSync(join(root, file), 'utf8')).join('\n');
+  const popupHtml = readFileSync(join(root, 'popup.html'), 'utf8');
+  for (const [, file] of popupHtml.matchAll(/<script src="([^"]+)"/g)) {
+    if (file !== 'i18n-catalogs.js') sourceFiles.push(file);
+  }
+  const source = [...new Set(sourceFiles)].map(file => readFileSync(join(root, file), 'utf8')).join('\n');
   const referenced = [...source.matchAll(/(?:I18n\.t|\bt)\('([^']+)'(?=[,)])/g)].map(match => match[1]);
   for (const match of readFileSync(join(root, 'popup.html'), 'utf8').matchAll(/data-i18n(?:-[\w-]+)?="([^"]+)"/g)) referenced.push(match[1]);
   for (const match of JSON.stringify(manifest).matchAll(/__MSG_([a-z0-9_]+)__/gi)) referenced.push(match[1]);

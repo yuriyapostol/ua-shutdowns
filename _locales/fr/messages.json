@@ -181,6 +181,10 @@
       }
     }
   },
+  "address_list_outage_group_unknown": {
+    "message": "Groupe inconnu",
+    "description": "Libellé de la fiche d’adresse lorsque le numéro du groupe de coupure n’a pas encore été obtenu."
+  },
   "address_list_select_region_action": {
     "message": "Sélectionner une région",
     "description": "Section : Gestion des adresses. Commande ou indication : « Sélectionner une région »."

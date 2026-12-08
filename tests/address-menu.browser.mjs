@@ -8,7 +8,7 @@ const { fixtureState } = require('./storage-fixture.cjs');
 const root = new URL('../', import.meta.url);
 
 test('address menu supports ordering, keyboard, editing and confirmed deletion', async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true, args: ['--no-sandbox'] });
   try {
     const page = await browser.newPage({ viewport: { width: 440, height: 620 } });
     const errors = [];

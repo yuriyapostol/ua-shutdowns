@@ -181,6 +181,10 @@
       }
     }
   },
+  "address_list_outage_group_unknown": {
+    "message": "Neznámá skupina",
+    "description": "Popisek na kartě adresy, pokud číslo skupiny výpadků ještě nebylo získáno."
+  },
   "address_list_select_region_action": {
     "message": "Vybrat region",
     "description": "Přístupný název akce před adresou, která ještě nemá zvoleného distributora."

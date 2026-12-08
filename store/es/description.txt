@@ -8,11 +8,12 @@ La extensión le permite:
 • Copiar el horario como texto y transferirlo al teléfono mediante un código QR.
 • Cerrar, si lo desea, las ventanas emergentes de los sitios de DTEK que impiden la consulta.
 
-Novedades de la versión 1.1.0:
+Novedades de la versión 1.1.*:
 • Nuevo menú para editar, reordenar y eliminar direcciones.
 • Nueva plantilla breve para compartir el horario como texto.
 • Al recargar el sitio se vuelve a rellenar la primera dirección de la región.
 • Diseño actualizado y traducciones mejoradas.
+• Mejorada la actualización automática de los horarios.
 
 Compatible con DTEK en Kyiv y las regiones de Kyiv, Dnipropetrovsk, Odesa y Donetsk. Introduzca las direcciones en ucraniano, como en el sitio de DTEK.
 

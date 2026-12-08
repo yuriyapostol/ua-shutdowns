@@ -181,6 +181,10 @@
       }
     }
   },
+  "address_list_outage_group_unknown": {
+    "message": "Groep onbekend",
+    "description": "Label op een adreskaart wanneer het nummer van de afschakelgroep nog niet is opgehaald."
+  },
   "address_list_select_region_action": {
     "message": "Regio selecteren",
     "description": "Toegankelijke actienaam vóór een adres waarvoor nog een netbeheerder moet worden gekozen."

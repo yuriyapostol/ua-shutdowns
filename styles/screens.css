@@ -1,0 +1,249 @@
+.explanation, .hint, .migration-note {
+  font-size: 12px;
+  line-height: 17px;
+}
+
+#delete-view .form-actions {
+  justify-content: flex-start;
+}
+
+#archive-delete-view .explanation {
+  margin-bottom: 22px;
+}
+
+#house {
+  margin-bottom: 0;
+}
+
+.empty {
+  margin: 22px 0 28px;
+}
+
+#home-view :is(.explanation, .migration-note) {
+  text-align: center;
+}
+
+.archive-delete-option {
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+#delete-address-summary, #archive-delete-summary {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+#archive-retention-note {
+  margin-left: 42px;
+}
+
+.migration-note {
+  margin: 0 0 12px;
+}
+
+.settings-archives {
+  min-height: 28px;
+  margin-top: 4px;
+  padding: 2px 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: 400 14px/20px var(--ui-font-family);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.settings-archives:not(:disabled):is(:hover, :active) {
+  background: transparent;
+  color: var(--color-text);
+}
+
+#auto-refresh-minutes, #archive-retention-days {
+  margin-bottom: 8px;
+}
+
+#settings-view input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.field-hint {
+  margin: 0 0 8px;
+  color: var(--color-text-muted);
+}
+
+#auto-refresh-hint {
+  margin-bottom: 20px;
+}
+
+.archive-info, .archive-counts {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.archive-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.archive-heading {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.archive-city-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.archive-addresses {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.archive-address {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.archive-counts {
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-counts > span {
+  white-space: nowrap;
+}
+
+.address-comparison {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+
+.address-comparison dt {
+  color: var(--color-text-muted);
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.address-comparison dd {
+  margin: 2px 0 0;
+}
+
+#identity-confirm-view > p:first-of-type, .address-comparison dd {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+#identity-confirm-view > .hint {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.address-site-offer {
+  margin: 0 0 16px;
+  padding: 12px;
+  border-radius: var(--radius-field);
+  background: var(--color-warning-surface);
+}
+
+.address-site-offer p {
+  margin: 0 0 10px;
+}
+
+.address-site-offer p:last-of-type {
+  margin-bottom: 0;
+}
+
+.address-site-offer button {
+  margin-top: 10px;
+  background: var(--color-primary);
+}
+
+.address-site-offer button:not(:disabled):hover {
+  background: var(--color-primary-active);
+}
+
+.address-site-offer button:not(:disabled):active {
+  background: var(--color-primary-pressed);
+}
+
+#popup-offer-view {
+  text-align: start;
+}
+
+#popup-offer-view > p:first-child {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text);
+}
+
+#popup-offer-view > .hint {
+  border: 0;
+  padding-top: 0;
+}
+
+.help {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.help-summary {
+  margin: 0 0 12px;
+}
+
+.help h2 {
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.help-steps {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.help-steps li {
+  margin-bottom: 12px;
+  padding-inline-start: 2px;
+}
+
+.help a {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.help a:is(:hover, :focus-visible) {
+  color: var(--color-text);
+}
+
+.help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 18px;
+}
+
+.help-guide {
+  margin: 0;
+}

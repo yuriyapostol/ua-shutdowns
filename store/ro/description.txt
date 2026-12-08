@@ -8,11 +8,12 @@ Extensia îți permite:
 • Să copiezi programul ca text și să-l transferi pe telefon prin cod QR.
 • Să închizi, dacă dorești, ferestrele pop-up de pe site-urile DTEK care împiedică vizualizarea.
 
-Noutăți în versiunea 1.1.0:
+Noutăți în versiunea 1.1.*:
 • Meniu nou pentru editarea, reordonarea și ștergerea adreselor.
 • Șablon de text scurt pentru distribuirea programelor.
 • Reîncărcarea site-ului completează din nou prima adresă a regiunii.
 • Aspect actualizat și traduceri îmbunătățite.
+• Actualizarea automată a programelor a fost îmbunătățită.
 
 Funcționează cu DTEK în Kiev și în regiunile Kiev, Dnipropetrovsk, Odesa și Donețk. Introdu adresele în ucraineană, ca pe site-ul DTEK.
 

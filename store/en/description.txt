@@ -8,11 +8,12 @@ With this extension, you can:
 • Copy a schedule as text and transfer it to your phone with a QR code.
 • Optionally close popups on DTEK websites that obstruct viewing.
 
-New in 1.1.0:
+New in 1.1.*:
 • Added an address menu for editing, reordering and deleting addresses.
 • Added a compact schedule text template for sharing.
 • Reloading the website fills the region’s first address again.
 • Updated the interface styling and refined translations.
+• Improved automatic schedule refresh.
 
 Supports DTEK in Kyiv and the Kyiv, Dnipropetrovsk, Odesa and Donetsk regions. Enter addresses in Ukrainian, as on the DTEK website.
 

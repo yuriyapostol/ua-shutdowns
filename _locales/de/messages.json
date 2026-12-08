@@ -181,6 +181,10 @@
       }
     }
   },
+  "address_list_outage_group_unknown": {
+    "message": "Gruppe unbekannt",
+    "description": "Beschriftung in einer Adresskarte, wenn die Nummer der Abschaltgruppe noch nicht ermittelt wurde."
+  },
   "address_list_select_region_action": {
     "message": "Region auswählen",
     "description": "Bereich: Adressenverwaltung. Bedienelement oder Hinweis: „Region auswählen“."

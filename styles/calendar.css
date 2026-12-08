@@ -1,0 +1,213 @@
+body:has(#date-calendar:not([hidden])) {
+  min-height: 540px;
+}
+
+.date-shortcuts {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.date-shortcut {
+  display: inline-block;
+  min-height: 0;
+  padding: 2px 6px;
+  border-radius: 12px;
+  background: var(--color-secondary);
+  color: var(--color-text);
+  font: inherit;
+  vertical-align: baseline;
+}
+
+.date-shortcut:not(:disabled):hover, .date-shortcut:not(:disabled):active, .date-shortcut[aria-pressed='true'] {
+  background: var(--color-primary);
+  color: var(--color-text);
+}
+
+.date-picker {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.schedule-date-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+}
+
+#schedule-date-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 8px 6px 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: var(--field-font);
+}
+
+#schedule-date {
+  width: 10ch;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+#date-picker-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+}
+
+#date-picker-toggle:not(:disabled):is(:hover, :active) {
+  background: transparent;
+}
+
+.date-calendar {
+  position: fixed;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  box-shadow: var(--dropdown-shadow);
+  padding: 16px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+}
+
+.calendar-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.calendar-period {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.date-step.calendar-step {
+  flex-basis: 32px;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 4px;
+  background: transparent;
+}
+
+.calendar-step .ui-icon {
+  opacity: .6;
+}
+
+.date-step.calendar-step:not(:disabled):is(:hover, :active) {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+#calendar-month {
+  width: 128px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 30px 8px 8px;
+  white-space: nowrap;
+}
+
+#calendar-month option {
+  white-space: nowrap;
+}
+
+#calendar-year {
+  width: 60px;
+  margin: 0;
+  padding: 8px 4px;
+  text-align: center;
+  appearance: textfield;
+}
+
+#calendar-year::-webkit-inner-spin-button, #calendar-year::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.calendar-grid {
+  max-width: 278px;
+  margin: 0 auto;
+}
+
+.calendar-grid [role='row'] {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.calendar-grid [role='columnheader'] {
+  padding: 6px 0;
+  color: var(--color-subtle);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.calendar-grid [role='gridcell'] {
+  min-width: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.calendar-day {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  font: 400 14px/34px var(--ui-font-family);
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-day:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.calendar-day[aria-current='date'] {
+  border-color: var(--color-subtle);
+}
+
+.calendar-day:not(:disabled):hover {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+[aria-selected='true'] .calendar-day, [aria-selected='true'] .calendar-day:not(:disabled):hover {
+  background: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+#schedule-date-control:has([aria-invalid='true']) {
+  border-color: var(--color-error);
+}

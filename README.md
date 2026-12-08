@@ -58,7 +58,7 @@ For manual installation and testing, use the GitHub release archive:
 1. Open the extension and click **Add address**. If the active tab already shows a DTEK schedule, the form is prefilled from that page.
 2. Select a regional operator. If its website is not open, the extension offers to open it: another regional DTEK tab is reused, while an unrelated website stays open in its own tab.
 3. Enter the locality, street and building in Ukrainian. As you fill in the form, the address is also entered on the open website for that region.
-4. Save the address. The extension reads the outage group and schedule from the ready page without reloading it. If the address is not yet selected on the page, the extension opens its schedule automatically. After saving, the address list stays open; a gray border marks the address shown in the active tab.
+4. Save the address. The extension reads the outage group and schedule from the ready page without reloading it. If the address is not yet selected on the page, the extension opens its schedule automatically. After saving, the address list stays open. Card borders highlight only on hover.
 
 Entered fields are kept as a draft while navigating to the website. Editing a saved address does not import values from the open page.
 
@@ -99,13 +99,13 @@ Click a locality to show it on the website: matching localities leave the fields
 
 ### Automatic refresh
 
-Automatic refresh is enabled after installation with a **30-minute** interval. Change the interval (1–1440 minutes) or disable it in **Settings**. Each address’s interval starts at its latest update, including a manual update.
+Automatic refresh is enabled after installation with a **30-minute** interval. Change the interval (1–1440 minutes) or disable it in **Settings**. Each address’s interval starts at its latest update, including a manual update. After browser startup or re-enabling the extension, an overdue refresh is scheduled at least one minute later.
 
 After a schedule retrieval failure, the extension retries after one minute, up to three attempts per address in a cycle. After the third failure, the next cycle starts after the configured interval with a fresh counter. A successful update, including a manual update, resets the counter and resumes the normal interval. Failed attempts do not change the last successful update time. Building selection accounts for spacing and lookalike Latin and Ukrainian letters, but never substitutes a different number, letter, or suffix.
 
 If DTEK successfully loads a list without the requested locality, street, or building, a notice appears below the address card and its corresponding form field. This is not a request failure: minute retries are skipped, and the address is checked again at the normal interval or manually. Saved schedules remain available.
 
-An open tab showing the exact address is used first, then another address’s page in the same DTEK region. Only when neither exists is a tab for another DTEK region reused. If no DTEK schedule tabs are open, the extension creates a temporary background tab without selecting it and closes it after the refresh finishes. If you visit that tab even once, it stays open. Unrelated websites and tab focus are left alone; existing tabs keep the last loaded address and region afterwards. Each address loads a fresh document, as with manual refresh.
+An open tab showing the exact address is used first, then another address’s page in the same DTEK region. Only when neither exists is a tab for another DTEK region reused. If no DTEK schedule tabs are open, the extension creates a temporary background tab without selecting it and closes it after the refresh finishes. A temporary tab is also used when the existing page cannot serve this copy: its content script is unavailable or another installed copy controls it. If you visit that tab even once, it stays open. Unrelated websites and tab focus are left alone; existing tabs keep the last loaded address and region afterwards. Each address loads a fresh document, as with manual refresh.
 
 Tabs unloaded from memory (`discarded`) are reloaded in the background without changing focus. Frozen tabs are reloaded to try to wake them. If a tab cannot be woken or background tab creation is blocked, a notice with an **Open** button appears below the affected address. The button opens and selects the DTEK page and retrieves the schedule for that address again. If the site cannot work in the background, the same retry limit applies. Manual address input stops the current refresh; another refresh is allowed after 30 seconds without input or after switching away from that tab. Chrome must be running; computer sleep or suspended tabs may delay updates.
 
@@ -161,14 +161,38 @@ Third-party components retain their own licenses: [qrcode-generator — MIT](ven
 
 To install from source, select the repository folder in the **Load unpacked** step.
 
+The extension runs directly from source without a bundler or framework. The main boundaries are:
+
+| Location | Responsibility |
+| --- | --- |
+| `popup.js` | Screen navigation, address form lifecycle and coordinating UI components |
+| `ui/` | Address list/menu, calendar, sharing, settings, archives and DTEK notices; each factory owns its component state |
+| `popup.css`, `styles/` | Stylesheet entry point, theme tokens, shared controls and component styles |
+| `address-*.js`, `dtek-schedule.js` | Address identity, storage, navigation and schedule data |
+| `background.js`, `auto-refresh.js` | Browser events and automatic refresh jobs |
+| `dtek-content-script.js`, `page-ownership.js` | DTEK page integration and coordination between installed copies |
+| `scripts/`, `tests/` | Development tools, package discovery and regression checks |
+
+Load UI factories before `popup.js` in `popup.html`. Share actions through explicit callbacks; keep component state private and persistent data in the storage service. Keep DTEK page access in content scripts and tab operations in the background/navigation services.
+
+Define shared colors, fonts and common radii in `styles/theme.css`. Keep component rules in their own stylesheets and preserve import order in `popup.css`. Asset URLs are relative to each stylesheet. Static appearance belongs in CSS; JavaScript sets only measured positions and sizes.
+
+`npm run check` parses JavaScript, verifies vendored modules and runs the unit/integration checks, including localization and package asset references. Browser scenarios use isolated in-memory storage and a fake clipboard:
+
+```sh
+npx playwright install chromium
+npm run test:browser
+```
+
+Set `CHROME_PATH` to use an existing Chrome/Chromium executable. CI runs both check commands. Release packaging discovers runtime files in the root and asset directories through `scripts/extension-package.cjs`; new UI modules and nested stylesheet assets are checked before packaging.
+
 QR codes use [qrcode-generator v3.4.0](https://github.com/yuriyapostol/qrcode-generator/tree/v3.4.0), declared in `package.json`. Required modules are committed in `vendor/`, so installing the extension needs no npm or build step.
 
 Development checks:
 
 ```sh
 npm ci --ignore-scripts
-npm run vendor:check
-npm test
+npm run check
 ```
 
 To update the library, replace `<version>` with its version number:

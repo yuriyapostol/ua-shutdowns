@@ -25,10 +25,12 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
-      - name: Verify vendored QR modules
-        run: npm run vendor:check
-      - name: Run tests
-        run: npm test
+      - name: Check source, vendored modules and tests
+        run: npm run check
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium
+      - name: Run browser tests
+        run: npm run test:browser
       - name: Read published release tags
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,10 +55,9 @@ jobs:
           print(f'Release notes: {previous or "first release"} → {version}')
           notes = render_release_notes(version, Path.cwd(), previous)
           (Path(os.environ['RUNNER_TEMP']) / 'release-notes.md').write_text(notes, encoding='utf-8')
+          files = json.loads(subprocess.check_output(['node', 'scripts/extension-package.cjs'], text=True))
           subprocess.run([
-              'git', 'archive', '--format=zip', '--output=ua-shutdowns-' + version + '.zip', 'HEAD',
-              'manifest.json', 'i18n-catalogs.js', 'i18n.js', 'background.js', 'dtek-sites.js', 'dtek-schedule.js', 'address-settings.js', 'address-identity.js', 'address-navigation.js', 'address-setup.js', 'auto-refresh.js', 'page-ownership.js', 'dtek-content-script.js', 'dtek-list-status.js', 'dtek-popup-closer.js',
-              'popup.html', 'popup.css', 'popup.js', 'schedule-sharing.mjs', 'vendor', '_locales', 'images', 'fonts', 'LICENSE', 'PRIVACY.md', 'PRIVACY.uk.md', 'README.md', 'README.uk.md', 'CHANGELOG.md', 'CHANGELOG.uk.md', 'TRANSLATING.md', 'TRANSLATING.uk.md'
+              'git', 'archive', '--format=zip', '--output=ua-shutdowns-' + version + '.zip', 'HEAD', *files
           ], check=True)
           # Check every manifest entry point, including scripts in MAIN world.
           with zipfile.ZipFile('ua-shutdowns-' + version + '.zip') as package:

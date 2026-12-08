@@ -2,6 +2,14 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 1.1.1 — 2026-12-09
+
+- Added fallback schedule retrieval in a temporary background tab when the open DTEK tab is unavailable to the extension. Manual address input remains protected.
+- Applied a consistent font throughout the interface, including buttons and form fields. Reduced home screen spacing so two addresses in different regions fit without scrolling when the heading wraps to two lines.
+- Removed persistent highlighting of the address shown on DTEK: card borders highlight only on hover.
+- Address cards without a retrieved outage group now show “unknown group” instead of “group —”. Added the corresponding text in all eleven languages.
+- Reorganized interface code and styles, added source syntax checks, release package checks and browser scenarios to CI, and updated developer documentation and localized store screenshots.
+
 ## 1.1.0 — 2026-12-08
 
 - Added an address menu for editing, moving and deleting addresses. Regional address order is saved; unavailable movement items are hidden. Deletion with confirmation is available from the home screen menu instead of the editing form.

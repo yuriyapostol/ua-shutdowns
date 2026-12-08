@@ -8,11 +8,12 @@ Rozšíření umožňuje:
 • Kopírovat rozvrh jako text a přenést jej do telefonu pomocí QR kódu.
 • Volitelně zavírat vyskakovací okna na webech DTEK, která brání prohlížení.
 
-Novinky ve verzi 1.1.0:
+Novinky ve verzi 1.1.*:
 • Přidána nabídka adresy pro úpravu, změnu pořadí a smazání.
 • Přidána krátká textová šablona pro sdílení rozvrhu.
 • Po obnovení webu se opět vyplní první adresa regionu.
 • Aktualizován vzhled a upřesněny překlady.
+• Vylepšena automatická aktualizace rozvrhů.
 
 Podporuje DTEK v Kyjevě a v Kyjevské, Dněpropetrovské, Oděské a Doněcké oblasti. Adresy zadávejte ukrajinsky, stejně jako na webu DTEK.
 

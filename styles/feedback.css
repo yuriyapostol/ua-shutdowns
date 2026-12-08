@@ -1,0 +1,143 @@
+#status {
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+
+#status[data-error='true'] {
+  color: var(--color-error);
+}
+
+.popup-notice .checkbox-row {
+  margin: 12px 0 0;
+  text-align: start;
+}
+
+#popup-notice > .explanation {
+  text-align: start;
+}
+
+.address-lookup-issue, .field-lookup-issue {
+  padding: 8px 12px;
+  border-radius: var(--radius-message);
+}
+
+.address-lookup-issue {
+  margin: -2px 0 12px;
+}
+
+.field-lookup-issue {
+  margin: -2px 0 16px;
+}
+
+#house-lookup-issue {
+  margin-top: 14px;
+}
+
+.address-refresh-issue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.address-refresh-issue span {
+  flex: 1;
+}
+
+.address-refresh-issue button {
+  flex-shrink: 0;
+  background: var(--color-primary);
+}
+
+.address-refresh-issue button:not(:disabled):hover {
+  background: var(--color-primary-active);
+}
+
+.address-refresh-issue button:not(:disabled):active {
+  background: var(--color-primary-pressed);
+}
+
+.address-form-site-issue {
+  margin: -2px 0 16px;
+}
+
+#status:empty {
+  display: none;
+}
+
+#status[data-inline='true'] {
+  margin: 16px 0 0;
+}
+
+.popup-notice-row {
+  align-items: flex-start;
+}
+
+.popup-notice-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.popup-notice-content > span {
+  display: block;
+}
+
+.region-assignment-issue {
+  margin-bottom: 12px;
+}
+
+.address-lookup-issue, .field-lookup-issue, .feedback-message {
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.address-feedback {
+  margin: -2px 0 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+#status[data-inline='true'][data-tone='warning'],
+#status[data-inline='true'][data-tone='error'],
+.feedback-message[data-tone='warning'], .feedback-message[data-tone='error'] {
+  text-align: start;
+  padding: 8px 12px;
+  border-radius: var(--radius-message);
+  overflow-wrap: anywhere;
+}
+
+.address-lookup-issue, .field-lookup-issue,
+#status[data-inline='true'][data-tone='warning'],
+.feedback-message[data-tone='warning'] {
+  background: var(--color-warning-surface);
+  color: var(--color-warning-text);
+}
+
+#status[data-inline='true'][data-tone='error'],
+.feedback-message[data-tone='error'] {
+  background: var(--color-error-surface);
+  color: var(--color-error);
+}
+
+#date-feedback {
+  margin: 0 0 16px;
+}
+
+.settings-field-issue {
+  margin: 0 0 16px;
+}
+
+#auto-refresh-hint:has(+ .settings-field-issue:not([hidden])) {
+  margin-bottom: 8px;
+}
+
+.settings-save-error {
+  margin: 16px 0 0;
+}
+
+#archives-feedback #status, #archive-delete-feedback #status {
+  text-align: start;
+}

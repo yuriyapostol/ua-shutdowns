@@ -25,7 +25,7 @@ async () => {
   assert(!byId('save-address').disabled, 'The save button must be active immediately when adding an address');
   set('region','dnem'); set('city','Тестове місто'); set('street','Тестова <b>назва</b>'); set('house','45');
   submit();
-  await wait(()=>!byId('home-view').hidden);
+  await wait(()=>!byId('home-view').hidden && !byId('add-address').disabled);
   assert(window.previewData.scheduleData.addresses.length === 4, 'Address must be saved');
   assert(document.querySelectorAll('.address-group').length === 3, 'New group must appear');
   assert(!document.querySelector('.address-card b'), 'Saved text must not be rendered as HTML');
@@ -45,7 +45,7 @@ async () => {
   set('region','dnem');
   assert(!byId('city').readOnly && byId('city').value==='Тестове місто', 'Switching away from Kyiv must restore the draft city');
   set('house','46'); submit();
-  await wait(()=>!byId('home-view').hidden);
+  await wait(()=>!byId('home-view').hidden && !byId('add-address').disabled);
   assert(window.previewData.scheduleData.addresses.find(a=>a.id===saved.id).house==='46', 'Edit must preserve ID');
   byId('open-settings').click();
   assert(!byId('settings-view').hidden && byId('form-view').hidden, 'Settings must be a separate screen');
@@ -76,7 +76,7 @@ async () => {
   assert(!byId('home-view').hidden && byId('delete-view').hidden, 'Back must return home');
   assert(window.previewData.scheduleData.addresses.length===4, 'Cancelling must preserve the address');
   remove(); byId('confirm-delete').click();
-  await wait(()=>!byId('home-view').hidden);
+  await wait(()=>!byId('home-view').hidden && !byId('add-address').disabled);
   assert(window.previewData.scheduleData.addresses.length===3, 'Confirmed deletion must persist');
   assert(!window.previewData.scheduleData.addresses.some(a=>a.id===saved.id), 'The correct address must be removed');
   const write = chrome.storage.local.set;

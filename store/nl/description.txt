@@ -8,11 +8,12 @@ Met de extensie kun je:
 • Een schema als tekst kopiëren en met een QR-code naar je telefoon overbrengen.
 • Desgewenst pop-ups op DTEK-websites sluiten die het bekijken hinderen.
 
-Nieuw in versie 1.1.0:
+Nieuw in versie 1.1.*:
 • Adresmenu toegevoegd voor bewerken, herschikken en verwijderen.
 • Kort tekstsjabloon toegevoegd om schema’s te delen.
 • Na het herladen van de website wordt weer het eerste adres van de regio ingevuld.
 • Vormgeving bijgewerkt en vertalingen verbeterd.
+• Automatisch vernieuwen van schema’s verbeterd.
 
 Ondersteunt DTEK in Kyiv en de oblasten Kyiv, Dnipropetrovsk, Odesa en Donetsk. Voer adressen in het Oekraïens in, zoals op de DTEK-website.
 

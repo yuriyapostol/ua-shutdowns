@@ -1,0 +1,126 @@
+#address-list :is(.share-schedule, .edit-address) {
+  background: transparent;
+}
+
+#address-list :is(.share-schedule, .edit-address):not(:disabled):is(:hover, :focus-visible, :active, [aria-expanded='true']) {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.share-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0 5px 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  cursor: text;
+}
+
+.share-text {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  min-height: 84px;
+  max-height: 260px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: var(--field-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  resize: none;
+}
+
+.share-text:focus {
+  outline: none;
+}
+
+.share-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-block: 5px;
+}
+
+.share-actions .share-copy {
+  background: transparent;
+}
+
+.share-actions .share-copy:not(:disabled):is(:hover, :focus-visible, :active) {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.share-qr-frame {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.qr-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: solid var(--color-subtle);
+  pointer-events: none;
+}
+
+.qr-corner-top-left {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 10px;
+}
+
+.qr-corner-top-right {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 10px;
+}
+
+.qr-corner-bottom-left {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 10px;
+}
+
+.qr-corner-bottom-right {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 10px;
+}
+
+.share-qr svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+#share-qr-status {
+  text-align: center;
+}
+
+.share-hint {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.share-copy-status {
+  margin: -4px 0 16px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
