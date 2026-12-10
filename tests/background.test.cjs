@@ -13,6 +13,20 @@ const navigation = readFileSync(require.resolve('../address-navigation.js'), 'ut
 const url = 'https://www.dtek-krem.com.ua/ua/shutdowns';
 const sender = { frameId: 0, url, tab: { id: 7 } };
 
+test('refresh status belongs to its document and ignores completion from an older attempt', async () => {
+  const p = setup();
+  p.sessionData['address-for-tab:7'] = { id: 'fixture', region: 'krem', pageToken: 'page' };
+  const state = { type: 'address-refresh-state', addressId: 'fixture', pageToken: 'page', refreshToken: 'first', loading: true };
+  assert.equal((await p.send(sender, state)).ok, true);
+  assert.equal(p.sessionData['address-loading:7'].id, 'fixture');
+  await p.send(sender, { ...state, refreshToken: 'second' });
+  await p.send(sender, { ...state, loading: false });
+  assert.equal(p.sessionData['address-loading:7'].refreshToken, 'second');
+  assert.equal((await p.send(sender, { ...state, pageToken: 'old' })).ok, false);
+  await p.send(sender, { ...state, refreshToken: 'second', loading: false });
+  assert.equal(p.sessionData['address-loading:7'], undefined);
+});
+
 function setup(initial = {}, options = {}) {
   const data = structuredClone(initial);
   if (data.addresses) { data.scheduleData = fixtureState(data.addresses); delete data.addresses; }
@@ -35,6 +49,7 @@ function setup(initial = {}, options = {}) {
     runtime: { async sendMessage(message) { assert.equal(message.type, 'refresh-popup-notice'); if (options.popupOpen) return { ok: true }; throw new Error('Popup is not open'); }, id: 'fixture', getURL: path => 'chrome-extension://fixture/' + path,
       onMessage: { addListener(fn) { listener = fn; } } },
     tabs: { async sendMessage(id, message) {
+      if (message.type === 'read-address-page' && options.disconnected) throw Error('Receiving end does not exist');
       if (options.automatic && message.type === 'auto-refresh-state') return structuredClone(pageState);
       if (options.automatic && message.type === 'auto-refresh-address') {
         calls.push({ automatic: message.address.id });
@@ -258,6 +273,30 @@ test('regional setup serves an incomplete draft instead of a saved address and r
   assert.deepEqual(p.calls, [{ reload: 7 }, 3]);
 });
 
+test('restoring a disconnected existing DTEK page reloads that tab and preserves editing fields', async () => {
+  const p = setup({ addresses: savedAddresses }, { disconnected: true });
+  const fields = { ...savedAddresses[0], house: '18' };
+  const result = await p.send(popupSender, { type: 'restore-address-page', tabId: 7, fields, editingId: 'first', editingRevision: 1 });
+  assert.equal(result.ok, true);
+  assert.equal(result.reloading, true);
+  assert.deepEqual(p.calls, [{ reload: 7 }]);
+  assert.equal(p.sessionData['address-add-draft'].fields.house, '18');
+  assert.equal(p.sessionData['address-add-draft'].editingId, 'first');
+  assert.equal(p.sessionData['address-add-draft'].tabId, 7);
+  assert.equal(p.data.scheduleData.addresses[0].house, savedAddresses[0].house);
+});
+
+test('restoring a responsive page avoids reload, and a wrong region cannot be restored', async () => {
+  const p = setup({ addresses: savedAddresses });
+  const fields = savedAddresses[0];
+  const result = await p.send(popupSender, { type: 'restore-address-page', tabId: 7, fields });
+  assert.equal(result.page.ok, true);
+  assert.deepEqual(p.calls, []);
+  const rejected = await p.send(popupSender, { type: 'restore-address-page', tabId: 7, fields: { ...fields, region: 'oem' } });
+  assert.equal(rejected.ok, false);
+  assert.deepEqual(p.calls, []);
+});
+
 test('opening a saved address discards an unfinished addition so it cannot shadow the selection', async () => {
   const p = setup({ addresses: savedAddresses });
   p.sessionData['address-add-draft'] = { fields: { region: 'krem', city: '', street: '', house: '' }, tabId: 7, resume: true };
@@ -266,17 +305,20 @@ test('opening a saved address discards an unfinished addition so it cannot shado
   assert.equal((await p.send(sender, { type: 'get-page-address', pageToken: 'next' })).address.id, 'second');
 });
 
-test('capturing a new address binds the existing document and stores its schedule without navigation', async () => {
+for (const type of ['capture-new-address', 'capture-saved-address']) {
+test(`${type} binds the existing document and confirms its queue and schedule without navigation`, async () => {
   const p = setup({ addresses: savedAddresses });
   p.sessionData['address-for-tab:7'] = { id: 'first', region: 'krem' };
-  const result = await p.send(popupSender, { type: 'capture-new-address', addressId: 'second', tabId: 7, pageToken: 'same-document' });
+  const result = await p.send(popupSender, { type, addressId: 'second', tabId: 7, pageToken: 'same-document' });
   assert.equal(result.ok, true); assert.equal(result.captured, true);
   assert.deepEqual(p.calls, [{ capture: 7, addressId: 'second', pageToken: 'same-document' }]);
   assert.equal(p.sessionData['address-for-tab:7'].id, 'second');
   const selected = await p.send(sender, { type: 'get-page-address' });
   assert.equal(selected.address.queue, '4.2');
+  assert.equal(selected.address.queueVerified, true);
   assert.deepEqual(selected.address.schedules['2026-11-15'].lines, [[]]);
 });
+}
 
 test('a failed capture restores the tab selection and stores no schedule', async () => {
   const p = setup({ addresses: savedAddresses }, { capture: { ok: false } });

@@ -35,7 +35,10 @@ test('address menu supports ordering, keyboard, editing and confirmed deletion',
       window.chrome = {
         storage: { local: storage(initial), session: storage({}), onChanged: { addListener() {} } },
         i18n: { getUILanguage: () => 'uk', getMessage: key => catalog[key]?.message || '' },
-        runtime: { getManifest: () => ({ version: '1.0.0' }), onMessage: { addListener() {} }, sendMessage: async () => ({ ok: true }), getURL: path => 'http://localhost/' + path },
+        runtime: { getManifest: () => ({ version: '1.0.0' }), onMessage: { addListener() {} }, sendMessage: async message => {
+          if (message.type === 'open-address' && window.pendingRefresh) return window.pendingRefresh;
+          return { ok: true };
+        }, getURL: path => 'http://localhost/' + path },
         tabs: { query: async () => [], onActivated: { addListener() {} }, onUpdated: { addListener() {} } }
       };
     }, { data: { scheduleData: state, interfaceLanguage: 'uk' }, catalog: require('../_locales/uk/messages.json') });
@@ -66,6 +69,21 @@ test('address menu supports ordering, keyboard, editing and confirmed deletion',
       getComputedStyle(button).backgroundColor === 'rgb(252, 232, 230)' && getComputedStyle(button).color === 'rgb(179, 38, 30)')), true);
     assert.equal(await page.locator('#open-settings .ui-icon').evaluate(icon => getComputedStyle(icon).opacity), '0.75');
     assert.equal(await page.locator('.address-refresh-icon .ui-icon').first().evaluate(icon => getComputedStyle(icon).opacity), '0.65');
+    await page.evaluate(() => {
+      window.pendingRefresh = new Promise(resolve => { window.finishRefresh = resolve; });
+    });
+    await page.locator('.address-refresh').first().click();
+    const loading = page.locator('.address-refresh-icon img.icon-loading');
+    await loading.waitFor();
+    assert.equal(await loading.count(), 1, 'Only the requested address shows loading');
+    assert.equal(await loading.getAttribute('src'), 'images/loading.svg');
+    await loading.evaluate(image => image.decode());
+    const firstFrame = await loading.screenshot();
+    await page.waitForTimeout(200);
+    assert.notDeepEqual(await loading.screenshot(), firstFrame, 'The embedded SVG animates in Chrome');
+    await page.evaluate(() => { window.finishRefresh({ ok: true }); window.pendingRefresh = null; });
+    await page.waitForFunction(() => !document.querySelector('.icon-loading'));
+    assert.equal(await page.locator('.address-refresh-icon .icon-refresh').count(), 3);
     await buttons.first().click();
     assert.deepEqual(await menu.getByRole('menuitem').allTextContents(), ['Редагувати', 'Перемістити нижче', 'Видалити']);
     assert.deepEqual(await menu.getByRole('menuitem').evaluateAll(items => items.map(item => item.getBoundingClientRect().height)), [40, 40, 40]);

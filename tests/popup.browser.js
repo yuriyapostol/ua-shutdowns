@@ -9,8 +9,9 @@ async () => {
   };
   const byId = id => document.getElementById(id);
   const set = (id, value) => { byId(id).value = value; byId(id).dispatchEvent(new Event('change', { bubbles: true })); };
-  const submit = () => {
+  const submit = async (confirm = false) => {
     byId('address-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    if (confirm) await wait(() => !byId('identity-confirm-view').hidden);
     if (!byId('identity-confirm-view').hidden) byId('confirm-address-correction').click();
   };
   assert(document.querySelectorAll('.address-group').length === 2, 'Addresses must be grouped by region');
@@ -24,7 +25,7 @@ async () => {
   assert(!byId('form-view').hidden && byId('home-view').hidden, 'Add screen must be separate');
   assert(!byId('save-address').disabled, 'The save button must be active immediately when adding an address');
   set('region','dnem'); set('city','Тестове місто'); set('street','Тестова <b>назва</b>'); set('house','45');
-  submit();
+  await submit();
   await wait(()=>!byId('home-view').hidden && !byId('add-address').disabled);
   assert(window.previewData.scheduleData.addresses.length === 4, 'Address must be saved');
   assert(document.querySelectorAll('.address-group').length === 3, 'New group must appear');
@@ -44,7 +45,7 @@ async () => {
   assert(byId('city').readOnly && byId('city').value==='Київ', 'Kyiv city must be fixed');
   set('region','dnem');
   assert(!byId('city').readOnly && byId('city').value==='Тестове місто', 'Switching away from Kyiv must restore the draft city');
-  set('house','46'); submit();
+  set('house','46'); await submit(true);
   await wait(()=>!byId('home-view').hidden && !byId('add-address').disabled);
   assert(window.previewData.scheduleData.addresses.find(a=>a.id===saved.id).house==='46', 'Edit must preserve ID');
   byId('open-settings').click();
@@ -88,7 +89,7 @@ async () => {
   byId('nav-back').click();
   findCard('12 А').querySelector('.edit-address').click();
   document.querySelector('#address-menu [role=menuitem]').click();
-  set('house','88'); submit();
+  set('house','88'); await submit(true);
   await wait(()=>byId('status').dataset.error==='true' && !byId('nav-back').disabled);
   assert(byId('house').value==='88', 'A failed save must preserve the edit draft');
   assert(!byId('save-address').disabled, 'A failed save must allow retrying the changed draft');

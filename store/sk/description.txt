@@ -14,6 +14,9 @@ Novinky vo verzii 1.1.*:
 • Po obnovení webu sa opäť vyplní prvá adresa regiónu.
 • Aktualizovaný vzhľad a spresnené preklady.
 • Vylepšená automatická aktualizácia rozvrhov.
+• Pridané indikátory načítavania pri aktualizácii rozvrhov a ukladaní adries.
+• Opravené prípady, keď sa zmeny adresy neprenášali na web DTEK a po uložení zostávalo upozornenie na neoverenú skupinu odstávok.
+• Po aktualizácii rozšírenia sa automaticky obnoví spojenie s už otvorenou stránkou DTEK.
 
 Podporuje DTEK v Kyjeve a v Kyjevskej, Dnepropetrovskej, Odeskej a Doneckej oblasti. Adresy zadávajte v ukrajinčine, rovnako ako na webe DTEK.
 

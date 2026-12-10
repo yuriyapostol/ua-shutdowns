@@ -14,6 +14,9 @@ Nowości w wersji 1.1.*:
 • Po odświeżeniu strony ponownie uzupełniany jest pierwszy adres regionu.
 • Odświeżono wygląd i poprawiono tłumaczenia.
 • Usprawniono automatyczne odświeżanie harmonogramów.
+• Dodano wskaźniki ładowania podczas aktualizacji harmonogramów i zapisywania adresów.
+• Naprawiono przypadki, w których zmiany adresu nie były przekazywane na stronę DTEK, a po zapisaniu nadal wyświetlało się ostrzeżenie o niepotwierdzonej grupie wyłączeń.
+• Po aktualizacji rozszerzenia połączenie z już otwartą stroną DTEK jest przywracane automatycznie.
 
 Obsługuje DTEK w Kijowie oraz obwodach kijowskim, dniepropetrowskim, odeskim i donieckim. Wpisuj adresy po ukraińsku, tak jak na stronie DTEK.
 

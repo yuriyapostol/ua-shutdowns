@@ -2,6 +2,13 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 1.1.2 — 2026-12-11
+
+- Added an animated loading indicator beside an address during manual and automatic schedule updates, and on the save button while address fields load or the address is being saved.
+- Restored synchronization of field changes with the open DTEK page during ordinary address editing. Saving waits for field loading to finish; if the current page cannot provide the data, a fresh update of the saved address starts for the open region.
+- After saving a corrected address, the outage group and schedule are read again from the DTEK page when its fields match the saved address. This clears the misleading unverified-group warning after successful verification on the website.
+- Added automatic recovery of the connection to an existing DTEK page after an extension update or loss of response from the page script. Opening the form reloads that same tab while preserving entered fields; responsive pages are not reloaded.
+
 ## 1.1.1 — 2026-12-09
 
 - Added fallback schedule retrieval in a temporary background tab when the open DTEK tab is unavailable to the extension. Manual address input remains protected.

@@ -15,7 +15,7 @@ const PopupAddressList = {
         addressRows.get(addressId)?.feedback?.remove();
       }, 3000);
     }
-    function render({ addresses, date, currentPage, refreshIssues, busy }) {
+    function render({ addresses, date, currentPage, refreshIssues, busy, loadingAddresses = new Set() }) {
       const container = byId('address-list');
       container.replaceChildren();
       addressRows.clear();
@@ -78,7 +78,14 @@ const PopupAddressList = {
           refresh.title = lastUpdated;
           refresh.setAttribute('aria-label', `${I18n.t(region.id ? 'address_refresh_action' : 'address_list_select_region_action')}: ${address.city}, ${address.street}, ${address.house}. ${lastUpdated}`);
           const refreshIcon = make('span', 'address-refresh-icon');
-          const refreshImage = makeIcon('refresh');
+          const loading = loadingAddresses.has(address.id);
+          refresh.setAttribute('aria-busy', String(loading));
+          const refreshImage = loading ? make('img', 'ui-icon icon-loading') : makeIcon('refresh');
+          if (loading) {
+            refreshImage.src = 'images/loading.svg';
+            refreshImage.alt = '';
+            refreshImage.setAttribute('aria-hidden', 'true');
+          }
           refreshIcon.append(refreshImage);
           const timestamp = make(label ? 'time' : 'span', 'address-refresh-time', label || I18n.t('address_last_updated_unknown'));
           if (label) timestamp.dateTime = new Date(updatedAt).toISOString();

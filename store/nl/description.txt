@@ -14,6 +14,9 @@ Nieuw in versie 1.1.*:
 • Na het herladen van de website wordt weer het eerste adres van de regio ingevuld.
 • Vormgeving bijgewerkt en vertalingen verbeterd.
 • Automatisch vernieuwen van schema’s verbeterd.
+• Laadindicatoren toegevoegd bij het bijwerken van schema’s en opslaan van adressen.
+• Gevallen verholpen waarbij adreswijzigingen niet naar de DTEK-website werden verstuurd en na het opslaan een waarschuwing over een onbevestigde afschakelgroep bleef staan.
+• De verbinding met een al geopende DTEK-pagina wordt na een extensie-update automatisch hersteld.
 
 Ondersteunt DTEK in Kyiv en de oblasten Kyiv, Dnipropetrovsk, Odesa en Donetsk. Voer adressen in het Oekraïens in, zoals op de DTEK-website.
 

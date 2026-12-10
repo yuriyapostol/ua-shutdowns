@@ -88,6 +88,11 @@ h1 {
   text-decoration: underline;
 }
 
+.project-footer a > span:last-child {
+  /* Center the visible Roboto glyphs against the icon. */
+  transform: translateY(1px);
+}
+
 .project-footer .ui-icon {
   width: 18px;
   height: 18px;

@@ -14,6 +14,9 @@ Neu in 1.1.*:
 • Nach dem Neuladen der Website wird wieder die erste Adresse der Region eingetragen.
 • Gestaltung aktualisiert und Übersetzungen verbessert.
 • Automatische Aktualisierung der Zeitpläne verbessert.
+• Ladeanzeigen beim Aktualisieren von Zeitplänen und Speichern von Adressen hinzugefügt.
+• Fälle behoben, in denen Adressänderungen nicht an die DTEK-Website übertragen wurden und nach dem Speichern weiterhin eine Warnung zur unbestätigten Abschaltgruppe angezeigt wurde.
+• Die Verbindung zu einer bereits geöffneten DTEK-Seite wird nach einem Erweiterungsupdate automatisch wiederhergestellt.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 

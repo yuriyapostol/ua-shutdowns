@@ -1,7 +1,7 @@
 'use strict';
 
 // Unfinished forms live only for this browser session, separately from saved
-// addresses and their history. Edits are staged only after explicitly opening the site.
+// addresses and their history. Edits are staged when fields change or the site is opened.
 const AddressSetup = {
   key: 'address-add-draft',
   contextKey: 'address-form-context',

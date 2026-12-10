@@ -79,7 +79,9 @@ For other changes, the extension shows **Before / After** and asks you to choose
 - **Correcting the address** — keep its history.
 - **This is a different place** — start a new history while keeping previous group archives.
 
-Changing a type (street → lane, city → village), a building letter or a digit may mean a different place. After such changes, open the address on the DTEK website to verify its group again.
+Changing a type (street → lane, city → village), a building letter or a digit may mean a different place. Edits synchronize with the open regional DTEK page. Saving waits for field loading to finish, then reads the group and schedule when the page matches the saved address. If the current regional page cannot provide the data, a fresh update is started. Otherwise, open the relevant regional website to verify the group.
+
+An animated indicator replaces the refresh icon during manual and automatic updates. The save button also shows it while fields load or the address is being saved.
 
 ### View schedules by date
 
@@ -145,7 +147,7 @@ Group archives contain no streets or buildings. Uninstalling the extension clear
 
 The information button before Settings opens Help with brief instructions, the extension version, developer details and links to the full documentation.
 
-If you installed the extension from an archive, download the new release ZIP and replace the files in the installation folder. Click the extension's reload button at `chrome://extensions` and reload any open DTEK pages.
+If you installed the extension from an archive, download the new release ZIP and replace the files in the installation folder. Click the extension's reload button at `chrome://extensions`. When you enter an address form, the extension checks the open regional DTEK page. If the page has lost its connection to the extension, that same tab reloads automatically while preserving the form fields. Responsive pages are not reloaded. You can also reload the DTEK page manually.
 
 If an address appears under **Select a regional operator**, edit it, select a region and save it.
 

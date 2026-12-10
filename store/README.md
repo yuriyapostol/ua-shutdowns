@@ -2,11 +2,11 @@
 
 **English** · [Українська](README.uk.md)
 
-Detailed listing descriptions cover every interface language shipped in version 1.1.1. They are plain text for pasting into the Developer Dashboard; repository changes do not update the store automatically.
+Detailed listing descriptions cover every interface language shipped in version 1.1.2. They are plain text for pasting into the Developer Dashboard; repository changes do not update the store automatically.
 
 Do not repeat the extension name as the first line of the detailed description: the store displays it separately from `extension_name`. Start with the explanation of what the extension helps users do.
 
-Browser sync uses the running screenshot Chrome profile and automatically detects the extension and dashboard controls. `npm run store:sync -- --preview` compares content without edits; `--apply` saves and verifies drafts without submitting for review. No manual selector setup is required. See the [quick guide](SYNC.md).
+Browser sync uses the running screenshot Chrome profile and automatically detects the extension and dashboard controls. `npm run store:sync -- --preview --text-only` compares content without edits; `--apply --text-only` saves and verifies drafts without submitting for review. No manual selector setup is required. See the [quick guide](SYNC.md).
 
 Promotional banners are shared across locales in Chrome Web Store. The translated banners below are alternatives; choose one shared banner. Descriptions and screenshots can be localized.
 
@@ -49,25 +49,25 @@ Upload the extension ZIP, select each supported listing language and paste its d
 
 Descriptions link to existing English or Ukrainian documentation and clearly label its language. The public policy is maintained in those two languages. Do not imply that help or policies have additional translations.
 
-The descriptions briefly explain the main features, supported regions, refresh requirements and privacy. The “New in 1.1.*” section keeps the user-facing changes from 1.1.0 and adds the automatic refresh improvement from 1.1.1. Keep this section cumulative for the 1.1 series in all eleven languages; technical details belong in the changelog and developer documentation.
+The descriptions briefly explain the main features, supported regions, refresh requirements and privacy. The “New in 1.1.*” section keeps the user-facing changes from 1.1.0 and adds loading indicators, address editing fixes and reconnection to existing DTEK pages from 1.1.2. Keep this section cumulative for the 1.1 series in all eleven languages; technical details belong in the changelog and developer documentation.
 
-The materials reflect version **1.1.1**. GitHub Release includes two separate archives:
+The materials reflect version **1.1.2**. Existing screenshots are retained for this release; do not regenerate or upload replacements. GitHub Release includes two separate archives:
 
-- `ua-shutdowns-1.1.1.zip`: upload this extension package on the dashboard’s Package tab.
-- `ua-shutdowns-store-1.1.1.zip`: unpack this handoff archive; it contains all eleven descriptions, screenshots, privacy guidance and the complete bilingual release notes. It is not an extension package.
+- `ua-shutdowns-1.1.2.zip`: upload this extension package on the dashboard’s Package tab.
+- `ua-shutdowns-store-1.1.2.zip`: unpack this handoff archive; it contains all eleven descriptions, screenshots, privacy guidance and the complete bilingual release notes. It is not an extension package.
 
-After uploading the ZIP, compare descriptions and screenshots with `npm run store:sync -- --preview`, then save drafts with `npm run store:sync -- --apply` when ready. The command never submits for review. Check Privacy practices separately; 1.1.1 adds no permissions or host access. Automatic refresh may open a temporary background DTEK tab and close it after updating; a tab the user activates stays open. Session storage also retains unfinished address forms and update notices; see the updated privacy guidance. Uploading the ZIP does not update listing text or images. See the [sync guide](SYNC.md).
+After uploading the ZIP, compare descriptions with `npm run store:sync -- --preview --text-only`, then save drafts with `npm run store:sync -- --apply --text-only` when ready. The command never submits for review. Check Privacy practices separately; 1.1.2 adds no permissions or host access. Automatic refresh may open a temporary background DTEK tab and close it after updating; a tab the user activates stays open. Session storage also retains unfinished address forms and update notices; see the updated privacy guidance. Uploading the ZIP does not update listing text or images. See the [sync guide](SYNC.md).
 
-GitHub notes automatically use the preceding published stable GitHub release, rather than the preceding commit or changelog heading. With 1.1.0 as the previous release, 1.1.1 includes only its own changes; an older previous release also includes the intermediate versions. A Web Store release can lag behind GitHub; confirm its published version in the dashboard before updating the listing. Preview any needed range with `python3 scripts/release_notes.py 1.1.1 --previous-version 1.1.0`.
+GitHub notes automatically use the preceding published stable GitHub release, rather than the preceding commit or changelog heading. With 1.1.1 as the previous release, 1.1.2 includes only its own changes; an older previous release also includes the intermediate versions. A Web Store release can lag behind GitHub; confirm its published version in the dashboard before updating the listing. Preview any needed range with `python3 scripts/release_notes.py 1.1.2 --previous-version 1.1.1`.
 
 Validation: `node scripts/check-locales.cjs` checks catalog completeness, name/summary limits and that each existing store locale has a nonempty description and a matching interface catalog. When adding a language, review description parity and the store's detailed-description limit as well.
 
-## Publishing update 1.1.1
+## Publishing update 1.1.2
 
-1. Upload `ua-shutdowns-1.1.1.zip` on the Package tab. The package includes all eleven supported languages.
-2. Run `npm run store:sync -- --preview` to compare materials, then `npm run store:sync -- --apply` when ready to save descriptions and localized screenshots as drafts.
+1. Upload `ua-shutdowns-1.1.2.zip` on the Package tab. The package includes all eleven supported languages.
+2. Run `npm run store:sync -- --preview --text-only` to compare materials, then `npm run store:sync -- --apply --text-only` when ready to save descriptions as drafts.
 3. Review the listing preview and the “New in 1.1.*” sections. The promotional banner is shared across locales; select one prepared variant.
 4. Check Privacy practices and the policy link. No new permissions or host access were added; the policy documents temporary background tabs and unfinished address forms.
 5. Submit for review only after release preparation is complete. The sync script does not submit the update.
 
-The “New in 1.1.*” section keeps all previous 1.1.0 items and adds the automatic schedule refresh improvement in 1.1.1. Exclude assumptions about problem causes, minor visual changes and technical details. Describe confirmed changes fully in the changelogs.
+The “New in 1.1.*” section keeps all previous 1.1.0 items and adds loading indicators, address editing fixes and reconnection to existing DTEK pages in 1.1.2. Exclude assumptions about problem causes, minor visual changes and technical details. Describe confirmed changes fully in the changelogs.

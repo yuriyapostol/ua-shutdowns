@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="none">
+  <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="2" stroke-linecap="butt" pathLength="100" stroke-dasharray="85 15" transform="rotate(16.60155 12 12)">
+    <animate attributeName="stroke-dasharray" values="85 15;15 85;85 15" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1" dur="1.4s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-dashoffset" values="0;-70;-100" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1" dur="1.4s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" from="16.60155 12 12" to="376.60155 12 12" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+</svg>

@@ -14,6 +14,7 @@
   let pendingAddress = null;
   let addresses = [];
   let refreshIssues = {};
+  const requestingRefresh = new Set();
   let currentPage = null;
   let currentPageRead = 0;
   let editingId = null;
@@ -28,6 +29,11 @@
   let setupDirty = false;
   let setupWork;
   let setupWorkEpoch = -1;
+  const formLoadingRequests = new Set();
+  let pendingPreviewEpoch = null;
+  let saveIconLoading = false;
+  const pageRecovery = new Map();
+  let reloadingAddressPage = null;
   let setupFields = '';
   let previewIssue = null;
   let fieldIssues = {};
@@ -94,17 +100,42 @@
   }
   function updateSaveButton() {
     const changed = hasAddressChanges();
-    byId('save-address').disabled = busy || (editingId !== null && !changed);
+    const loading = busy || reloadingAddressPage !== null || pendingPreviewEpoch === setupEpoch ||
+      [...formLoadingRequests].some(request => request.epoch === setupEpoch);
+    byId('save-address').setAttribute('aria-busy', String(loading));
+    if (loading !== saveIconLoading) {
+      saveIconLoading = loading;
+      const icon = loading ? make('img', 'ui-icon icon-loading') : PopupDom.makeIcon('check');
+      if (loading) {
+        icon.src = 'images/loading.svg';
+        icon.alt = '';
+        icon.setAttribute('aria-hidden', 'true');
+      }
+      byId('save-address').replaceChildren(icon);
+    }
+    byId('save-address').disabled = busy || reloadingAddressPage !== null || (editingId !== null && !changed);
     byId('save-address').dataset.current = String(!busy && editingId !== null && !changed);
     const label = I18n.t(editingId === null ? 'address_setup_save_action' : 'address_form_save_action');
     byId('save-address').title = label;
     byId('save-address').setAttribute('aria-label', label);
+  }
+  async function withFormLoading(epoch, work) {
+    const request = { epoch };
+    formLoadingRequests.add(request);
+    updateSaveButton();
+    try { return await work(); }
+    finally {
+      formLoadingRequests.delete(request);
+      if (pendingPreviewEpoch === epoch) pendingPreviewEpoch = null;
+      updateSaveButton();
+    }
   }
   function show(view, title) {
     addressMenu.close(false);
     if (view !== 'settings') settings.clearFailure();
     sharing.viewChanged(view);
     if (view !== 'form') {
+      reloadingAddressPage = null;
       setupEpoch++; clearTimeout(setupTimer);
       if (additionOpen || setupEditing) { additionOpen = false; setupEditing = false; void discardDraft().catch(() => {}); }
     }
@@ -146,7 +177,13 @@
   function render() {
     addressMenu.close(false);
     calendar.render();
-    addressList.render({ addresses, date: calendar.value, currentPage, refreshIssues, busy });
+    const loadingAddresses = new Set(requestingRefresh);
+    for (const [key, value] of Object.entries(refreshIssues)) {
+      if (key.startsWith('address-loading:') || key.startsWith('address-for-tab:') && value?.pending) {
+        if (value?.id) loadingAddresses.add(value.id);
+      }
+    }
+    addressList.render({ addresses, date: calendar.value, currentPage, refreshIssues, busy, loadingAddresses });
   }
   async function refreshCurrentAddress() {
     const request = ++currentPageRead;
@@ -236,18 +273,40 @@
     return tab?.status === 'loading' && DtekSites.forUrl(url)?.id === region &&
       new URL(url).pathname.startsWith('/ua/shutdowns');
   }
+  function addressSiteOpen(tab, region) {
+    return DtekSites.forUrl(tab?.url)?.id === region && new URL(tab.url).pathname.startsWith('/ua/shutdowns');
+  }
   async function activeAddressPage() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (tab?.id == null) return { tab, page: null };
     try {
       const page = await chrome.tabs.sendMessage(tab.id, { type: 'read-address-page' }, { frameId: 0 });
-      return { tab, page: page?.ok ? page.fields : null, pageToken: page?.pageToken };
-    } catch { return { tab, page: null }; }
+      if (page?.ok) {
+        if (reloadingAddressPage === tab.id) { reloadingAddressPage = null; updateSaveButton(); }
+        return { tab, page: page.fields, pageToken: page.pageToken };
+      }
+    } catch { /* The document can outlive its extension's content script. */ }
+    const region = DtekSites.forUrl(tab.url);
+    if (!byId('form-view').hidden && region?.id === fields.region.value &&
+        new URL(tab.url).pathname.startsWith('/ua/shutdowns') && tab.status !== 'loading') {
+      if (!pageRecovery.has(tab.id)) {
+        if (editingForm()) setupEditing = true;
+        pageRecovery.set(tab.id, chrome.runtime.sendMessage({ type: 'restore-address-page', tabId: tab.id,
+          fields: formFields(), ...editingContext() }).catch(() => ({ ok: false })));
+      }
+      const result = await pageRecovery.get(tab.id);
+      if (result?.page?.ok) return { tab, page: result.page.fields, pageToken: result.page.pageToken };
+      if (result?.reloading) {
+        if (!byId('form-view').hidden) { reloadingAddressPage = tab.id; updateSaveButton(); }
+        return { tab: { ...tab, status: 'loading' }, page: null };
+      }
+    }
+    return { tab, page: null };
   }
   function synchronizeDraft(epoch = setupEpoch) {
     if (setupWorkEpoch === epoch) return setupWork;
     setupWorkEpoch = epoch;
-    setupWork = applyDraft(epoch);
+    setupWork = withFormLoading(epoch, () => applyDraft(epoch));
     return setupWork;
   }
   async function applyDraft(epoch) {
@@ -259,7 +318,8 @@
       if (!settingUp() || epoch !== setupEpoch || JSON.stringify(value) !== JSON.stringify(formFields())) return;
       if (page?.region !== value.region) {
         if (addressSiteLoading(tab, value.region)) { siteNotice(); return; }
-        siteNotice(I18n.t('address_setup_open_hint', [I18n.t('dtek_region_' + value.region + '_name')]), true);
+        siteNotice(addressSiteOpen(tab, value.region) ? I18n.t('address_setup_unavailable') :
+          I18n.t('address_setup_open_hint', [I18n.t('dtek_region_' + value.region + '_name')]), true);
         return;
       }
       if (previewIssue && JSON.stringify(previewIssue.fields) === JSON.stringify(value)) { siteNotice(); return; }
@@ -283,7 +343,10 @@
       }
     }
   }
-  async function checkEditingSite(epoch = setupEpoch) {
+  function checkEditingSite(epoch = setupEpoch) {
+    return withFormLoading(epoch, () => readEditingSite(epoch));
+  }
+  async function readEditingSite(epoch) {
     if (!editingForm() || epoch !== setupEpoch) return;
     const region = fields.region.value;
     if (!region) { siteNotice(); return; }
@@ -291,6 +354,7 @@
       const { tab, page } = await activeAddressPage();
       if (!editingForm() || epoch !== setupEpoch || fields.region.value !== region) return;
       if (page?.region === region || addressSiteLoading(tab, region)) siteNotice();
+      else if (addressSiteOpen(tab, region)) siteNotice(I18n.t('address_setup_unavailable'), true);
       else siteNotice(I18n.t('address_setup_open_hint', [I18n.t('dtek_region_' + region + '_name')]), true);
     } catch {
       if (editingForm() && epoch === setupEpoch) siteNotice(I18n.t('address_setup_unavailable'), true);
@@ -300,12 +364,15 @@
     updateSaveButton();
     if (validationAttempted) validateAddressFields();
     else refreshFieldIssue();
-    if (editingForm() && !setupEditing) { void checkEditingSite(++setupEpoch); return; }
+    if (editingForm()) setupEditing = true;
     if (!settingUp()) return;
     const value = JSON.stringify(formFields());
     if (value === setupFields) return;
     setupFields = value;
     const epoch = ++setupEpoch;
+    pendingPreviewEpoch = epoch;
+    updateSaveButton();
+    if (editingForm()) void readEditingSite(epoch);
     setupDirty = true;
     void persistDraft().catch(error => {
       if (settingUp() && epoch === setupEpoch) status(error.message || I18n.t('address_save_error'), true);
@@ -382,11 +449,12 @@
     updateSaveButton();
     show('form', editingId ? I18n.t('address_edit_screen_title') : I18n.t('address_add_screen_title'));
     refreshFieldIssue();
-    if (!address) void initializeAddition(seed, setupEpoch);
+    if (!address) void withFormLoading(setupEpoch, () => initializeAddition(seed, setupEpoch));
     else void checkEditingSite(setupEpoch);
   }
   async function openAddress(address, { automatic = false, view = false, viewScope = 'address' } = {}) {
     if (busy) return;
+    if (!view) requestingRefresh.add(address.id);
     setBusy(true);
     addressStatus(address.id, 'address_open_schedule_pending');
     try {
@@ -400,6 +468,7 @@
     } catch {
       addressStatus(address.id, 'address_open_schedule_retry_error', true);
     } finally {
+      requestingRefresh.delete(address.id);
       setBusy(false);
       if (!byId('home-view').hidden) render();
     }
@@ -499,23 +568,24 @@
       if (!draft.id) await refreshCurrentAddress();
       home();
       addressStatus(saved.id, 'address_save_success');
-      if (!draft.id) {
-        try {
-          await discardDraft();
-          const { tab, page, pageToken } = await activeAddressPage();
-          let captured = false;
-          if (page?.region === saved.region) {
-            const response = await chrome.runtime.sendMessage({ type: 'capture-new-address',
-              addressId: saved.id, tabId: tab.id, pageToken });
-            if (!response?.ok) throw new Error();
-            captured = response.captured;
-          }
-          if (!captured) await AddressNavigation.open(saved, { showAddresses: true });
-          addresses = await AddressSettings.list();
-          await refreshCurrentAddress();
-          render();
-        } catch { addressStatus(saved.id, 'address_setup_saved_retry', true); }
-      }
+      try {
+        if (!draft.id || setupEditing) await discardDraft();
+        const { tab, page, pageToken } = await activeAddressPage();
+        let captured = false;
+        const matches = draft.id ? AddressIdentity.matchesPage(saved, page) : page?.region === saved.region;
+        if (matches) {
+          const response = await chrome.runtime.sendMessage({ type: draft.id ? 'capture-saved-address' : 'capture-new-address',
+            addressId: saved.id, tabId: tab.id, pageToken });
+          if (!response?.ok) throw new Error();
+          captured = response.captured;
+        }
+        if (!captured && (!draft.id || page?.region === saved.region)) {
+          await AddressNavigation.open(saved, { showAddresses: true });
+        }
+        addresses = await AddressSettings.list();
+        await refreshCurrentAddress();
+        render();
+      } catch { addressStatus(saved.id, 'address_setup_saved_retry', true); }
     } catch (error) {
       reportAddressError(error);
     } finally { setBusy(false); }
@@ -530,6 +600,14 @@
       return;
     }
     try {
+      if (editingForm() && setupEditing) {
+        setBusy(true);
+        try {
+          clearTimeout(setupTimer);
+          if (setupDirty) await synchronizeDraft();
+          else if (setupWorkEpoch === setupEpoch) await setupWork;
+        } finally { setBusy(false); }
+      }
       const draft = { id: editingId, revision: originalAddress?.revision,
         fields: ScheduleStorage.profile(Object.fromEntries(Object.entries(fields).map(([key, input]) => [key, input.value]))) };
       if (originalAddress && AddressIdentity.requiresConfirmation(originalAddress, draft.fields)) {
@@ -604,13 +682,14 @@
     finally { setBusy(false); void notices.refresh(); }
   }
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'session' && Object.keys(changes).some(key => key.startsWith('automatic-refresh-issue:'))) {
+    const refreshStateKey = key => ['automatic-refresh-issue:', 'address-loading:', 'address-for-tab:'].some(prefix => key.startsWith(prefix));
+    if (area === 'session' && Object.keys(changes).some(refreshStateKey)) {
       for (const [key, change] of Object.entries(changes)) {
-        if (!key.startsWith('automatic-refresh-issue:')) continue;
+        if (!refreshStateKey(key)) continue;
         if (change.newValue) refreshIssues[key] = change.newValue;
         else delete refreshIssues[key];
       }
-      if (!busy && !byId('home-view').hidden) render();
+      if (!byId('home-view').hidden) render();
     }
     if (area === 'session' && changes[AddressSetup.key]?.newValue?.fields && settingUp()) {
       const draft = changes[AddressSetup.key].newValue;
@@ -646,6 +725,13 @@
   }
   chrome.tabs.onActivated?.addListener(activePageChanged);
   chrome.tabs.onUpdated?.addListener((_id, changes, tab) => {
+    if (changes.status === 'complete') {
+      void pageRecovery.get(_id)?.then(result => {
+        if (result) result.reloading = false;
+        if (reloadingAddressPage === _id) { reloadingAddressPage = null; updateSaveButton(); }
+      });
+      if (reloadingAddressPage === _id) { reloadingAddressPage = null; updateSaveButton(); }
+    }
     if (tab.active && (changes.status || changes.url)) activePageChanged();
   });
   load();

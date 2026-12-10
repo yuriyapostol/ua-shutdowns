@@ -14,6 +14,9 @@ New in 1.1.*:
 • Reloading the website fills the region’s first address again.
 • Updated the interface styling and refined translations.
 • Improved automatic schedule refresh.
+• Added loading indicators for schedule updates and address saving.
+• Fixed cases where address changes were not sent to the DTEK website and an unverified outage group warning remained after saving.
+• Automatically reconnects an already open DTEK page after an extension update.
 
 Supports DTEK in Kyiv and the Kyiv, Dnipropetrovsk, Odesa and Donetsk regions. Enter addresses in Ukrainian, as on the DTEK website.
 

@@ -14,6 +14,9 @@ Noutăți în versiunea 1.1.*:
 • Reîncărcarea site-ului completează din nou prima adresă a regiunii.
 • Aspect actualizat și traduceri îmbunătățite.
 • Actualizarea automată a programelor a fost îmbunătățită.
+• Au fost adăugați indicatori de încărcare la actualizarea programelor și salvarea adreselor.
+• Au fost remediate cazurile în care modificările adresei nu erau transmise către site-ul DTEK, iar după salvare rămânea afișat un avertisment privind grupa de întreruperi neconfirmată.
+• Conexiunea cu o pagină DTEK deja deschisă este restabilită automat după actualizarea extensiei.
 
 Funcționează cu DTEK în Kiev și în regiunile Kiev, Dnipropetrovsk, Odesa și Donețk. Introdu adresele în ucraineană, ca pe site-ul DTEK.
 

@@ -127,7 +127,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       getURL: path => 'chrome-extension://fixture/' + path,
       onMessage: { addListener: fn => receivers.add(fn), removeListener: fn => receivers.delete(fn) },
       async sendMessage(message) {
-      if (['page-owner-alive', 'resume-auto-refresh', 'cancel-auto-refresh'].includes(message.type)) { controls.push(message); return { ok: true }; }
+      if (['page-owner-alive', 'resume-auto-refresh', 'cancel-auto-refresh', 'address-refresh-state'].includes(message.type)) { controls.push(message); return { ok: true }; }
       messages.push(message);
       if (message.type === 'address-selection-result') return { ok: true };
       if (message.type === 'address-schedule-ready') return { ok: true };

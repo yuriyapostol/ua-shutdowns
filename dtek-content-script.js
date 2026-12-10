@@ -4,6 +4,7 @@
   let attempt;
   let running;
   let lastResult = null;
+  let refreshSequence = 0;
   let lastInteraction = -Infinity;
   const ownership = new PageOwnership(() => attempt?.cancel());
 
@@ -149,6 +150,8 @@
   });
 
   function createAttempt(draft, options) {
+    const refreshToken = `${ownership.token}:${++refreshSequence}`;
+    let reportingRefresh = false;
     let notifyReady = false;
     let attached = false;
     let watcher;
@@ -486,6 +489,11 @@
         if (signal.aborted) return { ok: false };
         if (response.takeOwnership) ownership.claim();
         if (!await ownership.acquire(signal) || signal.aborted) return { ok: false };
+        if (addressId && !options.viewOnly) {
+          reportingRefresh = true;
+          try { void chrome.runtime.sendMessage({ type: 'address-refresh-state', addressId, pageToken: ownership.token, refreshToken, loading: true }).catch(() => {}); }
+          catch { /* A status update must not interrupt schedule loading. */ }
+        }
         // Kyiv's site has only street and house fields; the settlement is fixed.
         // Do not apply an address from another city to similarly named Kyiv streets.
         const scope = options.viewScope || 'address';
@@ -553,6 +561,10 @@
       } catch (error) {
         if (!contextInvalidated(error)) console.warn('UA Shutdowns: automatic address selection stopped.', error);
       } finally {
+        if (reportingRefresh && chrome.runtime?.id) {
+          try { await chrome.runtime.sendMessage({ type: 'address-refresh-state', addressId, pageToken: ownership.token, refreshToken, loading: false }); }
+          catch { /* The tab or extension may have closed during loading. */ }
+        }
         if (notifyReady && !manuallyStopped && chrome.runtime?.id) {
           try { chrome.runtime.sendMessage({ type: 'address-setup-ready' }).catch(() => {}); }
           catch { /* The extension may have been disabled during selection. */ }

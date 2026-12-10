@@ -14,6 +14,9 @@ Nouveautés de la version 1.1.* :
 • Le rechargement du site remplit à nouveau la première adresse de la région.
 • Présentation actualisée et traductions améliorées.
 • Amélioration de l’actualisation automatique des plannings.
+• Ajout d’indicateurs de chargement lors de la mise à jour des horaires et de l’enregistrement des adresses.
+• Correction des cas où les modifications d’adresse n’étaient pas transmises au site DTEK et où un avertissement de groupe de coupures non confirmé restait affiché après l’enregistrement.
+• La connexion à une page DTEK déjà ouverte est automatiquement rétablie après une mise à jour de l’extension.
 
 Compatible avec DTEK à Kyiv et dans les régions de Kyiv, Dnipropetrovsk, Odesa et Donetsk. Saisissez les adresses en ukrainien, comme sur le site DTEK.
 

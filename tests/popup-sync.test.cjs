@@ -68,6 +68,7 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
   for (const [id, issue] of Object.entries(refreshIssueRecords)) session['automatic-refresh-issue:' + id] = structuredClone(issue);
   let closed = false;
   let activated;
+  let updated;
   let storageChanged;
   let messageListener;
   const chrome = {
@@ -87,11 +88,12 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
     runtime: { getManifest: () => JSON.parse(readFileSync(require.resolve('../manifest.json'), 'utf8')), onMessage: { addListener(fn) { messageListener = fn; } }, async sendMessage(message) {
       navigation.push(structuredClone(message));
       if (navigationError) return { ok: false };
-      if (message.type === 'capture-new-address') return { ok: true, captured: captureResult };
+      if (['capture-new-address', 'capture-saved-address'].includes(message.type)) return { ok: true, captured: captureResult };
       return { ok: true, tabId: 7 };
     } },
     tabs: {
       onActivated: { addListener(fn) { activated = fn; } },
+      onUpdated: { addListener(fn) { updated = fn; } },
       async query() { return [{ id: 7, url, status: tabStatus, pendingUrl }]; },
       async sendMessage(id, message, options) {
         if (message.type === 'read-popup-state') return { ok: true, open: modalOpen };
@@ -116,7 +118,7 @@ async function popup({ popupOfferDismissedAt, tabStatus = 'complete', pendingUrl
     Date: class extends Date { static now() { return Date.UTC(2026, 10, 19, 12); } } });
   const drain = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
   await drain();
-  return { calls, previews, navigation, session, clipboard, modal(value) { modalOpen = value; messageListener({ type: 'refresh-popup-notice' }, {}, () => {}); }, activatePage(value) { pageFields = value; activated?.(); }, storageChanged: (...args) => storageChanged(...args), get closed() { return closed; }, drain, elements, data, document, chrome };
+  return { calls, previews, navigation, session, clipboard, modal(value) { modalOpen = value; messageListener({ type: 'refresh-popup-notice' }, {}, () => {}); }, activatePage(value) { pageFields = value; activated?.(); }, updateTab(changes) { tabStatus = changes.status || tabStatus; updated?.(7, changes, { active: true }); }, storageChanged: (...args) => storageChanged(...args), get closed() { return closed; }, drain, elements, data, document, chrome };
 }
 
 function renderedText(p) {
@@ -414,6 +416,141 @@ test('returning from regional navigation restores the draft without importing an
   assert.equal(p.calls.includes('refresh'), false);
 });
 
+test('editing reconnects a disconnected existing regional page without asking the user to open it', async () => {
+  const p = await popup();
+  const send = p.chrome.runtime.sendMessage;
+  p.chrome.runtime.sendMessage = async message => message.type === 'restore-address-page' ?
+    (p.navigation.push(structuredClone(message)), { ok: true, reloading: true }) : send(message);
+  editFixture(p); await p.drain();
+  assert.equal(p.navigation.length, 1);
+  assert.equal(p.navigation[0].type, 'restore-address-page');
+  assert.equal(p.navigation[0].tabId, 7);
+  assert.equal(p.navigation[0].editingId, 'fixture');
+  assert.equal(p.navigation[0].fields.house, '17');
+  assert.equal(p.elements.get('address-site-offer').hidden, true);
+  assert.equal(p.elements.get('save-address').getAttribute('aria-busy'), 'true');
+  assert.equal(p.elements.get('save-address').disabled, true);
+  p.activatePage({ region: 'krem', city: 'Обухів', street: 'Миру', house: '17' }); await p.drain();
+  assert.equal(p.navigation.length, 1, 'A restored page must not reload again');
+  assert.equal(p.elements.get('save-address').getAttribute('aria-busy'), 'false');
+  p.elements.get('house').value = '18';
+  await p.elements.get('house').dispatch('input');
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  assert.equal(p.previews.at(-1).house, '18');
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.navigation.at(-1).type, 'capture-saved-address');
+});
+
+test('recovery cannot leave the save icon loading when tab completion precedes the worker response', async () => {
+  const p = await popup();
+  let release;
+  let recoveryCount = 0;
+  p.chrome.runtime.sendMessage = message => {
+    assert.equal(message.type, 'restore-address-page');
+    recoveryCount++;
+    return new Promise(resolve => { release = resolve; });
+  };
+  editFixture(p); await p.drain();
+  p.updateTab({ status: 'complete' });
+  release({ ok: true, reloading: true }); await p.drain();
+  assert.equal(p.elements.get('save-address').getAttribute('aria-busy'), 'false');
+  assert.equal(recoveryCount, 1);
+  assert.doesNotMatch(p.elements.get('address-site-message').textContent, /Відкрийте сайт ДТЕК/);
+});
+
+test('ordinary editing previews field changes on DTEK without opening the site again', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const fields = { region: 'krem', city: 'Обухів', street: 'Миру', house: '17' };
+  const p = await popup({ pageFields: fields });
+  editFixture(p); await p.drain();
+  assert.equal(p.previews.length, 0, 'Opening editing does not change the site');
+  p.elements.get('house').value = '18';
+  await p.elements.get('house').dispatch('input');
+  t.mock.timers.tick(350); await p.drain();
+  assert.equal(p.previews.length, 1);
+  assert.equal(p.previews[0].house, '18');
+  assert.equal(p.session['address-add-draft'].editingId, 'fixture');
+  assert.equal(p.data.scheduleData.addresses[0].house, '17', 'Preview does not save edits');
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.data.scheduleData.addresses[0].house, '18');
+  assert.equal(p.navigation.at(-1).type, 'capture-saved-address');
+  assert.equal(p.session['address-add-draft'], undefined);
+});
+
+test('ordinary editing flushes pending field changes when saving before the debounce', async () => {
+  const p = await popup({ pageFields: { region: 'krem', city: 'Обухів', street: 'Миру', house: '17' } });
+  editFixture(p); await p.drain();
+  p.elements.get('house').value = '18';
+  await p.elements.get('house').dispatch('input');
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  assert.equal(p.previews.length, 1);
+  assert.equal(p.previews[0].house, '18');
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.navigation.at(-1).type, 'capture-saved-address');
+});
+
+test('saving an edit starts a fresh update if the current regional page cannot be captured', async () => {
+  const p = await popup({ pageFields: { region: 'krem', city: 'Обухів', street: 'Миру', house: '17' }, captureResult: false });
+  editFixture(p); await p.drain();
+  p.elements.get('house').value = '18';
+  await p.elements.get('house').dispatch('input');
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.deepEqual(p.navigation.map(message => message.type), ['capture-saved-address', 'open-address']);
+  assert.equal(p.navigation.at(-1).addressId, 'fixture');
+  assert.equal(p.navigation.at(-1).showAddresses, true);
+});
+
+test('saving a corrected address captures the matching page and clears the unverified warning', async () => {
+  const fields = { region: 'krem', city: 'Обухів', street: 'Миру', house: '18' };
+  const p = await popup({ pageFields: fields, draft: { fields, resume: true, tabId: 7, editingId: 'fixture', editingRevision: 1 } });
+  const send = p.chrome.runtime.sendMessage;
+  p.chrome.runtime.sendMessage = async message => {
+    const response = await send(message);
+    if (message.type === 'capture-saved-address') {
+      const saved = p.data.scheduleData.addresses.find(address => address.id === message.addressId);
+      assert.equal(saved.house, '18');
+      assert.equal(saved.queueVerified, false, 'The changed address needs confirmation from the site');
+      saved.queue = '5.2'; saved.queueVerified = true;
+    }
+    return response;
+  };
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.data.scheduleData.addresses[0].id, 'fixture');
+  assert.equal(p.data.scheduleData.addresses[0].queueVerified, true);
+  assert.equal(p.navigation.at(-1).type, 'capture-saved-address');
+  assert.equal(p.navigation.at(-1).pageToken, 'test-document');
+  assert.doesNotMatch(renderedText(p), /Черга для цієї адреси ще не підтверджена/);
+  assert.equal(p.navigation.some(message => message.type === 'open-address'), false);
+});
+
+test('editing finishes a pending site preview before confirming and capturing the corrected address', async () => {
+  const fields = { region: 'krem', city: 'Обухів', street: 'Миру', house: '18' };
+  const p = await popup({ pageFields: fields, draft: { fields, resume: true, tabId: 7, editingId: 'fixture', editingRevision: 1 } });
+  p.elements.get('house').value = '19';
+  await p.elements.get('house').dispatch('input');
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  assert.equal(p.previews.length, 1);
+  assert.equal(p.previews[0].house, '19');
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.data.scheduleData.addresses[0].house, '19');
+  assert.equal(p.navigation.at(-1).type, 'capture-saved-address');
+  assert.equal(p.session['address-add-draft'], undefined);
+});
+
+test('saving an edited address cannot confirm its queue from a different page address', async () => {
+  const p = await popup({ pageFields: { region: 'krem', city: 'Обухів', street: 'Миру', house: '17' } });
+  editFixture(p); await p.drain();
+  p.elements.get('house').value = '18';
+  await p.elements.get('address-form').dispatch('submit'); await p.drain();
+  await p.elements.get('confirm-address-correction').dispatch('click'); await p.drain();
+  assert.equal(p.data.scheduleData.addresses[0].queueVerified, false);
+  assert.equal(p.navigation.some(message => message.type === 'capture-saved-address'), false);
+  assert.match(renderedText(p), /Черга для цієї адреси ще не підтверджена/);
+});
+
 test('saving a prefilled address reads its schedule without previewing or navigating', async () => {
   const p = await popup({ unavailable: true, pageFields: pageAddress });
   await p.elements.get('add-address').dispatch('click'); await p.drain();
@@ -454,6 +591,51 @@ test('a late page snapshot never replaces address text the user has already ente
   assert.equal(p.elements.get('city').value, 'Одеса');
   await p.elements.get('nav-back').dispatch('click'); await p.drain();
   assert.equal(p.session['address-add-draft'], undefined);
+});
+
+test('the save icon stays animated through overlapping address previews and restores after failure', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const p = await popup({ pageFields: pageAddress });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  const button = p.elements.get('save-address');
+  const icon = () => button.children[0].className;
+  assert.equal(icon(), 'ui-icon icon-check');
+  const send = p.chrome.tabs.sendMessage;
+  const releases = [];
+  p.chrome.tabs.sendMessage = (id, message, options) => message.type === 'preview-address-draft' ?
+    new Promise(resolve => releases.push(resolve)) : send(id, message, options);
+  p.elements.get('house').value = '24';
+  await p.elements.get('house').dispatch('input');
+  assert.equal(icon(), 'ui-icon icon-loading', 'Loading starts during the input debounce');
+  t.mock.timers.tick(350); await p.drain();
+  p.elements.get('house').value = '25';
+  await p.elements.get('house').dispatch('input');
+  t.mock.timers.tick(350); await p.drain();
+  assert.equal(releases.length, 2);
+  releases[0]({ ok: true }); await p.drain();
+  assert.equal(icon(), 'ui-icon icon-loading', 'An older preview cannot clear the current indicator');
+  releases[1]({ ok: false }); await p.drain();
+  assert.equal(icon(), 'ui-icon icon-check');
+  assert.equal(button.getAttribute('aria-busy'), 'false');
+});
+
+test('the save icon animates while saving and restores when saving fails', async () => {
+  const p = await popup({ pageFields: pageAddress });
+  await p.elements.get('add-address').dispatch('click'); await p.drain();
+  p.elements.get('house').value = '24';
+  await p.elements.get('house').dispatch('input');
+  let failSave;
+  p.chrome.storage.local.set = () => new Promise((resolve, reject) => { failSave = reject; });
+  const saving = p.elements.get('address-form').dispatch('submit');
+  await p.drain();
+  const button = p.elements.get('save-address');
+  assert.equal(button.children[0].className, 'ui-icon icon-loading');
+  assert.equal(button.getAttribute('aria-busy'), 'true');
+  assert.equal(button.disabled, true);
+  failSave(Error('Storage unavailable')); await saving; await p.drain();
+  assert.equal(button.children[0].className, 'ui-icon icon-check');
+  assert.equal(button.getAttribute('aria-busy'), 'false');
+  assert.equal(p.elements.get('form-view').hidden, false);
 });
 
 test('saving during a pending input debounce finishes the preview and keeps the address list open', async () => {
@@ -595,6 +777,37 @@ test('returning after new-address navigation shows the list before a pending pop
   assert.equal(p.elements.get('popup-offer-view').hidden, true);
   assert.equal(p.session.addressListAfterAdd, undefined);
   assert.equal(p.data.popupOfferPending, true);
+});
+
+test('refresh loading follows the address across navigation and restores the icon on completion', async () => {
+  const p = await popup({ extraAddresses: [{ id: 'other', region: 'krem', city: 'Обухів', street: 'Миру', house: '18' }] });
+  const refresh = index => addressCards(p)[index].children[0].children[2].children[0];
+  const icon = index => refresh(index).children[0].children[0];
+  let release;
+  p.chrome.runtime.sendMessage = () => new Promise(resolve => { release = resolve; });
+  const opening = refresh(0).dispatch('click');
+  await p.drain();
+  assert.equal(icon(0).className, 'ui-icon icon-loading');
+  assert.equal(icon(0).src, 'images/loading.svg');
+  assert.equal(icon(1).className, 'ui-icon icon-refresh');
+  p.storageChanged({ 'address-for-tab:7': { newValue: { id: 'fixture', pending: true } } }, 'session');
+  release({ ok: true }); await opening; await p.drain();
+  assert.equal(icon(0).className, 'ui-icon icon-loading');
+  p.storageChanged({
+    'address-loading:7': { newValue: { id: 'fixture', refreshToken: 'run' } },
+    'address-for-tab:7': { newValue: { id: 'fixture', pageToken: 'page' } }
+  }, 'session');
+  assert.equal(refresh(0).getAttribute('aria-busy'), 'true');
+  p.storageChanged({ 'address-loading:7': { oldValue: { id: 'fixture' } } }, 'session');
+  assert.equal(icon(0).className, 'ui-icon icon-refresh');
+  assert.equal(refresh(0).getAttribute('aria-busy'), 'false');
+});
+
+test('a failed refresh command restores the refresh icon', async () => {
+  const p = await popup({ navigationError: true });
+  await addressCards(p)[0].children[0].children[2].children[0].dispatch('click'); await p.drain();
+  const refresh = addressCards(p)[0].children[0].children[2].children[0];
+  assert.equal(refresh.children[0].children[0].className, 'ui-icon icon-refresh');
 });
 
 test('the address row opens viewing while the refresh timestamp keeps its refresh action', async () => {
@@ -881,7 +1094,8 @@ test('editing offers the regional site and updates the notice when the region ch
   await p.elements.get('region').dispatch('change'); await p.drain();
   assert.match(p.elements.get('address-site-message').textContent, /Одеська/);
   assert.deepEqual(p.previews, []);
-  assert.equal(p.session['address-add-draft'], undefined);
+  assert.equal(p.session['address-add-draft'].editingId, 'fixture');
+  assert.equal(p.session['address-add-draft'].fields.region, 'oem');
   p.activatePage({ ...pageAddress, region: 'oem' }); await p.drain();
   assert.equal(p.elements.get('address-site-offer').hidden, true);
 });
