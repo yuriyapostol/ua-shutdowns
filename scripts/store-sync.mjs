@@ -322,11 +322,15 @@ export async function discoverGoogleAdapter(page) {
   if (!/^(Зберегти чернетку|Save draft)$/i.test(saveText)) throw new Error('Cannot identify the draft-only save action in this dashboard language.');
   const codes = await page.locator(`${language} [role="option"][data-value]`).evaluateAll(options => options.map(o => o.getAttribute('data-value')));
   if (!codes.length || new Set(codes).size !== codes.length || codes.some(code => !/^[a-z]{2,3}(?:[_-][A-Za-z]{2,4})?$/.test(code))) throw new Error('Cannot identify listing language codes.');
+  // Package directories use underscores (pt_PT); the dashboard uses BCP 47
+  // hyphens (pt-PT). Keep the original value for selectors and form checks.
+  const locales = Object.fromEntries(codes.map(code => [code.replaceAll('-', '_'), code]));
+  if (Object.keys(locales).length !== codes.length) throw new Error('Ambiguous listing language codes.');
   return {
     ...selectors, localeMode: 'custom',
     localeOption: `${language} [role="option"][data-value="{locale}"]`,
     localeSelected: `${language} [role="option"][aria-selected="true"]`,
-    localeSelectedAttribute: 'data-value', locales: Object.fromEntries(codes.map(code => [code, code])),
+    localeSelectedAttribute: 'data-value', locales,
     ready: 'article section:has(textarea[maxlength="16000"]):has(p:text-matches("[–—-]\\\\s*{locale}$"))',
     screenshotImages: '[data-image-key]:visible:has(img)',
     removeScreenshot: '[data-image-key]:visible [role="button"][jsname="LCoeQd"]',

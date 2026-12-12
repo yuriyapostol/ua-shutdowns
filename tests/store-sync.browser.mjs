@@ -16,7 +16,7 @@ const config = {
 // Native select.value is a property, so expose its selected option through a stable attribute for the fixture.
 config.localeSelected = '#locale option:checked';
 
-async function fixture(t, file = 'store-listing.html') {
+async function fixture(t, file = 'store-listing.html', transform = html => html) {
   let executablePath = process.env.STORE_SYNC_TEST_BROWSER;
   if (!executablePath) {
     try { await access('/usr/bin/google-chrome'); executablePath = '/usr/bin/google-chrome'; } catch {}
@@ -25,7 +25,7 @@ async function fixture(t, file = 'store-listing.html') {
   t.after(() => browser.close());
   const context = await browser.newContext();
   const page = await context.newPage();
-  const html = await readFile(new URL('./fixtures/' + file, import.meta.url), 'utf8');
+  const html = transform(await readFile(new URL('./fixtures/' + file, import.meta.url), 'utf8'));
   await page.context().route('http://store-sync.test/**', route => route.fulfill({ contentType: 'text/html', body: html }));
   await page.goto('http://store-sync.test/');
   return page;
@@ -128,6 +128,32 @@ test('Google auto-detection previews without writes and saves drafts without tou
   await adapter.update(plan[0], false);
   assert.equal(await adapter.matches(plan[0], false), true);
   assert.equal(await page.locator('[data-is-global=true] [data-image-key]').getAttribute('data-image-key'), 'global');
+  assert.equal(await page.evaluate(() => window.submissions), 0);
+});
+
+test('Google regional codes map package underscores to dashboard hyphens through preview and saved verification', async t => {
+  const page = await fixture(t, 'google-store-listing.html', html => html
+    .replace('    </div>\n  </div>', '      <div role="option" data-value="pt-PT" aria-selected="false">португальська – pt-PT</div>\n    </div>\n  </div>')
+    .replace("locale === 'uk' ? 'українська – uk' : 'англійська – en'", "'Мова – ' + locale"));
+  const plan = await buildPlan({ languages: ['pt_PT'], 'text-only': true });
+  const config = await discoverGoogleAdapter(page);
+  assert.equal(config.locales.pt_PT, 'pt-PT');
+  const adapter = new ListingPage(page, validateAdapter(config, plan, true), 5000);
+  assert.ok(adapter.availableLanguages().includes('pt_PT'));
+  assert.doesNotThrow(() => requireLanguages(adapter, plan));
+  await adapter.select('pt_PT');
+  assert.equal(await adapter.currentLocale(), 'pt_PT');
+  const directory = await mkdtemp(join(tmpdir(), 'store-sync-regional-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const preview = await previewListing(adapter, plan, 'id', join(directory, 'preview.json'), true);
+  assert.equal(preview.locales[0].status, 'would-update');
+  assert.equal(await adapter.currentLocale(), 'pt_PT');
+  assert.equal(await page.evaluate(() => window.saves), 0);
+  await adapter.update(plan[0], true);
+  assert.equal(await adapter.currentLocale(), 'pt_PT');
+  assert.equal(await adapter.matches(plan[0], true), true);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('pt-PT')).description), plan[0].description);
+  assert.equal(await page.evaluate(() => localStorage.getItem('pt_PT')), null);
   assert.equal(await page.evaluate(() => window.submissions), 0);
 });
 
