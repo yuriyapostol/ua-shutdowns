@@ -1,0 +1,39 @@
+Tekintse meg a címeihez tartozó áramszüneti ütemterveket, kövesse a változásokat, és ossza meg őket szeretteivel.
+
+A bővítménnyel:
+• Megnyithatja az áramszüneti ütemtervet a DTEK regionális weboldalán, és automatikusan kitöltheti a címet.
+• Egyszerre több címnél követheti a kikapcsolási csoportok és ütemtervek változásait.
+• A beállított időközönként automatikusan frissítheti az ütemterveket.
+• Mentheti a letöltött ütemterveket, és internet nélkül, dátum szerint böngészheti az archívumot.
+• Szövegként másolhatja az ütemtervet, és QR-kóddal átviheti a telefonjára.
+• Igény szerint bezárhatja a DTEK weboldalain a megtekintést zavaró felugró ablakokat.
+
+Újdonságok az 1.1.* verzióban:
+• A kezelőfelület már 22 nyelven, köztük a böngésző által nem támogatott krími tatár nyelven is elérhető.
+• Az automatikus nyelvválasztás figyelembe veszi a felhasználó összes nyelvét a böngésző beállításaiban. Ha egyikhez sincs fordítás, de az orosz szerepel köztük, az ukránt választja. Egyéb esetekben az angolt használja.
+• Javítottuk a kezdőképernyő és a megosztott ütemterv szövegezését.
+• Címmenü került be a címek szerkesztéséhez, átrendezéséhez és törléséhez.
+• Rövid szövegsablon került be az ütemtervek megosztásához.
+• A weboldal újratöltésekor ismét kitöltődik a régió első címe.
+• Megújult a megjelenés, és pontosabbak lettek a fordítások.
+• Javult az ütemtervek automatikus frissítése.
+• Betöltésjelzők jelentek meg az ütemtervek frissítésekor és a címek mentésekor.
+• Javítottuk azokat az eseteket, amikor a cím változásai nem jutottak el a DTEK weboldalára, és mentés után megmaradt a nem megerősített kikapcsolási csoportra vonatkozó figyelmeztetés.
+• A bővítmény frissítése után automatikusan helyreáll a kapcsolat a már megnyitott DTEK-oldallal.
+
+A DTEK szolgáltatásával működik Kijevben, valamint Kijev, Dnyipropetrovszk, Odessza és Donyeck megyében. A címeket ukránul adja meg, ahogyan a DTEK weboldalán szerepelnek.
+
+A friss ütemtervekhez internetkapcsolat és futó böngésző szükséges. A bővítmény a DTEK lapjait használja, vagy ideiglenes háttérlapot nyit. Internet nélkül csak a mentett ütemtervek érhetők el. Az adatok hiánya nem jelenti az áramszünetek hiányát.
+
+A címek, beállítások és ütemtervek a böngészőjében maradnak. A bővítmény nem küldi el őket a fejlesztőnek, és nem használ analitikát vagy nyomkövetést. Az ütemterv lekéréséhez a DTEK weboldala dolgozza fel a címét. A QR-kódok helyben készülnek, és Ön dönti el, mikor osztja meg az ütemtervet. Az archívum megőrzési ideje alapértelmezés szerint 365 nap; az adatokat törölheti, vagy a megőrzési időt a beállításokban módosíthatja.
+
+Független projekt, nem a DTEK hivatalos bővítménye.
+
+Adatvédelmi szabályzat (ukránul):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.uk.md
+
+Dokumentáció (ukránul):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.uk.md
+
+Változástörténet (ukránul):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.uk.md

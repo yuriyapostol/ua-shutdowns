@@ -91,7 +91,7 @@ const PopupCalendar = {
     function localizeMonthOptions() {
       byId('calendar-month').replaceChildren();
       for (let index = 0; index < 12; index++) {
-        const name = new Intl.DateTimeFormat(I18n.locale, { month: 'long', timeZone: 'UTC' })
+        const name = I18n.dateTimeFormat({ month: 'long', timeZone: 'UTC' })
           .format(new Date(Date.UTC(2024, index, 1)));
         const option = make('option', '', name);
         option.value = index + 1;
@@ -140,14 +140,14 @@ const PopupCalendar = {
       byId('calendar-year-previous').disabled = year === 1;
       byId('calendar-year-next').disabled = year === 9999;
       const grid = byId('calendar-grid');
-      grid.setAttribute('aria-label', new Intl.DateTimeFormat(I18n.locale, {
+      grid.setAttribute('aria-label', I18n.dateTimeFormat({
         month: 'long', year: 'numeric', timeZone: 'UTC'
       }).format(calendarDay(calendarKey(year, month, 1))));
       grid.replaceChildren();
       const headers = make('div');
       headers.setAttribute('role', 'row');
       for (let index = 0; index < 7; index++) {
-        const name = new Intl.DateTimeFormat(I18n.locale, { weekday: 'short', timeZone: 'UTC' })
+        const name = I18n.dateTimeFormat({ weekday: 'short', timeZone: 'UTC' })
           .format(new Date(Date.UTC(2024, 0, 7 + (I18n.firstWeekday + index) % 7)));
         const header = make('span', '', name);
         header.setAttribute('role', 'columnheader');
@@ -176,7 +176,7 @@ const PopupCalendar = {
         button.type = 'button';
         button.dataset.date = key;
         button.tabIndex = key === calendarDate ? 0 : -1;
-        button.setAttribute('aria-label', new Intl.DateTimeFormat(I18n.locale, {
+        button.setAttribute('aria-label', I18n.dateTimeFormat({
           timeZone: 'UTC', dateStyle: 'full'
         }).format(calendarDay(key)));
         if (key === today) button.setAttribute('aria-current', 'date');

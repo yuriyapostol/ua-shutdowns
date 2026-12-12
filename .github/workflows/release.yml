@@ -55,10 +55,13 @@ jobs:
           print(f'Release notes: {previous or "first release"} → {version}')
           notes = render_release_notes(version, Path.cwd(), previous)
           (Path(os.environ['RUNNER_TEMP']) / 'release-notes.md').write_text(notes, encoding='utf-8')
-          files = json.loads(subprocess.check_output(['node', 'scripts/extension-package.cjs'], text=True))
-          subprocess.run([
-              'git', 'archive', '--format=zip', '--output=ua-shutdowns-' + version + '.zip', 'HEAD', *files
-          ], check=True)
+          stage = Path(os.environ['RUNNER_TEMP']) / 'extension-package'
+          files = json.loads(subprocess.check_output([
+              'node', 'scripts/extension-package.cjs', '--stage', str(stage)
+          ], text=True))
+          with zipfile.ZipFile('ua-shutdowns-' + version + '.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as package:
+              for filename in files:
+                  package.write(stage / filename, filename)
           # Check every manifest entry point, including scripts in MAIN world.
           with zipfile.ZipFile('ua-shutdowns-' + version + '.zip') as package:
               manifest = json.loads(package.read('manifest.json'))

@@ -9,6 +9,9 @@ La extensión le permite:
 • Cerrar, si lo desea, las ventanas emergentes de los sitios de DTEK que impiden la consulta.
 
 Novedades de la versión 1.1.*:
+• La interfaz ahora está disponible en 22 idiomas, incluido el tártaro de Crimea, que el navegador no admite.
+• La selección automática de idioma tiene en cuenta todos los idiomas del usuario en la configuración del navegador. Si ninguno tiene traducción pero el ruso figura entre ellos, se utiliza el ucraniano. En los demás casos, se utiliza el inglés.
+• Se han mejorado los textos de la pantalla principal y de los horarios compartidos.
 • Nuevo menú para editar, reordenar y eliminar direcciones.
 • Nueva plantilla breve para compartir el horario como texto.
 • Al recargar el sitio se vuelve a rellenar la primera dirección de la región.

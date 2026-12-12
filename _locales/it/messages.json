@@ -829,7 +829,7 @@
   },
   "settings_language_system_option": {
     "message": "Come il browser",
-    "description": "Sezione: Impostazioni. Comando o indicazione: «Come il browser»."
+    "description": "Scelta automatica predefinita: prima lingua preferita supportata del browser, poi lingua dell’interfaccia di Chrome e inglese."
   },
   "settings_popup_closing_checkbox": {
     "message": "Chiudi automaticamente i popup",

@@ -9,6 +9,9 @@ L’extension vous permet de :
 • Fermer, si vous le souhaitez, les fenêtres surgissantes des sites DTEK qui gênent la consultation.
 
 Nouveautés de la version 1.1.* :
+• L’interface est désormais disponible en 22 langues, dont le tatar de Crimée, qui n’est pas pris en charge par le navigateur.
+• Le choix automatique de la langue tient compte de toutes les langues de l’utilisateur dans les paramètres du navigateur. Si aucune n’a de traduction mais que le russe en fait partie, l’ukrainien est utilisé. Dans les autres cas, l’anglais est utilisé.
+• Formulations améliorées sur l’écran d’accueil et dans le texte des horaires partagés.
 • Ajout d’un menu pour modifier, réorganiser et supprimer les adresses.
 • Ajout d’un modèle de texte court pour partager les plannings.
 • Le rechargement du site remplit à nouveau la première adresse de la région.

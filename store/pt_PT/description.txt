@@ -1,0 +1,39 @@
+Consulte os horários dos cortes de eletricidade nas suas moradas, acompanhe as alterações e partilhe-os com familiares e amigos.
+
+Com esta extensão, pode:
+• Abrir o horário dos cortes de eletricidade no site regional da DTEK e preencher a morada automaticamente.
+• Acompanhar alterações nos grupos de corte e nos horários de várias moradas em simultâneo.
+• Atualizar os horários automaticamente com o intervalo configurado.
+• Guardar os horários obtidos e consultar os arquivos por data, sem ligação à Internet.
+• Copiar um horário como texto e transferi-lo para o telemóvel através de um código QR.
+• Optar por fechar janelas de pop-up nos sites da DTEK que dificultem a consulta.
+
+Novidades na versão 1.1.*:
+• A interface está agora disponível em 22 idiomas, incluindo tártaro da Crimeia, que não é suportado pelo navegador.
+• A seleção automática de idioma tem em conta todos os idiomas do utilizador nas definições do navegador. Se nenhum tiver tradução, mas o russo estiver na lista, é selecionado o ucraniano. Nos restantes casos, é selecionado o inglês.
+• Melhoradas as formulações no ecrã inicial e no texto de partilha do horário.
+• Adicionado um menu de moradas para editar, reordenar e eliminar.
+• Adicionado um modelo de texto curto para partilhar horários.
+• Ao recarregar o site, a primeira morada da região volta a ser preenchida.
+• Atualizado o aspeto da interface e aperfeiçoadas as traduções.
+• Melhorada a atualização automática dos horários.
+• Adicionados indicadores de carregamento ao atualizar horários e guardar moradas.
+• Corrigidos casos em que as alterações de morada não eram enviadas para o site da DTEK e o aviso de grupo de corte não confirmado permanecia após guardar.
+• A ligação a uma página da DTEK já aberta é restabelecida automaticamente após uma atualização da extensão.
+
+Funciona com a DTEK em Kyiv e nas regiões de Kyiv, Dnipropetrovsk, Odesa e Donetsk. Introduza as moradas em ucraniano, tal como no site da DTEK.
+
+Os horários atualizados requerem ligação à Internet e um navegador em execução. A extensão utiliza separadores da DTEK ou abre um separador temporário em segundo plano. Sem Internet, só pode consultar horários guardados. A ausência de dados não significa que não haverá cortes de eletricidade.
+
+As moradas, as definições e os horários ficam guardados no seu navegador. A extensão não os envia ao programador e não utiliza ferramentas de análise nem rastreio. O site da DTEK processa a sua morada para obter o horário. Os códigos QR são gerados localmente e a decisão de partilhar é sua. Por predefinição, os arquivos são guardados durante 365 dias; pode eliminá-los ou alterar o período de conservação nas definições.
+
+Um projeto independente, não uma extensão oficial da DTEK.
+
+Política de privacidade (em inglês):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Documentação (em inglês):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Histórico de alterações (em inglês):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

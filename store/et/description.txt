@@ -1,0 +1,39 @@
+Vaadake oma aadresside elektrikatkestuste ajakavasid, jälgige muudatusi ja jagage neid lähedastega.
+
+Laiendusega saate:
+• Avada elektrikatkestuste ajakava DTEKi piirkondlikul veebilehel ja täita aadressi automaatselt.
+• Jälgida katkestusrühmade ja ajakavade muudatusi mitme aadressi puhul korraga.
+• Värskendada ajakavasid automaatselt määratud intervalliga.
+• Salvestada saadud ajakavad ja sirvida arhiive kuupäevade järgi ilma internetita.
+• Kopeerida ajakava tekstina ja kanda selle QR-koodi abil telefoni.
+• Soovi korral sulgeda vaatamist segavad hüpikaknad DTEKi veebilehtedel.
+
+Uut versioonis 1.1.*:
+• Kasutajaliides on nüüd saadaval 22 keeles, sealhulgas krimmitatari keeles, mida brauser ei toeta.
+• Automaatne keelevalik arvestab kõiki kasutaja keeli brauseri seadetes. Kui ühelegi neist pole tõlget, kuid loendis on vene keel, valitakse ukraina keel. Muudel juhtudel valitakse inglise keel.
+• Parandatud sõnastust avakuval ja ajakava jagamise tekstis.
+• Lisatud aadressimenüü aadresside muutmiseks, ümberjärjestamiseks ja kustutamiseks.
+• Lisatud lühike tekstimall ajakava jagamiseks.
+• Veebilehe uuesti laadimisel täidetakse taas piirkonna esimene aadress.
+• Uuendatud kujundust ja täpsustatud tõlkeid.
+• Parandatud ajakavade automaatset värskendamist.
+• Lisatud laadimisnäidikud ajakavade värskendamisel ja aadresside salvestamisel.
+• Parandatud juhud, kus aadressimuudatusi ei edastatud DTEKi veebilehele ja pärast salvestamist jäi alles hoiatus kinnitamata katkestusrühma kohta.
+• Pärast laienduse uuendamist taastatakse automaatselt ühendus juba avatud DTEKi lehega.
+
+Töötab DTEKiga Kiievis ning Kiievi, Dnipropetrovski, Odessa ja Donetski oblastis. Sisestage aadressid ukraina keeles, nagu DTEKi veebilehel.
+
+Värskete ajakavade saamiseks on vaja internetti ja töötavat brauserit. Laiendus kasutab DTEKi vahelehti või avab ajutise taustavahelehe. Ilma internetita saab vaadata ainult salvestatud ajakavasid. Andmete puudumine ei tähenda katkestuste puudumist.
+
+Aadressid, seaded ja ajakavad salvestatakse teie brauserisse. Laiendus ei saada neid arendajale ega kasuta analüütikat või jälgimist. Ajakava saamiseks töötleb teie aadressi DTEKi veebileht. QR-koodid luuakse kohapeal ja teie otsustate, millal ajakava jagada. Arhiive säilitatakse vaikimisi 365 päeva; saate need kustutada või säilitusaega seadetes muuta.
+
+Sõltumatu projekt, mitte DTEKi ametlik laiendus.
+
+Privaatsuspoliitika (inglise keeles):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Dokumentatsioon (inglise keeles):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Muudatuste ajalugu (inglise keeles):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

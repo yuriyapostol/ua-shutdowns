@@ -1,0 +1,39 @@
+Katso osoitteidesi sähkökatkoaikataulut, seuraa muutoksia ja jaa aikatauluja läheisillesi.
+
+Laajennuksella voit:
+• Avata sähkökatkoaikataulun DTEKin alueellisella verkkosivustolla ja täyttää osoitteen automaattisesti.
+• Seurata katkoryhmien ja aikataulujen muutoksia usealle osoitteelle samanaikaisesti.
+• Päivittää aikataulut automaattisesti määritetyin väliajoin.
+• Tallentaa haetut aikataulut ja selata arkistoja päivämäärän mukaan ilman internetyhteyttä.
+• Kopioida aikataulun tekstinä ja siirtää sen puhelimeen QR-koodilla.
+• Halutessasi sulkea katselua häiritsevät ponnahdusikkunat DTEKin sivustoilla.
+
+Uutta versiossa 1.1.*:
+• Käyttöliittymä on nyt saatavilla 22 kielellä, myös krimintataariksi, jota selain ei tue.
+• Automaattinen kielivalinta huomioi kaikki käyttäjän kielet selaimen asetuksista. Jos yhdellekään niistä ei ole käännöstä mutta luettelossa on venäjä, valitaan ukraina. Muissa tapauksissa valitaan englanti.
+• Parannettu aloitusnäytön ja jaettavan aikataulutekstin sanamuotoja.
+• Lisätty osoitevalikko osoitteiden muokkaamiseen, järjestämiseen ja poistamiseen.
+• Lisätty lyhyt tekstimalli aikataulun jakamiseen.
+• Sivuston uudelleenlataus täyttää alueen ensimmäisen osoitteen uudelleen.
+• Uudistettu ulkoasua ja tarkennettu käännöksiä.
+• Parannettu aikataulujen automaattista päivitystä.
+• Lisätty latausilmaisimet aikataulujen päivittämiseen ja osoitteiden tallentamiseen.
+• Korjattu tilanteet, joissa osoitteen muutokset eivät välittyneet DTEKin sivustolle ja vahvistamattoman katkoryhmän varoitus jäi näkyviin tallennuksen jälkeen.
+• Yhteys jo avoimeen DTEK-sivuun palautuu automaattisesti laajennuksen päivityksen jälkeen.
+
+Toimii DTEKin kanssa Kiovassa sekä Kiovan, Dnipropetrovskin, Odessan ja Donetskin alueilla. Syötä osoitteet ukrainaksi kuten DTEKin sivustolla.
+
+Ajantasaiset aikataulut edellyttävät internetyhteyttä ja käynnissä olevaa selainta. Laajennus käyttää DTEK-välilehtiä tai avaa väliaikaisen välilehden taustalle. Ilman internetyhteyttä voit katsella vain tallennettuja aikatauluja. Tietojen puuttuminen ei tarkoita, ettei sähkökatkoja olisi.
+
+Osoitteet, asetukset ja aikataulut tallennetaan selaimeesi. Laajennus ei lähetä niitä kehittäjälle eikä käytä analytiikkaa tai seurantaa. DTEKin sivusto käsittelee osoitteesi aikataulun hakemista varten. QR-koodit luodaan paikallisesti, ja päätät itse, milloin jaat aikataulun. Arkistoja säilytetään oletuksena 365 päivää; voit poistaa ne tai muuttaa säilytysaikaa asetuksissa.
+
+Riippumaton projekti, ei DTEKin virallinen laajennus.
+
+Tietosuojakäytäntö (englanniksi):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Ohjeet (englanniksi):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Muutoshistoria (englanniksi):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

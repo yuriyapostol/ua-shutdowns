@@ -1,0 +1,39 @@
+Se tidsplaner for strømafbrydelser på dine adresser, følg ændringer og del dem med familie og venner.
+
+Med udvidelsen kan du:
+• Åbne tidsplanen på DTEK's regionale hjemmeside og udfylde adressen automatisk.
+• Følge ændringer i afbrydelsesgrupper og tidsplaner for flere adresser på én gang.
+• Opdatere tidsplaner automatisk med det valgte interval.
+• Gemme hentede tidsplaner og gennemse arkiver efter dato uden internet.
+• Kopiere en tidsplan som tekst og overføre den til telefonen med en QR-kode.
+• Vælge at lukke pop op-vinduer på DTEK's hjemmesider, som forstyrrer visningen.
+
+Nyt i 1.1.*:
+• Grænsefladen findes nu på 22 sprog, herunder krimtatarisk, som browseren ikke understøtter.
+• Det automatiske sprogvalg tager højde for alle brugerens sprog i browserindstillingerne. Hvis ingen af dem har en oversættelse, men russisk er blandt dem, vælges ukrainsk. Ellers vælges engelsk.
+• Forbedrede formuleringer på startskærmen og i teksten til deling af tidsplaner.
+• Tilføjet en adressemenu til redigering, omarrangering og sletning.
+• Tilføjet en kort tekstskabelon til deling af tidsplaner.
+• Når hjemmesiden genindlæses, udfyldes regionens første adresse igen.
+• Opdateret udseende og forbedrede oversættelser.
+• Forbedret automatisk opdatering af tidsplaner.
+• Tilføjet indlæsningsindikatorer ved opdatering af tidsplaner og lagring af adresser.
+• Rettet tilfælde, hvor adresseændringer ikke blev sendt til DTEK's hjemmeside, og en advarsel om en ubekræftet afbrydelsesgruppe blev stående efter lagring.
+• Forbindelsen til en allerede åben DTEK-side genoprettes automatisk efter en opdatering af udvidelsen.
+
+Understøtter DTEK i Kyiv samt regionerne Kyiv, Dnipropetrovsk, Odesa og Donetsk. Indtast adresser på ukrainsk som på DTEK's hjemmeside.
+
+Aktuelle tidsplaner kræver internet og en kørende browser. Udvidelsen bruger DTEK-faner eller åbner en midlertidig fane i baggrunden. Uden internet kan du kun se gemte tidsplaner. Manglende data betyder ikke, at der ikke kommer strømafbrydelser.
+
+Adresser, indstillinger og tidsplaner gemmes i din browser. Udvidelsen sender dem ikke til udvikleren og bruger hverken analyseværktøjer eller sporing. DTEK's hjemmeside behandler din adresse for at hente en tidsplan. QR-koder oprettes lokalt, og du bestemmer, hvornår du vil dele. Arkiver gemmes som standard i 365 dage; slet dem eller skift opbevaringsperioden i indstillingerne.
+
+Et uafhængigt projekt, ikke en officiel DTEK-udvidelse.
+
+Privatlivspolitik (på engelsk):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Dokumentation (på engelsk):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Ændringshistorik (på engelsk):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

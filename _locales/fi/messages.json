@@ -1,0 +1,1058 @@
+{
+  "address_add_action": {
+    "message": "Lisää osoite",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_add_screen_title": {
+    "message": "Osoitteen lisääminen",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Näkymän tai ryhmän otsikko."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "Ryhmän $GROUP$ aikatauluarkisto säilytetään ilman yhteyttä osoitteeseen. Arkistoja voi hallita asetuksissa.",
+    "description": "Osoitteen poistamisen vahvistus. Selitys tai ohje käyttäjälle. Arkistot ovat yhteisiä paikkakunnalle ja ryhmälle. Näytetään nykyiset osoitteet; osoitteen poistamisen jälkeen arkistot säilyvät ilman yhteyttä siihen. Muuttujat: GROUP — sähkökatkoryhmän numero tai ryhmäluettelo.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Aikatauluarkistot säilytetään ilman yhteyttä osoitteeseen. Arkistoja voi hallita asetuksissa.",
+    "description": "Osoitteen poistamisen vahvistus. Selitys tai ohje käyttäjälle. Arkistot ovat yhteisiä paikkakunnalle ja ryhmälle. Näytetään nykyiset osoitteet; osoitteen poistamisen jälkeen arkistot säilyvät ilman yhteyttä siihen."
+  },
+  "address_delete_confirm_action": {
+    "message": "Poista",
+    "description": "Osoitteen poistamisen vahvistus. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Poistetaanko osoite ”$ADDRESS$” luettelosta?",
+    "description": "Osoitteen poistamisen vahvistus. Kysymys ennen muutoksen vahvistamista. Muuttujat: ADDRESS — koko osoite.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Osoitteen poistaminen epäonnistui. Yritä uudelleen.",
+    "description": "Osoitteen poistamisen vahvistus. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Osoite poistettu. Ryhmien arkistot säilytettiin.",
+    "description": "Osoitteen poistamisen vahvistus. Tilailmoitus tai toiminnon tulos."
+  },
+  "address_delete_screen_title": {
+    "message": "Osoitteen poistaminen",
+    "description": "Osoitteen poistamisen vahvistus. Näkymän tai ryhmän otsikko."
+  },
+  "address_edit_conflict": {
+    "message": "Osoitetta on muutettu toisessa ikkunassa. Avaa se uudelleen muokattavaksi.",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Virheilmoitus tai ilmoitus virheellisistä tiedoista. Vanhentunut muokkaus ei saa korvata toisen ikkunan uudempia tietoja."
+  },
+  "address_edit_screen_title": {
+    "message": "Osoitteen muokkaaminen",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Näkymän tai ryhmän otsikko."
+  },
+  "address_form_building_label": {
+    "message": "Talonnumero",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "address_form_building_placeholder": {
+    "message": "Anna talonnumero",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Vihje tyhjässä kentässä tai valitsemattomassa luettelossa."
+  },
+  "address_form_city_label": {
+    "message": "Kaupunki / paikkakunta",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "address_form_city_placeholder": {
+    "message": "Anna paikkakunta",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Vihje tyhjässä kentässä tai valitsemattomassa luettelossa."
+  },
+  "address_form_delete_action": {
+    "message": "Poista osoite",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_form_language_hint": {
+    "message": "Anna osoite ukrainaksi samassa muodossa kuin DTEKin sivustolla käyttöliittymän kielestä riippumatta. Muuten osoitetta ei löydy.",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Selitys tai ohje käyttäjälle. Osoite on annettava ukrainaksi kuten DTEKin sivustolla; muuten sitä ei löydy."
+  },
+  "address_form_region_not_selected": {
+    "message": "Ei valittu",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Tässä yhteydessä näytettävä teksti."
+  },
+  "address_form_region_placeholder": {
+    "message": "Valitse aluetoimisto",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Vihje tyhjässä kentässä tai valitsemattomassa luettelossa."
+  },
+  "address_form_regional_operator_label": {
+    "message": "DTEKin aluetoimisto",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "address_form_save_action": {
+    "message": "Tallenna osoite",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_form_street_label": {
+    "message": "Katu",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "address_form_street_placeholder": {
+    "message": "Anna kadunnimi",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Vihje tyhjässä kentässä tai valitsemattomassa luettelossa."
+  },
+  "address_identity_after": {
+    "message": "Muutoksen jälkeen",
+    "description": "Osoitteen tarkennuksen tai paikan vaihdon vahvistus. Tässä yhteydessä näytettävä teksti."
+  },
+  "address_identity_before": {
+    "message": "Ennen muutosta",
+    "description": "Osoitteen tarkennuksen tai paikan vaihdon vahvistus. Tässä yhteydessä näytettävä teksti."
+  },
+  "address_identity_correction": {
+    "message": "Tarkennan osoitetta",
+    "description": "Osoitteen tarkennuksen tai paikan vaihdon vahvistus. Tässä yhteydessä näytettävä teksti."
+  },
+  "address_identity_explanation": {
+    "message": "Tarkennus säilyttää osoitteen historian. Toisen paikan historia alkaa alusta, ja aiempien ryhmien arkistot säilyvät asetuksissa.",
+    "description": "Osoitteen tarkennuksen tai paikan vaihdon vahvistus. Selitys tai ohje käyttäjälle. Arkistot ovat yhteisiä paikkakunnalle ja ryhmälle. Näytetään nykyiset osoitteet; osoitteen poistamisen jälkeen arkistot säilyvät ilman yhteyttä siihen."
+  },
+  "address_identity_question": {
+    "message": "Tarkennatko osoitetta vai vaihdatko paikkaa?",
+    "description": "Osoitteen tarkennuksen tai paikan vaihdon vahvistus. Kysymys ennen muutoksen vahvistamista."
+  },
+  "address_identity_replacement": {
+    "message": "Tämä on toinen paikka",
+    "description": "Osoitteen tarkennuksen tai paikan vaihdon vahvistus. Tässä yhteydessä näytettävä teksti."
+  },
+  "address_identity_title": {
+    "message": "Osoitteen muuttaminen",
+    "description": "Osoitteen tarkennuksen tai paikan vaihdon vahvistus. Näkymän tai ryhmän otsikko."
+  },
+  "address_last_updated": {
+    "message": "Päivitetty: $TIME$",
+    "description": "Osoitekortti pääluettelossa. Tässä yhteydessä näytettävä teksti. Osoitteen aikataulujen viimeisin hakuaika valitusta päivämäärästä riippumatta. Muuttujat: TIME — alueasetusten mukainen päivä ja aika.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Ei päivitetty",
+    "description": "Osoitekortti pääluettelossa. Tilailmoitus tai toiminnon tulos."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Muokkaa: $ADDRESS$",
+    "description": "Osoitekortti pääluettelossa. Kentän otsikko tai saavutettava nimi ruudunlukijoille. Muuttujat: ADDRESS — koko osoite.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Muokkaa osoitetta",
+    "description": "Osoitekortti pääluettelossa. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "address_list_empty_hint": {
+    "message": "Lisää osoite ja seuraa sähkökatkojen aikataulua.",
+    "description": "Osoitekortti pääluettelossa. Selitys tai ohje käyttäjälle."
+  },
+  "address_list_load_error": {
+    "message": "Osoitteiden lataaminen epäonnistui. Sulje ja avaa ikkuna yrittääksesi uudelleen.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Avaa aikataulu",
+    "description": "Osoitekortti pääluettelossa. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_list_outage_group_label": {
+    "message": "Ryhmä $GROUP$",
+    "description": "Osoitekortti pääluettelossa. Kentän otsikko tai saavutettava nimi ruudunlukijoille. Ryhmä tarkoittaa DTEKin sähkökatkoryhmää, esimerkiksi 5.2, ei odotusjonoa. Muuttujat: GROUP — sähkökatkoryhmän numero tai ryhmäluettelo.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_outage_group_unknown": {
+    "message": "Tuntematon ryhmä",
+    "description": "Osoitekortti pääluettelossa. Tilailmoitus tai toiminnon tulos. Ryhmä tarkoittaa DTEKin sähkökatkoryhmää, esimerkiksi 5.2, ei odotusjonoa."
+  },
+  "address_list_select_region_action": {
+    "message": "Valitse alue",
+    "description": "Osoitekortti pääluettelossa. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_list_storage_read_error": {
+    "message": "Osoiteluettelon lukeminen epäonnistui.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Tarkenna aluetoimisto",
+    "description": "Osoitekortti pääluettelossa. Näkymän tai ryhmän otsikko."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Aiemmin tallennetulle osoitteelle on valittava alue.",
+    "description": "Osoitekortti pääluettelossa. Selitys tai ohje käyttäjälle."
+  },
+  "address_navigation_open_error": {
+    "message": "Aikataulun avaaminen epäonnistui.",
+    "description": "Osoitteen avaaminen tai palaaminen näkymästä toiseen. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Valitse ensin alue tälle osoitteelle.",
+    "description": "Osoitteen avaaminen tai palaaminen näkymästä toiseen. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Välilehden osoite on muuttunut.",
+    "description": "Osoitteen avaaminen tai palaaminen näkymästä toiseen. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_open_schedule_pending": {
+    "message": "Avataan aikataulua…",
+    "description": "Osoitekortti pääluettelossa. Tilailmoitus tai toiminnon tulos."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Aikataulun avaaminen epäonnistui. Yritä uudelleen.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_refresh_action": {
+    "message": "Päivitä aikataulu",
+    "description": "Osoitekortti pääluettelossa. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Osoite on jo poistettu.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_save_duplicate_error": {
+    "message": "Tämä osoite on jo lisätty.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_save_error": {
+    "message": "Osoitteen tallentaminen epäonnistui.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_save_pending": {
+    "message": "Tallennetaan…",
+    "description": "Osoitekortti pääluettelossa. Tilailmoitus tai toiminnon tulos."
+  },
+  "address_save_success": {
+    "message": "Osoite tallennettu.",
+    "description": "Osoitekortti pääluettelossa. Tilailmoitus tai toiminnon tulos."
+  },
+  "address_setup_not_found": {
+    "message": "Osoitetta ei löytynyt sivustolta. Tarkista paikkakunta, katu ja talonnumero.",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_setup_open_action": {
+    "message": "Avaa",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_setup_open_hint": {
+    "message": "Avaa DTEKin sivusto alueelle ”$REGION$” tietojen hakemiseksi.",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Selitys tai ohje käyttäjälle. Muuttujat: REGION — käännetty alueen nimi.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Tallenna ja hae aikataulu",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_setup_saved_retry": {
+    "message": "Osoite tallennettiin, mutta aikataulua ei voitu avata. Yritä uudelleen napsauttamalla osoitteen vieressä olevaa päivityskuvaketta.",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Tässä yhteydessä näytettävä teksti."
+  },
+  "address_setup_unavailable": {
+    "message": "Yhteys DTEKin sivustoon epäonnistui. Yritä avata se uudelleen.",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Osoitetietue on vioittunut.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_validation_fields_required": {
+    "message": "Täytä paikkakunta, katu ja talonnumero.",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_validation_region_required": {
+    "message": "Valitse aluetoimisto.",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_website_load_error": {
+    "message": "Osoitteen lataaminen epäonnistui.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "application_loading_status": {
+    "message": "Ladataan…",
+    "description": "Osoitteiden ja asetusten ensimmäinen lataus. Tilailmoitus tai toiminnon tulos."
+  },
+  "archive_back": {
+    "message": "Takaisin",
+    "description": "Aikatauluarkistojen hallinta. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "archive_counts": {
+    "message": "Päiviä: $DAYS$\nTietueita: $RECORDS$",
+    "description": "Aikatauluarkistojen hallinta. Tässä yhteydessä näytettävä teksti. Kaksi riviä: eri päivämäärien määrä ja tallennettujen versioiden kokonaismäärä. Muuttujat: DAYS — eri päivien määrä; RECORDS — tietueiden tai versioiden määrä.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Poista aikatauluarkisto",
+    "description": "Aikatauluarkistojen hallinta. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "archive_delete_error": {
+    "message": "Arkiston poistaminen epäonnistui. Yritä uudelleen.",
+    "description": "Aikatauluarkistojen hallinta. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "archive_delete_warning": {
+    "message": "Aikataulut poistetaan myös kaikkien liitettyjen osoitteiden historiasta. Tätä toimintoa ei voi kumota.",
+    "description": "Aikatauluarkistojen hallinta. Varoitus ennen peruuttamatonta toimintoa."
+  },
+  "archive_deleted": {
+    "message": "Aikatauluarkisto poistettu.",
+    "description": "Aikatauluarkistojen hallinta. Tilailmoitus tai toiminnon tulos."
+  },
+  "archive_linked_addresses": {
+    "message": "Liitettyjä osoitteita: $COUNT$",
+    "description": "Aikatauluarkistojen hallinta. Tässä yhteydessä näytettävä teksti. Muuttujat: COUNT — osoitteiden määrä.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Haettu: $TIME$",
+    "description": "Aikatauluarkistojen hallinta. Tässä yhteydessä näytettävä teksti. Version ensimmäinen hakuaika; piilotetaan tuoduilta versioilta, joiden aikaa ei tunneta. Muuttujat: TIME — alueasetusten mukainen päivä ja aika.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Versio $NUMBER$",
+    "description": "Aikatauluarkistojen hallinta. Tässä yhteydessä näytettävä teksti. Muuttujat: NUMBER — version järjestysnumero.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Aikatauluarkistot liittyvät paikkakuntiin ja ryhmiin. Osoitteita ei tallenneta arkistoihin; tässä näytetään vain nykyiset osoitteet.",
+    "description": "Aikatauluarkistojen hallinta. Selitys tai ohje käyttäjälle. Arkistot ovat yhteisiä paikkakunnalle ja ryhmälle. Näytetään nykyiset osoitteet; osoitteen poistamisen jälkeen arkistot säilyvät ilman yhteyttä siihen."
+  },
+  "archives_empty": {
+    "message": "Ei tallennettuja aikatauluja.",
+    "description": "Aikatauluarkistojen hallinta. Tässä yhteydessä näytettävä teksti."
+  },
+  "archives_title": {
+    "message": "Aikatauluarkistot",
+    "description": "Aikatauluarkistojen hallinta. Näkymän tai ryhmän otsikko."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Valitse aikataulun päivämäärä",
+    "description": "Päivämäärän valintakalenteri. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Kuukauden päivät",
+    "description": "Päivämäärän valintakalenteri. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "date_calendar_month_label": {
+    "message": "Kuukausi",
+    "description": "Päivämäärän valintakalenteri. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Seuraava kuukausi",
+    "description": "Päivämäärän valintakalenteri. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Seuraava vuosi",
+    "description": "Päivämäärän valintakalenteri. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "date_calendar_open_action": {
+    "message": "Avaa kalenteri",
+    "description": "Päivämäärän valintakalenteri. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Edellinen kuukausi",
+    "description": "Päivämäärän valintakalenteri. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Edellinen vuosi",
+    "description": "Päivämäärän valintakalenteri. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "date_calendar_year_label": {
+    "message": "Vuosi",
+    "description": "Päivämäärän valintakalenteri. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "date_input_accessible_label": {
+    "message": "Aikataulun päivämäärä",
+    "description": "Aikataulun päivämääräkenttä ja päivämääränavigointi. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "date_input_invalid_error": {
+    "message": "Anna kelvollinen päivämäärä muodossa $DATE_FORMAT$.",
+    "description": "Aikataulun päivämääräkenttä ja päivämääränavigointi. Virheilmoitus tai ilmoitus virheellisistä tiedoista. Muuttujat: DATE_FORMAT — odotettu päivämäärämuoto.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Seuraava päivä",
+    "description": "Aikataulun päivämääräkenttä ja päivämääränavigointi. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "date_previous_day_action": {
+    "message": "Edellinen päivä",
+    "description": "Aikataulun päivämääräkenttä ja päivämääränavigointi. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "date_shortcut_other": {
+    "message": "muuna päivänä",
+    "description": "Kalenterin avaava painike päättää otsikkoa jatkavan ilmauksen «tänään, huomenna tai muuna päivänä». Säilytä essiivimuoto."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Valitse toinen päivämäärä kalenterista",
+    "description": "Päivämäärän pikavalinta osoiteluettelon yläpuolella. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "date_shortcut_today": {
+    "message": "tänään",
+    "description": "Päivämäärän pikavalinta osoiteluettelon yläpuolella. Tässä yhteydessä näytettävä teksti."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "huomenna",
+    "description": "Päivämäärän pikavalinta osoiteluettelon yläpuolella. Tässä yhteydessä näytettävä teksti."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Päivämäärän pikavalinta",
+    "description": "Päivämäärän pikavalinta osoiteluettelon yläpuolella. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "tai ",
+    "description": "Huomisen ja muun päivän painikkeet yhdistävä teksti; muodostaa ilmauksen «tai muuna päivänä». Säilytä lopussa oleva välilyönti."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "",
+    "description": "Otsikkoa jatkavan päivämääräilmauksen alku. Suomen kielessä lisäsanaa ei tarvita; tyhjä teksti on tarkoituksellinen, ei puuttuva käännös."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Donetskin sähköverkot",
+    "description": "DTEKin alueellisen verkko-operaattorin nimi käyttöliittymässä. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Dnipron sähköverkot",
+    "description": "DTEKin alueellisen verkko-operaattorin nimi käyttöliittymässä. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Kyivin sähköverkot",
+    "description": "DTEKin alueellisen verkko-operaattorin nimi käyttöliittymässä. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Kyivin alueelliset sähköverkot",
+    "description": "DTEKin alueellisen verkko-operaattorin nimi käyttöliittymässä. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Odesan sähköverkot",
+    "description": "DTEKin alueellisen verkko-operaattorin nimi käyttöliittymässä. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_dem_name": {
+    "message": "Donetskin alue",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_dem_short": {
+    "message": "Donetskin alue",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Dnipropetrovskin alue",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Dnipropetrovskin alue",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kyiv",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kyiv",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_krem_name": {
+    "message": "Kyivin alue",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_krem_short": {
+    "message": "Kyivin alue",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_oem_name": {
+    "message": "Odesan alue",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "dtek_region_oem_short": {
+    "message": "Odesan alue",
+    "description": "Alueen nimi; tallennettuja ukrainankielisiä osoitteita ei muuteta. Tässä yhteydessä näytettävä teksti."
+  },
+  "extension_description": {
+    "message": "Hae, katsele ja jaa DTEKin sähkökatkoaikatauluja tallennetuille osoitteillesi.",
+    "description": "Chrome Web Store ja laajennusten hallintasivu. Selitys tai ohje käyttäjälle. Nimi enintään 75 merkkiä, kuvaus 132. Säilytä tuotemerkit UA Shutdowns ja DTEK."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — DTEKin sähkökatkoaikataulut",
+    "description": "Chrome Web Store ja laajennusten hallintasivu. Tässä yhteydessä näytettävä teksti. Nimi enintään 75 merkkiä, kuvaus 132. Säilytä tuotemerkit UA Shutdowns ja DTEK."
+  },
+  "footer_github_project_link": {
+    "message": "Projekti GitHubissa",
+    "description": "Laajennuksen ikkunan alatunniste. Linkki dokumentaatioon tai projektiin."
+  },
+  "home_screen_title": {
+    "message": "Sähkökatkoaikataulu",
+    "description": "Etusivun otsikko muodostaa päivämäärävalinnan kanssa yhden ilmauksen: «Sähkökatkoaikataulu tänään, huomenna tai muuna päivänä». Älä lisää erillistä «Ajankohta:»-otsaketta."
+  },
+  "locale_date_day_token": {
+    "message": "PP",
+    "description": "Kielen metatieto; ei käyttöliittymässä näkyvä lause. Tässä yhteydessä näytettävä teksti. Päivän, kuukauden tai nelinumeroisen vuoden kirjaimet muotovihjeessä, ilman erottimia."
+  },
+  "locale_date_month_token": {
+    "message": "KK",
+    "description": "Kielen metatieto; ei käyttöliittymässä näkyvä lause. Tässä yhteydessä näytettävä teksti. Päivän, kuukauden tai nelinumeroisen vuoden kirjaimet muotovihjeessä, ilman erottimia."
+  },
+  "locale_date_year_token": {
+    "message": "VVVV",
+    "description": "Kielen metatieto; ei käyttöliittymässä näkyvä lause. Tässä yhteydessä näytettävä teksti. Päivän, kuukauden tai nelinumeroisen vuoden kirjaimet muotovihjeessä, ilman erottimia."
+  },
+  "locale_format": {
+    "message": "fi-FI",
+    "description": "Kielen metatieto; ei käyttöliittymässä näkyvä lause. Tässä yhteydessä näytettävä teksti. BCP 47 -kielitunniste: locale_language vastaa luetteloa ja locale_format määrittää alueellisen oletusmuodon."
+  },
+  "locale_language": {
+    "message": "fi",
+    "description": "Kielen metatieto; ei käyttöliittymässä näkyvä lause. Tässä yhteydessä näytettävä teksti. BCP 47 -kielitunniste: locale_language vastaa luetteloa ja locale_format määrittää alueellisen oletusmuodon."
+  },
+  "locale_native_name": {
+    "message": "Suomi",
+    "description": "Kielen metatieto; ei käyttöliittymässä näkyvä lause. Tässä yhteydessä näytettävä teksti."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Kielen metatieto; ei käyttöliittymässä näkyvä lause. Tässä yhteydessä näytettävä teksti. Viikon aloituspäivä, jos Intl ei anna tietoa: 0 sunnuntai, 1 maanantai, aina 6 lauantaihin."
+  },
+  "locality_ambiguous": {
+    "message": "Löytyi useita samannimisiä paikkakuntia. Tarkenna nimeä esimerkiksi lisäämällä piirikunta.",
+    "description": "Osoitteen lisäys- tai muokkauslomake. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Takaisin osoitteen muokkaamiseen",
+    "description": "Osoitteen avaaminen tai palaaminen näkymästä toiseen. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "navigation_back_to_home": {
+    "message": "Etusivulle",
+    "description": "Osoitteen avaaminen tai palaaminen näkymästä toiseen. Tässä yhteydessä näytettävä teksti."
+  },
+  "popup_offer_description": {
+    "message": "DTEKin sivustolla on sivun peittävä ponnahdusikkuna. Otetaanko tällaisten ikkunoiden automaattinen sulkeminen käyttöön?",
+    "description": "Ponnahdusikkunoiden automaattisen sulkemisen ehdotus. Selitys tai ohje käyttäjälle."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Älä ota käyttöön",
+    "description": "Ponnahdusikkunoiden automaattisen sulkemisen ehdotus. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "popup_offer_enable_action": {
+    "message": "Ota käyttöön",
+    "description": "Ponnahdusikkunoiden automaattisen sulkemisen ehdotus. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Jos kieltäydyt, ehdotamme uudelleen aikaisintaan kuukauden kuluttua. Asetus on käytettävissä myös asetuksissa.",
+    "description": "Ponnahdusikkunoiden automaattisen sulkemisen ehdotus. Selitys tai ohje käyttäjälle."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Vastauksen tallentaminen epäonnistui. Yritä uudelleen.",
+    "description": "Ponnahdusikkunoiden automaattisen sulkemisen ehdotus. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "popup_offer_screen_title": {
+    "message": "Aikataulun peittävien ikkunoiden automaattinen sulkeminen",
+    "description": "Ponnahdusikkunoiden automaattisen sulkemisen ehdotus. Näkymän tai ryhmän otsikko."
+  },
+  "schedule_archive_read_error": {
+    "message": "Aikatauluarkiston lukeminen epäonnistui.",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Sähkökatkot $DATE$",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Kentän otsikko tai saavutettava nimi ruudunlukijoille. Muuttujat: DATE — alueasetusten mukainen päivämäärä.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Ryhmän tallentaminen epäonnistui.",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Virheilmoitus tai ilmoitus virheellisistä tiedoista. Ryhmä tarkoittaa DTEKin sähkökatkoryhmää, esimerkiksi 5.2, ei odotusjonoa."
+  },
+  "schedule_history_date_missing": {
+    "message": "Aikataulua ei ole tallennettu",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Virheilmoitus tai ilmoitus virheellisistä tiedoista. Puuttuva aikataulu ei tarkoita sähkökatkojen puuttumista. Menneelle päivälle ei ole tallennettua aikataulua; nykyiselle tai tulevalle päivälle sitä ei ole haettu."
+  },
+  "schedule_no_outages": {
+    "message": "Ei sähkökatkoja",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Tässä yhteydessä näytettävä teksti. Puuttuva aikataulu ei tarkoita sähkökatkojen puuttumista. Menneelle päivälle ei ole tallennettua aikataulua; nykyiselle tai tulevalle päivälle sitä ei ole haettu."
+  },
+  "schedule_refresh_error": {
+    "message": "Aikataulujen päivittäminen epäonnistui. Yritä avata laajennus uudelleen.",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Aikataulua ei ole haettu",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Tässä yhteydessä näytettävä teksti. Puuttuva aikataulu ei tarkoita sähkökatkojen puuttumista. Menneelle päivälle ei ole tallennettua aikataulua; nykyiselle tai tulevalle päivälle sitä ei ole haettu."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Jaa aikataulu ($DATE$): $ADDRESS$",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Kentän otsikko tai saavutettava nimi ruudunlukijoille. Muuttujat: DATE — alueasetusten mukainen päivämäärä; ADDRESS — koko osoite.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Kopioi sähkökatkoaikataulu",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "schedule_share_copy_error": {
+    "message": "Aikataulun kopioiminen epäonnistui. Yritä uudelleen.",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "schedule_share_copy_success": {
+    "message": "Aikataulu kopioitu.",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Tilailmoitus tai toiminnon tulos."
+  },
+  "schedule_share_date_text": {
+    "message": "$WEEKDAY$ $DAY$. $MONTH$ $YEAR$",
+    "description": "Sähkökatkoilmaukseen liitetty päivämäärä. WEEKDAY on essiivissä, MONTH päivämäärään sopivassa partitiivissa; DAY on päivä ja YEAR vuosi. Lyhyt muoto ei sisällä vuotta. Säilytä kaikki muuttujamääritykset, myös käyttämätön FULL_DATE.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Lue QR-koodi puhelimen kameralla saadaksesi aikataulun tekstin.",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Selitys tai ohje käyttäjälle."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Lue koodi saadaksesi aikataulun tekstin.",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Selitys tai ohje käyttäjälle."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Luo QR-koodi kirjoittamalla tekstiä.",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Selitys tai ohje käyttäjälle."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "Luodaan QR-koodia…",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Tilailmoitus tai toiminnon tulos."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "QR-koodin luominen epäonnistui. Käytä kopiointipainiketta.",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Aikataulua ei ole vielä haettu.",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "schedule_share_screen_title": {
+    "message": "Jaa aikataulu",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Näkymän tai ryhmän otsikko."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Jaettavan aikataulun teksti",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "schedule_share_text_header": {
+    "message": "Sähkökatkot $DATE$ ($PLACE$, ryhmä $GROUP$):",
+    "description": "Jaettavan tekstin luonteva alku. Sähkökatkot mainitaan ensin, ja DATE liitetään ilmaukseen oikeassa muodossa. PLACE on alue ja paikkakunta, GROUP DTEKin sähkökatkoryhmä, esimerkiksi 5.2.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Valitulle päivämäärälle ei vielä ole aikataulua",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "schedule_share_weekday_0": {
+    "message": "sunnuntaina",
+    "description": "Viikonpäivä ajankohdan ilmaisevassa essiivissä, esimerkiksi maanantaina; käytetään WEEKDAY-muuttujana molemmissa jakomalleissa."
+  },
+  "schedule_share_weekday_1": {
+    "message": "maanantaina",
+    "description": "Viikonpäivä ajankohdan ilmaisevassa essiivissä, esimerkiksi maanantaina; käytetään WEEKDAY-muuttujana molemmissa jakomalleissa."
+  },
+  "schedule_share_weekday_2": {
+    "message": "tiistaina",
+    "description": "Viikonpäivä ajankohdan ilmaisevassa essiivissä, esimerkiksi maanantaina; käytetään WEEKDAY-muuttujana molemmissa jakomalleissa."
+  },
+  "schedule_share_weekday_3": {
+    "message": "keskiviikkona",
+    "description": "Viikonpäivä ajankohdan ilmaisevassa essiivissä, esimerkiksi maanantaina; käytetään WEEKDAY-muuttujana molemmissa jakomalleissa."
+  },
+  "schedule_share_weekday_4": {
+    "message": "torstaina",
+    "description": "Viikonpäivä ajankohdan ilmaisevassa essiivissä, esimerkiksi maanantaina; käytetään WEEKDAY-muuttujana molemmissa jakomalleissa."
+  },
+  "schedule_share_weekday_5": {
+    "message": "perjantaina",
+    "description": "Viikonpäivä ajankohdan ilmaisevassa essiivissä, esimerkiksi maanantaina; käytetään WEEKDAY-muuttujana molemmissa jakomalleissa."
+  },
+  "schedule_share_weekday_6": {
+    "message": "lauantaina",
+    "description": "Viikonpäivä ajankohdan ilmaisevassa essiivissä, esimerkiksi maanantaina; käytetään WEEKDAY-muuttujana molemmissa jakomalleissa."
+  },
+  "schedule_storage_save_error": {
+    "message": "Aikataulun tallentaminen epäonnistui.",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "schedule_supply_line_label": {
+    "message": "Syöttölinja $LINE$",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Kentän otsikko tai saavutettava nimi ruudunlukijoille. Syöttölinja tarkoittaa rakennuksen erillistä sähkönsyöttölinjaa. Muuttujat: LINE — syöttölinjan numero.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "Tämän osoitteen ryhmää ei ole vielä vahvistettu sivustolla.",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Tässä yhteydessä näytettävä teksti."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Virheelliset aikataulut.",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "schedule_validation_group_error": {
+    "message": "Virheellinen ryhmä.",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Virheilmoitus tai ilmoitus virheellisistä tiedoista. Ryhmä tarkoittaa DTEKin sähkökatkoryhmää, esimerkiksi 5.2, ei odotusjonoa."
+  },
+  "schedule_validation_single_error": {
+    "message": "Virheellinen aikataulu.",
+    "description": "Sähkökatkoaikataulu ja sen tallentaminen. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Vanhemmat tiedot poistetaan automaattisesti, eikä niitä voi palauttaa.",
+    "description": "Laajennuksen asetukset. Selitys tai ohje käyttäjälle."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Anna kokonaislukuna vähintään 1 päivä.",
+    "description": "Laajennuksen asetukset. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "settings_archive_retention_label": {
+    "message": "Arkistojen säilytysaika (päivää)",
+    "description": "Laajennuksen asetukset. Kentän otsikko tai saavutettava nimi ruudunlukijoille. Arkistojen oletussäilytys on 365 päivää; automaattinen päivitys on käytössä 30 minuutin välein. Vain positiiviset kokonaisluvut."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Kunkin osoitteen aika lasketaan viimeisestä päivityksestä.",
+    "description": "Laajennuksen asetukset. Selitys tai ohje käyttäjälle."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Päivitysväli (minuuttia)",
+    "description": "Laajennuksen asetukset. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Anna kokonaisluku väliltä 1–1440 minuuttia.",
+    "description": "Laajennuksen asetukset. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Päivitä aikataulut automaattisesti",
+    "description": "Laajennuksen asetukset. Kentän otsikko tai saavutettava nimi ruudunlukijoille. Arkistojen oletussäilytys on 365 päivää; automaattinen päivitys on käytössä 30 minuutin välein. Vain positiiviset kokonaisluvut."
+  },
+  "settings_language_label": {
+    "message": "Käyttöliittymän kieli",
+    "description": "Laajennuksen asetukset. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "settings_language_system_option": {
+    "message": "Selaimen mukaan",
+    "description": "Automaattinen oletusvalinta: selaimen ensimmäinen tuettu ensisijainen kieli, sitten Chromen käyttöliittymän kieli ja englanti."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Sulje ponnahdusikkunat automaattisesti",
+    "description": "Laajennuksen asetukset. Tässä yhteydessä näytettävä teksti."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Ponnahdusikkunoiden automaattinen sulkeminen on käytössä.",
+    "description": "Laajennuksen asetukset. Tilailmoitus tai toiminnon tulos."
+  },
+  "settings_save_error": {
+    "message": "Asetusten tallentaminen epäonnistui. Yritä uudelleen.",
+    "description": "Laajennuksen asetukset. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "settings_save_success": {
+    "message": "Asetukset tallennettu.",
+    "description": "Laajennuksen asetukset. Tilailmoitus tai toiminnon tulos."
+  },
+  "settings_screen_title": {
+    "message": "Asetukset",
+    "description": "Laajennuksen asetukset. Näkymän tai ryhmän otsikko."
+  },
+  "storage_format_unsupported": {
+    "message": "Tallennettujen tietojen muotoa ei tueta. Tiedot on säilytetty muuttumattomina.",
+    "description": "Selaimen tallennettujen tietojen tarkistus. Virheilmoitus tai ilmoitus virheellisistä tiedoista. Tuntematon tai sekoittunut tallennusrakenne estää käytön kirjoittamatta tietoja yli."
+  },
+  "popup_notice_description": {
+    "message": "DTEKin sivuston ponnahdusikkuna peittää sivun. Suljetaanko se?",
+    "description": "Ilmoitus DTEKin sivun peittävästä ikkunasta. Selitys tai ohje käyttäjälle."
+  },
+  "popup_notice_checkbox": {
+    "message": "Sulje kaikki ponnahdusikkunat aikatauluja katseltaessa",
+    "description": "Ilmoitus DTEKin sivun peittävästä ikkunasta. Tässä yhteydessä näytettävä teksti."
+  },
+  "popup_notice_close_action": {
+    "message": "Sulje",
+    "description": "Ilmoitus DTEKin sivun peittävästä ikkunasta. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "popup_notice_close_error": {
+    "message": "Ikkunan sulkeminen epäonnistui. Yritä uudelleen.",
+    "description": "Ilmoitus DTEKin sivun peittävästä ikkunasta. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_city_missing": {
+    "message": "Tätä paikkakuntaa ei ole DTEKin luettelossa.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista. DTEKin luettelo on ladattu, mutta arvoa ei ole siinä. Kyse ei ole verkkovirheestä."
+  },
+  "address_house_missing": {
+    "message": "Tätä rakennusta ei ole DTEKin luettelossa.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista. DTEKin luettelo on ladattu, mutta arvoa ei ole siinä. Kyse ei ole verkkovirheestä."
+  },
+  "address_street_missing": {
+    "message": "Tätä katua ei ole DTEKin luettelossa.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista. DTEKin luettelo on ladattu, mutta arvoa ei ole siinä. Kyse ei ole verkkovirheestä."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Aikataulun automaattinen päivittäminen epäonnistui. Jatka päivitystä avaamalla DTEKin sivusto uudelle välilehdelle.",
+    "description": "Osoitekortti pääluettelossa. Selitys tai ohje käyttäjälle."
+  },
+  "address_city_required": {
+    "message": "Anna paikkakunta.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_street_required": {
+    "message": "Anna katu.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_house_required": {
+    "message": "Anna talonnumero.",
+    "description": "Osoitekortti pääluettelossa. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "settings_save_action": {
+    "message": "Tallenna",
+    "description": "Laajennuksen asetukset. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_view_site_action": {
+    "message": "Näytä DTEKin sivustolla",
+    "description": "Osoitekortti pääluettelossa. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "help_screen_title": {
+    "message": "Ohje",
+    "description": "Ohje ja dokumentaatiolinkit. Näkymän tai ryhmän otsikko."
+  },
+  "help_summary": {
+    "message": "Sähkökatkoaikataulut tallennetuille osoitteillesi: automaattinen päivitys DTEKin sivustoilta, arkistot ja jakaminen.",
+    "description": "Ohje ja dokumentaatiolinkit. Tässä yhteydessä näytettävä teksti."
+  },
+  "help_usage_heading": {
+    "message": "Käyttöohje",
+    "description": "Ohje ja dokumentaatiolinkit. Näkymän tai ryhmän otsikko."
+  },
+  "help_add_hint": {
+    "message": "Napsauta ”+”, valitse aluetoimisto ja lisää osoite ukrainaksi.",
+    "description": "Ohje ja dokumentaatiolinkit. Selitys tai ohje käyttäjälle. Osoite on annettava ukrainaksi kuten DTEKin sivustolla; muuten sitä ei löydy."
+  },
+  "help_view_hint": {
+    "message": "Valitse päivämäärä osoiteluettelon yläpuolelta nähdäksesi haluamasi päivän aikataulun. Tallennettuja aikatauluja voi katsella ilman internetiä.",
+    "description": "Ohje ja dokumentaatiolinkit. Selitys tai ohje käyttäjälle."
+  },
+  "help_update_hint": {
+    "message": "Aikataulut päivittyvät automaattisesti. Päivitä käsin napsauttamalla osoitteen alla olevaa kuvaketta.",
+    "description": "Ohje ja dokumentaatiolinkit. Selitys tai ohje käyttäjälle."
+  },
+  "help_share_hint": {
+    "message": "Kopioi aikataulu tai siirrä se puhelimeen napsauttamalla osoitteen vieressä olevaa jakamispainiketta.",
+    "description": "Ohje ja dokumentaatiolinkit. Selitys tai ohje käyttäjälle."
+  },
+  "help_privacy_link": {
+    "message": "Tietosuoja",
+    "description": "Ohje ja dokumentaatiolinkit. Linkki dokumentaatioon tai projektiin. Dokumentaatio on vain ukrainaksi ja englanniksi; älä lupaa sitä muilla kielillä."
+  },
+  "help_changelog_link": {
+    "message": "Muutoshistoria",
+    "description": "Ohje ja dokumentaatiolinkit. Linkki dokumentaatioon tai projektiin. Dokumentaatio on vain ukrainaksi ja englanniksi; älä lupaa sitä muilla kielillä."
+  },
+  "help_issues_link": {
+    "message": "Ilmoita ongelmasta",
+    "description": "Ohje ja dokumentaatiolinkit. Linkki dokumentaatioon tai projektiin. Dokumentaatio on vain ukrainaksi ja englanniksi; älä lupaa sitä muilla kielillä."
+  },
+  "help_links_label": {
+    "message": "Dokumentaatio ja tuki",
+    "description": "Ohje ja dokumentaatiolinkit. Kentän otsikko tai saavutettava nimi ruudunlukijoille."
+  },
+  "help_guide_link": {
+    "message": "Yksityiskohtaiset ohjeet",
+    "description": "Ohje ja dokumentaatiolinkit. Linkki dokumentaatioon tai projektiin. Dokumentaatio on vain ukrainaksi ja englanniksi; älä lupaa sitä muilla kielillä."
+  },
+  "help_version_text": {
+    "message": "Versio: $version$",
+    "description": "Ohje ja dokumentaatiolinkit. Tässä yhteydessä näytettävä teksti. Muuttujat: VERSION — versio manifest.json-tiedostosta.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "MIT-lisensoitu $source$ projekti. Kehittäjä: $developer$.",
+    "description": "Ohje ja dokumentaatiolinkit. Tässä yhteydessä näytettävä teksti. Muuttujat: SOURCE — linkki lähdekoodivarastoon; DEVELOPER — linkki kehittäjän profiiliin.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "відкритим кодом"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Юрій Апостол"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "avoimen lähdekoodin",
+    "description": "Ohje ja dokumentaatiolinkit. Linkki dokumentaatioon tai projektiin. Dokumentaatio on vain ukrainaksi ja englanniksi; älä lupaa sitä muilla kielillä."
+  },
+  "help_developer_name": {
+    "message": "Юрій Апостол",
+    "description": "Ohje ja dokumentaatiolinkit. Tässä yhteydessä näytettävä teksti."
+  },
+  "address_menu_delete": {
+    "message": "Poista",
+    "description": "Osoitteen lisätoimintojen valikko. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_menu_edit": {
+    "message": "Muokkaa",
+    "description": "Osoitteen lisätoimintojen valikko. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille."
+  },
+  "address_menu_move_down": {
+    "message": "Siirrä alaspäin",
+    "description": "Osoitteen lisätoimintojen valikko. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille. Siirtää yhden sijan saman alueen sisällä. Piilotettu ensimmäiseltä tai viimeiseltä osoitteelta suunnan mukaan."
+  },
+  "address_menu_move_error": {
+    "message": "Osoitteen siirtäminen epäonnistui. Yritä uudelleen.",
+    "description": "Osoitteen lisätoimintojen valikko. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
+  },
+  "address_menu_move_up": {
+    "message": "Siirrä ylöspäin",
+    "description": "Osoitteen lisätoimintojen valikko. Painike, työkaluvihje ja saavutettava nimi ruudunlukijoille. Siirtää yhden sijan saman alueen sisällä. Piilotettu ensimmäiseltä tai viimeiseltä osoitteelta suunnan mukaan."
+  },
+  "address_menu_title": {
+    "message": "Osoitteen toiminnot",
+    "description": "Osoitteen lisätoimintojen valikko. Näkymän tai ryhmän otsikko."
+  },
+  "schedule_share_template_previous": {
+    "message": "Edellinen tekstimalli",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Tässä yhteydessä näytettävä teksti. Tekstimallien selaaminen; piilotettu ensimmäisen tai viimeisen mallin kohdalla suunnan mukaan."
+  },
+  "schedule_share_template_next": {
+    "message": "Seuraava tekstimalli",
+    "description": "Jakonäkymä, jossa on muokattava teksti ja QR-koodi. Tässä yhteydessä näytettävä teksti. Tekstimallien selaaminen; piilotettu ensimmäisen tai viimeisen mallin kohdalla suunnan mukaan."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Sähkökatkot $DATE$:",
+    "description": "Lyhyt ilmaus alkaa sähkökatkoista ja liittää DATE-päivämäärän luontevasti mukaan ilman vuotta; paikka ja ryhmä puuttuvat.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$WEEKDAY$ $DAY$. $MONTH$",
+    "description": "Sähkökatkoilmaukseen liitetty päivämäärä. WEEKDAY on essiivissä, MONTH päivämäärään sopivassa partitiivissa; DAY on päivä ja YEAR vuosi. Lyhyt muoto ei sisällä vuotta. Säilytä kaikki muuttujamääritykset, myös käyttämätön FULL_DATE.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  }
+}

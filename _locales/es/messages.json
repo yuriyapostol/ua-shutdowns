@@ -829,7 +829,7 @@
   },
   "settings_language_system_option": {
     "message": "Igual que el navegador",
-    "description": "Sección: Configuración. Control o indicación: «Igual que el navegador»."
+    "description": "Opción automática predeterminada: primer idioma preferido compatible del navegador, después el idioma de la interfaz de Chrome y el inglés."
   },
   "settings_popup_closing_checkbox": {
     "message": "Cerrar automáticamente las ventanas emergentes",

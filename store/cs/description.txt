@@ -9,6 +9,9 @@ Rozšíření umožňuje:
 • Volitelně zavírat vyskakovací okna na webech DTEK, která brání prohlížení.
 
 Novinky ve verzi 1.1.*:
+• Rozhraní je nyní dostupné ve 22 jazycích včetně krymské tatarštiny, kterou prohlížeč nepodporuje.
+• Automatický výběr jazyka zohledňuje všechny jazyky uživatele v nastavení prohlížeče. Pokud žádný nemá překlad, ale je mezi nimi ruština, použije se ukrajinština. V ostatních případech se použije angličtina.
+• Vylepšené formulace na hlavní obrazovce a v textu sdílených rozvrhů.
 • Přidána nabídka adresy pro úpravu, změnu pořadí a smazání.
 • Přidána krátká textová šablona pro sdílení rozvrhu.
 • Po obnovení webu se opět vyplní první adresa regionu.

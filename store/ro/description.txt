@@ -9,6 +9,9 @@ Extensia îți permite:
 • Să închizi, dacă dorești, ferestrele pop-up de pe site-urile DTEK care împiedică vizualizarea.
 
 Noutăți în versiunea 1.1.*:
+• Interfața este acum disponibilă în 22 de limbi, inclusiv tătara crimeeană, care nu este acceptată de browser.
+• Selectarea automată a limbii ține cont de toate limbile utilizatorului din setările browserului. Dacă niciuna nu are traducere, dar rusa se află printre ele, se folosește ucraineana. În celelalte cazuri, se folosește engleza.
+• Formulări îmbunătățite pe ecranul principal și în textul programelor distribuite.
 • Meniu nou pentru editarea, reordonarea și ștergerea adreselor.
 • Șablon de text scurt pentru distribuirea programelor.
 • Reîncărcarea site-ului completează din nou prima adresă a regiunii.

@@ -1,0 +1,1106 @@
+{
+  "address_add_action": {
+    "message": "Lisa aadress",
+    "description": "Aadressi lisamise või muutmise vorm. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_add_screen_title": {
+    "message": "Aadressi lisamine",
+    "description": "Aadressi lisamise või muutmise vorm. Kuva või rühma pealkiri."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "Rühma $GROUP$ ajakavade arhiiv säilitatakse ilma seoseta aadressiga. Arhiive saab hallata seadetes.",
+    "description": "Aadressi kustutamise kinnitus. Selgitus või juhis kasutajale. Arhiivid on asula ja rühma jaoks ühised. Kuvatakse praegused aadressid; aadressi kustutamisel säilivad arhiivid ilma seoseta sellega. Muutujad: GROUP — katkestusrühma number või rühmade loend.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Ajakavade arhiivid säilitatakse ilma seoseta aadressiga. Arhiive saab hallata seadetes.",
+    "description": "Aadressi kustutamise kinnitus. Selgitus või juhis kasutajale. Arhiivid on asula ja rühma jaoks ühised. Kuvatakse praegused aadressid; aadressi kustutamisel säilivad arhiivid ilma seoseta sellega."
+  },
+  "address_delete_confirm_action": {
+    "message": "Kustuta",
+    "description": "Aadressi kustutamise kinnitus. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Kas kustutada aadress „$ADDRESS$“ loendist?",
+    "description": "Aadressi kustutamise kinnitus. Küsimus enne muudatuse kinnitamist. Muutujad: ADDRESS — täielik aadress.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Aadressi kustutamine ebaõnnestus. Proovi uuesti.",
+    "description": "Aadressi kustutamise kinnitus. Veateade või teade vigaste andmete kohta."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Aadress kustutatud. Rühmade arhiivid säilitati.",
+    "description": "Aadressi kustutamise kinnitus. Olekuteade või toimingu tulemus."
+  },
+  "address_delete_screen_title": {
+    "message": "Aadressi kustutamine",
+    "description": "Aadressi kustutamise kinnitus. Kuva või rühma pealkiri."
+  },
+  "address_edit_conflict": {
+    "message": "Aadressi on muudetud teises aknas. Ava see uuesti muutmiseks.",
+    "description": "Aadressi lisamise või muutmise vorm. Veateade või teade vigaste andmete kohta. Aegunud muudatus ei tohi üle kirjutada teise akna uuemaid andmeid."
+  },
+  "address_edit_screen_title": {
+    "message": "Aadressi muutmine",
+    "description": "Aadressi lisamise või muutmise vorm. Kuva või rühma pealkiri."
+  },
+  "address_form_building_label": {
+    "message": "Maja",
+    "description": "Aadressi lisamise või muutmise vorm. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "address_form_building_placeholder": {
+    "message": "Sisesta majanumber",
+    "description": "Aadressi lisamise või muutmise vorm. Vihje tühjas väljas või valimata loendivalikus."
+  },
+  "address_form_city_label": {
+    "message": "Linn / asula",
+    "description": "Aadressi lisamise või muutmise vorm. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "address_form_city_placeholder": {
+    "message": "Sisesta asula",
+    "description": "Aadressi lisamise või muutmise vorm. Vihje tühjas väljas või valimata loendivalikus."
+  },
+  "address_form_delete_action": {
+    "message": "Kustuta aadress",
+    "description": "Aadressi lisamise või muutmise vorm. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_form_language_hint": {
+    "message": "Sisesta aadress ukraina keeles nagu DTEKi veebilehel, olenemata liidese keelest. Vastasel juhul aadressi ei leita.",
+    "description": "Aadressi lisamise või muutmise vorm. Selgitus või juhis kasutajale. Aadress tuleb sisestada ukraina keeles nagu DTEKi veebilehel, muidu seda ei leita."
+  },
+  "address_form_region_not_selected": {
+    "message": "Valimata",
+    "description": "Aadressi lisamise või muutmise vorm. Selles kontekstis kuvatav tekst."
+  },
+  "address_form_region_placeholder": {
+    "message": "Vali esindus",
+    "description": "Aadressi lisamise või muutmise vorm. Vihje tühjas väljas või valimata loendivalikus."
+  },
+  "address_form_regional_operator_label": {
+    "message": "DTEKi piirkondlik esindus",
+    "description": "Aadressi lisamise või muutmise vorm. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "address_form_save_action": {
+    "message": "Salvesta aadress",
+    "description": "Aadressi lisamise või muutmise vorm. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_form_street_label": {
+    "message": "Tänav",
+    "description": "Aadressi lisamise või muutmise vorm. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "address_form_street_placeholder": {
+    "message": "Sisesta tänava nimi",
+    "description": "Aadressi lisamise või muutmise vorm. Vihje tühjas väljas või valimata loendivalikus."
+  },
+  "address_identity_after": {
+    "message": "Pärast muutmist",
+    "description": "Aadressi täpsustamise või koha muutmise kinnitus. Selles kontekstis kuvatav tekst."
+  },
+  "address_identity_before": {
+    "message": "Enne muutmist",
+    "description": "Aadressi täpsustamise või koha muutmise kinnitus. Selles kontekstis kuvatav tekst."
+  },
+  "address_identity_correction": {
+    "message": "Täpsustan aadressi",
+    "description": "Aadressi täpsustamise või koha muutmise kinnitus. Selles kontekstis kuvatav tekst."
+  },
+  "address_identity_explanation": {
+    "message": "Täpsustamine säilitab aadressi ajaloo. Teise koha puhul algab ajalugu uuesti ning varasemad rühmade arhiivid jäävad seadetesse alles.",
+    "description": "Aadressi täpsustamise või koha muutmise kinnitus. Selgitus või juhis kasutajale. Arhiivid on asula ja rühma jaoks ühised. Kuvatakse praegused aadressid; aadressi kustutamisel säilivad arhiivid ilma seoseta sellega."
+  },
+  "address_identity_question": {
+    "message": "Kas täpsustad aadressi või muudad asukohta?",
+    "description": "Aadressi täpsustamise või koha muutmise kinnitus. Küsimus enne muudatuse kinnitamist."
+  },
+  "address_identity_replacement": {
+    "message": "See on teine koht",
+    "description": "Aadressi täpsustamise või koha muutmise kinnitus. Selles kontekstis kuvatav tekst."
+  },
+  "address_identity_title": {
+    "message": "Aadressi muutmine",
+    "description": "Aadressi täpsustamise või koha muutmise kinnitus. Kuva või rühma pealkiri."
+  },
+  "address_last_updated": {
+    "message": "Uuendatud: $TIME$",
+    "description": "Aadressikaart põhiloendis. Selles kontekstis kuvatav tekst. Aadressi ajakavade viimane hankimisaeg olenemata valitud kuupäevast. Muutujad: TIME — lokaadile vastav kuupäev ja kellaaeg.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Uuendamata",
+    "description": "Aadressikaart põhiloendis. Olekuteade või toimingu tulemus."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Muuda: $ADDRESS$",
+    "description": "Aadressikaart põhiloendis. Välja silt või ligipääsetav nimi ekraanilugejale. Muutujad: ADDRESS — täielik aadress.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Muuda aadressi",
+    "description": "Aadressikaart põhiloendis. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "address_list_empty_hint": {
+    "message": "Lisa aadress ja jälgi elektrikatkestuste ajakava.",
+    "description": "Aadressikaart põhiloendis. Selgitus või juhis kasutajale."
+  },
+  "address_list_load_error": {
+    "message": "Aadresside laadimine ebaõnnestus. Uuesti proovimiseks sulge ja ava aken.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Ava ajakava",
+    "description": "Aadressikaart põhiloendis. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_list_outage_group_label": {
+    "message": "Rühm $GROUP$",
+    "description": "Aadressikaart põhiloendis. Välja silt või ligipääsetav nimi ekraanilugejale. Rühm tähendab DTEKi katkestusrühma, näiteks 5.2, mitte ootejärjekorda. Muutujad: GROUP — katkestusrühma number või rühmade loend.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_outage_group_unknown": {
+    "message": "Rühm teadmata",
+    "description": "Aadressikaart põhiloendis. Olekuteade või toimingu tulemus. Rühm tähendab DTEKi katkestusrühma, näiteks 5.2, mitte ootejärjekorda."
+  },
+  "address_list_select_region_action": {
+    "message": "Vali piirkond",
+    "description": "Aadressikaart põhiloendis. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_list_storage_read_error": {
+    "message": "Aadressiloendi lugemine ebaõnnestus.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Täpsusta esindust",
+    "description": "Aadressikaart põhiloendis. Kuva või rühma pealkiri."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Varem salvestatud aadressile tuleb valida piirkond.",
+    "description": "Aadressikaart põhiloendis. Selgitus või juhis kasutajale."
+  },
+  "address_navigation_open_error": {
+    "message": "Ajakava avamine ebaõnnestus.",
+    "description": "Aadressi avamine või kuvade vahel tagasi liikumine. Veateade või teade vigaste andmete kohta."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Vali esmalt selle aadressi piirkond.",
+    "description": "Aadressi avamine või kuvade vahel tagasi liikumine. Veateade või teade vigaste andmete kohta."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Vahelehel olevat aadressi on muudetud.",
+    "description": "Aadressi avamine või kuvade vahel tagasi liikumine. Veateade või teade vigaste andmete kohta."
+  },
+  "address_open_schedule_pending": {
+    "message": "Ajakava avamine…",
+    "description": "Aadressikaart põhiloendis. Olekuteade või toimingu tulemus."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Ajakava avamine ebaõnnestus. Proovi uuesti.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "address_refresh_action": {
+    "message": "Uuenda ajakava",
+    "description": "Aadressikaart põhiloendis. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Aadress on juba kustutatud.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "address_save_duplicate_error": {
+    "message": "See aadress on juba lisatud.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "address_save_error": {
+    "message": "Aadressi salvestamine ebaõnnestus.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "address_save_pending": {
+    "message": "Salvestamine…",
+    "description": "Aadressikaart põhiloendis. Olekuteade või toimingu tulemus."
+  },
+  "address_save_success": {
+    "message": "Aadress salvestatud.",
+    "description": "Aadressikaart põhiloendis. Olekuteade või toimingu tulemus."
+  },
+  "address_setup_not_found": {
+    "message": "Aadressi veebilehelt ei leitud. Kontrolli asulat, tänavat ja majanumbrit.",
+    "description": "Aadressi lisamise või muutmise vorm. Veateade või teade vigaste andmete kohta."
+  },
+  "address_setup_open_action": {
+    "message": "Ava",
+    "description": "Aadressi lisamise või muutmise vorm. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_setup_open_hint": {
+    "message": "Andmete saamiseks ava DTEKi veebileht piirkonnale „$REGION$“.",
+    "description": "Aadressi lisamise või muutmise vorm. Selgitus või juhis kasutajale. Muutujad: REGION — tõlgitud piirkonnanimi.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Salvesta ja hangi ajakava",
+    "description": "Aadressi lisamise või muutmise vorm. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_setup_saved_retry": {
+    "message": "Aadress salvestati, kuid ajakava avamine ebaõnnestus. Uuesti proovimiseks klõpsa aadressi kõrval olevat uuendusikooni.",
+    "description": "Aadressi lisamise või muutmise vorm. Selles kontekstis kuvatav tekst."
+  },
+  "address_setup_unavailable": {
+    "message": "DTEKi veebilehega ei õnnestunud ühendust saada. Proovi seda uuesti avada.",
+    "description": "Aadressi lisamise või muutmise vorm. Veateade või teade vigaste andmete kohta."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Aadressikirje on rikutud.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "address_validation_fields_required": {
+    "message": "Sisesta asula, tänav ja majanumber.",
+    "description": "Aadressi lisamise või muutmise vorm. Veateade või teade vigaste andmete kohta."
+  },
+  "address_validation_region_required": {
+    "message": "Vali piirkondlik esindus.",
+    "description": "Aadressi lisamise või muutmise vorm. Veateade või teade vigaste andmete kohta."
+  },
+  "address_website_load_error": {
+    "message": "Aadressi laadimine ebaõnnestus.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "application_loading_status": {
+    "message": "Laadimine…",
+    "description": "Aadresside ja seadete esmane laadimine. Olekuteade või toimingu tulemus."
+  },
+  "archive_back": {
+    "message": "Tagasi",
+    "description": "Ajakavade arhiivide haldus. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "archive_counts": {
+    "message": "Päevi: $DAYS$\nKirjeid: $RECORDS$",
+    "description": "Ajakavade arhiivide haldus. Selles kontekstis kuvatav tekst. Kaks rida: erinevate kuupäevade arv ja salvestatud versioonide koguarv. Muutujad: DAYS — erinevate päevade arv; RECORDS — kirjete või versioonide arv.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Kustuta ajakavade arhiiv",
+    "description": "Ajakavade arhiivide haldus. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "archive_delete_error": {
+    "message": "Arhiivi kustutamine ebaõnnestus. Proovi uuesti.",
+    "description": "Ajakavade arhiivide haldus. Veateade või teade vigaste andmete kohta."
+  },
+  "archive_delete_warning": {
+    "message": "Ajakavad kustutatakse ka kõigi seotud aadresside ajaloost. Seda toimingut ei saa tagasi võtta.",
+    "description": "Ajakavade arhiivide haldus. Hoiatus enne pöördumatut toimingut."
+  },
+  "archive_deleted": {
+    "message": "Ajakavade arhiiv kustutatud.",
+    "description": "Ajakavade arhiivide haldus. Olekuteade või toimingu tulemus."
+  },
+  "archive_linked_addresses": {
+    "message": "Seotud aadresse: $COUNT$",
+    "description": "Ajakavade arhiivide haldus. Selles kontekstis kuvatav tekst. Muutujad: COUNT — aadresside arv.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Saadud: $TIME$",
+    "description": "Ajakavade arhiivide haldus. Selles kontekstis kuvatav tekst. Versiooni esmane hankimisaeg; peidetud teadmata ajaga imporditud versioonidel. Muutujad: TIME — lokaadile vastav kuupäev ja kellaaeg.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Variant $NUMBER$",
+    "description": "Ajakavade arhiivide haldus. Selles kontekstis kuvatav tekst. Muutujad: NUMBER — variandi järjekorranumber.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Ajakavade arhiivid on seotud asulate ja rühmadega. Aadresse arhiivides ei säilitata; siin kuvatakse ainult praegused aadressid.",
+    "description": "Ajakavade arhiivide haldus. Selgitus või juhis kasutajale. Arhiivid on asula ja rühma jaoks ühised. Kuvatakse praegused aadressid; aadressi kustutamisel säilivad arhiivid ilma seoseta sellega."
+  },
+  "archives_empty": {
+    "message": "Salvestatud ajakavasid pole.",
+    "description": "Ajakavade arhiivide haldus. Selles kontekstis kuvatav tekst."
+  },
+  "archives_title": {
+    "message": "Ajakavade arhiivid",
+    "description": "Ajakavade arhiivide haldus. Kuva või rühma pealkiri."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Ajakava kuupäeva valimine",
+    "description": "Kuupäeva valimise kalender. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Kuu päevad",
+    "description": "Kuupäeva valimise kalender. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "date_calendar_month_label": {
+    "message": "Kuu",
+    "description": "Kuupäeva valimise kalender. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Järgmine kuu",
+    "description": "Kuupäeva valimise kalender. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Järgmine aasta",
+    "description": "Kuupäeva valimise kalender. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "date_calendar_open_action": {
+    "message": "Ava kalender",
+    "description": "Kuupäeva valimise kalender. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Eelmine kuu",
+    "description": "Kuupäeva valimise kalender. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Eelmine aasta",
+    "description": "Kuupäeva valimise kalender. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "date_calendar_year_label": {
+    "message": "Aasta",
+    "description": "Kuupäeva valimise kalender. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "date_input_accessible_label": {
+    "message": "Ajakava kuupäev",
+    "description": "Ajakava kuupäevaväli ja kuupäevade vahel liikumine. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "date_input_invalid_error": {
+    "message": "Sisesta kehtiv kuupäev vormingus $DATE_FORMAT$.",
+    "description": "Ajakava kuupäevaväli ja kuupäevade vahel liikumine. Veateade või teade vigaste andmete kohta. Muutujad: DATE_FORMAT — oodatav kuupäevavorming.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Järgmine päev",
+    "description": "Ajakava kuupäevaväli ja kuupäevade vahel liikumine. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "date_previous_day_action": {
+    "message": "Eelmine päev",
+    "description": "Ajakava kuupäevaväli ja kuupäevade vahel liikumine. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "date_shortcut_other": {
+    "message": "kuupäevaks",
+    "description": "Kuupäeva kiirvalik aadressiloendi kohal. Selles kontekstis kuvatav tekst."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Vali kalendrist muu kuupäev",
+    "description": "Kuupäeva kiirvalik aadressiloendi kohal. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "date_shortcut_today": {
+    "message": "tänaseks",
+    "description": "Kuupäeva kiirvalik aadressiloendi kohal. Selles kontekstis kuvatav tekst."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "homseks",
+    "description": "Kuupäeva kiirvalik aadressiloendi kohal. Selles kontekstis kuvatav tekst."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Kuupäeva kiirvalik",
+    "description": "Kuupäeva kiirvalik aadressiloendi kohal. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "või muuks ",
+    "description": "Kuupäeva kiirvalik aadressiloendi kohal. Selles kontekstis kuvatav tekst. Säilita lõputühik, kui seda on vaja nuppude loomulikuks lauseks ühendamiseks."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "",
+    "description": "Pealkirja jätkava kuupäevafraasi algus. Eesti keeles pole lisasõna vaja; tühi tekst on tahtlik, mitte puuduv tõlge. Ärge lisage «Ajakava:» silti."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Donetski elektrivõrgud",
+    "description": "DTEKi piirkondliku võrguoperaatori nimi liideses. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Dnipro elektrivõrgud",
+    "description": "DTEKi piirkondliku võrguoperaatori nimi liideses. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Kõjivi elektrivõrgud",
+    "description": "DTEKi piirkondliku võrguoperaatori nimi liideses. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Kõjivi piirkondlikud elektrivõrgud",
+    "description": "DTEKi piirkondliku võrguoperaatori nimi liideses. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Odessa elektrivõrgud",
+    "description": "DTEKi piirkondliku võrguoperaatori nimi liideses. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_dem_name": {
+    "message": "Donetski oblast",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_dem_short": {
+    "message": "Donetski obl.",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Dnipropetrovski oblast",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Dnipropetrovski obl.",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kõjiv",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kõjiv",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_krem_name": {
+    "message": "Kõjivi oblast",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_krem_short": {
+    "message": "Kõjivi obl.",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_oem_name": {
+    "message": "Odessa oblast",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "dtek_region_oem_short": {
+    "message": "Odessa obl.",
+    "description": "Piirkonna nimi; salvestatud ukrainakeelseid aadresse ei muudeta. Selles kontekstis kuvatav tekst."
+  },
+  "extension_description": {
+    "message": "Hangi, vaata ja jaga DTEKi elektrikatkestuste ajakavasid oma aadressidele.",
+    "description": "Chrome Web Store ja laienduste haldusleht. Selgitus või juhis kasutajale. Nimi kuni 75 märki, kirjeldus kuni 132. Säilita kaubamärgid UA Shutdowns ja DTEK."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — DTEKi elektrikatkestuste ajakavad",
+    "description": "Chrome Web Store ja laienduste haldusleht. Selles kontekstis kuvatav tekst. Nimi kuni 75 märki, kirjeldus kuni 132. Säilita kaubamärgid UA Shutdowns ja DTEK."
+  },
+  "footer_github_project_link": {
+    "message": "Projekt GitHubis",
+    "description": "Laienduse akna jalus. Link dokumentatsioonile või projektile."
+  },
+  "home_screen_title": {
+    "message": "Elektrikatkestuste ajakava",
+    "description": "Avakuva pealkiri moodustab kuupäevavalikuga ühe fraasi: «Elektrikatkestuste ajakava tänaseks, homseks või muuks kuupäevaks». Ärge lisage korduvat «Ajakava:» silti."
+  },
+  "locale_date_day_token": {
+    "message": "PP",
+    "description": "Keele metaandmed; ei ole liideses kuvatav lause. Selles kontekstis kuvatav tekst. Päeva, kuu või neljakohalise aasta tähed vorminguvihjes, ilma eraldajateta."
+  },
+  "locale_date_month_token": {
+    "message": "KK",
+    "description": "Keele metaandmed; ei ole liideses kuvatav lause. Selles kontekstis kuvatav tekst. Päeva, kuu või neljakohalise aasta tähed vorminguvihjes, ilma eraldajateta."
+  },
+  "locale_date_year_token": {
+    "message": "AAAA",
+    "description": "Keele metaandmed; ei ole liideses kuvatav lause. Selles kontekstis kuvatav tekst. Päeva, kuu või neljakohalise aasta tähed vorminguvihjes, ilma eraldajateta."
+  },
+  "locale_format": {
+    "message": "et-EE",
+    "description": "Keele metaandmed; ei ole liideses kuvatav lause. Selles kontekstis kuvatav tekst. BCP 47 keelesilt: locale_language vastab kataloogile ja locale_format määrab piirkondliku vaikevormingu."
+  },
+  "locale_language": {
+    "message": "et",
+    "description": "Keele metaandmed; ei ole liideses kuvatav lause. Selles kontekstis kuvatav tekst. BCP 47 keelesilt: locale_language vastab kataloogile ja locale_format määrab piirkondliku vaikevormingu."
+  },
+  "locale_native_name": {
+    "message": "Eesti",
+    "description": "Keele metaandmed; ei ole liideses kuvatav lause. Selles kontekstis kuvatav tekst."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Keele metaandmed; ei ole liideses kuvatav lause. Selles kontekstis kuvatav tekst. Nädala esimese päeva varuväärtus, kui Intl ei anna teavet: 0 pühapäev, 1 esmaspäev kuni 6 laupäevani."
+  },
+  "locality_ambiguous": {
+    "message": "Leiti mitu sama nimega asulat. Täpsusta nime, näiteks lisa rajoon.",
+    "description": "Aadressi lisamise või muutmise vorm. Veateade või teade vigaste andmete kohta."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Tagasi aadressi muutmise juurde",
+    "description": "Aadressi avamine või kuvade vahel tagasi liikumine. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "navigation_back_to_home": {
+    "message": "Avalehele",
+    "description": "Aadressi avamine või kuvade vahel tagasi liikumine. Selles kontekstis kuvatav tekst."
+  },
+  "popup_offer_description": {
+    "message": "DTEKi veebilehel tuvastati lehte kattev hüpikaken. Kas lubada selliste akende automaatne sulgemine?",
+    "description": "Hüpikakende automaatse sulgemise pakkumine. Selgitus või juhis kasutajale."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Ära luba",
+    "description": "Hüpikakende automaatse sulgemise pakkumine. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "popup_offer_enable_action": {
+    "message": "Luba",
+    "description": "Hüpikakende automaatse sulgemise pakkumine. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Keeldumise järel pakume uuesti kõige varem kuu aja pärast. See valik on saadaval ka seadetes.",
+    "description": "Hüpikakende automaatse sulgemise pakkumine. Selgitus või juhis kasutajale."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Vastuse salvestamine ebaõnnestus. Proovi uuesti.",
+    "description": "Hüpikakende automaatse sulgemise pakkumine. Veateade või teade vigaste andmete kohta."
+  },
+  "popup_offer_screen_title": {
+    "message": "Ajakava katvate akende automaatne sulgemine",
+    "description": "Hüpikakende automaatse sulgemise pakkumine. Kuva või rühma pealkiri."
+  },
+  "schedule_archive_read_error": {
+    "message": "Ajakavade arhiivi lugemine ebaõnnestus.",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Veateade või teade vigaste andmete kohta."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Katkestused $DATE$",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Välja silt või ligipääsetav nimi ekraanilugejale. Muutujad: DATE — lokaadile vastav kuupäev.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Rühma salvestamine ebaõnnestus.",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Veateade või teade vigaste andmete kohta. Rühm tähendab DTEKi katkestusrühma, näiteks 5.2, mitte ootejärjekorda."
+  },
+  "schedule_history_date_missing": {
+    "message": "Ajakava salvestamata",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Veateade või teade vigaste andmete kohta. Ajakava puudumine ei tähenda katkestuste puudumist. Mineviku kuupäeval puudub salvestatud ajakava; praeguse või tulevase kuupäeva oma pole veel saadud."
+  },
+  "schedule_no_outages": {
+    "message": "Katkestusi pole",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Selles kontekstis kuvatav tekst. Ajakava puudumine ei tähenda katkestuste puudumist. Mineviku kuupäeval puudub salvestatud ajakava; praeguse või tulevase kuupäeva oma pole veel saadud."
+  },
+  "schedule_refresh_error": {
+    "message": "Ajakavade uuendamine ebaõnnestus. Proovi laiendus uuesti avada.",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Veateade või teade vigaste andmete kohta."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Ajakava saamata",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Selles kontekstis kuvatav tekst. Ajakava puudumine ei tähenda katkestuste puudumist. Mineviku kuupäeval puudub salvestatud ajakava; praeguse või tulevase kuupäeva oma pole veel saadud."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Jaga $DATE$ ajakava: $ADDRESS$",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Välja silt või ligipääsetav nimi ekraanilugejale. Muutujad: DATE — lokaadile vastav kuupäev; ADDRESS — täielik aadress.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Kopeeri katkestuste ajakava",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "schedule_share_copy_error": {
+    "message": "Ajakava kopeerimine ebaõnnestus. Proovi uuesti.",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Veateade või teade vigaste andmete kohta."
+  },
+  "schedule_share_copy_success": {
+    "message": "Ajakava kopeeritud.",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Olekuteade või toimingu tulemus."
+  },
+  "schedule_share_date_text": {
+    "message": "$WEEKDAY$, $DAY$. $MONTH$ $YEAR$",
+    "description": "Katkestuste lausesse seotud kuupäev. WEEKDAY ja MONTH on ajamääruseks sobivas käändes; DAY on päev ja YEAR aasta. Lühivormis aasta puudub. Säilita kõik muutujate määratlused, ka kasutamata FULL_DATE.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Ajakava teksti saamiseks skanni QR-kood telefoni kaameraga.",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Selgitus või juhis kasutajale."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Skanni ajakava teksti saamiseks.",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Selgitus või juhis kasutajale."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "QR-koodi loomiseks sisesta tekst.",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Selgitus või juhis kasutajale."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "QR-koodi loomine…",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Olekuteade või toimingu tulemus."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "QR-koodi loomine ebaõnnestus. Kasuta kopeerimisnuppu.",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Veateade või teade vigaste andmete kohta."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Ajakava pole veel saadud.",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Veateade või teade vigaste andmete kohta."
+  },
+  "schedule_share_screen_title": {
+    "message": "Jaga ajakava",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Kuva või rühma pealkiri."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Jagatava ajakava tekst",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "schedule_share_text_header": {
+    "message": "Elektrikatkestused $DATE$ ($PLACE$, rühm $GROUP$):",
+    "description": "Jagatava teksti loomulik algus. Esmalt nimetatakse elektrikatkestusi, seejärel seotakse DATE lausega sobivas käändes. PLACE on piirkond ja asula, GROUP DTEKi katkestusrühm, näiteks 5.2.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Valitud kuupäevale pole veel ajakava",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "schedule_share_weekday_0": {
+    "message": "pühapäeval",
+    "description": "Nädalapäev ajamäärusena adessiivis, näiteks esmaspäeval; WEEKDAY mõlemas jagamismallis."
+  },
+  "schedule_share_weekday_1": {
+    "message": "esmaspäeval",
+    "description": "Nädalapäev ajamäärusena adessiivis, näiteks esmaspäeval; WEEKDAY mõlemas jagamismallis."
+  },
+  "schedule_share_weekday_2": {
+    "message": "teisipäeval",
+    "description": "Nädalapäev ajamäärusena adessiivis, näiteks esmaspäeval; WEEKDAY mõlemas jagamismallis."
+  },
+  "schedule_share_weekday_3": {
+    "message": "kolmapäeval",
+    "description": "Nädalapäev ajamäärusena adessiivis, näiteks esmaspäeval; WEEKDAY mõlemas jagamismallis."
+  },
+  "schedule_share_weekday_4": {
+    "message": "neljapäeval",
+    "description": "Nädalapäev ajamäärusena adessiivis, näiteks esmaspäeval; WEEKDAY mõlemas jagamismallis."
+  },
+  "schedule_share_weekday_5": {
+    "message": "reedel",
+    "description": "Nädalapäev ajamäärusena adessiivis, näiteks esmaspäeval; WEEKDAY mõlemas jagamismallis."
+  },
+  "schedule_share_weekday_6": {
+    "message": "laupäeval",
+    "description": "Nädalapäev ajamäärusena adessiivis, näiteks esmaspäeval; WEEKDAY mõlemas jagamismallis."
+  },
+  "schedule_storage_save_error": {
+    "message": "Ajakava salvestamine ebaõnnestus.",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Veateade või teade vigaste andmete kohta."
+  },
+  "schedule_supply_line_label": {
+    "message": "Toiteliin $LINE$",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Välja silt või ligipääsetav nimi ekraanilugejale. Toiteliin tähendab hoone eraldi elektritoiteliini. Muutujad: LINE — toiteliini number.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "Selle aadressi rühma pole veebilehel veel kinnitatud.",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Selles kontekstis kuvatav tekst."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Vigased ajakavad.",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Veateade või teade vigaste andmete kohta."
+  },
+  "schedule_validation_group_error": {
+    "message": "Vigane rühm.",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Veateade või teade vigaste andmete kohta. Rühm tähendab DTEKi katkestusrühma, näiteks 5.2, mitte ootejärjekorda."
+  },
+  "schedule_validation_single_error": {
+    "message": "Vigane ajakava.",
+    "description": "Elektrikatkestuste ajakava ja selle salvestamine. Veateade või teade vigaste andmete kohta."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Vanemad andmed kustutatakse automaatselt ja neid ei saa taastada.",
+    "description": "Laienduse seaded. Selgitus või juhis kasutajale."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Sisesta täisarv päevi, vähemalt 1.",
+    "description": "Laienduse seaded. Veateade või teade vigaste andmete kohta."
+  },
+  "settings_archive_retention_label": {
+    "message": "Arhiivide säilitusaeg (päevades)",
+    "description": "Laienduse seaded. Välja silt või ligipääsetav nimi ekraanilugejale. Arhiive säilitatakse vaikimisi 365 päeva; automaatne uuendamine on lubatud iga 30 minuti järel. Ainult positiivsed täisarvud."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Iga aadressi aega arvestatakse viimasest uuendusest.",
+    "description": "Laienduse seaded. Selgitus või juhis kasutajale."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Uuendamise intervall (minutites)",
+    "description": "Laienduse seaded. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Sisesta täisarv vahemikus 1–1440 minutit.",
+    "description": "Laienduse seaded. Veateade või teade vigaste andmete kohta."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Uuenda ajakavasid automaatselt",
+    "description": "Laienduse seaded. Välja silt või ligipääsetav nimi ekraanilugejale. Arhiive säilitatakse vaikimisi 365 päeva; automaatne uuendamine on lubatud iga 30 minuti järel. Ainult positiivsed täisarvud."
+  },
+  "settings_language_label": {
+    "message": "Liidese keel",
+    "description": "Laienduse seaded. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "settings_language_system_option": {
+    "message": "Nagu brauseris",
+    "description": "Automaatne vaikevalik: brauseri esimene toetatud eelistatud keel, seejärel Chrome’i liidese keel ja inglise keel."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Sulge hüpikaknad automaatselt",
+    "description": "Laienduse seaded. Selles kontekstis kuvatav tekst."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Hüpikakende automaatne sulgemine on lubatud.",
+    "description": "Laienduse seaded. Olekuteade või toimingu tulemus."
+  },
+  "settings_save_error": {
+    "message": "Seadete salvestamine ebaõnnestus. Proovi uuesti.",
+    "description": "Laienduse seaded. Veateade või teade vigaste andmete kohta."
+  },
+  "settings_save_success": {
+    "message": "Seaded salvestatud.",
+    "description": "Laienduse seaded. Olekuteade või toimingu tulemus."
+  },
+  "settings_screen_title": {
+    "message": "Seaded",
+    "description": "Laienduse seaded. Kuva või rühma pealkiri."
+  },
+  "storage_format_unsupported": {
+    "message": "Salvestatud andmete vormingut ei toetata. Andmed jäeti muutmata.",
+    "description": "Brauseri salvestatud andmete kontroll. Veateade või teade vigaste andmete kohta. Tundmatu või segatud salvestusskeemi puhul peatatakse ligipääs andmeid üle kirjutamata."
+  },
+  "popup_notice_description": {
+    "message": "DTEKi veebilehel olev hüpikaken katab lehe. Kas sulgeda see?",
+    "description": "Teade DTEKi lehte katva akna kohta. Selgitus või juhis kasutajale."
+  },
+  "popup_notice_checkbox": {
+    "message": "Sulge ajakavade vaatamisel kõik hüpikaknad",
+    "description": "Teade DTEKi lehte katva akna kohta. Selles kontekstis kuvatav tekst."
+  },
+  "popup_notice_close_action": {
+    "message": "Sulge",
+    "description": "Teade DTEKi lehte katva akna kohta. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "popup_notice_close_error": {
+    "message": "Akna sulgemine ebaõnnestus. Proovi uuesti.",
+    "description": "Teade DTEKi lehte katva akna kohta. Veateade või teade vigaste andmete kohta."
+  },
+  "address_city_missing": {
+    "message": "Seda asulat pole DTEKi loendis.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta. DTEKi loend on laaditud, kuid väärtus puudub. See pole võrguviga."
+  },
+  "address_house_missing": {
+    "message": "Seda maja pole DTEKi loendis.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta. DTEKi loend on laaditud, kuid väärtus puudub. See pole võrguviga."
+  },
+  "address_street_missing": {
+    "message": "Seda tänavat pole DTEKi loendis.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta. DTEKi loend on laaditud, kuid väärtus puudub. See pole võrguviga."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Ajakava automaatne uuendamine ebaõnnestus. Uuendamise jätkamiseks ava DTEKi veebileht uuel vahelehel.",
+    "description": "Aadressikaart põhiloendis. Selgitus või juhis kasutajale."
+  },
+  "address_city_required": {
+    "message": "Sisesta asula.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "address_street_required": {
+    "message": "Sisesta tänav.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "address_house_required": {
+    "message": "Sisesta majanumber.",
+    "description": "Aadressikaart põhiloendis. Veateade või teade vigaste andmete kohta."
+  },
+  "settings_save_action": {
+    "message": "Salvesta",
+    "description": "Laienduse seaded. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_view_site_action": {
+    "message": "Vaata DTEKi veebilehel",
+    "description": "Aadressikaart põhiloendis. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "help_screen_title": {
+    "message": "Abi",
+    "description": "Abi ja dokumentatsiooni lingid. Kuva või rühma pealkiri."
+  },
+  "help_summary": {
+    "message": "Elektrikatkestuste ajakavad sinu aadressidele: automaatne uuendamine DTEKi veebilehtedelt, arhiivid ja jagamine.",
+    "description": "Abi ja dokumentatsiooni lingid. Selles kontekstis kuvatav tekst."
+  },
+  "help_usage_heading": {
+    "message": "Kasutamine",
+    "description": "Abi ja dokumentatsiooni lingid. Kuva või rühma pealkiri."
+  },
+  "help_add_hint": {
+    "message": "Klõpsa „+“, vali esindus ja lisa aadress ukraina keeles.",
+    "description": "Abi ja dokumentatsiooni lingid. Selgitus või juhis kasutajale. Aadress tuleb sisestada ukraina keeles nagu DTEKi veebilehel, muidu seda ei leita."
+  },
+  "help_view_hint": {
+    "message": "Soovitud päeva ajakava vaatamiseks vali kuupäev aadressiloendi kohal. Salvestatud ajakavasid saab vaadata ilma internetita.",
+    "description": "Abi ja dokumentatsiooni lingid. Selgitus või juhis kasutajale."
+  },
+  "help_update_hint": {
+    "message": "Ajakavu uuendatakse automaatselt. Käsitsi uuendamiseks klõpsa aadressi all olevat ikooni.",
+    "description": "Abi ja dokumentatsiooni lingid. Selgitus või juhis kasutajale."
+  },
+  "help_share_hint": {
+    "message": "Ajakava kopeerimiseks või telefoni saatmiseks klõpsa aadressi kõrval olevat jagamisnuppu.",
+    "description": "Abi ja dokumentatsiooni lingid. Selgitus või juhis kasutajale."
+  },
+  "help_privacy_link": {
+    "message": "Privaatsus",
+    "description": "Abi ja dokumentatsiooni lingid. Link dokumentatsioonile või projektile. Dokumentatsioon on ainult ukraina ja inglise keeles; ära luba dokumentatsiooni muudes keeltes."
+  },
+  "help_changelog_link": {
+    "message": "Muudatuste ajalugu",
+    "description": "Abi ja dokumentatsiooni lingid. Link dokumentatsioonile või projektile. Dokumentatsioon on ainult ukraina ja inglise keeles; ära luba dokumentatsiooni muudes keeltes."
+  },
+  "help_issues_link": {
+    "message": "Teata probleemist",
+    "description": "Abi ja dokumentatsiooni lingid. Link dokumentatsioonile või projektile. Dokumentatsioon on ainult ukraina ja inglise keeles; ära luba dokumentatsiooni muudes keeltes."
+  },
+  "help_links_label": {
+    "message": "Dokumentatsioon ja tugi",
+    "description": "Abi ja dokumentatsiooni lingid. Välja silt või ligipääsetav nimi ekraanilugejale."
+  },
+  "help_guide_link": {
+    "message": "Üksikasjalik juhend",
+    "description": "Abi ja dokumentatsiooni lingid. Link dokumentatsioonile või projektile. Dokumentatsioon on ainult ukraina ja inglise keeles; ära luba dokumentatsiooni muudes keeltes."
+  },
+  "help_version_text": {
+    "message": "Versioon: $version$",
+    "description": "Abi ja dokumentatsiooni lingid. Selles kontekstis kuvatav tekst. Muutujad: VERSION — versioon failist manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "$source$ projekt MIT-litsentsiga. Arendaja: $developer$.",
+    "description": "Abi ja dokumentatsiooni lingid. Selles kontekstis kuvatav tekst. Muutujad: SOURCE — link lähtekoodihoidlale; DEVELOPER — link arendaja profiilile.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "відкритим кодом"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Юрій Апостол"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "Avatud lähtekoodiga",
+    "description": "Abi ja dokumentatsiooni lingid. Link dokumentatsioonile või projektile. Dokumentatsioon on ainult ukraina ja inglise keeles; ära luba dokumentatsiooni muudes keeltes."
+  },
+  "help_developer_name": {
+    "message": "Юрій Апостол",
+    "description": "Abi ja dokumentatsiooni lingid. Selles kontekstis kuvatav tekst."
+  },
+  "address_menu_delete": {
+    "message": "Kustuta",
+    "description": "Aadressi lisatoimingute menüü. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_menu_edit": {
+    "message": "Muuda",
+    "description": "Aadressi lisatoimingute menüü. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale."
+  },
+  "address_menu_move_down": {
+    "message": "Liiguta alla",
+    "description": "Aadressi lisatoimingute menüü. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale. Liigutab ühe koha võrra sama piirkonna sees. Peidetud vastavalt esimesel või viimasel aadressil."
+  },
+  "address_menu_move_error": {
+    "message": "Aadressi liigutamine ebaõnnestus. Proovi uuesti.",
+    "description": "Aadressi lisatoimingute menüü. Veateade või teade vigaste andmete kohta."
+  },
+  "address_menu_move_up": {
+    "message": "Liiguta üles",
+    "description": "Aadressi lisatoimingute menüü. Nupp, kohtspikker ja ligipääsetav nimi ekraanilugejale. Liigutab ühe koha võrra sama piirkonna sees. Peidetud vastavalt esimesel või viimasel aadressil."
+  },
+  "address_menu_title": {
+    "message": "Aadressi toimingud",
+    "description": "Aadressi lisatoimingute menüü. Kuva või rühma pealkiri."
+  },
+  "schedule_share_template_previous": {
+    "message": "Eelmine tekstimall",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Selles kontekstis kuvatav tekst. Tekstimallide vahel liikumine; peidetud vastavalt esimesel või viimasel mallil."
+  },
+  "schedule_share_template_next": {
+    "message": "Järgmine tekstimall",
+    "description": "Jagamiskuva muudetava teksti ja QR-koodiga. Selles kontekstis kuvatav tekst. Tekstimallide vahel liikumine; peidetud vastavalt esimesel või viimasel mallil."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Elektrikatkestused $DATE$:",
+    "description": "Lühike fraas algab elektrikatkestustega ja seob DATE lausega sobivas käändes, ilma aastata; koht ja rühm puuduvad.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$WEEKDAY$, $DAY$. $MONTH$",
+    "description": "Katkestuste lausesse seotud kuupäev. WEEKDAY ja MONTH on ajamääruseks sobivas käändes; DAY on päev ja YEAR aasta. Lühivormis aasta puudub. Säilita kõik muutujate määratlused, ka kasutamata FULL_DATE.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_month_1": {
+    "message": "jaanuaril",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_2": {
+    "message": "veebruaril",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_3": {
+    "message": "märtsil",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_4": {
+    "message": "aprillil",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_5": {
+    "message": "mail",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_6": {
+    "message": "juunil",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_7": {
+    "message": "juulil",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_8": {
+    "message": "augustil",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_9": {
+    "message": "septembril",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_10": {
+    "message": "oktoobril",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_11": {
+    "message": "novembril",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  },
+  "schedule_share_month_12": {
+    "message": "detsembril",
+    "description": "Kuu nimi ajamäärusena adessiivis jagatavas kuupäevas, näiteks novembril. Kasutatakse MONTH asemel ainult jagamistekstis; kalendri nimetusi ei muudeta."
+  }
+}

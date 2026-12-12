@@ -6,6 +6,9 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { screens, pngSize } from './store-screenshots.mjs';
+import chromeLocales from './chrome-locales.cjs';
+
+const { isChromeStoreLocale } = chromeLocales;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -36,12 +39,16 @@ export function options(args) {
 }
 
 export async function buildPlan(config, projectRoot = root) {
-  const available = (await readdir(join(projectRoot, '_locales'), { withFileTypes: true }))
+  const catalogs = (await readdir(join(projectRoot, '_locales'), { withFileTypes: true }))
+    .filter(entry => entry.isDirectory()).map(entry => entry.name);
+  const available = (await readdir(join(projectRoot, 'store'), { withFileTypes: true }))
     .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
   const languages = config.languages ?? available;
   const plan = [];
   for (const locale of languages) {
-    if (!available.includes(locale)) throw new Error(`Unsupported locale: ${locale}`);
+    if (!catalogs.includes(locale)) throw new Error(`Unsupported locale: ${locale}`);
+    if (!isChromeStoreLocale(locale)) throw new Error(`Chrome Web Store does not support locale: ${locale}. This translation is available only inside the extension.`);
+    if (!available.includes(locale)) throw new Error(`No store listing for locale: ${locale}. Add store/${locale}/description.txt first.`);
     const catalog = JSON.parse(await readFile(join(projectRoot, '_locales', locale, 'messages.json'), 'utf8'));
     const name = catalog.extension_name.message;
     const summary = catalog.extension_description.message;

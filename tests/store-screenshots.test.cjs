@@ -7,7 +7,11 @@ test('screenshot CLI validates dates, local endpoint and locale paths', async ()
   assert.deepEqual(options(['--languages', 'uk,en,uk']).languages, ['uk', 'en']);
   assert.equal(options(['--date', '2024-02-29']).date, '2024-02-29');
   assert.equal(options([]).tabStripHeight, 40);
-  assert.deepEqual(options([]).languages, require('../scripts/check-locales.cjs').checkLocales().languages);
+  const listingLanguages = require('node:fs').readdirSync(require('node:path').resolve(__dirname, '../store'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+  assert.deepEqual(options([]).languages, listingLanguages);
+  assert.throws(() => options(['--languages', 'crh']), /Chrome Web Store does not support/);
+  assert.deepEqual(options(['--languages', 'crh,pt_PT,no', '--output', '/tmp/ua-localized-previews']).languages, ['crh', 'pt_PT', 'no']);
   assert.deepEqual(options(['--languages', 'cs,ro,sk,nl']).languages, ['cs', 'ro', 'sk', 'nl']);
   assert.throws(() => options(['--tab-strip-height', '-1']));
   for (const args of [

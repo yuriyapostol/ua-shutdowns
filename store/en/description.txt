@@ -9,6 +9,9 @@ With this extension, you can:
 • Optionally close popups on DTEK websites that obstruct viewing.
 
 New in 1.1.*:
+• The interface is now available in 22 languages, including Crimean Tatar, which the browser does not support.
+• Automatic language selection considers all the user’s languages in the browser settings. If none has a translation but Russian is among them, Ukrainian is used. Otherwise, English is used.
+• Improved wording on the home screen and in shared schedule text.
 • Added an address menu for editing, reordering and deleting addresses.
 • Added a compact schedule text template for sharing.
 • Reloading the website fills the region’s first address again.

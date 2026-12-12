@@ -9,6 +9,9 @@ L’estensione consente di:
 • Chiudere, se lo desideri, i popup sui siti DTEK che ostacolano la visualizzazione.
 
 Novità della versione 1.1.*:
+• L’interfaccia è ora disponibile in 22 lingue, incluso il tataro di Crimea, che non è supportato dal browser.
+• La selezione automatica della lingua considera tutte le lingue dell’utente nelle impostazioni del browser. Se nessuna ha una traduzione ma il russo è tra queste, viene usato l’ucraino. Negli altri casi viene usato l’inglese.
+• Formulazioni migliorate nella schermata principale e nel testo degli orari condivisi.
 • Aggiunto un menu per modificare, riordinare ed eliminare gli indirizzi.
 • Aggiunto un modello di testo breve per condividere i programmi.
 • Ricaricando il sito viene compilato di nuovo il primo indirizzo della regione.

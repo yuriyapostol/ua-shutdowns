@@ -1,5 +1,9 @@
 # Chrome Web Store sync
 
+Version 1.1.3 has 21 complete store descriptions and 105 localized screenshots, five per language. `npm run store:sync` validates all these materials locally. Add `--text-only` to validate or sync descriptions alone, leaving dashboard screenshots unchanged.
+
+By default, synchronization processes prepared listing languages in `store/`, not every interface translation. Google-unsupported locales such as `crh` are rejected even with `--languages` or if a matching store folder was created accidentally. The release ZIP retains all interface locale declarations, including `_locales/crh`, and the compiled runtime translations in `i18n-catalogs.js`. This is separate from translating store descriptions. Google controls the public Languages field; confirm recognition of `crh` after uploading the package to a draft.
+
 Use **the same running Chrome profile as the screenshot generator**. Sign into Google and open the extension's **Store listing** tab. The script detects the extension ID, language codes and page controls automatically. Both Ukrainian and English dashboard controls are supported; no selector configuration is required.
 
 Preview without editing or saving:

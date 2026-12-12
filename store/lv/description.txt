@@ -1,0 +1,39 @@
+Skatiet elektrības atslēgumu grafikus savām adresēm, sekojiet izmaiņām un dalieties ar tuviniekiem.
+
+Paplašinājums ļauj:
+• Atvērt elektrības atslēgumu grafiku DTEK reģionālajā vietnē un automātiski aizpildīt adresi.
+• Vienlaikus sekot atslēgumu grupu un grafiku izmaiņām vairākām adresēm.
+• Automātiski atjaunināt grafikus ar iestatīto intervālu.
+• Saglabāt saņemtos grafikus un pārlūkot arhīvus pēc datuma bez interneta.
+• Kopēt grafiku kā tekstu un pārsūtīt to uz tālruni ar QR kodu.
+• Pēc izvēles aizvērt DTEK vietņu uznirstošos logus, kas traucē skatīšanai.
+
+Jaunumi versijā 1.1.*:
+• Saskarne tagad ir pieejama 22 valodās, tostarp Krimas tatāru valodā, kuru pārlūks neatbalsta.
+• Automātiskā valodas izvēle ņem vērā visas lietotāja valodas pārlūka iestatījumos. Ja nevienai nav tulkojuma, bet sarakstā ir krievu valoda, tiek izvēlēta ukraiņu valoda. Pārējos gadījumos tiek izvēlēta angļu valoda.
+• Uzlaboti formulējumi sākuma ekrānā un grafika kopīgošanas tekstā.
+• Pievienota adreses izvēlne adrešu rediģēšanai, pārkārtošanai un dzēšanai.
+• Pievienota īsa teksta veidne grafika kopīgošanai.
+• Pēc vietnes pārlādēšanas atkal tiek aizpildīta reģiona pirmā adrese.
+• Atjaunināts noformējums un precizēti tulkojumi.
+• Uzlabota grafiku automātiskā atjaunināšana.
+• Pievienoti ielādes indikatori grafiku atjaunināšanai un adrešu saglabāšanai.
+• Novērsti gadījumi, kad adreses izmaiņas netika nosūtītas DTEK vietnei un pēc saglabāšanas palika brīdinājums par neapstiprinātu atslēgumu grupu.
+• Pēc paplašinājuma atjaunināšanas automātiski tiek atjaunots savienojums ar jau atvērtu DTEK lapu.
+
+Darbojas ar DTEK Kijivā, kā arī Kijivas, Dņipropetrovskas, Odesas un Doneckas apgabalā. Ievadiet adreses ukraiņu valodā, kā DTEK vietnē.
+
+Jaunāko grafiku saņemšanai nepieciešams internets un palaists pārlūks. Paplašinājums izmanto DTEK cilnes vai atver pagaidu cilni fonā. Bez interneta var skatīt tikai saglabātos grafikus. Datu trūkums nenozīmē, ka elektrības atslēgumu nebūs.
+
+Adreses, iestatījumi un grafiki tiek glabāti jūsu pārlūkā. Paplašinājums tos nesūta izstrādātājam un neizmanto analītiku vai izsekošanu. Lai iegūtu grafiku, jūsu adresi apstrādā DTEK vietne. QR kodi tiek veidoti lokāli, un jūs izlemjat, kad kopīgot grafiku. Pēc noklusējuma arhīvi tiek glabāti 365 dienas; varat tos dzēst vai mainīt glabāšanas ilgumu iestatījumos.
+
+Neatkarīgs projekts, nevis oficiāls DTEK paplašinājums.
+
+Privātuma politika (angļu valodā):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Dokumentācija (angļu valodā):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Izmaiņu vēsture (angļu valodā):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

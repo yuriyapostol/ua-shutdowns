@@ -658,8 +658,8 @@
     "description": "Potvrdenie skopírovania textu rozvrhu do schránky."
   },
   "schedule_share_date_text": {
-    "message": "$FULL_DATE$",
-    "description": "Dátum v nadpise zdieľaného rozvrhu. Uprednostnite $FULL_DATE$ pre miestny úplný dátum; ďalšie zástupné hodnoty umožňujú vlastnú gramatiku. Nepoužité definície ponechajte.",
+    "message": "$WEEKDAY$ $DAY$. $MONTH$ $YEAR$",
+    "description": "Dátum zapojený do vety o výpadkoch. WEEKDAY obsahuje správnu predložku aj pád; DAY, MONTH a YEAR tvoria dátum. Krátky tvar vynecháva rok. Zachovajte všetky definície premenných vrátane nepoužitého FULL_DATE.",
     "placeholders": {
       "full_date": {
         "content": "$1",
@@ -716,8 +716,8 @@
     "description": "Prístupný názov upraviteľného textu na obrazovke zdieľania."
   },
   "schedule_share_text_header": {
-    "message": "Výpadky prúdu — $DATE$ ($PLACE$, skupina $GROUP$):",
-    "description": "Prvý riadok obyčajného textu rozvrhu pre schránku alebo QR kód.",
+    "message": "Výpadky prúdu $DATE$ ($PLACE$, skupina $GROUP$):",
+    "description": "Prirodzený začiatok zdieľaného textu. Najprv pomenuje výpadky prúdu a potom gramaticky pripojí dátum DATE. PLACE je región a obec, GROUP skupina výpadkov DTEK, napríklad 5.2.",
     "placeholders": {
       "date": {
         "content": "$1",
@@ -738,32 +738,32 @@
     "description": "Pomocný text vypnutej akcie zdieľania, ak pre zvolený dátum nie je rozvrh."
   },
   "schedule_share_weekday_0": {
-    "message": "nedeľa",
-    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
+    "message": "v nedeľu",
+    "description": "Deň týždňa so správnou predložkou a pádom pre vetu o výpadkoch; WEEKDAY v oboch šablónach."
   },
   "schedule_share_weekday_1": {
-    "message": "pondelok",
-    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
+    "message": "v pondelok",
+    "description": "Deň týždňa so správnou predložkou a pádom pre vetu o výpadkoch; WEEKDAY v oboch šablónach."
   },
   "schedule_share_weekday_2": {
-    "message": "utorok",
-    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
+    "message": "v utorok",
+    "description": "Deň týždňa so správnou predložkou a pádom pre vetu o výpadkoch; WEEKDAY v oboch šablónach."
   },
   "schedule_share_weekday_3": {
-    "message": "streda",
-    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
+    "message": "v stredu",
+    "description": "Deň týždňa so správnou predložkou a pádom pre vetu o výpadkoch; WEEKDAY v oboch šablónach."
   },
   "schedule_share_weekday_4": {
-    "message": "štvrtok",
-    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
+    "message": "vo štvrtok",
+    "description": "Deň týždňa so správnou predložkou a pádom pre vetu o výpadkoch; WEEKDAY v oboch šablónach."
   },
   "schedule_share_weekday_5": {
-    "message": "piatok",
-    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
+    "message": "v piatok",
+    "description": "Deň týždňa so správnou predložkou a pádom pre vetu o výpadkoch; WEEKDAY v oboch šablónach."
   },
   "schedule_share_weekday_6": {
-    "message": "sobota",
-    "description": "Vyjadrenie dňa pre $WEEKDAY$ v schedule_share_date_text alebo schedule_share_short_date_text; podľa potreby obsahuje predložku."
+    "message": "v sobotu",
+    "description": "Deň týždňa so správnou predložkou a pádom pre vetu o výpadkoch; WEEKDAY v oboch šablónach."
   },
   "schedule_storage_save_error": {
     "message": "Rozvrh sa nepodarilo uložiť.",
@@ -829,7 +829,7 @@
   },
   "settings_language_system_option": {
     "message": "Podľa prehliadača",
-    "description": "Predvolená voľba podľa jazyka Chrome; pre nepodporované jazyky použije angličtinu."
+    "description": "Predvolený automatický výber: prvý podporovaný preferovaný jazyk prehliadača, potom jazyk rozhrania Chrome a angličtina."
   },
   "settings_popup_closing_checkbox": {
     "message": "Automaticky zatvárať vyskakovacie okná",
@@ -1020,8 +1020,8 @@
     "description": "Pomocný text a prístupný názov tlačidla ďalšej textovej šablóny; pri poslednej šablóne je skryté."
   },
   "schedule_share_short_text_header": {
-    "message": "Výpadky prúdu — $DATE$:",
-    "description": "Nadpis krátkeho rozvrhu bez miesta a skupiny odstávok. DATE je lokalizovaný dátum bez roka.",
+    "message": "Výpadky prúdu $DATE$:",
+    "description": "Krátka fráza začína výpadkami a prirodzene pripája dátum DATE bez roka; bez miesta a skupiny.",
     "placeholders": {
       "date": {
         "content": "$1",
@@ -1030,8 +1030,8 @@
     }
   },
   "schedule_share_short_date_text": {
-    "message": "$FULL_DATE$",
-    "description": "Dátum krátkej šablóny bez roka. FULL_DATE už neobsahuje rok; WEEKDAY, DAY a MONTH umožňujú vlastnú gramatiku. Nepoužité zástupné symboly vrátane YEAR sú zachované zámerne.",
+    "message": "$WEEKDAY$ $DAY$. $MONTH$",
+    "description": "Dátum zapojený do vety o výpadkoch. WEEKDAY obsahuje správnu predložku aj pád; DAY, MONTH a YEAR tvoria dátum. Krátky tvar vynecháva rok. Zachovajte všetky definície premenných vrátane nepoužitého FULL_DATE.",
     "placeholders": {
       "full_date": {
         "content": "$1",

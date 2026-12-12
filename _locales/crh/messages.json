@@ -1,0 +1,1058 @@
+{
+  "address_add_action": {
+    "message": "Adres qoşmaq",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_add_screen_title": {
+    "message": "Adres qoşuv",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Saife ya da gruppa serlevhası."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "$GROUP$ kesinti nevbetiniñ cedveller arhivi adresnen bağlanmadan saqlanacaq. Arhivlerni sazlamalarda idare etmek mümkündir.",
+    "description": "Adresni silüvni tasdıqlav. Qullanıcı içün añlatuv ya da talimat. Arhivler yerleşim yeri ve nevbet içün ortaqtır. Şimdiki adresler kösterile; adres silingen soñ arhivler onıñnen bağlanmadan qala. Deñişkenler: GROUP — kesinti nevbetiniñ nomerası ya da nevbetler cedveli.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Cedveller arhivleri adresnen bağlanmadan saqlanacaq. Arhivlerni sazlamalarda idare etmek mümkündir.",
+    "description": "Adresni silüvni tasdıqlav. Qullanıcı içün añlatuv ya da talimat. Arhivler yerleşim yeri ve nevbet içün ortaqtır. Şimdiki adresler kösterile; adres silingen soñ arhivler onıñnen bağlanmadan qala."
+  },
+  "address_delete_confirm_action": {
+    "message": "Silmek",
+    "description": "Adresni silüvni tasdıqlav. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_delete_confirmation_question": {
+    "message": "«$ADDRESS$» adresi cedvelden silinsinmi?",
+    "description": "Adresni silüvni tasdıqlav. Deñişiklikni tasdıqlamadan evel sual. Deñişkenler: ADDRESS — tam adres.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Adresni silip olamadıq. Qaytadan deñeñiz.",
+    "description": "Adresni silüvni tasdıqlav. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Adres silindi. Nevbetlerniñ arhivleri saqlandı.",
+    "description": "Adresni silüvni tasdıqlav. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "address_delete_screen_title": {
+    "message": "Adresni silüv",
+    "description": "Adresni silüvni tasdıqlav. Saife ya da gruppa serlevhası."
+  },
+  "address_edit_conflict": {
+    "message": "Adres başqa pencerede deñiştirildi. Onı tahrir etmek içün qaytadan açıñız.",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Hata ya da doğru olmağan malümat aqqında bildiri. Eskirgen tahrir başka penceredeki yañı malümatnıñ üstüne yazmamalı."
+  },
+  "address_edit_screen_title": {
+    "message": "Adresni tahrir etüv",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Saife ya da gruppa serlevhası."
+  },
+  "address_form_building_label": {
+    "message": "Ev",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "address_form_building_placeholder": {
+    "message": "Ev nomerasını kirsetiñiz",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Boş meydandaki ya da saylanmağan cedveldeki ipucu."
+  },
+  "address_form_city_label": {
+    "message": "Şeer / yerleşim yeri",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "address_form_city_placeholder": {
+    "message": "Yerleşim yerini kirsetiñiz",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Boş meydandaki ya da saylanmağan cedveldeki ipucu."
+  },
+  "address_form_delete_action": {
+    "message": "Adresni silmek",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_form_language_hint": {
+    "message": "İnterfeys tiline baqmadan, adresni DTEK saytında yazılğanı kibi ukrain tilinde kirsetiñiz. Aksi alda adres tapılmaycaq.",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Qullanıcı içün añlatuv ya da talimat. Adres DTEK saytındaki kibi ukrain tilinde kirsetilmeli, aksi alda tapılmaycaq."
+  },
+  "address_form_region_not_selected": {
+    "message": "Saylanmağan",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Bu yerde kösterilgen metin."
+  },
+  "address_form_region_placeholder": {
+    "message": "Temsilcilikni saylañız",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Boş meydandaki ya da saylanmağan cedveldeki ipucu."
+  },
+  "address_form_regional_operator_label": {
+    "message": "DTEK bölge temsilciligi",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "address_form_save_action": {
+    "message": "Adresni saqlamaq",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_form_street_label": {
+    "message": "Soqaq",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "address_form_street_placeholder": {
+    "message": "Soqaq adını kirsetiñiz",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Boş meydandaki ya da saylanmağan cedveldeki ipucu."
+  },
+  "address_identity_after": {
+    "message": "Soñ",
+    "description": "Adresni doğrulav ya da başka yerge deñiştirüvni tasdıqlav. Bu yerde kösterilgen metin."
+  },
+  "address_identity_before": {
+    "message": "Evel",
+    "description": "Adresni doğrulav ya da başka yerge deñiştirüvni tasdıqlav. Bu yerde kösterilgen metin."
+  },
+  "address_identity_correction": {
+    "message": "Adresni doğrulayım",
+    "description": "Adresni doğrulav ya da başka yerge deñiştirüvni tasdıqlav. Bu yerde kösterilgen metin."
+  },
+  "address_identity_explanation": {
+    "message": "Doğrulav adresniñ tarihını saqlay. Başqa yer içün tarih yañıdan başlay, evelki nevbet arhivleri ise sazlamalarda qala.",
+    "description": "Adresni doğrulav ya da başka yerge deñiştirüvni tasdıqlav. Qullanıcı içün añlatuv ya da talimat. Arhivler yerleşim yeri ve nevbet içün ortaqtır. Şimdiki adresler kösterile; adres silingen soñ arhivler onıñnen bağlanmadan qala."
+  },
+  "address_identity_question": {
+    "message": "Adresni doğrulaysıñızmı, yoqsa yerni deñiştiresiñizmi?",
+    "description": "Adresni doğrulav ya da başka yerge deñiştirüvni tasdıqlav. Deñişiklikni tasdıqlamadan evel sual."
+  },
+  "address_identity_replacement": {
+    "message": "Bu başqa yer",
+    "description": "Adresni doğrulav ya da başka yerge deñiştirüvni tasdıqlav. Bu yerde kösterilgen metin."
+  },
+  "address_identity_title": {
+    "message": "Adresni deñiştirüv",
+    "description": "Adresni doğrulav ya da başka yerge deñiştirüvni tasdıqlav. Saife ya da gruppa serlevhası."
+  },
+  "address_last_updated": {
+    "message": "Yañartıldı: $TIME$",
+    "description": "Baş cedveldeki adres kartası. Bu yerde kösterilgen metin. Saylanğan tarihqa baqmadan, adres cedvelleri arasında eñ soñki alınuv vaqtı. Deñişkenler: TIME — tilge uyğun tarih ve vaqıt.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Yañartılmağan",
+    "description": "Baş cedveldeki adres kartası. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Tahrir etmek: $ADDRESS$",
+    "description": "Baş cedveldeki adres kartası. Meydan yazısı ya da ekran oquyıcıları içün ad. Deñişkenler: ADDRESS — tam adres.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Adresni tahrir etmek",
+    "description": "Baş cedveldeki adres kartası. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "address_list_empty_hint": {
+    "message": "Adres qoşuñız ve elektrik kesintileri cedvelini takip etiñiz.",
+    "description": "Baş cedveldeki adres kartası. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "address_list_load_error": {
+    "message": "Adreslerni yüklep olamadıq. Qaytadan deñemek içün pencereni qapatıp açıñız.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Cedvelni açmaq",
+    "description": "Baş cedveldeki adres kartası. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_list_outage_group_label": {
+    "message": "Nevbet $GROUP$",
+    "description": "Baş cedveldeki adres kartası. Meydan yazısı ya da ekran oquyıcıları içün ad. Nevbet — DTEK elektrik kesintileriniñ nevbeti, meselâ 5.2; insanlarnıñ beklev nevbeti degil. Deñişkenler: GROUP — kesinti nevbetiniñ nomerası ya da nevbetler cedveli.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_outage_group_unknown": {
+    "message": "Nevbet belli degil",
+    "description": "Baş cedveldeki adres kartası. Vaziyet bildirisi ya da amelniñ neticesi. Nevbet — DTEK elektrik kesintileriniñ nevbeti, meselâ 5.2; insanlarnıñ beklev nevbeti degil."
+  },
+  "address_list_select_region_action": {
+    "message": "Bölgeni saylamaq",
+    "description": "Baş cedveldeki adres kartası. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_list_storage_read_error": {
+    "message": "Adresler cedvelini oqup olamadıq.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Temsilcilikni doğrulañız",
+    "description": "Baş cedveldeki adres kartası. Saife ya da gruppa serlevhası."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Evel saqlanğan adres içün bölgeni saylamaq kerek.",
+    "description": "Baş cedveldeki adres kartası. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "address_navigation_open_error": {
+    "message": "Cedvelni açıp olamadıq.",
+    "description": "Adresni açuv ya da saifeler arasında keri qaytuv. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Evelâ bu adres içün bölgeni saylañız.",
+    "description": "Adresni açuv ya da saifeler arasında keri qaytuv. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Sekmedeki adres deñiştirildi.",
+    "description": "Adresni açuv ya da saifeler arasında keri qaytuv. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_open_schedule_pending": {
+    "message": "Cedvel açıla…",
+    "description": "Baş cedveldeki adres kartası. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Cedvelni açıp olamadıq. Qaytadan deñeñiz.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_refresh_action": {
+    "message": "Cedvelni yañartmaq",
+    "description": "Baş cedveldeki adres kartası. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Adres endi silingen.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_save_duplicate_error": {
+    "message": "Bu adres endi qoşulğan.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_save_error": {
+    "message": "Adresni saqlap olamadıq.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_save_pending": {
+    "message": "Saqlana…",
+    "description": "Baş cedveldeki adres kartası. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "address_save_success": {
+    "message": "Adres saqlandı.",
+    "description": "Baş cedveldeki adres kartası. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "address_setup_not_found": {
+    "message": "Saytta adres tapılmadı. Yerleşim yerini, soqaqnı ve evni teşkeriñiz.",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_setup_open_action": {
+    "message": "Açmaq",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_setup_open_hint": {
+    "message": "Malümatnı almaq içün «$REGION$» bölgesiniñ DTEK saytını açıñız.",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Qullanıcı içün añlatuv ya da talimat. Deñişkenler: REGION — tercime etilgen bölge adı.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Saqlamaq ve cedvelni almaq",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_setup_saved_retry": {
+    "message": "Adres saqlandı, lâkin cedvelni açıp olamadıq. Qaytadan deñemek içün adres yanındaki yañartuv işaretine basıñız.",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Bu yerde kösterilgen metin."
+  },
+  "address_setup_unavailable": {
+    "message": "DTEK saytına bağlanıp olamadıq. Onı qaytadan açmağa deñeñiz.",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Adres qaydı bozulğan.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_validation_fields_required": {
+    "message": "Yerleşim yerini, soqaqnı ve ev nomerasını kirsetiñiz.",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_validation_region_required": {
+    "message": "Bölge temsilciligini saylañız.",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_website_load_error": {
+    "message": "Adresni yüklep olamadıq.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "application_loading_status": {
+    "message": "Yüklene…",
+    "description": "Adreslerni ve sazlamalarnı ilk yüklev. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "archive_back": {
+    "message": "Keri",
+    "description": "Cedveller arhivlerini idare etüv. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "archive_counts": {
+    "message": "Künler: $DAYS$\nQaydlar: $RECORDS$",
+    "description": "Cedveller arhivlerini idare etüv. Bu yerde kösterilgen metin. Eki satır: ayrı tarihlerniñ sayısı ve saqlanğan versiyalarnıñ umumiy sayısı. Deñişkenler: DAYS — ayrı künlerniñ sayısı; RECORDS — qaydlar ya da versiyalar sayısı.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Cedveller arhivini silmek",
+    "description": "Cedveller arhivlerini idare etüv. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "archive_delete_error": {
+    "message": "Arhivni silip olamadıq. Qaytadan deñeñiz.",
+    "description": "Cedveller arhivlerini idare etüv. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "archive_delete_warning": {
+    "message": "Cedveller bütün bağlı adreslerniñ tarihından da silinecek. Bu amelni keri qaytarmaq mümkün degil.",
+    "description": "Cedveller arhivlerini idare etüv. Keri qaytarılmaz amelden evel ihtar."
+  },
+  "archive_deleted": {
+    "message": "Cedveller arhivi silindi.",
+    "description": "Cedveller arhivlerini idare etüv. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "archive_linked_addresses": {
+    "message": "Bağlı adresler: $COUNT$",
+    "description": "Cedveller arhivlerini idare etüv. Bu yerde kösterilgen metin. Deñişkenler: COUNT — adresler sayısı.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Alındı: $TIME$",
+    "description": "Cedveller arhivlerini idare etüv. Bu yerde kösterilgen metin. Versiyanıñ ilk alınuv vaqtı; vaqtı belli olmağan import versiyalarında kösterilmez. Deñişkenler: TIME — tilge uyğun tarih ve vaqıt.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Variant $NUMBER$",
+    "description": "Cedveller arhivlerini idare etüv. Bu yerde kösterilgen metin. Deñişkenler: NUMBER — variantnıñ sıra nomerası.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Cedveller arhivleri yerleşim yerlerine ve nevbetlerge bağlıdır. Adresler arhivlerde saqlanmay; mında tek şimdiki adresler kösterile.",
+    "description": "Cedveller arhivlerini idare etüv. Qullanıcı içün añlatuv ya da talimat. Arhivler yerleşim yeri ve nevbet içün ortaqtır. Şimdiki adresler kösterile; adres silingen soñ arhivler onıñnen bağlanmadan qala."
+  },
+  "archives_empty": {
+    "message": "Saqlanğan cedveller yoq.",
+    "description": "Cedveller arhivlerini idare etüv. Bu yerde kösterilgen metin."
+  },
+  "archives_title": {
+    "message": "Cedveller arhivleri",
+    "description": "Cedveller arhivlerini idare etüv. Saife ya da gruppa serlevhası."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Cedvel tarihını saylav",
+    "description": "Tarih saylav taqvimi. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Aynıñ künleri",
+    "description": "Tarih saylav taqvimi. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "date_calendar_month_label": {
+    "message": "Ay",
+    "description": "Tarih saylav taqvimi. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Soñraki ay",
+    "description": "Tarih saylav taqvimi. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Soñraki yıl",
+    "description": "Tarih saylav taqvimi. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "date_calendar_open_action": {
+    "message": "Taqvimni açmaq",
+    "description": "Tarih saylav taqvimi. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Evelki ay",
+    "description": "Tarih saylav taqvimi. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Evelki yıl",
+    "description": "Tarih saylav taqvimi. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "date_calendar_year_label": {
+    "message": "Yıl",
+    "description": "Tarih saylav taqvimi. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "date_input_accessible_label": {
+    "message": "Cedvel tarihı",
+    "description": "Cedvelniñ tarih meydanı ve tarihler arasında keçüv. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "date_input_invalid_error": {
+    "message": "Doğru tarihını $DATE_FORMAT$ biçiminde kirsetiñiz.",
+    "description": "Cedvelniñ tarih meydanı ve tarihler arasında keçüv. Hata ya da doğru olmağan malümat aqqında bildiri. Deñişkenler: DATE_FORMAT — beklengen tarih biçimi.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Soñraki kün",
+    "description": "Cedvelniñ tarih meydanı ve tarihler arasında keçüv. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "date_previous_day_action": {
+    "message": "Evelki kün",
+    "description": "Cedvelniñ tarih meydanı ve tarihler arasında keçüv. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "date_shortcut_other": {
+    "message": "künge",
+    "description": "Baş saife serlevhasını devam etken başqa tarih dögmesi; «ya da başqa bir künge» ibaresinde yöneliş kelişigi. Taqvimni aça."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Taqvimde başqa tarih saylamaq",
+    "description": "Adresler cedveli üstünde tarihını tez saylav. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "date_shortcut_today": {
+    "message": "bugünge",
+    "description": "Baş saife serlevhasını devam etken bugünki tarih dögmesi; cümledeki yöneliş kelişigini ve kiçik arifni saqlañız."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "yarınğa",
+    "description": "Baş saife serlevhasını devam etken yarınki tarih dögmesi; cümledeki yöneliş kelişigini ve kiçik arifni saqlañız."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Tarihını tez saylav",
+    "description": "Adresler cedveli üstünde tarihını tez saylav. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "ya da başqa bir ",
+    "description": "Yarınki tarih dögmesi ile başqa kün dögmesini bağlağan metin; «ya da başqa bir künge» ibaresini teşkil ete. Soñki boşluqnı saqlañız."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "",
+    "description": "Serlevhadan soñ tarih saylav cümlesiniñ baş qısmı. Qırımtatarcada qoşma baş söz kerek degil; boş metin niyetlidir. «Tarih:» yazısı qoşulmaz."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Donetsk elektrik şebekeleri",
+    "description": "İnterfeyste DTEK bölge operatorınıñ adı. Bu yerde kösterilgen metin."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Dnipro elektrik şebekeleri",
+    "description": "İnterfeyste DTEK bölge operatorınıñ adı. Bu yerde kösterilgen metin."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Kıyiv elektrik şebekeleri",
+    "description": "İnterfeyste DTEK bölge operatorınıñ adı. Bu yerde kösterilgen metin."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Kıyiv bölge elektrik şebekeleri",
+    "description": "İnterfeyste DTEK bölge operatorınıñ adı. Bu yerde kösterilgen metin."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Odesa elektrik şebekeleri",
+    "description": "İnterfeyste DTEK bölge operatorınıñ adı. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_dem_name": {
+    "message": "Donetsk vilâyeti",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_dem_short": {
+    "message": "Donetsk vil.",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Dnipropetrovsk vilâyeti",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Dnipropetrovsk vil.",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kıyiv",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kıyiv",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_krem_name": {
+    "message": "Kıyiv vilâyeti",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_krem_short": {
+    "message": "Kıyiv vil.",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_oem_name": {
+    "message": "Odesa vilâyeti",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "dtek_region_oem_short": {
+    "message": "Odesa vil.",
+    "description": "Bölge adı; saqlanğan ukraince adresler deñiştirilmez. Bu yerde kösterilgen metin."
+  },
+  "extension_description": {
+    "message": "Adresleriñiz içün DTEK elektrik kesintileri cedvellerini alıñız, baqıñız ve paylaşıñız.",
+    "description": "Chrome Web Store ve uzantılarnı idare etüv saifesi. Qullanıcı içün añlatuv ya da talimat. Ad eñ çoq 75, tasvir 132 belgiden ibaret. UA Shutdowns ve DTEK markalarını saqlañız."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — DTEK elektrik kesintileri cedvelleri",
+    "description": "Chrome Web Store ve uzantılarnı idare etüv saifesi. Bu yerde kösterilgen metin. Ad eñ çoq 75, tasvir 132 belgiden ibaret. UA Shutdowns ve DTEK markalarını saqlañız."
+  },
+  "footer_github_project_link": {
+    "message": "GitHub layihası",
+    "description": "Uzantı penceresiniñ alt qısmı. Vesiqalarğa ya da layihağa bağlantı."
+  },
+  "home_screen_title": {
+    "message": "Elektrik kesintileri cedveli",
+    "description": "Baş saifeniñ serlevhası. Tarih saylav ibaresinen bir cümle teşkil ete: «Elektrik kesintileri cedveli bugünge, yarınğa ya da başqa bir künge». Sözlerni ayrı «Tarih:» yazısınen bölmeñiz."
+  },
+  "locale_date_day_token": {
+    "message": "KK",
+    "description": "Til metamalümatı; interfeyste kösterilgen cümle degil. Bu yerde kösterilgen metin. Biçim ipucunda kün, ay ya da dört raqamlı yıl arifleri; ayırıcılarsız."
+  },
+  "locale_date_month_token": {
+    "message": "AA",
+    "description": "Til metamalümatı; interfeyste kösterilgen cümle degil. Bu yerde kösterilgen metin. Biçim ipucunda kün, ay ya da dört raqamlı yıl arifleri; ayırıcılarsız."
+  },
+  "locale_date_year_token": {
+    "message": "YYYY",
+    "description": "Til metamalümatı; interfeyste kösterilgen cümle degil. Bu yerde kösterilgen metin. Biçim ipucunda kün, ay ya da dört raqamlı yıl arifleri; ayırıcılarsız."
+  },
+  "locale_format": {
+    "message": "crh-UA",
+    "description": "Til metamalümatı; interfeyste kösterilgen cümle degil. Bu yerde kösterilgen metin. BCP 47 til belgisi: locale_language katalogqa uyğun, locale_format ise esas bölge biçimini belgiley."
+  },
+  "locale_language": {
+    "message": "crh",
+    "description": "Til metamalümatı; interfeyste kösterilgen cümle degil. Bu yerde kösterilgen metin. BCP 47 til belgisi: locale_language katalogqa uyğun, locale_format ise esas bölge biçimini belgiley."
+  },
+  "locale_native_name": {
+    "message": "Qırımtatarca",
+    "description": "Til metamalümatı; interfeyste kösterilgen cümle degil. Bu yerde kösterilgen metin."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Til metamalümatı; interfeyste kösterilgen cümle degil. Bu yerde kösterilgen metin. Intl malümat bermese, aftanıñ ilk künü: 0 bazar, 1 bazarertesi, 6 cumaertesi kününe qadar."
+  },
+  "locality_ambiguous": {
+    "message": "Bir adnen bir qaç yerleşim yeri tapıldı. Adını doğrulañız, meselâ rayonını qoşuñız.",
+    "description": "Adres qoşuv ya da tahrir etüv forması. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Adresni tahrir etüvge qaytmaq",
+    "description": "Adresni açuv ya da saifeler arasında keri qaytuv. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "navigation_back_to_home": {
+    "message": "Baş saifege",
+    "description": "Adresni açuv ya da saifeler arasında keri qaytuv. Bu yerde kösterilgen metin."
+  },
+  "popup_offer_description": {
+    "message": "DTEK saytında saifeni örtken açılır pencere tapıldı. Böyle pencerelerni avtomatik qapatuv qoşulsınmı?",
+    "description": "Açılır pencerelerni avtomatik qapatuv teklifi. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Qoşmamaq",
+    "description": "Açılır pencerelerni avtomatik qapatuv teklifi. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "popup_offer_enable_action": {
+    "message": "Qoşmaq",
+    "description": "Açılır pencerelerni avtomatik qapatuv teklifi. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Red etken soñ, teklifni eñ az bir ay keçken soñ qaytarlarmız. Bu sazlama «Sazlamalar»da da bar.",
+    "description": "Açılır pencerelerni avtomatik qapatuv teklifi. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Cevapnı saqlap olamadıq. Qaytadan deñeñiz.",
+    "description": "Açılır pencerelerni avtomatik qapatuv teklifi. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "popup_offer_screen_title": {
+    "message": "Kesintiler cedvelindeki pencerelerni avtomatik qapatuv",
+    "description": "Açılır pencerelerni avtomatik qapatuv teklifi. Saife ya da gruppa serlevhası."
+  },
+  "schedule_archive_read_error": {
+    "message": "Cedveller arhivini oqup olamadıq.",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "schedule_date_accessible_label": {
+    "message": "$DATE$ — kesintiler",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Meydan yazısı ya da ekran oquyıcıları içün ad. Deñişkenler: DATE — tilge uyğun tarih.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Nevbetni saqlap olamadıq.",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Hata ya da doğru olmağan malümat aqqında bildiri. Nevbet — DTEK elektrik kesintileriniñ nevbeti, meselâ 5.2; insanlarnıñ beklev nevbeti degil."
+  },
+  "schedule_history_date_missing": {
+    "message": "Cedvel saqlanmağan",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Hata ya da doğru olmağan malümat aqqında bildiri. Cedvelniñ yoqluğı kesintilerniñ yoqluğı degil. Keçken tarih içün cedvel saqlanmağan; bugünki ya da kelecek tarih içün daa alınmağan."
+  },
+  "schedule_no_outages": {
+    "message": "Kesintiler yoq",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Bu yerde kösterilgen metin. Cedvelniñ yoqluğı kesintilerniñ yoqluğı degil. Keçken tarih içün cedvel saqlanmağan; bugünki ya da kelecek tarih içün daa alınmağan."
+  },
+  "schedule_refresh_error": {
+    "message": "Cedvellerni yañartıp olamadıq. Uzantını qaytadan açmağa deñeñiz.",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Cedvel alınmağan",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Bu yerde kösterilgen metin. Cedvelniñ yoqluğı kesintilerniñ yoqluğı degil. Keçken tarih içün cedvel saqlanmağan; bugünki ya da kelecek tarih içün daa alınmağan."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "$DATE$ cedvelini paylaşmaq: $ADDRESS$",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Meydan yazısı ya da ekran oquyıcıları içün ad. Deñişkenler: DATE — tilge uyğun tarih; ADDRESS — tam adres.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Kesintiler cedvelini kopiyalamaq",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "schedule_share_copy_error": {
+    "message": "Cedvelni kopiyalap olamadıq. Qaytadan deñeñiz.",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "schedule_share_copy_success": {
+    "message": "Cedvel kopiyalandı.",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "schedule_share_date_text": {
+    "message": "$WEEKDAY$, $DAY$ $MONTH$ $YEAR$",
+    "description": "Kesintiler aqqındaki cümlede tarih. WEEKDAY afta kününi «küni» sözünen bağlay; DAY, MONTH ve YEAR tarihını köstere. Qısqa variantta yıl yoq. Qullanılmağan FULL_DATE da dahil, bütün deñişken tariflerini saqlañız.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Cedvel metnini almaq içün QR-kodnı telefon kamerasınen oquñız.",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Cedvel metnini almaq içün kodnı oquñız.",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "QR-kod yaratmaq içün metin kirsetiñiz.",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "QR-kod yaratıla…",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "QR-kodnı yaratıp olamadıq. Kopiyalav dögmesini qullanıñız.",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Cedvel daa alınmağan.",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "schedule_share_screen_title": {
+    "message": "Cedvelni paylaşmaq",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Saife ya da gruppa serlevhası."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Paylaşılacaq cedvel metni",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "schedule_share_text_header": {
+    "message": "Elektrik kesintileri $DATE$ ($PLACE$, nevbet $GROUP$):",
+    "description": "Paylaşılğan metin tabiiy cümle kibi oqulmalı. Evel elektrik kesintileri añıla, soñ DATE tarihı cümlege bağlana. PLACE — bölge ve yerleşim yeri, GROUP — DTEK kesinti nevbeti, meselâ 5.2.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Saylanğan tarih içün cedvel daa yoq",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "schedule_share_weekday_0": {
+    "message": "bazar küni",
+    "description": "Kesintiler aqqındaki cümlege uyğun afta kününiñ ibaresi; «küni» sözünü içine ala. Eki şablonda WEEKDAY olaraq qullanıla."
+  },
+  "schedule_share_weekday_1": {
+    "message": "bazarertesi küni",
+    "description": "Kesintiler aqqındaki cümlege uyğun afta kününiñ ibaresi; «küni» sözünü içine ala. Eki şablonda WEEKDAY olaraq qullanıla."
+  },
+  "schedule_share_weekday_2": {
+    "message": "salı küni",
+    "description": "Kesintiler aqqındaki cümlege uyğun afta kününiñ ibaresi; «küni» sözünü içine ala. Eki şablonda WEEKDAY olaraq qullanıla."
+  },
+  "schedule_share_weekday_3": {
+    "message": "çarşenbe küni",
+    "description": "Kesintiler aqqındaki cümlege uyğun afta kününiñ ibaresi; «küni» sözünü içine ala. Eki şablonda WEEKDAY olaraq qullanıla."
+  },
+  "schedule_share_weekday_4": {
+    "message": "cumaaqşamı küni",
+    "description": "Kesintiler aqqındaki cümlege uyğun afta kününiñ ibaresi; «küni» sözünü içine ala. Eki şablonda WEEKDAY olaraq qullanıla."
+  },
+  "schedule_share_weekday_5": {
+    "message": "cuma küni",
+    "description": "Kesintiler aqqındaki cümlege uyğun afta kününiñ ibaresi; «küni» sözünü içine ala. Eki şablonda WEEKDAY olaraq qullanıla."
+  },
+  "schedule_share_weekday_6": {
+    "message": "cumaertesi küni",
+    "description": "Kesintiler aqqındaki cümlege uyğun afta kününiñ ibaresi; «küni» sözünü içine ala. Eki şablonda WEEKDAY olaraq qullanıla."
+  },
+  "schedule_storage_save_error": {
+    "message": "Cedvelni saqlap olamadıq.",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "schedule_supply_line_label": {
+    "message": "Hat $LINE$",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Meydan yazısı ya da ekran oquyıcıları içün ad. Hat — evniñ ayrı elektrik beslev hattı. Deñişkenler: LINE — elektrik hattınıñ nomerası.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "Bu adresniñ nevbeti saytta daa tasdıqlanmağan.",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Bu yerde kösterilgen metin."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Cedveller doğru degil.",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "schedule_validation_group_error": {
+    "message": "Nevbet doğru degil.",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Hata ya da doğru olmağan malümat aqqında bildiri. Nevbet — DTEK elektrik kesintileriniñ nevbeti, meselâ 5.2; insanlarnıñ beklev nevbeti degil."
+  },
+  "schedule_validation_single_error": {
+    "message": "Cedvel doğru degil.",
+    "description": "Elektrik kesintileri cedveli ve onı saqlav. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Eski malümat avtomatik siline ve onı tiklemek mümkün degil.",
+    "description": "Uzantı sazlamaları. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Eñ az 1 olğan tam kün sayısını kirsetiñiz.",
+    "description": "Uzantı sazlamaları. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "settings_archive_retention_label": {
+    "message": "Arhivlerni saqlav müddeti (kün)",
+    "description": "Uzantı sazlamaları. Meydan yazısı ya da ekran oquyıcıları içün ad. Arhivler esasen 365 kün saqlana; avtomatik yañartuv er 30 daqiqada qoşulğan. Tek musbet tam sayılar."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Er adres içün vaqıt soñki yañartuvdan esaplana.",
+    "description": "Uzantı sazlamaları. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Yañartuv aralığı (daqiqa)",
+    "description": "Uzantı sazlamaları. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "1 ile 1440 arasında tam daqiqa sayısını kirsetiñiz.",
+    "description": "Uzantı sazlamaları. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Cedvellerni avtomatik yañartmaq",
+    "description": "Uzantı sazlamaları. Meydan yazısı ya da ekran oquyıcıları içün ad. Arhivler esasen 365 kün saqlana; avtomatik yañartuv er 30 daqiqada qoşulğan. Tek musbet tam sayılar."
+  },
+  "settings_language_label": {
+    "message": "İnterfeys tili",
+    "description": "Uzantı sazlamaları. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "settings_language_system_option": {
+    "message": "Brauzerdeki kibi",
+    "description": "Esas avtomatik saylav: brauzerniñ desteklengen ilk tercih etilgen tili, soñ Chrome interfeysiniñ tili ve ingliz tili."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Açılır pencerelerni avtomatik qapatmaq",
+    "description": "Uzantı sazlamaları. Bu yerde kösterilgen metin."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Açılır pencerelerni avtomatik qapatuv qoşuldı.",
+    "description": "Uzantı sazlamaları. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "settings_save_error": {
+    "message": "Sazlamalarnı saqlap olamadıq. Qaytadan deñeñiz.",
+    "description": "Uzantı sazlamaları. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "settings_save_success": {
+    "message": "Sazlamalar saqlandı.",
+    "description": "Uzantı sazlamaları. Vaziyet bildirisi ya da amelniñ neticesi."
+  },
+  "settings_screen_title": {
+    "message": "Sazlamalar",
+    "description": "Uzantı sazlamaları. Saife ya da gruppa serlevhası."
+  },
+  "storage_format_unsupported": {
+    "message": "Saqlanğan malümatnıñ biçimi desteklenmey. Malümat deñiştirilmeden qaldırıldı.",
+    "description": "Brauzer saqlayıcısındaki malümatnı teşkerüv. Hata ya da doğru olmağan malümat aqqında bildiri. Belli olmağan ya da qarışıq saqlav şeması olsa, malümatnı deñiştirmeden irişim toqtatıla."
+  },
+  "popup_notice_description": {
+    "message": "DTEK saytında açılır pencere saifeni örte. Qapatalımmı?",
+    "description": "DTEK saifesini örtken pencere aqqında bildiri. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "popup_notice_checkbox": {
+    "message": "Cedvellerge baqqanda bütün açılır pencerelerni qapatmaq",
+    "description": "DTEK saifesini örtken pencere aqqında bildiri. Bu yerde kösterilgen metin."
+  },
+  "popup_notice_close_action": {
+    "message": "Qapatmaq",
+    "description": "DTEK saifesini örtken pencere aqqında bildiri. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "popup_notice_close_error": {
+    "message": "Pencereni qapatıp olamadıq. Qaytadan deñeñiz.",
+    "description": "DTEK saifesini örtken pencere aqqında bildiri. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_city_missing": {
+    "message": "Bu yerleşim yeri DTEK cedvelinde yoq.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri. DTEK cedveli yüklendi, lâkin kerekli deger yoq. Bu şebeke hatası degil."
+  },
+  "address_house_missing": {
+    "message": "Bu ev DTEK cedvelinde yoq.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri. DTEK cedveli yüklendi, lâkin kerekli deger yoq. Bu şebeke hatası degil."
+  },
+  "address_street_missing": {
+    "message": "Bu soqaq DTEK cedvelinde yoq.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri. DTEK cedveli yüklendi, lâkin kerekli deger yoq. Bu şebeke hatası degil."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Cedvelni avtomatik yañartıp olamadıq. Yañartuvnı devam etmek içün DTEK saytını yañı sekmede açıñız.",
+    "description": "Baş cedveldeki adres kartası. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "address_city_required": {
+    "message": "Yerleşim yerini kirsetiñiz.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_street_required": {
+    "message": "Soqaqnı kirsetiñiz.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_house_required": {
+    "message": "Ev nomerasını kirsetiñiz.",
+    "description": "Baş cedveldeki adres kartası. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "settings_save_action": {
+    "message": "Saqlamaq",
+    "description": "Uzantı sazlamaları. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_view_site_action": {
+    "message": "DTEK saytında baqmaq",
+    "description": "Baş cedveldeki adres kartası. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "help_screen_title": {
+    "message": "Yardım",
+    "description": "Yardım ve vesiqa bağlantıları. Saife ya da gruppa serlevhası."
+  },
+  "help_summary": {
+    "message": "Adresleriñiz içün elektrik kesintileri cedvelleri: DTEK saytlarından avtomatik yañartuv, arhivler ve paylaşuv.",
+    "description": "Yardım ve vesiqa bağlantıları. Bu yerde kösterilgen metin."
+  },
+  "help_usage_heading": {
+    "message": "Nasıl qullanmaq",
+    "description": "Yardım ve vesiqa bağlantıları. Saife ya da gruppa serlevhası."
+  },
+  "help_add_hint": {
+    "message": "«+» dögmesine basıñız, temsilcilikni saylañız ve adresni ukrain tilinde qoşuñız.",
+    "description": "Yardım ve vesiqa bağlantıları. Qullanıcı içün añlatuv ya da talimat. Adres DTEK saytındaki kibi ukrain tilinde kirsetilmeli, aksi alda tapılmaycaq."
+  },
+  "help_view_hint": {
+    "message": "Kerekli künniñ cedvelini körmek içün adresler cedveli üstünde tarihını saylañız. Saqlanğan cedvellerge internetsiz baqmaq mümkün.",
+    "description": "Yardım ve vesiqa bağlantıları. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "help_update_hint": {
+    "message": "Cedveller avtomatik yañartıla. Qolnen yañartmaq içün adres altındaki işaretke basıñız.",
+    "description": "Yardım ve vesiqa bağlantıları. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "help_share_hint": {
+    "message": "Cedvelni kopiyalamaq ya da telefonğa yollamaq içün adres yanındaki paylaşuv dögmesine basıñız.",
+    "description": "Yardım ve vesiqa bağlantıları. Qullanıcı içün añlatuv ya da talimat."
+  },
+  "help_privacy_link": {
+    "message": "Gizlilik",
+    "description": "Yardım ve vesiqa bağlantıları. Vesiqalarğa ya da layihağa bağlantı. Vesiqalar tek ukrain ve ingliz tillerinde bar; başqa tillerde vesiqa vaade etmeñiz."
+  },
+  "help_changelog_link": {
+    "message": "Deñişiklikler tarihı",
+    "description": "Yardım ve vesiqa bağlantıları. Vesiqalarğa ya da layihağa bağlantı. Vesiqalar tek ukrain ve ingliz tillerinde bar; başqa tillerde vesiqa vaade etmeñiz."
+  },
+  "help_issues_link": {
+    "message": "Mesele aqqında bildirmek",
+    "description": "Yardım ve vesiqa bağlantıları. Vesiqalarğa ya da layihağa bağlantı. Vesiqalar tek ukrain ve ingliz tillerinde bar; başqa tillerde vesiqa vaade etmeñiz."
+  },
+  "help_links_label": {
+    "message": "Vesiqalar ve yardım",
+    "description": "Yardım ve vesiqa bağlantıları. Meydan yazısı ya da ekran oquyıcıları içün ad."
+  },
+  "help_guide_link": {
+    "message": "Tafsilâtlı talimat",
+    "description": "Yardım ve vesiqa bağlantıları. Vesiqalarğa ya da layihağa bağlantı. Vesiqalar tek ukrain ve ingliz tillerinde bar; başqa tillerde vesiqa vaade etmeñiz."
+  },
+  "help_version_text": {
+    "message": "Versiya: $version$",
+    "description": "Yardım ve vesiqa bağlantıları. Bu yerde kösterilgen metin. Deñişkenler: VERSION — manifest.json faylından versiya.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "MIT litsenziyalı $source$ layiha. İşlep çıqarıcı: $developer$.",
+    "description": "Yardım ve vesiqa bağlantıları. Bu yerde kösterilgen metin. Deñişkenler: SOURCE — kod saqlayıcısına bağlantı; DEVELOPER — işlep çıqarıcınıñ profiline bağlantı.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "відкритим кодом"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Юрій Апостол"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "açıq kodlu",
+    "description": "Yardım ve vesiqa bağlantıları. Vesiqalarğa ya da layihağa bağlantı. Vesiqalar tek ukrain ve ingliz tillerinde bar; başqa tillerde vesiqa vaade etmeñiz."
+  },
+  "help_developer_name": {
+    "message": "Юрій Апостол",
+    "description": "Yardım ve vesiqa bağlantıları. Bu yerde kösterilgen metin."
+  },
+  "address_menu_delete": {
+    "message": "Silmek",
+    "description": "Adresniñ qoşma ameller menüsü. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_menu_edit": {
+    "message": "Tahrir etmek",
+    "description": "Adresniñ qoşma ameller menüsü. Dögme, ipucu ve ekran oquyıcıları içün ad."
+  },
+  "address_menu_move_down": {
+    "message": "Aşağı köçürmek",
+    "description": "Adresniñ qoşma ameller menüsü. Dögme, ipucu ve ekran oquyıcıları içün ad. Yalñız aynı bölge içinde bir yerge köçüre. İlk ya da soñki adreste, yönelişke köre, gizlene."
+  },
+  "address_menu_move_error": {
+    "message": "Adresni köçürip olamadıq. Qaytadan deñeñiz.",
+    "description": "Adresniñ qoşma ameller menüsü. Hata ya da doğru olmağan malümat aqqında bildiri."
+  },
+  "address_menu_move_up": {
+    "message": "Yuqarı köçürmek",
+    "description": "Adresniñ qoşma ameller menüsü. Dögme, ipucu ve ekran oquyıcıları içün ad. Yalñız aynı bölge içinde bir yerge köçüre. İlk ya da soñki adreste, yönelişke köre, gizlene."
+  },
+  "address_menu_title": {
+    "message": "Adres amelleri",
+    "description": "Adresniñ qoşma ameller menüsü. Saife ya da gruppa serlevhası."
+  },
+  "schedule_share_template_previous": {
+    "message": "Evelki metin şablonı",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Bu yerde kösterilgen metin. Metin şablonları arasında keçüv; ilk ya da soñki şablonda, yönelişke köre, gizlene."
+  },
+  "schedule_share_template_next": {
+    "message": "Soñraki metin şablonı",
+    "description": "Tahrir etilgen metin ve QR-kodnen paylaşuv saifesi. Bu yerde kösterilgen metin. Metin şablonları arasında keçüv; ilk ya da soñki şablonda, yönelişke köre, gizlene."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Elektrik kesintileri $DATE$:",
+    "description": "Qısqa metin evel elektrik kesintilerini añlatır, soñ yılsız DATE tarihını cümlege bağlar. Yer ve nevbet kösterilmez.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$WEEKDAY$, $DAY$ $MONTH$",
+    "description": "Kesintiler aqqındaki cümlede tarih. WEEKDAY afta kününi «küni» sözünen bağlay; DAY, MONTH ve YEAR tarihını köstere. Qısqa variantta yıl yoq. Qullanılmağan FULL_DATE da dahil, bütün deñişken tariflerini saqlañız.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  }
+}

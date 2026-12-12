@@ -1,0 +1,39 @@
+Peržiūrėkite elektros atjungimų grafikus savo adresams, sekite pokyčius ir dalykitės jais su artimaisiais.
+
+Plėtinys leidžia:
+• Atverti elektros atjungimų grafiką regioninėje DTEK svetainėje ir automatiškai įvesti adresą.
+• Vienu metu sekti kelių adresų atjungimo grupių ir grafikų pokyčius.
+• Automatiškai atnaujinti grafikus nustatytu intervalu.
+• Išsaugoti gautus grafikus ir naršyti archyvus pagal datą be interneto.
+• Nukopijuoti grafiką kaip tekstą ir perkelti jį į telefoną naudojant QR kodą.
+• Pasirinktinai uždaryti peržiūrai trukdančius iškylančiuosius langus DTEK svetainėse.
+
+Kas naujo 1.1.* versijoje:
+• Sąsaja dabar pasiekiama 22 kalbomis, įskaitant Krymo totorių, kurios naršyklė nepalaiko.
+• Automatinis kalbos parinkimas atsižvelgia į visas naudotojo kalbas naršyklės nuostatose. Jei nė vienai nėra vertimo, bet sąraše yra rusų kalba, pasirenkama ukrainiečių. Kitais atvejais pasirenkama anglų kalba.
+• Patobulintos pagrindinio ekrano ir bendrinamo grafiko teksto formuluotės.
+• Pridėtas adreso meniu adresams redaguoti, perrikiuoti ir šalinti.
+• Pridėtas trumpas grafiko teksto šablonas bendrinimui.
+• Iš naujo įkėlus svetainę vėl įvedamas pirmasis regiono adresas.
+• Atnaujinta išvaizda ir patikslinti vertimai.
+• Patobulintas automatinis grafikų atnaujinimas.
+• Pridėti įkėlimo indikatoriai atnaujinant grafikus ir išsaugant adresus.
+• Ištaisyti atvejai, kai adreso pakeitimai nebuvo perduodami DTEK svetainei, o išsaugojus likdavo įspėjimas apie nepatvirtintą atjungimo grupę.
+• Atnaujinus plėtinį automatiškai atkuriamas ryšys su jau atvertu DTEK puslapiu.
+
+Veikia su DTEK Kyjive ir Kyjivo, Dnipropetrovsko, Odesos bei Donecko srityse. Adresus įveskite ukrainietiškai, kaip DTEK svetainėje.
+
+Naujiems grafikams gauti reikia interneto ir veikiančios naršyklės. Plėtinys naudoja DTEK korteles arba fone atveria laikiną kortelę. Be interneto galima peržiūrėti tik išsaugotus grafikus. Duomenų nebuvimas nereiškia, kad elektros atjungimų nebus.
+
+Adresai, nuostatos ir grafikai saugomi jūsų naršyklėje. Plėtinys jų nesiunčia kūrėjui ir nenaudoja analitikos ar sekimo. Norint gauti grafiką, jūsų adresą apdoroja DTEK svetainė. QR kodai kuriami vietoje, o kada bendrinti grafiką, sprendžiate jūs. Archyvai pagal numatytąsias nuostatas saugomi 365 dienas; galite juos ištrinti arba pakeisti saugojimo laiką nuostatose.
+
+Nepriklausomas projektas, ne oficialus DTEK plėtinys.
+
+Privatumo politika (anglų kalba):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Dokumentacija (anglų kalba):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Pakeitimų istorija (anglų kalba):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

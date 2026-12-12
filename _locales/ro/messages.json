@@ -716,8 +716,8 @@
     "description": "Numele accesibil al textului editabil de pe ecranul de distribuire."
   },
   "schedule_share_text_header": {
-    "message": "Întreruperi de curent în data de $DATE$ ($PLACE$, grupa $GROUP$):",
-    "description": "Primul rând al textului simplu al programului pentru clipboard sau codul QR.",
+    "message": "Întreruperi de curent $DATE$ ($PLACE$, grupa $GROUP$):",
+    "description": "Început firesc al textului distribuit. Menționează mai întâi întreruperile de curent, apoi integrează data DATE direct în frază, fără linie de pauză sau prepoziție suplimentară. PLACE este regiunea și localitatea, GROUP grupa de întreruperi DTEK, de exemplu 5.2.",
     "placeholders": {
       "date": {
         "content": "$1",
@@ -829,7 +829,7 @@
   },
   "settings_language_system_option": {
     "message": "Ca în browser",
-    "description": "Opțiunea implicită care urmează limba Chrome și folosește engleza pentru limbile neacceptate."
+    "description": "Selecție automată implicită: prima limbă preferată acceptată a browserului, apoi limba interfeței Chrome și engleza."
   },
   "settings_popup_closing_checkbox": {
     "message": "Închide automat ferestrele pop-up",
@@ -1020,8 +1020,8 @@
     "description": "Indicația și numele accesibil al butonului șablonului de text următor; ascuns la ultimul șablon."
   },
   "schedule_share_short_text_header": {
-    "message": "Întreruperi de curent în data de $DATE$:",
-    "description": "Titlul programului scurt fără localitate sau grupă de întreruperi. DATE este o dată localizată fără an.",
+    "message": "Întreruperi de curent $DATE$:",
+    "description": "Frază scurtă care începe cu întreruperile de curent și integrează firesc data DATE fără an; locul și grupa sunt omise.",
     "placeholders": {
       "date": {
         "content": "$1",

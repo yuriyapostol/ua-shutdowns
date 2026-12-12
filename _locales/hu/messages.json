@@ -1,0 +1,1182 @@
+{
+  "address_add_action": {
+    "message": "Cím hozzáadása",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_add_screen_title": {
+    "message": "Cím hozzáadása",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Képernyő vagy csoport címe."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "A(z) $GROUP$ csoport ütemterveinek archívuma a címhez való kapcsolódás nélkül megmarad. Az archívumok a beállításokban kezelhetők.",
+    "description": "Cím törlésének megerősítése. Magyarázat vagy felhasználói utasítás. Az archívum település és csoport szerint közös. Az aktuális címek láthatók; a cím törlése után az archívum a címkapcsolat nélkül megmarad. Helyőrzők: GROUP — áramszüneti csoport száma vagy csoportlista.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Az ütemtervek archívumai a címhez való kapcsolódás nélkül megmaradnak. Az archívumok a beállításokban kezelhetők.",
+    "description": "Cím törlésének megerősítése. Magyarázat vagy felhasználói utasítás. Az archívum település és csoport szerint közös. Az aktuális címek láthatók; a cím törlése után az archívum a címkapcsolat nélkül megmarad."
+  },
+  "address_delete_confirm_action": {
+    "message": "Törlés",
+    "description": "Cím törlésének megerősítése. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Törli a(z) „$ADDRESS$” címet a listából?",
+    "description": "Cím törlésének megerősítése. Kérdés a módosítás megerősítése előtt. Helyőrzők: ADDRESS — teljes cím.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Nem sikerült törölni a címet. Próbálja újra.",
+    "description": "Cím törlésének megerősítése. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "A cím törölve. A csoportok archívumai megmaradtak.",
+    "description": "Cím törlésének megerősítése. Állapotjelzés vagy művelet eredménye."
+  },
+  "address_delete_screen_title": {
+    "message": "Cím törlése",
+    "description": "Cím törlésének megerősítése. Képernyő vagy csoport címe."
+  },
+  "address_edit_conflict": {
+    "message": "A címet egy másik ablakban módosították. Nyissa meg újra a szerkesztéshez.",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Hiba vagy érvénytelen adatok üzenete. Az elavult szerkesztés nem írhatja felül a másik ablak újabb adatait."
+  },
+  "address_edit_screen_title": {
+    "message": "Cím szerkesztése",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Képernyő vagy csoport címe."
+  },
+  "address_form_building_label": {
+    "message": "Házszám",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "address_form_building_placeholder": {
+    "message": "Adja meg a házszámot",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Üres mező vagy ki nem választott listaelem súgószövege."
+  },
+  "address_form_city_label": {
+    "message": "Város / település",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "address_form_city_placeholder": {
+    "message": "Adja meg a települést",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Üres mező vagy ki nem választott listaelem súgószövege."
+  },
+  "address_form_delete_action": {
+    "message": "Cím törlése",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_form_language_hint": {
+    "message": "A címet az interfész nyelvétől függetlenül ukránul, a DTEK webhelyén szereplő alakban adja meg. Különben a cím nem található meg.",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Magyarázat vagy felhasználói utasítás. A címet ukránul, a DTEK oldalán szereplő alakban kell megadni, különben nem található meg."
+  },
+  "address_form_region_not_selected": {
+    "message": "Nincs kiválasztva",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Az adott környezetben megjelenő szöveg."
+  },
+  "address_form_region_placeholder": {
+    "message": "Válasszon kirendeltséget",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Üres mező vagy ki nem választott listaelem súgószövege."
+  },
+  "address_form_regional_operator_label": {
+    "message": "A DTEK regionális kirendeltsége",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "address_form_save_action": {
+    "message": "Cím mentése",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_form_street_label": {
+    "message": "Utca",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "address_form_street_placeholder": {
+    "message": "Adja meg az utca nevét",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Üres mező vagy ki nem választott listaelem súgószövege."
+  },
+  "address_identity_after": {
+    "message": "Módosítás után",
+    "description": "Cím pontosításának vagy helycseréjének megerősítése. Az adott környezetben megjelenő szöveg."
+  },
+  "address_identity_before": {
+    "message": "Módosítás előtt",
+    "description": "Cím pontosításának vagy helycseréjének megerősítése. Az adott környezetben megjelenő szöveg."
+  },
+  "address_identity_correction": {
+    "message": "Pontosítom a címet",
+    "description": "Cím pontosításának vagy helycseréjének megerősítése. Az adott környezetben megjelenő szöveg."
+  },
+  "address_identity_explanation": {
+    "message": "A pontosítás megőrzi a cím előzményeit. Másik hely esetén az előzmények újrakezdődnek, a korábbi csoportarchívumok pedig megmaradnak a beállításokban.",
+    "description": "Cím pontosításának vagy helycseréjének megerősítése. Magyarázat vagy felhasználói utasítás. Az archívum település és csoport szerint közös. Az aktuális címek láthatók; a cím törlése után az archívum a címkapcsolat nélkül megmarad."
+  },
+  "address_identity_question": {
+    "message": "Pontosítja a címet, vagy másik helyet ad meg?",
+    "description": "Cím pontosításának vagy helycseréjének megerősítése. Kérdés a módosítás megerősítése előtt."
+  },
+  "address_identity_replacement": {
+    "message": "Ez másik hely",
+    "description": "Cím pontosításának vagy helycseréjének megerősítése. Az adott környezetben megjelenő szöveg."
+  },
+  "address_identity_title": {
+    "message": "Cím módosítása",
+    "description": "Cím pontosításának vagy helycseréjének megerősítése. Képernyő vagy csoport címe."
+  },
+  "address_last_updated": {
+    "message": "Frissítve: $TIME$",
+    "description": "Címkártya a fő listában. Az adott környezetben megjelenő szöveg. A cím ütemtervei közül a legutóbbi lekérés ideje, a kiválasztott dátumtól függetlenül. Helyőrzők: TIME — lokalizált dátum és idő.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Még nem frissült",
+    "description": "Címkártya a fő listában. Állapotjelzés vagy művelet eredménye."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Szerkesztés: $ADDRESS$",
+    "description": "Címkártya a fő listában. Felirat vagy akadálymentes név képernyőolvasókhoz. Helyőrzők: ADDRESS — teljes cím.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Cím szerkesztése",
+    "description": "Címkártya a fő listában. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "address_list_empty_hint": {
+    "message": "Adjon hozzá egy címet, és kövesse az áramszünetek ütemtervét.",
+    "description": "Címkártya a fő listában. Magyarázat vagy felhasználói utasítás."
+  },
+  "address_list_load_error": {
+    "message": "Nem sikerült betölteni a címeket. Az újrapróbálkozáshoz zárja be, majd nyissa meg az ablakot.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Ütemterv megnyitása",
+    "description": "Címkártya a fő listában. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_list_outage_group_label": {
+    "message": "$GROUP$ csoport",
+    "description": "Címkártya a fő listában. Felirat vagy akadálymentes név képernyőolvasókhoz. A csoport a DTEK áramszüneti csoportját jelenti, például 5.2, nem várakozási sort. Helyőrzők: GROUP — áramszüneti csoport száma vagy csoportlista.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_outage_group_unknown": {
+    "message": "Ismeretlen csoport",
+    "description": "Címkártya a fő listában. Állapotjelzés vagy művelet eredménye. A csoport a DTEK áramszüneti csoportját jelenti, például 5.2, nem várakozási sort."
+  },
+  "address_list_select_region_action": {
+    "message": "Régió kiválasztása",
+    "description": "Címkártya a fő listában. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_list_storage_read_error": {
+    "message": "Nem sikerült beolvasni a címlistát.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Pontosítsa a kirendeltséget",
+    "description": "Címkártya a fő listában. Képernyő vagy csoport címe."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "A korábban mentett címhez régiót kell választani.",
+    "description": "Címkártya a fő listában. Magyarázat vagy felhasználói utasítás."
+  },
+  "address_navigation_open_error": {
+    "message": "Nem sikerült megnyitni az ütemtervet.",
+    "description": "Cím megnyitása vagy visszalépés a képernyők között. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Először válasszon régiót ehhez a címhez.",
+    "description": "Cím megnyitása vagy visszalépés a képernyők között. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "A lapon megváltozott a cím.",
+    "description": "Cím megnyitása vagy visszalépés a képernyők között. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_open_schedule_pending": {
+    "message": "Ütemterv megnyitása…",
+    "description": "Címkártya a fő listában. Állapotjelzés vagy művelet eredménye."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Nem sikerült megnyitni az ütemtervet. Próbálja újra.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_refresh_action": {
+    "message": "Ütemterv frissítése",
+    "description": "Címkártya a fő listában. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_save_already_deleted_error": {
+    "message": "A címet már törölték.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_save_duplicate_error": {
+    "message": "Ezt a címet már hozzáadták.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_save_error": {
+    "message": "Nem sikerült menteni a címet.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_save_pending": {
+    "message": "Mentés…",
+    "description": "Címkártya a fő listában. Állapotjelzés vagy művelet eredménye."
+  },
+  "address_save_success": {
+    "message": "Cím mentve.",
+    "description": "Címkártya a fő listában. Állapotjelzés vagy művelet eredménye."
+  },
+  "address_setup_not_found": {
+    "message": "A cím nem található a webhelyen. Ellenőrizze a települést, az utcát és a házszámot.",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_setup_open_action": {
+    "message": "Megnyitás",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_setup_open_hint": {
+    "message": "Az adatok lekéréséhez nyissa meg a DTEK webhelyét a(z) „$REGION$” régióhoz.",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Magyarázat vagy felhasználói utasítás. Helyőrzők: REGION — lefordított régiónév.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Mentés és az ütemterv lekérése",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_setup_saved_retry": {
+    "message": "A cím mentve, de az ütemtervet nem sikerült megnyitni. Az újrapróbálkozáshoz kattintson a cím melletti frissítés ikonra.",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Az adott környezetben megjelenő szöveg."
+  },
+  "address_setup_unavailable": {
+    "message": "Nem sikerült kapcsolódni a DTEK webhelyéhez. Próbálja újra megnyitni.",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Sérült címbejegyzés.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_validation_fields_required": {
+    "message": "Adja meg a települést, az utcát és a házszámot.",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_validation_region_required": {
+    "message": "Válasszon regionális kirendeltséget.",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_website_load_error": {
+    "message": "Nem sikerült betölteni a címet.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "application_loading_status": {
+    "message": "Betöltés…",
+    "description": "Címek és beállítások kezdeti betöltése. Állapotjelzés vagy művelet eredménye."
+  },
+  "archive_back": {
+    "message": "Vissza",
+    "description": "Ütemtervarchívumok kezelése. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "archive_counts": {
+    "message": "Napok: $DAYS$\nBejegyzések: $RECORDS$",
+    "description": "Ütemtervarchívumok kezelése. Az adott környezetben megjelenő szöveg. Két sor: az eltérő dátumok száma és az összes tárolt változat száma. Helyőrzők: DAYS — különböző napok száma; RECORDS — bejegyzések vagy változatok száma.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Ütemtervarchívum törlése",
+    "description": "Ütemtervarchívumok kezelése. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "archive_delete_error": {
+    "message": "Nem sikerült törölni az archívumot. Próbálja újra.",
+    "description": "Ütemtervarchívumok kezelése. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "archive_delete_warning": {
+    "message": "Az ütemtervek az összes kapcsolódó cím előzményeiből is törlődnek. Ez a művelet nem vonható vissza.",
+    "description": "Ütemtervarchívumok kezelése. Figyelmeztetés visszafordíthatatlan művelet előtt."
+  },
+  "archive_deleted": {
+    "message": "Ütemtervarchívum törölve.",
+    "description": "Ütemtervarchívumok kezelése. Állapotjelzés vagy művelet eredménye."
+  },
+  "archive_linked_addresses": {
+    "message": "Kapcsolódó címek: $COUNT$",
+    "description": "Ütemtervarchívumok kezelése. Az adott környezetben megjelenő szöveg. Helyőrzők: COUNT — címek száma.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Lekérve: $TIME$",
+    "description": "Ütemtervarchívumok kezelése. Az adott környezetben megjelenő szöveg. A változat első lekérésének ideje; ismeretlen időpontú importált változatoknál rejtve. Helyőrzők: TIME — lokalizált dátum és idő.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "$NUMBER$. változat",
+    "description": "Ütemtervarchívumok kezelése. Az adott környezetben megjelenő szöveg. Helyőrzők: NUMBER — a változat sorszáma.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Az ütemtervarchívumok településekhez és csoportokhoz kapcsolódnak. Az archívumok nem tárolnak címeket; itt csak az aktuális címek láthatók.",
+    "description": "Ütemtervarchívumok kezelése. Magyarázat vagy felhasználói utasítás. Az archívum település és csoport szerint közös. Az aktuális címek láthatók; a cím törlése után az archívum a címkapcsolat nélkül megmarad."
+  },
+  "archives_empty": {
+    "message": "Nincsenek mentett ütemtervek.",
+    "description": "Ütemtervarchívumok kezelése. Az adott környezetben megjelenő szöveg."
+  },
+  "archives_title": {
+    "message": "Ütemtervarchívumok",
+    "description": "Ütemtervarchívumok kezelése. Képernyő vagy csoport címe."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Ütemterv dátumának kiválasztása",
+    "description": "Dátumválasztó naptár. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "A hónap napjai",
+    "description": "Dátumválasztó naptár. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "date_calendar_month_label": {
+    "message": "Hónap",
+    "description": "Dátumválasztó naptár. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Következő hónap",
+    "description": "Dátumválasztó naptár. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Következő év",
+    "description": "Dátumválasztó naptár. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "date_calendar_open_action": {
+    "message": "Naptár megnyitása",
+    "description": "Dátumválasztó naptár. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Előző hónap",
+    "description": "Dátumválasztó naptár. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Előző év",
+    "description": "Dátumválasztó naptár. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "date_calendar_year_label": {
+    "message": "Év",
+    "description": "Dátumválasztó naptár. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "date_input_accessible_label": {
+    "message": "Ütemterv dátuma",
+    "description": "Az ütemterv dátummezője és dátumnavigációja. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "date_input_invalid_error": {
+    "message": "Adjon meg érvényes dátumot $DATE_FORMAT$ formátumban.",
+    "description": "Az ütemterv dátummezője és dátumnavigációja. Hiba vagy érvénytelen adatok üzenete. Helyőrzők: DATE_FORMAT — elvárt dátumformátum.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Következő nap",
+    "description": "Az ütemterv dátummezője és dátumnavigációja. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "date_previous_day_action": {
+    "message": "Előző nap",
+    "description": "Az ütemterv dátummezője és dátumnavigációja. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "date_shortcut_other": {
+    "message": "másik dátumra",
+    "description": "Gyors dátumválasztás a címlista felett. Az adott környezetben megjelenő szöveg."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Másik dátum kiválasztása a naptárban",
+    "description": "Gyors dátumválasztás a címlista felett. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "date_shortcut_today": {
+    "message": "mára",
+    "description": "Gyors dátumválasztás a címlista felett. Az adott környezetben megjelenő szöveg."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "holnapra",
+    "description": "Gyors dátumválasztás a címlista felett. Az adott környezetben megjelenő szöveg."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Gyors dátumválasztás",
+    "description": "Gyors dátumválasztás a címlista felett. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "vagy ",
+    "description": "Gyors dátumválasztás a címlista felett. Az adott környezetben megjelenő szöveg. A gombok természetes mondattá kapcsolásához szükséges záró szóközt őrizze meg."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "",
+    "description": "A címet folytató dátumkifejezés kezdete. Magyarul nem szükséges további szó; az üres szöveg szándékos, nem hiányzó fordítás."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Donyecki Villamos Hálózatok",
+    "description": "A DTEK regionális üzemeltetőjének neve a felületen. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Dnyiprói Villamos Hálózatok",
+    "description": "A DTEK regionális üzemeltetőjének neve a felületen. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Kijevi Villamos Hálózatok",
+    "description": "A DTEK regionális üzemeltetőjének neve a felületen. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Kijevi Regionális Villamos Hálózatok",
+    "description": "A DTEK regionális üzemeltetőjének neve a felületen. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Odesszai Villamos Hálózatok",
+    "description": "A DTEK regionális üzemeltetőjének neve a felületen. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_dem_name": {
+    "message": "Donyecki terület",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_dem_short": {
+    "message": "Donyecki ter.",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Dnyipropetrovszki terület",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Dnyipropetrovszki ter.",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kijev",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kijev",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_krem_name": {
+    "message": "Kijevi terület",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_krem_short": {
+    "message": "Kijevi ter.",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_oem_name": {
+    "message": "Odesszai terület",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "dtek_region_oem_short": {
+    "message": "Odesszai ter.",
+    "description": "Régiónév; a mentett ukrán címértékek változatlanok. Az adott környezetben megjelenő szöveg."
+  },
+  "extension_description": {
+    "message": "DTEK-áramszüneti ütemtervek lekérése, megtekintése és megosztása a mentett címekhez.",
+    "description": "Chrome Web Store és a bővítmények kezelőoldala. Magyarázat vagy felhasználói utasítás. A név legfeljebb 75, a leírás 132 karakter. Az UA Shutdowns és DTEK márkanevet őrizze meg."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — DTEK-áramszüneti ütemtervek",
+    "description": "Chrome Web Store és a bővítmények kezelőoldala. Az adott környezetben megjelenő szöveg. A név legfeljebb 75, a leírás 132 karakter. Az UA Shutdowns és DTEK márkanevet őrizze meg."
+  },
+  "footer_github_project_link": {
+    "message": "Projekt a GitHubon",
+    "description": "A bővítményablak lábléce. Hivatkozás a dokumentációra vagy a projektre."
+  },
+  "home_screen_title": {
+    "message": "Áramszüneti ütemterv",
+    "description": "A kezdőképernyő címe a dátumválasztóval egy kifejezést alkot: «Áramszüneti ütemterv mára, holnapra vagy másik dátumra». Ne ismételje meg az Ütemterv szót külön címkeként."
+  },
+  "locale_date_day_token": {
+    "message": "NN",
+    "description": "Nyelvi metaadat; nem megjelenített mondat. Az adott környezetben megjelenő szöveg. A nap, hónap vagy négyjegyű év betűjele a formátummintában, elválasztó nélkül."
+  },
+  "locale_date_month_token": {
+    "message": "HH",
+    "description": "Nyelvi metaadat; nem megjelenített mondat. Az adott környezetben megjelenő szöveg. A nap, hónap vagy négyjegyű év betűjele a formátummintában, elválasztó nélkül."
+  },
+  "locale_date_year_token": {
+    "message": "ÉÉÉÉ",
+    "description": "Nyelvi metaadat; nem megjelenített mondat. Az adott környezetben megjelenő szöveg. A nap, hónap vagy négyjegyű év betűjele a formátummintában, elválasztó nélkül."
+  },
+  "locale_format": {
+    "message": "hu-HU",
+    "description": "Nyelvi metaadat; nem megjelenített mondat. Az adott környezetben megjelenő szöveg. BCP 47 nyelvi címke: a locale_language a katalógushoz tartozik, a locale_format az alapértelmezett területi formátumot adja meg."
+  },
+  "locale_language": {
+    "message": "hu",
+    "description": "Nyelvi metaadat; nem megjelenített mondat. Az adott környezetben megjelenő szöveg. BCP 47 nyelvi címke: a locale_language a katalógushoz tartozik, a locale_format az alapértelmezett területi formátumot adja meg."
+  },
+  "locale_native_name": {
+    "message": "Magyar",
+    "description": "Nyelvi metaadat; nem megjelenített mondat. Az adott környezetben megjelenő szöveg."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Nyelvi metaadat; nem megjelenített mondat. Az adott környezetben megjelenő szöveg. Tartalék hétkezdő nap, ha az Intl nem adja meg: 0 vasárnap, 1 hétfő, egészen 6 szombatig."
+  },
+  "locality_ambiguous": {
+    "message": "Több azonos nevű település található. Pontosítsa a nevet, például a járás megadásával.",
+    "description": "Cím hozzáadására vagy szerkesztésére szolgáló űrlap. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Vissza a cím szerkesztéséhez",
+    "description": "Cím megnyitása vagy visszalépés a képernyők között. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "navigation_back_to_home": {
+    "message": "Kezdőlap",
+    "description": "Cím megnyitása vagy visszalépés a képernyők között. Az adott környezetben megjelenő szöveg."
+  },
+  "popup_offer_description": {
+    "message": "A DTEK webhelyén felugró ablak takarja az oldalt. Bekapcsolja az ilyen ablakok automatikus bezárását?",
+    "description": "Felugró ablakok automatikus bezárásának felajánlása. Magyarázat vagy felhasználói utasítás."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Ne kapcsolja be",
+    "description": "Felugró ablakok automatikus bezárásának felajánlása. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "popup_offer_enable_action": {
+    "message": "Bekapcsolás",
+    "description": "Felugró ablakok automatikus bezárásának felajánlása. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Elutasítás után legkorábban egy hónap múlva ajánljuk fel újra. Ez az opció a beállításokban is elérhető.",
+    "description": "Felugró ablakok automatikus bezárásának felajánlása. Magyarázat vagy felhasználói utasítás."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Nem sikerült menteni a választ. Próbálja újra.",
+    "description": "Felugró ablakok automatikus bezárásának felajánlása. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "popup_offer_screen_title": {
+    "message": "Felugró ablakok automatikus bezárása az ütemtervnél",
+    "description": "Felugró ablakok automatikus bezárásának felajánlása. Képernyő vagy csoport címe."
+  },
+  "schedule_archive_read_error": {
+    "message": "Nem sikerült beolvasni az ütemtervarchívumot.",
+    "description": "Áramszüneti ütemterv és annak tárolása. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Áramszünetek: $DATE$",
+    "description": "Áramszüneti ütemterv és annak tárolása. Felirat vagy akadálymentes név képernyőolvasókhoz. Helyőrzők: DATE — lokalizált dátum.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Nem sikerült menteni a csoportot.",
+    "description": "Áramszüneti ütemterv és annak tárolása. Hiba vagy érvénytelen adatok üzenete. A csoport a DTEK áramszüneti csoportját jelenti, például 5.2, nem várakozási sort."
+  },
+  "schedule_history_date_missing": {
+    "message": "Az ütemterv nincs mentve",
+    "description": "Áramszüneti ütemterv és annak tárolása. Hiba vagy érvénytelen adatok üzenete. A hiányzó ütemterv nem jelenti az áramszünetek hiányát. Múltbeli dátumnál nincs mentett, mai vagy jövőbeli dátumnál nincs lekért ütemterv."
+  },
+  "schedule_no_outages": {
+    "message": "Nincs áramszünet",
+    "description": "Áramszüneti ütemterv és annak tárolása. Az adott környezetben megjelenő szöveg. A hiányzó ütemterv nem jelenti az áramszünetek hiányát. Múltbeli dátumnál nincs mentett, mai vagy jövőbeli dátumnál nincs lekért ütemterv."
+  },
+  "schedule_refresh_error": {
+    "message": "Nem sikerült frissíteni az ütemterveket. Próbálja újra megnyitni a bővítményt.",
+    "description": "Áramszüneti ütemterv és annak tárolása. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Az ütemterv nem érkezett meg",
+    "description": "Áramszüneti ütemterv és annak tárolása. Az adott környezetben megjelenő szöveg. A hiányzó ütemterv nem jelenti az áramszünetek hiányát. Múltbeli dátumnál nincs mentett, mai vagy jövőbeli dátumnál nincs lekért ütemterv."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Ütemterv megosztása ($DATE$): $ADDRESS$",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Felirat vagy akadálymentes név képernyőolvasókhoz. Helyőrzők: DATE — lokalizált dátum; ADDRESS — teljes cím.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Áramszüneti ütemterv másolása",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "schedule_share_copy_error": {
+    "message": "Nem sikerült másolni az ütemtervet. Próbálja újra.",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "schedule_share_copy_success": {
+    "message": "Ütemterv másolva.",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Állapotjelzés vagy művelet eredménye."
+  },
+  "schedule_share_date_text": {
+    "message": "$YEAR$. $MONTH$ $DAY$, $WEEKDAY$",
+    "description": "Mondatba illeszkedő dátum: DAY a nap ragos alakja, például 1-jén vagy 23-án; WEEKDAY időhatározói alak, MONTH hónapnév, YEAR év. A rövid változatból az év kimarad. Minden helyőrző meghatározását őrizze meg, a nem használt FULL_DATE meghatározását is.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Olvassa be a QR-kódot a telefon kamerájával az ütemterv szövegének átvételéhez.",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Magyarázat vagy felhasználói utasítás."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Olvassa be az ütemterv szövegének átvételéhez.",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Magyarázat vagy felhasználói utasítás."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Írjon be szöveget a QR-kód létrehozásához.",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Magyarázat vagy felhasználói utasítás."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "QR-kód létrehozása…",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Állapotjelzés vagy művelet eredménye."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "Nem sikerült létrehozni a QR-kódot. Használja a másolás gombot.",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Az ütemterv még nem érkezett meg.",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "schedule_share_screen_title": {
+    "message": "Ütemterv megosztása",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Képernyő vagy csoport címe."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Az ütemterv megosztandó szövege",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "schedule_share_text_header": {
+    "message": "Áramszünetek $DATE$ ($PLACE$, $GROUP$ csoport):",
+    "description": "A megosztott szöveg természetes kezdete. Először az áramszüneteket nevezi meg, majd a DATE ragozott dátummal kapcsolódik hozzá. PLACE a régió és település, GROUP a DTEK áramszüneti csoportja, például 5.2.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "A kiválasztott dátumhoz még nincs ütemterv",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "schedule_share_weekday_0": {
+    "message": "vasárnap",
+    "description": "A hét napjának időhatározói alakja, például hétfőn; WEEKDAY mindkét megosztási sablonban."
+  },
+  "schedule_share_weekday_1": {
+    "message": "hétfőn",
+    "description": "A hét napjának időhatározói alakja, például hétfőn; WEEKDAY mindkét megosztási sablonban."
+  },
+  "schedule_share_weekday_2": {
+    "message": "kedden",
+    "description": "A hét napjának időhatározói alakja, például hétfőn; WEEKDAY mindkét megosztási sablonban."
+  },
+  "schedule_share_weekday_3": {
+    "message": "szerdán",
+    "description": "A hét napjának időhatározói alakja, például hétfőn; WEEKDAY mindkét megosztási sablonban."
+  },
+  "schedule_share_weekday_4": {
+    "message": "csütörtökön",
+    "description": "A hét napjának időhatározói alakja, például hétfőn; WEEKDAY mindkét megosztási sablonban."
+  },
+  "schedule_share_weekday_5": {
+    "message": "pénteken",
+    "description": "A hét napjának időhatározói alakja, például hétfőn; WEEKDAY mindkét megosztási sablonban."
+  },
+  "schedule_share_weekday_6": {
+    "message": "szombaton",
+    "description": "A hét napjának időhatározói alakja, például hétfőn; WEEKDAY mindkét megosztási sablonban."
+  },
+  "schedule_storage_save_error": {
+    "message": "Nem sikerült menteni az ütemtervet.",
+    "description": "Áramszüneti ütemterv és annak tárolása. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "schedule_supply_line_label": {
+    "message": "$LINE$. vezeték",
+    "description": "Áramszüneti ütemterv és annak tárolása. Felirat vagy akadálymentes név képernyőolvasókhoz. A vezeték az épület külön villamos betáplálási vonala. Helyőrzők: LINE — betáplálási vezeték száma.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "A cím csoportját még nem erősítették meg a webhelyen.",
+    "description": "Áramszüneti ütemterv és annak tárolása. Az adott környezetben megjelenő szöveg."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Érvénytelen ütemtervek.",
+    "description": "Áramszüneti ütemterv és annak tárolása. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "schedule_validation_group_error": {
+    "message": "Érvénytelen csoport.",
+    "description": "Áramszüneti ütemterv és annak tárolása. Hiba vagy érvénytelen adatok üzenete. A csoport a DTEK áramszüneti csoportját jelenti, például 5.2, nem várakozási sort."
+  },
+  "schedule_validation_single_error": {
+    "message": "Érvénytelen ütemterv.",
+    "description": "Áramszüneti ütemterv és annak tárolása. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "settings_archive_retention_hint": {
+    "message": "A régebbi adatok automatikusan és visszaállíthatatlanul törlődnek.",
+    "description": "A bővítmény beállításai. Magyarázat vagy felhasználói utasítás."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Adjon meg legalább 1 egész napot.",
+    "description": "A bővítmény beállításai. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "settings_archive_retention_label": {
+    "message": "Archívumok megőrzési ideje (nap)",
+    "description": "A bővítmény beállításai. Felirat vagy akadálymentes név képernyőolvasókhoz. Az archívum alapértelmezett megőrzése 365 nap; az automatikus frissítés bekapcsolva, 30 percenként. Csak pozitív egész szám fogadható el."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Az idő minden címnél az utolsó frissítéstől számítódik.",
+    "description": "A bővítmény beállításai. Magyarázat vagy felhasználói utasítás."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Frissítési időköz (perc)",
+    "description": "A bővítmény beállításai. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Adjon meg 1 és 1440 közötti egész számot percben.",
+    "description": "A bővítmény beállításai. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Ütemtervek automatikus frissítése",
+    "description": "A bővítmény beállításai. Felirat vagy akadálymentes név képernyőolvasókhoz. Az archívum alapértelmezett megőrzése 365 nap; az automatikus frissítés bekapcsolva, 30 percenként. Csak pozitív egész szám fogadható el."
+  },
+  "settings_language_label": {
+    "message": "Felület nyelve",
+    "description": "A bővítmény beállításai. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "settings_language_system_option": {
+    "message": "Böngésző szerint",
+    "description": "Alapértelmezett automatikus választás: a böngésző első támogatott előnyben részesített nyelve, majd a Chrome felületének nyelve és az angol."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Felugró ablakok automatikus bezárása",
+    "description": "A bővítmény beállításai. Az adott környezetben megjelenő szöveg."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "A felugró ablakok automatikus bezárása bekapcsolva.",
+    "description": "A bővítmény beállításai. Állapotjelzés vagy művelet eredménye."
+  },
+  "settings_save_error": {
+    "message": "Nem sikerült menteni a beállításokat. Próbálja újra.",
+    "description": "A bővítmény beállításai. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "settings_save_success": {
+    "message": "Beállítások mentve.",
+    "description": "A bővítmény beállításai. Állapotjelzés vagy művelet eredménye."
+  },
+  "settings_screen_title": {
+    "message": "Beállítások",
+    "description": "A bővítmény beállításai. Képernyő vagy csoport címe."
+  },
+  "storage_format_unsupported": {
+    "message": "A mentett adatok formátuma nem támogatott. Az adatok változatlanul megmaradtak.",
+    "description": "A böngészőben tárolt adatok ellenőrzése. Hiba vagy érvénytelen adatok üzenete. Ismeretlen vagy kevert séma esetén a hozzáférés leáll, az adatok felülírása nélkül."
+  },
+  "popup_notice_description": {
+    "message": "A DTEK webhelyén felugró ablak takarja az oldalt. Bezárja?",
+    "description": "Értesítés a DTEK oldalát takaró felugró ablakról. Magyarázat vagy felhasználói utasítás."
+  },
+  "popup_notice_checkbox": {
+    "message": "Minden felugró ablak bezárása az ütemtervek megtekintésekor",
+    "description": "Értesítés a DTEK oldalát takaró felugró ablakról. Az adott környezetben megjelenő szöveg."
+  },
+  "popup_notice_close_action": {
+    "message": "Bezárás",
+    "description": "Értesítés a DTEK oldalát takaró felugró ablakról. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "popup_notice_close_error": {
+    "message": "Nem sikerült bezárni az ablakot. Próbálja újra.",
+    "description": "Értesítés a DTEK oldalát takaró felugró ablakról. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_city_missing": {
+    "message": "Ez a település nem szerepel a DTEK listájában.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete. A DTEK listája betöltődött, de az érték hiányzik. Ez nem hálózati hiba."
+  },
+  "address_house_missing": {
+    "message": "Ez az épület nem szerepel a DTEK listájában.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete. A DTEK listája betöltődött, de az érték hiányzik. Ez nem hálózati hiba."
+  },
+  "address_street_missing": {
+    "message": "Ez az utca nem szerepel a DTEK listájában.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete. A DTEK listája betöltődött, de az érték hiányzik. Ez nem hálózati hiba."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Nem sikerült automatikusan frissíteni az ütemtervet. A frissítés folytatásához nyisson új lapot a DTEK webhelyével.",
+    "description": "Címkártya a fő listában. Magyarázat vagy felhasználói utasítás."
+  },
+  "address_city_required": {
+    "message": "Adja meg a települést.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_street_required": {
+    "message": "Adja meg az utcát.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_house_required": {
+    "message": "Adja meg a házszámot.",
+    "description": "Címkártya a fő listában. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "settings_save_action": {
+    "message": "Mentés",
+    "description": "A bővítmény beállításai. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_view_site_action": {
+    "message": "Megtekintés a DTEK webhelyén",
+    "description": "Címkártya a fő listában. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "help_screen_title": {
+    "message": "Súgó",
+    "description": "Súgó és dokumentációs hivatkozások. Képernyő vagy csoport címe."
+  },
+  "help_summary": {
+    "message": "Áramszüneti ütemtervek a mentett címekhez: automatikus frissítés a DTEK webhelyeiről, archívumok és megosztás.",
+    "description": "Súgó és dokumentációs hivatkozások. Az adott környezetben megjelenő szöveg."
+  },
+  "help_usage_heading": {
+    "message": "Használat",
+    "description": "Súgó és dokumentációs hivatkozások. Képernyő vagy csoport címe."
+  },
+  "help_add_hint": {
+    "message": "Kattintson a „+” gombra, válasszon kirendeltséget, és adja meg a címet ukránul.",
+    "description": "Súgó és dokumentációs hivatkozások. Magyarázat vagy felhasználói utasítás. A címet ukránul, a DTEK oldalán szereplő alakban kell megadni, különben nem található meg."
+  },
+  "help_view_hint": {
+    "message": "Válasszon dátumot a címlista felett a kívánt nap ütemtervéhez. A mentett ütemtervek internet nélkül is megtekinthetők.",
+    "description": "Súgó és dokumentációs hivatkozások. Magyarázat vagy felhasználói utasítás."
+  },
+  "help_update_hint": {
+    "message": "Az ütemtervek automatikusan frissülnek. Kézi frissítéshez kattintson a cím alatti ikonra.",
+    "description": "Súgó és dokumentációs hivatkozások. Magyarázat vagy felhasználói utasítás."
+  },
+  "help_share_hint": {
+    "message": "Az ütemterv másolásához vagy telefonra küldéséhez kattintson a cím melletti megosztás gombra.",
+    "description": "Súgó és dokumentációs hivatkozások. Magyarázat vagy felhasználói utasítás."
+  },
+  "help_privacy_link": {
+    "message": "Adatvédelem",
+    "description": "Súgó és dokumentációs hivatkozások. Hivatkozás a dokumentációra vagy a projektre. A dokumentáció csak ukránul és angolul érhető el; ne ígérjen más nyelvű dokumentációt."
+  },
+  "help_changelog_link": {
+    "message": "Változásnapló",
+    "description": "Súgó és dokumentációs hivatkozások. Hivatkozás a dokumentációra vagy a projektre. A dokumentáció csak ukránul és angolul érhető el; ne ígérjen más nyelvű dokumentációt."
+  },
+  "help_issues_link": {
+    "message": "Hiba bejelentése",
+    "description": "Súgó és dokumentációs hivatkozások. Hivatkozás a dokumentációra vagy a projektre. A dokumentáció csak ukránul és angolul érhető el; ne ígérjen más nyelvű dokumentációt."
+  },
+  "help_links_label": {
+    "message": "Dokumentáció és támogatás",
+    "description": "Súgó és dokumentációs hivatkozások. Felirat vagy akadálymentes név képernyőolvasókhoz."
+  },
+  "help_guide_link": {
+    "message": "Részletes útmutató",
+    "description": "Súgó és dokumentációs hivatkozások. Hivatkozás a dokumentációra vagy a projektre. A dokumentáció csak ukránul és angolul érhető el; ne ígérjen más nyelvű dokumentációt."
+  },
+  "help_version_text": {
+    "message": "Verzió: $version$",
+    "description": "Súgó és dokumentációs hivatkozások. Az adott környezetben megjelenő szöveg. Helyőrzők: VERSION — verzió a manifest.json fájlból.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "$source$ projekt MIT-licenccel. Fejlesztő: $developer$.",
+    "description": "Súgó és dokumentációs hivatkozások. Az adott környezetben megjelenő szöveg. Helyőrzők: SOURCE — hivatkozás a forráskódtárra; DEVELOPER — hivatkozás a fejlesztő profiljára.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "відкритим кодом"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Юрій Апостол"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "Nyílt forráskódú",
+    "description": "Súgó és dokumentációs hivatkozások. Hivatkozás a dokumentációra vagy a projektre. A dokumentáció csak ukránul és angolul érhető el; ne ígérjen más nyelvű dokumentációt."
+  },
+  "help_developer_name": {
+    "message": "Юрій Апостол",
+    "description": "Súgó és dokumentációs hivatkozások. Az adott környezetben megjelenő szöveg."
+  },
+  "address_menu_delete": {
+    "message": "Törlés",
+    "description": "A cím további műveleteinek menüje. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_menu_edit": {
+    "message": "Szerkesztés",
+    "description": "A cím további műveleteinek menüje. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz."
+  },
+  "address_menu_move_down": {
+    "message": "Lejjebb helyezés",
+    "description": "A cím további műveleteinek menüje. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz. Egy hellyel mozgat ugyanazon a régión belül. Az első, illetve utolsó címnél rejtve."
+  },
+  "address_menu_move_error": {
+    "message": "Nem sikerült áthelyezni a címet. Próbálja újra.",
+    "description": "A cím további műveleteinek menüje. Hiba vagy érvénytelen adatok üzenete."
+  },
+  "address_menu_move_up": {
+    "message": "Feljebb helyezés",
+    "description": "A cím további műveleteinek menüje. Gomb, elemleírás és akadálymentes név képernyőolvasókhoz. Egy hellyel mozgat ugyanazon a régión belül. Az első, illetve utolsó címnél rejtve."
+  },
+  "address_menu_title": {
+    "message": "Címműveletek",
+    "description": "A cím további műveleteinek menüje. Képernyő vagy csoport címe."
+  },
+  "schedule_share_template_previous": {
+    "message": "Előző szövegsablon",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Az adott környezetben megjelenő szöveg. Szövegsablonok közötti navigáció; az első, illetve utolsó sablonnál rejtve."
+  },
+  "schedule_share_template_next": {
+    "message": "Következő szövegsablon",
+    "description": "Megosztási képernyő szerkeszthető szöveggel és QR-kóddal. Az adott környezetben megjelenő szöveg. Szövegsablonok közötti navigáció; az első, illetve utolsó sablonnál rejtve."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Áramszünetek $DATE$:",
+    "description": "Rövid, áramszünetekkel kezdődő szöveg, természetesen kapcsolódó, év nélküli DATE dátummal; hely és csoport nélkül.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$MONTH$ $DAY$, $WEEKDAY$",
+    "description": "Mondatba illeszkedő dátum: DAY a nap ragos alakja, például 1-jén vagy 23-án; WEEKDAY időhatározói alak, MONTH hónapnév, YEAR év. A rövid változatból az év kimarad. Minden helyőrző meghatározását őrizze meg, a nem használt FULL_DATE meghatározását is.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_day_1": {
+    "message": "1-jén",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_2": {
+    "message": "2-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_3": {
+    "message": "3-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_4": {
+    "message": "4-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_5": {
+    "message": "5-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_6": {
+    "message": "6-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_7": {
+    "message": "7-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_8": {
+    "message": "8-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_9": {
+    "message": "9-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_10": {
+    "message": "10-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_11": {
+    "message": "11-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_12": {
+    "message": "12-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_13": {
+    "message": "13-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_14": {
+    "message": "14-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_15": {
+    "message": "15-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_16": {
+    "message": "16-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_17": {
+    "message": "17-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_18": {
+    "message": "18-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_19": {
+    "message": "19-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_20": {
+    "message": "20-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_21": {
+    "message": "21-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_22": {
+    "message": "22-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_23": {
+    "message": "23-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_24": {
+    "message": "24-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_25": {
+    "message": "25-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_26": {
+    "message": "26-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_27": {
+    "message": "27-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_28": {
+    "message": "28-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_29": {
+    "message": "29-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_30": {
+    "message": "30-án",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  },
+  "schedule_share_day_31": {
+    "message": "31-én",
+    "description": "A hónap napjának ragos alakja a megosztott dátum DAY helyőrzőjéhez, például 1-jén vagy 23-án. A naptár és a dátumbeviteli mező változatlan marad."
+  }
+}

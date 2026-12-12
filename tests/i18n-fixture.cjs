@@ -1,8 +1,8 @@
 const { readFileSync } = require('node:fs');
-const { readCatalogs } = require('../scripts/check-locales.cjs');
+const { readCatalogs, readCalendars } = require('../scripts/check-locales.cjs');
 
 // Emulate Chrome's regional -> language -> default catalog resolution.
-function i18nFixtureSource(uiLocale = 'uk', overrides = {}) {
+function i18nFixtureSource(uiLocale = 'uk', overrides = {}, preferredLanguages = [uiLocale]) {
   const catalogs = { ...readCatalogs(), ...overrides };
   const defaultLocale = JSON.parse(readFileSync(require.resolve('../manifest.json'), 'utf8')).default_locale;
   const locale = uiLocale.replaceAll('-', '_');
@@ -12,6 +12,7 @@ function i18nFixtureSource(uiLocale = 'uk', overrides = {}) {
     globalThis.chrome ??= {};
     chrome.i18n = {
       getUILanguage: () => ${JSON.stringify(uiLocale)},
+      getAcceptLanguages: async () => ${JSON.stringify(preferredLanguages)},
       getMessage(key, substitutions = []) {
         const entry = ${JSON.stringify(catalog)}[key];
         if (!entry) return '';
@@ -25,6 +26,7 @@ function i18nFixtureSource(uiLocale = 'uk', overrides = {}) {
     };
     const I18nDefaultLocale = ${JSON.stringify(defaultLocale)};
     const I18nCatalogs = ${JSON.stringify(catalogs)};
+    const I18nCalendars = ${JSON.stringify(readCalendars())};
     ${readFileSync(require.resolve('../i18n.js'), 'utf8')}
   `;
 }

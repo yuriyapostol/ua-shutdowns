@@ -1,0 +1,15 @@
+{
+  "description": "Intl Qırımtatar tilini desteklemegengende tarih ve taqvim adları. Aylar yanvardan başlay. Afta künleri JavaScript Date.getDay()/getUTCDay() indekslerine uyğun: 0 — bazar, 1 — bazarertesi, 6 — cumaertesi. Bu sıra taqvimdeki ilk künni belgilemey; crh-UA taqviminde ilk kün bazarertesidir. Latin elifbesi qullanıla.",
+  "source": "https://ir.library.knu.ua/bitstreams/dca88138-dd7c-4301-ba68-6b491512c34f/download",
+  "locale": "en-GB",
+  "numericSeparator": ".",
+  "dateTimeSeparator": ", ",
+  "months": {
+    "long": ["yanvar", "fevral", "mart", "aprel", "mayıs", "iyün", "iyül", "avgust", "sentâbr", "oktâbr", "noyabr", "dekabr"],
+    "short": ["yan.", "fev.", "mar.", "apr.", "may.", "iyün", "iyül", "avg.", "sen.", "okt.", "noy.", "dek."]
+  },
+  "weekdays": {
+    "long": ["bazar", "bazarertesi", "salı", "çarşenbe", "cumaaqşamı", "cuma", "cumaertesi"],
+    "short": ["bz", "be", "sa", "ça", "ca", "cu", "ce"]
+  }
+}

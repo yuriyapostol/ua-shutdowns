@@ -1,0 +1,1058 @@
+{
+  "address_add_action": {
+    "message": "Lägg till adress",
+    "description": "Formulär för att lägga till eller redigera en adress. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_add_screen_title": {
+    "message": "Lägg till adress",
+    "description": "Formulär för att lägga till eller redigera en adress. Rubrik för skärm eller grupp."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "Schemaarkivet för grupp $GROUP$ behålls utan koppling till adressen. Du kan hantera arkiven i inställningarna.",
+    "description": "Bekräftelse av adressborttagning. Förklaring eller instruktion för användaren. Arkiven är gemensamma för ort och grupp. Aktuella adresser visas; när en adress tas bort behålls arkiven utan koppling till den. Platshållare: GROUP — nummer eller lista över strömavbrottsgrupper.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Schemaarkiven behålls utan koppling till adressen. Du kan hantera arkiven i inställningarna.",
+    "description": "Bekräftelse av adressborttagning. Förklaring eller instruktion för användaren. Arkiven är gemensamma för ort och grupp. Aktuella adresser visas; när en adress tas bort behålls arkiven utan koppling till den."
+  },
+  "address_delete_confirm_action": {
+    "message": "Ta bort",
+    "description": "Bekräftelse av adressborttagning. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Ta bort adressen ”$ADDRESS$” från listan?",
+    "description": "Bekräftelse av adressborttagning. Fråga före bekräftelse av ändringen. Platshållare: ADDRESS — fullständig adress.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Det gick inte att ta bort adressen. Försök igen.",
+    "description": "Bekräftelse av adressborttagning. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Adressen har tagits bort. Gruppernas arkiv har behållits.",
+    "description": "Bekräftelse av adressborttagning. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "address_delete_screen_title": {
+    "message": "Ta bort adress",
+    "description": "Bekräftelse av adressborttagning. Rubrik för skärm eller grupp."
+  },
+  "address_edit_conflict": {
+    "message": "Adressen har ändrats i ett annat fönster. Öppna den för redigering igen.",
+    "description": "Formulär för att lägga till eller redigera en adress. Felmeddelande eller meddelande om ogiltiga uppgifter. En gammal redigering får inte skriva över nyare uppgifter från ett annat fönster."
+  },
+  "address_edit_screen_title": {
+    "message": "Redigera adress",
+    "description": "Formulär för att lägga till eller redigera en adress. Rubrik för skärm eller grupp."
+  },
+  "address_form_building_label": {
+    "message": "Husnummer",
+    "description": "Formulär för att lägga till eller redigera en adress. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "address_form_building_placeholder": {
+    "message": "Ange husnummer",
+    "description": "Formulär för att lägga till eller redigera en adress. Ledtext i tomt fält eller ännu inte valt listalternativ."
+  },
+  "address_form_city_label": {
+    "message": "Stad / ort",
+    "description": "Formulär för att lägga till eller redigera en adress. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "address_form_city_placeholder": {
+    "message": "Ange ort",
+    "description": "Formulär för att lägga till eller redigera en adress. Ledtext i tomt fält eller ännu inte valt listalternativ."
+  },
+  "address_form_delete_action": {
+    "message": "Ta bort adress",
+    "description": "Formulär för att lägga till eller redigera en adress. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_form_language_hint": {
+    "message": "Ange adressen på ukrainska, precis som på DTEK:s webbplats, oavsett gränssnittets språk. Annars kan adressen inte hittas.",
+    "description": "Formulär för att lägga till eller redigera en adress. Förklaring eller instruktion för användaren. Adressen måste anges på ukrainska som på DTEK:s webbplats, annars hittas den inte."
+  },
+  "address_form_region_not_selected": {
+    "message": "Inte valt",
+    "description": "Formulär för att lägga till eller redigera en adress. Text som visas i detta sammanhang."
+  },
+  "address_form_region_placeholder": {
+    "message": "Välj regionkontor",
+    "description": "Formulär för att lägga till eller redigera en adress. Ledtext i tomt fält eller ännu inte valt listalternativ."
+  },
+  "address_form_regional_operator_label": {
+    "message": "DTEK:s regionkontor",
+    "description": "Formulär för att lägga till eller redigera en adress. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "address_form_save_action": {
+    "message": "Spara adress",
+    "description": "Formulär för att lägga till eller redigera en adress. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_form_street_label": {
+    "message": "Gata",
+    "description": "Formulär för att lägga till eller redigera en adress. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "address_form_street_placeholder": {
+    "message": "Ange gatunamn",
+    "description": "Formulär för att lägga till eller redigera en adress. Ledtext i tomt fält eller ännu inte valt listalternativ."
+  },
+  "address_identity_after": {
+    "message": "Efter",
+    "description": "Bekräftelse av adresskorrigering eller byte av plats. Text som visas i detta sammanhang."
+  },
+  "address_identity_before": {
+    "message": "Före",
+    "description": "Bekräftelse av adresskorrigering eller byte av plats. Text som visas i detta sammanhang."
+  },
+  "address_identity_correction": {
+    "message": "Jag korrigerar adressen",
+    "description": "Bekräftelse av adresskorrigering eller byte av plats. Text som visas i detta sammanhang."
+  },
+  "address_identity_explanation": {
+    "message": "En korrigering bevarar adressens historik. För en annan plats börjar historiken om, medan tidigare grupparkiv finns kvar i inställningarna.",
+    "description": "Bekräftelse av adresskorrigering eller byte av plats. Förklaring eller instruktion för användaren. Arkiven är gemensamma för ort och grupp. Aktuella adresser visas; när en adress tas bort behålls arkiven utan koppling till den."
+  },
+  "address_identity_question": {
+    "message": "Korrigerar du adressen eller byter du plats?",
+    "description": "Bekräftelse av adresskorrigering eller byte av plats. Fråga före bekräftelse av ändringen."
+  },
+  "address_identity_replacement": {
+    "message": "Det är en annan plats",
+    "description": "Bekräftelse av adresskorrigering eller byte av plats. Text som visas i detta sammanhang."
+  },
+  "address_identity_title": {
+    "message": "Ändra adress",
+    "description": "Bekräftelse av adresskorrigering eller byte av plats. Rubrik för skärm eller grupp."
+  },
+  "address_last_updated": {
+    "message": "Uppdaterat: $TIME$",
+    "description": "Adresskort i huvudlistan. Text som visas i detta sammanhang. Senaste hämtningstiden bland adressens scheman, oavsett valt datum. Platshållare: TIME — lokaliserat datum och klockslag.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Inte uppdaterat",
+    "description": "Adresskort i huvudlistan. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Redigera: $ADDRESS$",
+    "description": "Adresskort i huvudlistan. Etikett eller tillgängligt namn för skärmläsare. Platshållare: ADDRESS — fullständig adress.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Redigera adress",
+    "description": "Adresskort i huvudlistan. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "address_list_empty_hint": {
+    "message": "Lägg till en adress och följ schemat för strömavbrott.",
+    "description": "Adresskort i huvudlistan. Förklaring eller instruktion för användaren."
+  },
+  "address_list_load_error": {
+    "message": "Det gick inte att läsa in adresserna. Stäng och öppna fönstret för att försöka igen.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Öppna schema",
+    "description": "Adresskort i huvudlistan. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_list_outage_group_label": {
+    "message": "Grupp $GROUP$",
+    "description": "Adresskort i huvudlistan. Etikett eller tillgängligt namn för skärmläsare. Grupp betyder DTEK:s strömavbrottsgrupp, exempelvis 5.2, inte en väntkö. Platshållare: GROUP — nummer eller lista över strömavbrottsgrupper.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_outage_group_unknown": {
+    "message": "Okänd grupp",
+    "description": "Adresskort i huvudlistan. Statusmeddelande eller resultat av en åtgärd. Grupp betyder DTEK:s strömavbrottsgrupp, exempelvis 5.2, inte en väntkö."
+  },
+  "address_list_select_region_action": {
+    "message": "Välj region",
+    "description": "Adresskort i huvudlistan. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_list_storage_read_error": {
+    "message": "Det gick inte att läsa adresslistan.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Ange regionkontor",
+    "description": "Adresskort i huvudlistan. Rubrik för skärm eller grupp."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Du behöver välja en region för den tidigare sparade adressen.",
+    "description": "Adresskort i huvudlistan. Förklaring eller instruktion för användaren."
+  },
+  "address_navigation_open_error": {
+    "message": "Det gick inte att öppna schemat.",
+    "description": "Öppna adress eller gå tillbaka mellan skärmar. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Välj först en region för den här adressen.",
+    "description": "Öppna adress eller gå tillbaka mellan skärmar. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Adressen på fliken har ändrats.",
+    "description": "Öppna adress eller gå tillbaka mellan skärmar. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_open_schedule_pending": {
+    "message": "Öppnar schema…",
+    "description": "Adresskort i huvudlistan. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Det gick inte att öppna schemat. Försök igen.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_refresh_action": {
+    "message": "Uppdatera schema",
+    "description": "Adresskort i huvudlistan. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Adressen har redan tagits bort.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_save_duplicate_error": {
+    "message": "Den här adressen har redan lagts till.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_save_error": {
+    "message": "Det gick inte att spara adressen.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_save_pending": {
+    "message": "Sparar…",
+    "description": "Adresskort i huvudlistan. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "address_save_success": {
+    "message": "Adressen har sparats.",
+    "description": "Adresskort i huvudlistan. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "address_setup_not_found": {
+    "message": "Adressen hittades inte på webbplatsen. Kontrollera ort, gata och husnummer.",
+    "description": "Formulär för att lägga till eller redigera en adress. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_setup_open_action": {
+    "message": "Öppna",
+    "description": "Formulär för att lägga till eller redigera en adress. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_setup_open_hint": {
+    "message": "Öppna DTEK:s webbplats för regionen ”$REGION$” för att hämta uppgifterna.",
+    "description": "Formulär för att lägga till eller redigera en adress. Förklaring eller instruktion för användaren. Platshållare: REGION — översatt regionnamn.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Spara och hämta schema",
+    "description": "Formulär för att lägga till eller redigera en adress. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_setup_saved_retry": {
+    "message": "Adressen har sparats, men schemat kunde inte öppnas. Klicka på uppdateringsikonen vid adressen för att försöka igen.",
+    "description": "Formulär för att lägga till eller redigera en adress. Text som visas i detta sammanhang."
+  },
+  "address_setup_unavailable": {
+    "message": "Det gick inte att kontakta DTEK:s webbplats. Försök öppna den igen.",
+    "description": "Formulär för att lägga till eller redigera en adress. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Adressposten är skadad.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_validation_fields_required": {
+    "message": "Fyll i ort, gata och husnummer.",
+    "description": "Formulär för att lägga till eller redigera en adress. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_validation_region_required": {
+    "message": "Välj regionkontor.",
+    "description": "Formulär för att lägga till eller redigera en adress. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_website_load_error": {
+    "message": "Det gick inte att läsa in adressen.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "application_loading_status": {
+    "message": "Läser in…",
+    "description": "Första inläsningen av adresser och inställningar. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "archive_back": {
+    "message": "Tillbaka",
+    "description": "Hantering av schemaarkiv. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "archive_counts": {
+    "message": "Dagar: $DAYS$\nPoster: $RECORDS$",
+    "description": "Hantering av schemaarkiv. Text som visas i detta sammanhang. Två rader: antal olika datum och totalt antal sparade versioner. Platshållare: DAYS — antal olika dagar; RECORDS — antal poster eller versioner.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Ta bort schemaarkiv",
+    "description": "Hantering av schemaarkiv. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "archive_delete_error": {
+    "message": "Det gick inte att ta bort arkivet. Försök igen.",
+    "description": "Hantering av schemaarkiv. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "archive_delete_warning": {
+    "message": "Schemana tas även bort från historiken för alla kopplade adresser. Åtgärden kan inte ångras.",
+    "description": "Hantering av schemaarkiv. Varning före en åtgärd som inte kan ångras."
+  },
+  "archive_deleted": {
+    "message": "Schemaarkivet har tagits bort.",
+    "description": "Hantering av schemaarkiv. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "archive_linked_addresses": {
+    "message": "Kopplade adresser: $COUNT$",
+    "description": "Hantering av schemaarkiv. Text som visas i detta sammanhang. Platshållare: COUNT — antal adresser.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Hämtat: $TIME$",
+    "description": "Hantering av schemaarkiv. Text som visas i detta sammanhang. Tid för den första hämtningen av versionen; visas inte för importerade versioner med okänd tid. Platshållare: TIME — lokaliserat datum och klockslag.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Variant $NUMBER$",
+    "description": "Hantering av schemaarkiv. Text som visas i detta sammanhang. Platshållare: NUMBER — variantens löpnummer.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Schemaarkiven är kopplade till orter och grupper. Adresser sparas inte i arkiven; här visas bara de aktuella adresserna.",
+    "description": "Hantering av schemaarkiv. Förklaring eller instruktion för användaren. Arkiven är gemensamma för ort och grupp. Aktuella adresser visas; när en adress tas bort behålls arkiven utan koppling till den."
+  },
+  "archives_empty": {
+    "message": "Det finns inga sparade scheman.",
+    "description": "Hantering av schemaarkiv. Text som visas i detta sammanhang."
+  },
+  "archives_title": {
+    "message": "Schemaarkiv",
+    "description": "Hantering av schemaarkiv. Rubrik för skärm eller grupp."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Välj datum för schemat",
+    "description": "Kalender för datumval. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Dagar i månaden",
+    "description": "Kalender för datumval. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "date_calendar_month_label": {
+    "message": "Månad",
+    "description": "Kalender för datumval. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Nästa månad",
+    "description": "Kalender för datumval. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Nästa år",
+    "description": "Kalender för datumval. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "date_calendar_open_action": {
+    "message": "Öppna kalender",
+    "description": "Kalender för datumval. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Föregående månad",
+    "description": "Kalender för datumval. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Föregående år",
+    "description": "Kalender för datumval. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "date_calendar_year_label": {
+    "message": "År",
+    "description": "Kalender för datumval. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "date_input_accessible_label": {
+    "message": "Schemalagt datum",
+    "description": "Schemats datumfält och datumnavigering. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "date_input_invalid_error": {
+    "message": "Ange ett giltigt datum i formatet $DATE_FORMAT$.",
+    "description": "Schemats datumfält och datumnavigering. Felmeddelande eller meddelande om ogiltiga uppgifter. Platshållare: DATE_FORMAT — förväntat datumformat.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Nästa dag",
+    "description": "Schemats datumfält och datumnavigering. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "date_previous_day_action": {
+    "message": "Föregående dag",
+    "description": "Schemats datumfält och datumnavigering. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "date_shortcut_other": {
+    "message": "datum",
+    "description": "Snabbval av datum ovanför adresslistan. Text som visas i detta sammanhang."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Välj ett annat datum i kalendern",
+    "description": "Snabbval av datum ovanför adresslistan. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "date_shortcut_today": {
+    "message": "idag",
+    "description": "Snabbval av datum ovanför adresslistan. Text som visas i detta sammanhang."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "imorgon",
+    "description": "Snabbval av datum ovanför adresslistan. Text som visas i detta sammanhang."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Snabbval av datum",
+    "description": "Snabbval av datum ovanför adresslistan. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "eller ett annat ",
+    "description": "Snabbval av datum ovanför adresslistan. Text som visas i detta sammanhang. Behåll avslutande blanksteg som behövs för att förena knapparna till en naturlig mening."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "för ",
+    "description": "Snabbval av datum ovanför adresslistan. Text som visas i detta sammanhang. Behåll avslutande blanksteg som behövs för att förena knapparna till en naturlig mening."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Donetsks elnät",
+    "description": "Namn på DTEK:s regionala nätoperatör i gränssnittet. Text som visas i detta sammanhang."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Dnipros elnät",
+    "description": "Namn på DTEK:s regionala nätoperatör i gränssnittet. Text som visas i detta sammanhang."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Kyivs elnät",
+    "description": "Namn på DTEK:s regionala nätoperatör i gränssnittet. Text som visas i detta sammanhang."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Kyivs regionala elnät",
+    "description": "Namn på DTEK:s regionala nätoperatör i gränssnittet. Text som visas i detta sammanhang."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Odesas elnät",
+    "description": "Namn på DTEK:s regionala nätoperatör i gränssnittet. Text som visas i detta sammanhang."
+  },
+  "dtek_region_dem_name": {
+    "message": "Donetskregionen",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "dtek_region_dem_short": {
+    "message": "Donetskreg.",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Dnipropetrovskregionen",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Dnipropetrovskreg.",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kyiv",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kyiv",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "dtek_region_krem_name": {
+    "message": "Kyivregionen",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "dtek_region_krem_short": {
+    "message": "Kyivreg.",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "dtek_region_oem_name": {
+    "message": "Odesaregionen",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "dtek_region_oem_short": {
+    "message": "Odesareg.",
+    "description": "Regionnamn; sparade ukrainska adressvärden ändras inte. Text som visas i detta sammanhang."
+  },
+  "extension_description": {
+    "message": "Hämta, visa och dela DTEK:s scheman för strömavbrott för dina adresser.",
+    "description": "Chrome Web Store och sidan för tilläggshantering. Förklaring eller instruktion för användaren. Namn högst 75 tecken; beskrivning högst 132. Behåll varumärkena UA Shutdowns och DTEK."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — DTEK:s scheman för strömavbrott",
+    "description": "Chrome Web Store och sidan för tilläggshantering. Text som visas i detta sammanhang. Namn högst 75 tecken; beskrivning högst 132. Behåll varumärkena UA Shutdowns och DTEK."
+  },
+  "footer_github_project_link": {
+    "message": "Projekt på GitHub",
+    "description": "Tilläggsfönstrets sidfot. Länk till dokumentation eller projektet."
+  },
+  "home_screen_title": {
+    "message": "Schema för strömavbrott",
+    "description": "Startskärm med sparade adresser och scheman. Rubrik för skärm eller grupp."
+  },
+  "locale_date_day_token": {
+    "message": "DD",
+    "description": "Språkmetadata; ingen synlig mening i gränssnittet. Text som visas i detta sammanhang. Bokstäver för dag, månad eller fyrsiffrigt år i formatledtexten, utan avgränsare."
+  },
+  "locale_date_month_token": {
+    "message": "MM",
+    "description": "Språkmetadata; ingen synlig mening i gränssnittet. Text som visas i detta sammanhang. Bokstäver för dag, månad eller fyrsiffrigt år i formatledtexten, utan avgränsare."
+  },
+  "locale_date_year_token": {
+    "message": "ÅÅÅÅ",
+    "description": "Språkmetadata; ingen synlig mening i gränssnittet. Text som visas i detta sammanhang. Bokstäver för dag, månad eller fyrsiffrigt år i formatledtexten, utan avgränsare."
+  },
+  "locale_format": {
+    "message": "sv-SE",
+    "description": "Språkmetadata; ingen synlig mening i gränssnittet. Text som visas i detta sammanhang. BCP 47-språktagg: locale_language motsvarar katalogen och locale_format anger regionalt standardformat."
+  },
+  "locale_language": {
+    "message": "sv",
+    "description": "Språkmetadata; ingen synlig mening i gränssnittet. Text som visas i detta sammanhang. BCP 47-språktagg: locale_language motsvarar katalogen och locale_format anger regionalt standardformat."
+  },
+  "locale_native_name": {
+    "message": "Svenska",
+    "description": "Språkmetadata; ingen synlig mening i gränssnittet. Text som visas i detta sammanhang."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Språkmetadata; ingen synlig mening i gränssnittet. Text som visas i detta sammanhang. Första veckodag om Intl saknar uppgiften: 0 söndag, 1 måndag, till 6 lördag."
+  },
+  "locality_ambiguous": {
+    "message": "Flera orter med samma namn hittades. Precisera namnet, till exempel genom att lägga till distriktet.",
+    "description": "Formulär för att lägga till eller redigera en adress. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Tillbaka till adressredigering",
+    "description": "Öppna adress eller gå tillbaka mellan skärmar. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "navigation_back_to_home": {
+    "message": "Till startsidan",
+    "description": "Öppna adress eller gå tillbaka mellan skärmar. Text som visas i detta sammanhang."
+  },
+  "popup_offer_description": {
+    "message": "Ett popupfönster på DTEK:s webbplats skymmer sidan. Vill du aktivera automatisk stängning av sådana fönster?",
+    "description": "Erbjudande om automatisk stängning av popupfönster. Förklaring eller instruktion för användaren."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Aktivera inte",
+    "description": "Erbjudande om automatisk stängning av popupfönster. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "popup_offer_enable_action": {
+    "message": "Aktivera",
+    "description": "Erbjudande om automatisk stängning av popupfönster. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Om du avböjer frågar vi igen tidigast om en månad. Alternativet finns också i inställningarna.",
+    "description": "Erbjudande om automatisk stängning av popupfönster. Förklaring eller instruktion för användaren."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Det gick inte att spara svaret. Försök igen.",
+    "description": "Erbjudande om automatisk stängning av popupfönster. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "popup_offer_screen_title": {
+    "message": "Stäng popupfönster automatiskt över schemat",
+    "description": "Erbjudande om automatisk stängning av popupfönster. Rubrik för skärm eller grupp."
+  },
+  "schedule_archive_read_error": {
+    "message": "Det gick inte att läsa schemaarkivet.",
+    "description": "Schema för strömavbrott och lagring av det. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Strömavbrott $DATE$",
+    "description": "Schema för strömavbrott och lagring av det. Etikett eller tillgängligt namn för skärmläsare. Platshållare: DATE — lokaliserat datum.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Det gick inte att spara gruppen.",
+    "description": "Schema för strömavbrott och lagring av det. Felmeddelande eller meddelande om ogiltiga uppgifter. Grupp betyder DTEK:s strömavbrottsgrupp, exempelvis 5.2, inte en väntkö."
+  },
+  "schedule_history_date_missing": {
+    "message": "Schemat har inte sparats",
+    "description": "Schema för strömavbrott och lagring av det. Felmeddelande eller meddelande om ogiltiga uppgifter. Saknat schema betyder inte att strömavbrott saknas. För tidigare datum saknas ett sparat schema; för dagens eller framtida datum har schemat inte hämtats."
+  },
+  "schedule_no_outages": {
+    "message": "Inga strömavbrott",
+    "description": "Schema för strömavbrott och lagring av det. Text som visas i detta sammanhang. Saknat schema betyder inte att strömavbrott saknas. För tidigare datum saknas ett sparat schema; för dagens eller framtida datum har schemat inte hämtats."
+  },
+  "schedule_refresh_error": {
+    "message": "Det gick inte att uppdatera schemana. Försök öppna tillägget igen.",
+    "description": "Schema för strömavbrott och lagring av det. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Schemat har inte hämtats",
+    "description": "Schema för strömavbrott och lagring av det. Text som visas i detta sammanhang. Saknat schema betyder inte att strömavbrott saknas. För tidigare datum saknas ett sparat schema; för dagens eller framtida datum har schemat inte hämtats."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Dela schemat för $DATE$: $ADDRESS$",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Etikett eller tillgängligt namn för skärmläsare. Platshållare: DATE — lokaliserat datum; ADDRESS — fullständig adress.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Kopiera schemat för strömavbrott",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "schedule_share_copy_error": {
+    "message": "Det gick inte att kopiera schemat. Försök igen.",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "schedule_share_copy_success": {
+    "message": "Schemat har kopierats.",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "schedule_share_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Text som visas i detta sammanhang. FULL_DATE är det lokaliserade datumet; den korta mallen saknar år. Behåll alla platshållardefinitioner, även oanvända. Platshållare: FULL_DATE — fullständigt lokaliserat datum; utan år i den korta mallen; WEEKDAY — veckodag; DAY — dag i månaden; MONTH — månadsnamn i datum; YEAR — fyrsiffrigt år.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Skanna QR-koden med mobilkameran för att få schematexten.",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Förklaring eller instruktion för användaren."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Skanna för att få schematexten.",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Förklaring eller instruktion för användaren."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Ange text för att skapa en QR-kod.",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Förklaring eller instruktion för användaren."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "Skapar QR-kod…",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "Det gick inte att skapa QR-koden. Använd kopieringsknappen.",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Schemat har inte hämtats än.",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "schedule_share_screen_title": {
+    "message": "Dela schema",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Rubrik för skärm eller grupp."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Schematext att dela",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "schedule_share_text_header": {
+    "message": "Strömavbrott $DATE$ ($PLACE$, grupp $GROUP$):",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Text som visas i detta sammanhang. Grupp betyder DTEK:s strömavbrottsgrupp, exempelvis 5.2, inte en väntkö. Platshållare: DATE — lokaliserat datum; PLACE — region och ort; GROUP — nummer eller lista över strömavbrottsgrupper.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Det finns inget schema för det valda datumet än",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "schedule_share_weekday_0": {
+    "message": "söndag",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Veckodagsnamn för WEEKDAY i delade datum."
+  },
+  "schedule_share_weekday_1": {
+    "message": "måndag",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Veckodagsnamn för WEEKDAY i delade datum."
+  },
+  "schedule_share_weekday_2": {
+    "message": "tisdag",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Veckodagsnamn för WEEKDAY i delade datum."
+  },
+  "schedule_share_weekday_3": {
+    "message": "onsdag",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Veckodagsnamn för WEEKDAY i delade datum."
+  },
+  "schedule_share_weekday_4": {
+    "message": "torsdag",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Veckodagsnamn för WEEKDAY i delade datum."
+  },
+  "schedule_share_weekday_5": {
+    "message": "fredag",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Veckodagsnamn för WEEKDAY i delade datum."
+  },
+  "schedule_share_weekday_6": {
+    "message": "lördag",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Veckodagsnamn för WEEKDAY i delade datum."
+  },
+  "schedule_storage_save_error": {
+    "message": "Det gick inte att spara schemat.",
+    "description": "Schema för strömavbrott och lagring av det. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "schedule_supply_line_label": {
+    "message": "Ledning $LINE$",
+    "description": "Schema för strömavbrott och lagring av det. Etikett eller tillgängligt namn för skärmläsare. Ledning betyder en separat elmatningsledning till byggnaden. Platshållare: LINE — elmatningsledningens nummer.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "Gruppen för den här adressen har inte bekräftats på webbplatsen än.",
+    "description": "Schema för strömavbrott och lagring av det. Text som visas i detta sammanhang."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Ogiltiga scheman.",
+    "description": "Schema för strömavbrott och lagring av det. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "schedule_validation_group_error": {
+    "message": "Ogiltig grupp.",
+    "description": "Schema för strömavbrott och lagring av det. Felmeddelande eller meddelande om ogiltiga uppgifter. Grupp betyder DTEK:s strömavbrottsgrupp, exempelvis 5.2, inte en väntkö."
+  },
+  "schedule_validation_single_error": {
+    "message": "Ogiltigt schema.",
+    "description": "Schema för strömavbrott och lagring av det. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Äldre uppgifter tas bort automatiskt och kan inte återställas.",
+    "description": "Tilläggets inställningar. Förklaring eller instruktion för användaren."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Ange ett helt antal dagar, minst 1.",
+    "description": "Tilläggets inställningar. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "settings_archive_retention_label": {
+    "message": "Lagringstid för arkiv (dagar)",
+    "description": "Tilläggets inställningar. Etikett eller tillgängligt namn för skärmläsare. Arkiv lagras normalt i 365 dagar; automatisk uppdatering är aktiverad med 30 minuters intervall. Endast positiva heltal."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Tiden räknas från den senaste uppdateringen för varje adress.",
+    "description": "Tilläggets inställningar. Förklaring eller instruktion för användaren."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Uppdateringsintervall (minuter)",
+    "description": "Tilläggets inställningar. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Ange ett heltal mellan 1 och 1440 minuter.",
+    "description": "Tilläggets inställningar. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Uppdatera scheman automatiskt",
+    "description": "Tilläggets inställningar. Etikett eller tillgängligt namn för skärmläsare. Arkiv lagras normalt i 365 dagar; automatisk uppdatering är aktiverad med 30 minuters intervall. Endast positiva heltal."
+  },
+  "settings_language_label": {
+    "message": "Gränssnittsspråk",
+    "description": "Tilläggets inställningar. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "settings_language_system_option": {
+    "message": "Samma som webbläsaren",
+    "description": "Automatiskt standardval: webbläsarens första språk som stöds i prioritetslistan, därefter Chromes gränssnittsspråk och engelska."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Stäng popupfönster automatiskt",
+    "description": "Tilläggets inställningar. Text som visas i detta sammanhang."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Automatisk stängning av popupfönster är aktiverad.",
+    "description": "Tilläggets inställningar. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "settings_save_error": {
+    "message": "Det gick inte att spara inställningarna. Försök igen.",
+    "description": "Tilläggets inställningar. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "settings_save_success": {
+    "message": "Inställningarna har sparats.",
+    "description": "Tilläggets inställningar. Statusmeddelande eller resultat av en åtgärd."
+  },
+  "settings_screen_title": {
+    "message": "Inställningar",
+    "description": "Tilläggets inställningar. Rubrik för skärm eller grupp."
+  },
+  "storage_format_unsupported": {
+    "message": "Formatet på sparade uppgifter stöds inte. Uppgifterna har lämnats oförändrade.",
+    "description": "Validering av uppgifter i webbläsarens lagring. Felmeddelande eller meddelande om ogiltiga uppgifter. Vid okänt eller blandat lagringsschema stoppas åtkomsten utan att uppgifter skrivs över."
+  },
+  "popup_notice_description": {
+    "message": "Ett popupfönster på DTEK:s webbplats skymmer sidan. Vill du stänga det?",
+    "description": "Meddelande om ett fönster som skymmer DTEK:s sida. Förklaring eller instruktion för användaren."
+  },
+  "popup_notice_checkbox": {
+    "message": "Stäng alla popupfönster när scheman visas",
+    "description": "Meddelande om ett fönster som skymmer DTEK:s sida. Text som visas i detta sammanhang."
+  },
+  "popup_notice_close_action": {
+    "message": "Stäng",
+    "description": "Meddelande om ett fönster som skymmer DTEK:s sida. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "popup_notice_close_error": {
+    "message": "Det gick inte att stänga fönstret. Försök igen.",
+    "description": "Meddelande om ett fönster som skymmer DTEK:s sida. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_city_missing": {
+    "message": "Den här orten finns inte i DTEK:s lista.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter. DTEK:s lista har lästs in men värdet saknas. Det är inget nätverksfel."
+  },
+  "address_house_missing": {
+    "message": "Det här huset finns inte i DTEK:s lista.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter. DTEK:s lista har lästs in men värdet saknas. Det är inget nätverksfel."
+  },
+  "address_street_missing": {
+    "message": "Den här gatan finns inte i DTEK:s lista.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter. DTEK:s lista har lästs in men värdet saknas. Det är inget nätverksfel."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Det gick inte att uppdatera schemat automatiskt. Öppna en ny flik med DTEK:s webbplats för att fortsätta uppdateringen.",
+    "description": "Adresskort i huvudlistan. Förklaring eller instruktion för användaren."
+  },
+  "address_city_required": {
+    "message": "Ange ort.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_street_required": {
+    "message": "Ange gata.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_house_required": {
+    "message": "Ange husnummer.",
+    "description": "Adresskort i huvudlistan. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "settings_save_action": {
+    "message": "Spara",
+    "description": "Tilläggets inställningar. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_view_site_action": {
+    "message": "Visa på DTEK:s webbplats",
+    "description": "Adresskort i huvudlistan. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "help_screen_title": {
+    "message": "Hjälp",
+    "description": "Hjälp och dokumentationslänkar. Rubrik för skärm eller grupp."
+  },
+  "help_summary": {
+    "message": "Scheman för strömavbrott för dina adresser: automatisk uppdatering från DTEK:s webbplatser, arkiv och delning.",
+    "description": "Hjälp och dokumentationslänkar. Text som visas i detta sammanhang."
+  },
+  "help_usage_heading": {
+    "message": "Så använder du tillägget",
+    "description": "Hjälp och dokumentationslänkar. Rubrik för skärm eller grupp."
+  },
+  "help_add_hint": {
+    "message": "Klicka på ”+”, välj regionkontor och lägg till adressen på ukrainska.",
+    "description": "Hjälp och dokumentationslänkar. Förklaring eller instruktion för användaren. Adressen måste anges på ukrainska som på DTEK:s webbplats, annars hittas den inte."
+  },
+  "help_view_hint": {
+    "message": "Välj ett datum ovanför adresslistan för att se schemat för önskad dag. Sparade scheman kan visas utan internet.",
+    "description": "Hjälp och dokumentationslänkar. Förklaring eller instruktion för användaren."
+  },
+  "help_update_hint": {
+    "message": "Schemana uppdateras automatiskt. Klicka på ikonen under adressen för att uppdatera manuellt.",
+    "description": "Hjälp och dokumentationslänkar. Förklaring eller instruktion för användaren."
+  },
+  "help_share_hint": {
+    "message": "Klicka på delningsknappen vid adressen för att kopiera schemat eller överföra det till mobilen.",
+    "description": "Hjälp och dokumentationslänkar. Förklaring eller instruktion för användaren."
+  },
+  "help_privacy_link": {
+    "message": "Integritet",
+    "description": "Hjälp och dokumentationslänkar. Länk till dokumentation eller projektet. Dokumentationen finns endast på ukrainska och engelska; lova inte dokumentation på andra språk."
+  },
+  "help_changelog_link": {
+    "message": "Ändringshistorik",
+    "description": "Hjälp och dokumentationslänkar. Länk till dokumentation eller projektet. Dokumentationen finns endast på ukrainska och engelska; lova inte dokumentation på andra språk."
+  },
+  "help_issues_link": {
+    "message": "Rapportera ett problem",
+    "description": "Hjälp och dokumentationslänkar. Länk till dokumentation eller projektet. Dokumentationen finns endast på ukrainska och engelska; lova inte dokumentation på andra språk."
+  },
+  "help_links_label": {
+    "message": "Dokumentation och support",
+    "description": "Hjälp och dokumentationslänkar. Etikett eller tillgängligt namn för skärmläsare."
+  },
+  "help_guide_link": {
+    "message": "Detaljerade instruktioner",
+    "description": "Hjälp och dokumentationslänkar. Länk till dokumentation eller projektet. Dokumentationen finns endast på ukrainska och engelska; lova inte dokumentation på andra språk."
+  },
+  "help_version_text": {
+    "message": "Version: $version$",
+    "description": "Hjälp och dokumentationslänkar. Text som visas i detta sammanhang. Platshållare: VERSION — version från manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Projekt med $source$ under MIT-licens. Utvecklare: $developer$.",
+    "description": "Hjälp och dokumentationslänkar. Text som visas i detta sammanhang. Platshållare: SOURCE — länk till kodarkivet; DEVELOPER — länk till utvecklarens profil.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "відкритим кодом"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Юрій Апостол"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "öppen källkod",
+    "description": "Hjälp och dokumentationslänkar. Länk till dokumentation eller projektet. Dokumentationen finns endast på ukrainska och engelska; lova inte dokumentation på andra språk."
+  },
+  "help_developer_name": {
+    "message": "Юрій Апостол",
+    "description": "Hjälp och dokumentationslänkar. Text som visas i detta sammanhang."
+  },
+  "address_menu_delete": {
+    "message": "Ta bort",
+    "description": "Meny med ytterligare adressåtgärder. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_menu_edit": {
+    "message": "Redigera",
+    "description": "Meny med ytterligare adressåtgärder. Knapp, verktygstips och tillgängligt namn för skärmläsare."
+  },
+  "address_menu_move_down": {
+    "message": "Flytta nedåt",
+    "description": "Meny med ytterligare adressåtgärder. Knapp, verktygstips och tillgängligt namn för skärmläsare. Flyttar en position inom samma region. Dolt för första respektive sista adressen."
+  },
+  "address_menu_move_error": {
+    "message": "Det gick inte att flytta adressen. Försök igen.",
+    "description": "Meny med ytterligare adressåtgärder. Felmeddelande eller meddelande om ogiltiga uppgifter."
+  },
+  "address_menu_move_up": {
+    "message": "Flytta uppåt",
+    "description": "Meny med ytterligare adressåtgärder. Knapp, verktygstips och tillgängligt namn för skärmläsare. Flyttar en position inom samma region. Dolt för första respektive sista adressen."
+  },
+  "address_menu_title": {
+    "message": "Adressåtgärder",
+    "description": "Meny med ytterligare adressåtgärder. Rubrik för skärm eller grupp."
+  },
+  "schedule_share_template_previous": {
+    "message": "Föregående textmall",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Text som visas i detta sammanhang. Navigering mellan textmallar; dold vid första respektive sista mallen."
+  },
+  "schedule_share_template_next": {
+    "message": "Nästa textmall",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Text som visas i detta sammanhang. Navigering mellan textmallar; dold vid första respektive sista mallen."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Strömavbrott $DATE$:",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Text som visas i detta sammanhang. FULL_DATE är det lokaliserade datumet; den korta mallen saknar år. Behåll alla platshållardefinitioner, även oanvända. Platshållare: DATE — lokaliserat datum.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Delningsskärm med redigerbar text och QR-kod. Text som visas i detta sammanhang. FULL_DATE är det lokaliserade datumet; den korta mallen saknar år. Behåll alla platshållardefinitioner, även oanvända. Platshållare: FULL_DATE — fullständigt lokaliserat datum; utan år i den korta mallen; WEEKDAY — veckodag; DAY — dag i månaden; MONTH — månadsnamn i datum; YEAR — fyrsiffrigt år.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  }
+}

@@ -1,0 +1,1058 @@
+{
+  "address_add_action": {
+    "message": "Adicionar morada",
+    "description": "Formulário para adicionar ou editar uma morada. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_add_screen_title": {
+    "message": "Adicionar morada",
+    "description": "Formulário para adicionar ou editar uma morada. Título de ecrã ou grupo."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "O arquivo de horários do grupo $GROUP$ será mantido sem ligação à morada. Pode gerir os arquivos nas definições.",
+    "description": "Confirmação de eliminação de morada. Explicação ou instrução para o utilizador. Os arquivos são comuns à localidade e ao grupo. São apresentadas as moradas atuais; eliminar uma morada mantém os arquivos sem ligação a ela. Variáveis: GROUP — número ou lista de grupos de cortes.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Os arquivos de horários serão mantidos sem ligação à morada. Pode gerir os arquivos nas definições.",
+    "description": "Confirmação de eliminação de morada. Explicação ou instrução para o utilizador. Os arquivos são comuns à localidade e ao grupo. São apresentadas as moradas atuais; eliminar uma morada mantém os arquivos sem ligação a ela."
+  },
+  "address_delete_confirm_action": {
+    "message": "Eliminar",
+    "description": "Confirmação de eliminação de morada. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Eliminar a morada «$ADDRESS$» da lista?",
+    "description": "Confirmação de eliminação de morada. Pergunta antes de confirmar a alteração. Variáveis: ADDRESS — morada completa.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Não foi possível eliminar a morada. Tente novamente.",
+    "description": "Confirmação de eliminação de morada. Mensagem de erro ou de dados inválidos."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Morada eliminada. Os arquivos dos grupos foram mantidos.",
+    "description": "Confirmação de eliminação de morada. Mensagem de estado ou resultado de uma ação."
+  },
+  "address_delete_screen_title": {
+    "message": "Eliminar morada",
+    "description": "Confirmação de eliminação de morada. Título de ecrã ou grupo."
+  },
+  "address_edit_conflict": {
+    "message": "A morada foi alterada noutra janela. Volte a abri-la para edição.",
+    "description": "Formulário para adicionar ou editar uma morada. Mensagem de erro ou de dados inválidos. Uma edição desatualizada não deve substituir dados mais recentes de outra janela."
+  },
+  "address_edit_screen_title": {
+    "message": "Editar morada",
+    "description": "Formulário para adicionar ou editar uma morada. Título de ecrã ou grupo."
+  },
+  "address_form_building_label": {
+    "message": "Edifício",
+    "description": "Formulário para adicionar ou editar uma morada. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "address_form_building_placeholder": {
+    "message": "Introduza o número do edifício",
+    "description": "Formulário para adicionar ou editar uma morada. Sugestão num campo vazio ou numa opção ainda não selecionada."
+  },
+  "address_form_city_label": {
+    "message": "Cidade / localidade",
+    "description": "Formulário para adicionar ou editar uma morada. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "address_form_city_placeholder": {
+    "message": "Introduza a localidade",
+    "description": "Formulário para adicionar ou editar uma morada. Sugestão num campo vazio ou numa opção ainda não selecionada."
+  },
+  "address_form_delete_action": {
+    "message": "Eliminar morada",
+    "description": "Formulário para adicionar ou editar uma morada. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_form_language_hint": {
+    "message": "Introduza a morada em ucraniano, tal como no site da DTEK, independentemente do idioma da interface. Caso contrário, a morada não será encontrada.",
+    "description": "Formulário para adicionar ou editar uma morada. Explicação ou instrução para o utilizador. A morada deve ser introduzida em ucraniano como no site da DTEK; caso contrário, não será encontrada."
+  },
+  "address_form_region_not_selected": {
+    "message": "Não selecionado",
+    "description": "Formulário para adicionar ou editar uma morada. Texto apresentado neste contexto."
+  },
+  "address_form_region_placeholder": {
+    "message": "Selecione uma delegação",
+    "description": "Formulário para adicionar ou editar uma morada. Sugestão num campo vazio ou numa opção ainda não selecionada."
+  },
+  "address_form_regional_operator_label": {
+    "message": "Delegação regional da DTEK",
+    "description": "Formulário para adicionar ou editar uma morada. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "address_form_save_action": {
+    "message": "Guardar morada",
+    "description": "Formulário para adicionar ou editar uma morada. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_form_street_label": {
+    "message": "Rua",
+    "description": "Formulário para adicionar ou editar uma morada. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "address_form_street_placeholder": {
+    "message": "Introduza o nome da rua",
+    "description": "Formulário para adicionar ou editar uma morada. Sugestão num campo vazio ou numa opção ainda não selecionada."
+  },
+  "address_identity_after": {
+    "message": "Depois",
+    "description": "Confirmação de correção da morada ou mudança de local. Texto apresentado neste contexto."
+  },
+  "address_identity_before": {
+    "message": "Antes",
+    "description": "Confirmação de correção da morada ou mudança de local. Texto apresentado neste contexto."
+  },
+  "address_identity_correction": {
+    "message": "Estou a corrigir a morada",
+    "description": "Confirmação de correção da morada ou mudança de local. Texto apresentado neste contexto."
+  },
+  "address_identity_explanation": {
+    "message": "A correção mantém o histórico da morada. Para outro local, o histórico começa de novo e os arquivos dos grupos anteriores mantêm-se nas definições.",
+    "description": "Confirmação de correção da morada ou mudança de local. Explicação ou instrução para o utilizador. Os arquivos são comuns à localidade e ao grupo. São apresentadas as moradas atuais; eliminar uma morada mantém os arquivos sem ligação a ela."
+  },
+  "address_identity_question": {
+    "message": "Está a corrigir a morada ou a mudar de local?",
+    "description": "Confirmação de correção da morada ou mudança de local. Pergunta antes de confirmar a alteração."
+  },
+  "address_identity_replacement": {
+    "message": "É outro local",
+    "description": "Confirmação de correção da morada ou mudança de local. Texto apresentado neste contexto."
+  },
+  "address_identity_title": {
+    "message": "Alteração de morada",
+    "description": "Confirmação de correção da morada ou mudança de local. Título de ecrã ou grupo."
+  },
+  "address_last_updated": {
+    "message": "Atualizado: $TIME$",
+    "description": "Cartão de morada na lista principal. Texto apresentado neste contexto. Hora de obtenção mais recente entre os horários da morada, independentemente da data selecionada. Variáveis: TIME — data e hora localizadas.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Ainda não atualizado",
+    "description": "Cartão de morada na lista principal. Mensagem de estado ou resultado de uma ação."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Editar: $ADDRESS$",
+    "description": "Cartão de morada na lista principal. Rótulo ou nome acessível para leitores de ecrã. Variáveis: ADDRESS — morada completa.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Editar morada",
+    "description": "Cartão de morada na lista principal. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "address_list_empty_hint": {
+    "message": "Adicione uma morada e acompanhe o horário dos cortes de eletricidade.",
+    "description": "Cartão de morada na lista principal. Explicação ou instrução para o utilizador."
+  },
+  "address_list_load_error": {
+    "message": "Não foi possível carregar as moradas. Feche e volte a abrir a janela para tentar novamente.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Abrir horário",
+    "description": "Cartão de morada na lista principal. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_list_outage_group_label": {
+    "message": "Grupo $GROUP$",
+    "description": "Cartão de morada na lista principal. Rótulo ou nome acessível para leitores de ecrã. Grupo designa o grupo de cortes da DTEK, por exemplo 5.2, e não uma fila de espera. Variáveis: GROUP — número ou lista de grupos de cortes.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_outage_group_unknown": {
+    "message": "Grupo desconhecido",
+    "description": "Cartão de morada na lista principal. Mensagem de estado ou resultado de uma ação. Grupo designa o grupo de cortes da DTEK, por exemplo 5.2, e não uma fila de espera."
+  },
+  "address_list_select_region_action": {
+    "message": "Selecionar região",
+    "description": "Cartão de morada na lista principal. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_list_storage_read_error": {
+    "message": "Não foi possível ler a lista de moradas.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Especifique a delegação",
+    "description": "Cartão de morada na lista principal. Título de ecrã ou grupo."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "É necessário selecionar uma região para a morada guardada anteriormente.",
+    "description": "Cartão de morada na lista principal. Explicação ou instrução para o utilizador."
+  },
+  "address_navigation_open_error": {
+    "message": "Não foi possível abrir o horário.",
+    "description": "Abertura de morada ou regresso entre ecrãs. Mensagem de erro ou de dados inválidos."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Selecione primeiro uma região para esta morada.",
+    "description": "Abertura de morada ou regresso entre ecrãs. Mensagem de erro ou de dados inválidos."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "A morada no separador foi alterada.",
+    "description": "Abertura de morada ou regresso entre ecrãs. Mensagem de erro ou de dados inválidos."
+  },
+  "address_open_schedule_pending": {
+    "message": "A abrir o horário…",
+    "description": "Cartão de morada na lista principal. Mensagem de estado ou resultado de uma ação."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Não foi possível abrir o horário. Tente novamente.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "address_refresh_action": {
+    "message": "Atualizar horário",
+    "description": "Cartão de morada na lista principal. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_save_already_deleted_error": {
+    "message": "A morada já foi eliminada.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "address_save_duplicate_error": {
+    "message": "Esta morada já foi adicionada.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "address_save_error": {
+    "message": "Não foi possível guardar a morada.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "address_save_pending": {
+    "message": "A guardar…",
+    "description": "Cartão de morada na lista principal. Mensagem de estado ou resultado de uma ação."
+  },
+  "address_save_success": {
+    "message": "Morada guardada.",
+    "description": "Cartão de morada na lista principal. Mensagem de estado ou resultado de uma ação."
+  },
+  "address_setup_not_found": {
+    "message": "Não foi possível encontrar a morada no site. Verifique a localidade, a rua e o edifício.",
+    "description": "Formulário para adicionar ou editar uma morada. Mensagem de erro ou de dados inválidos."
+  },
+  "address_setup_open_action": {
+    "message": "Abrir",
+    "description": "Formulário para adicionar ou editar uma morada. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_setup_open_hint": {
+    "message": "Abra o site da DTEK para a região «$REGION$» para obter os dados.",
+    "description": "Formulário para adicionar ou editar uma morada. Explicação ou instrução para o utilizador. Variáveis: REGION — nome traduzido da região.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Guardar e obter horário",
+    "description": "Formulário para adicionar ou editar uma morada. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_setup_saved_retry": {
+    "message": "A morada foi guardada, mas não foi possível abrir o horário. Clique no ícone de atualização junto à morada para tentar novamente.",
+    "description": "Formulário para adicionar ou editar uma morada. Texto apresentado neste contexto."
+  },
+  "address_setup_unavailable": {
+    "message": "Não foi possível contactar o site da DTEK. Tente abri-lo novamente.",
+    "description": "Formulário para adicionar ou editar uma morada. Mensagem de erro ou de dados inválidos."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "O registo da morada está danificado.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "address_validation_fields_required": {
+    "message": "Preencha a localidade, a rua e o número do edifício.",
+    "description": "Formulário para adicionar ou editar uma morada. Mensagem de erro ou de dados inválidos."
+  },
+  "address_validation_region_required": {
+    "message": "Selecione uma delegação regional.",
+    "description": "Formulário para adicionar ou editar uma morada. Mensagem de erro ou de dados inválidos."
+  },
+  "address_website_load_error": {
+    "message": "Não foi possível carregar a morada.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "application_loading_status": {
+    "message": "A carregar…",
+    "description": "Carregamento inicial de moradas e definições. Mensagem de estado ou resultado de uma ação."
+  },
+  "archive_back": {
+    "message": "Voltar",
+    "description": "Gestão dos arquivos de horários. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "archive_counts": {
+    "message": "Dias: $DAYS$\nRegistos: $RECORDS$",
+    "description": "Gestão dos arquivos de horários. Texto apresentado neste contexto. Duas linhas: número de datas distintas e número total de versões guardadas. Variáveis: DAYS — número de dias distintos; RECORDS — número de registos ou versões.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Eliminar arquivo de horários",
+    "description": "Gestão dos arquivos de horários. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "archive_delete_error": {
+    "message": "Não foi possível eliminar o arquivo. Tente novamente.",
+    "description": "Gestão dos arquivos de horários. Mensagem de erro ou de dados inválidos."
+  },
+  "archive_delete_warning": {
+    "message": "Os horários também serão eliminados do histórico de todas as moradas associadas. Esta ação não pode ser anulada.",
+    "description": "Gestão dos arquivos de horários. Aviso antes de uma ação irreversível."
+  },
+  "archive_deleted": {
+    "message": "Arquivo de horários eliminado.",
+    "description": "Gestão dos arquivos de horários. Mensagem de estado ou resultado de uma ação."
+  },
+  "archive_linked_addresses": {
+    "message": "Moradas associadas: $COUNT$",
+    "description": "Gestão dos arquivos de horários. Texto apresentado neste contexto. Variáveis: COUNT — número de moradas.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Recebido: $TIME$",
+    "description": "Gestão dos arquivos de horários. Texto apresentado neste contexto. Primeira obtenção da versão; não é apresentada para versões importadas sem hora conhecida. Variáveis: TIME — data e hora localizadas.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Variante $NUMBER$",
+    "description": "Gestão dos arquivos de horários. Texto apresentado neste contexto. Variáveis: NUMBER — número sequencial da variante.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Os arquivos de horários estão associados a localidades e grupos. As moradas não são guardadas nos arquivos; aqui são apresentadas apenas as atuais.",
+    "description": "Gestão dos arquivos de horários. Explicação ou instrução para o utilizador. Os arquivos são comuns à localidade e ao grupo. São apresentadas as moradas atuais; eliminar uma morada mantém os arquivos sem ligação a ela."
+  },
+  "archives_empty": {
+    "message": "Não há horários guardados.",
+    "description": "Gestão dos arquivos de horários. Texto apresentado neste contexto."
+  },
+  "archives_title": {
+    "message": "Arquivos de horários",
+    "description": "Gestão dos arquivos de horários. Título de ecrã ou grupo."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Selecionar data do horário",
+    "description": "Calendário de seleção de data. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Dias do mês",
+    "description": "Calendário de seleção de data. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "date_calendar_month_label": {
+    "message": "Mês",
+    "description": "Calendário de seleção de data. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Mês seguinte",
+    "description": "Calendário de seleção de data. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Ano seguinte",
+    "description": "Calendário de seleção de data. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "date_calendar_open_action": {
+    "message": "Abrir calendário",
+    "description": "Calendário de seleção de data. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Mês anterior",
+    "description": "Calendário de seleção de data. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Ano anterior",
+    "description": "Calendário de seleção de data. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "date_calendar_year_label": {
+    "message": "Ano",
+    "description": "Calendário de seleção de data. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "date_input_accessible_label": {
+    "message": "Data do horário",
+    "description": "Campo de data do horário e navegação entre datas. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "date_input_invalid_error": {
+    "message": "Introduza uma data válida no formato $DATE_FORMAT$.",
+    "description": "Campo de data do horário e navegação entre datas. Mensagem de erro ou de dados inválidos. Variáveis: DATE_FORMAT — formato de data esperado.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Dia seguinte",
+    "description": "Campo de data do horário e navegação entre datas. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "date_previous_day_action": {
+    "message": "Dia anterior",
+    "description": "Campo de data do horário e navegação entre datas. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "date_shortcut_other": {
+    "message": "data",
+    "description": "Seleção rápida de data acima da lista de moradas. Texto apresentado neste contexto."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Selecionar outra data no calendário",
+    "description": "Seleção rápida de data acima da lista de moradas. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "date_shortcut_today": {
+    "message": "hoje",
+    "description": "Seleção rápida de data acima da lista de moradas. Texto apresentado neste contexto."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "amanhã",
+    "description": "Seleção rápida de data acima da lista de moradas. Texto apresentado neste contexto."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Seleção rápida de data",
+    "description": "Seleção rápida de data acima da lista de moradas. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "ou outra ",
+    "description": "Seleção rápida de data acima da lista de moradas. Texto apresentado neste contexto. Mantenha o espaço final necessário para unir os botões numa frase natural."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "para ",
+    "description": "Seleção rápida de data acima da lista de moradas. Texto apresentado neste contexto. Mantenha o espaço final necessário para unir os botões numa frase natural."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Redes Elétricas de Donetsk",
+    "description": "Nome do operador regional da DTEK na interface. Texto apresentado neste contexto."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Redes Elétricas de Dnipro",
+    "description": "Nome do operador regional da DTEK na interface. Texto apresentado neste contexto."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Redes Elétricas de Kyiv",
+    "description": "Nome do operador regional da DTEK na interface. Texto apresentado neste contexto."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Redes Elétricas Regionais de Kyiv",
+    "description": "Nome do operador regional da DTEK na interface. Texto apresentado neste contexto."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Redes Elétricas de Odesa",
+    "description": "Nome do operador regional da DTEK na interface. Texto apresentado neste contexto."
+  },
+  "dtek_region_dem_name": {
+    "message": "Região de Donetsk",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "dtek_region_dem_short": {
+    "message": "Reg. de Donetsk",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Região de Dnipropetrovsk",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Reg. de Dnipropetrovsk",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kyiv",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kyiv",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "dtek_region_krem_name": {
+    "message": "Região de Kyiv",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "dtek_region_krem_short": {
+    "message": "Reg. de Kyiv",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "dtek_region_oem_name": {
+    "message": "Região de Odesa",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "dtek_region_oem_short": {
+    "message": "Reg. de Odesa",
+    "description": "Nome da região; os valores das moradas em ucraniano não são alterados. Texto apresentado neste contexto."
+  },
+  "extension_description": {
+    "message": "Obtenha, consulte e partilhe os horários de cortes de eletricidade da DTEK para as suas moradas.",
+    "description": "Chrome Web Store e página de gestão das extensões. Explicação ou instrução para o utilizador. Nome até 75 carateres; descrição até 132. Mantenha as marcas UA Shutdowns e DTEK."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — horários de cortes de eletricidade da DTEK",
+    "description": "Chrome Web Store e página de gestão das extensões. Texto apresentado neste contexto. Nome até 75 carateres; descrição até 132. Mantenha as marcas UA Shutdowns e DTEK."
+  },
+  "footer_github_project_link": {
+    "message": "Projeto no GitHub",
+    "description": "Rodapé da janela da extensão. Ligação para a documentação ou para o projeto."
+  },
+  "home_screen_title": {
+    "message": "Horário de cortes de eletricidade",
+    "description": "Ecrã inicial com moradas e horários guardados. Título de ecrã ou grupo."
+  },
+  "locale_date_day_token": {
+    "message": "DD",
+    "description": "Metadados do idioma; não é uma frase da interface. Texto apresentado neste contexto. Letras para dia, mês ou ano com quatro algarismos na sugestão de formato, sem separadores."
+  },
+  "locale_date_month_token": {
+    "message": "MM",
+    "description": "Metadados do idioma; não é uma frase da interface. Texto apresentado neste contexto. Letras para dia, mês ou ano com quatro algarismos na sugestão de formato, sem separadores."
+  },
+  "locale_date_year_token": {
+    "message": "AAAA",
+    "description": "Metadados do idioma; não é uma frase da interface. Texto apresentado neste contexto. Letras para dia, mês ou ano com quatro algarismos na sugestão de formato, sem separadores."
+  },
+  "locale_format": {
+    "message": "pt-PT",
+    "description": "Metadados do idioma; não é uma frase da interface. Texto apresentado neste contexto. Etiqueta BCP 47: locale_language corresponde ao catálogo e locale_format define o formato regional predefinido."
+  },
+  "locale_language": {
+    "message": "pt-PT",
+    "description": "Metadados do idioma; não é uma frase da interface. Texto apresentado neste contexto. Etiqueta BCP 47: locale_language corresponde ao catálogo e locale_format define o formato regional predefinido."
+  },
+  "locale_native_name": {
+    "message": "Português (Portugal)",
+    "description": "Metadados do idioma; não é uma frase da interface. Texto apresentado neste contexto."
+  },
+  "locale_week_first_day": {
+    "message": "0",
+    "description": "Metadados do idioma; não é uma frase da interface. Texto apresentado neste contexto. Primeiro dia da semana de recurso se Intl não o indicar: 0 domingo, 1 segunda-feira, até 6 sábado."
+  },
+  "locality_ambiguous": {
+    "message": "Foram encontradas várias localidades com o mesmo nome. Especifique-o, por exemplo acrescentando o distrito.",
+    "description": "Formulário para adicionar ou editar uma morada. Mensagem de erro ou de dados inválidos."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Voltar à edição da morada",
+    "description": "Abertura de morada ou regresso entre ecrãs. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "navigation_back_to_home": {
+    "message": "Voltar ao início",
+    "description": "Abertura de morada ou regresso entre ecrãs. Texto apresentado neste contexto."
+  },
+  "popup_offer_description": {
+    "message": "Foi detetada uma janela sobreposta no site da DTEK que tapa a página. Ativar o fecho automático destas janelas?",
+    "description": "Proposta de fecho automático de janelas sobrepostas. Explicação ou instrução para o utilizador."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Não ativar",
+    "description": "Proposta de fecho automático de janelas sobrepostas. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "popup_offer_enable_action": {
+    "message": "Ativar",
+    "description": "Proposta de fecho automático de janelas sobrepostas. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Após a recusa, voltaremos a propor esta opção apenas ao fim de pelo menos um mês. Também está disponível nas definições.",
+    "description": "Proposta de fecho automático de janelas sobrepostas. Explicação ou instrução para o utilizador."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Não foi possível guardar a resposta. Tente novamente.",
+    "description": "Proposta de fecho automático de janelas sobrepostas. Mensagem de erro ou de dados inválidos."
+  },
+  "popup_offer_screen_title": {
+    "message": "Fecho automático de janelas sobrepostas ao horário",
+    "description": "Proposta de fecho automático de janelas sobrepostas. Título de ecrã ou grupo."
+  },
+  "schedule_archive_read_error": {
+    "message": "Não foi possível ler o arquivo de horários.",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Mensagem de erro ou de dados inválidos."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Cortes em $DATE$",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Rótulo ou nome acessível para leitores de ecrã. Variáveis: DATE — data localizada.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Não foi possível guardar o grupo.",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Mensagem de erro ou de dados inválidos. Grupo designa o grupo de cortes da DTEK, por exemplo 5.2, e não uma fila de espera."
+  },
+  "schedule_history_date_missing": {
+    "message": "Horário não guardado",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Mensagem de erro ou de dados inválidos. A ausência de horário não significa ausência de cortes. Numa data passada, falta um horário guardado; numa data atual ou futura, ainda não foi recebido."
+  },
+  "schedule_no_outages": {
+    "message": "Sem cortes",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Texto apresentado neste contexto. A ausência de horário não significa ausência de cortes. Numa data passada, falta um horário guardado; numa data atual ou futura, ainda não foi recebido."
+  },
+  "schedule_refresh_error": {
+    "message": "Não foi possível atualizar os horários. Tente abrir a extensão novamente.",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Mensagem de erro ou de dados inválidos."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Horário não recebido",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Texto apresentado neste contexto. A ausência de horário não significa ausência de cortes. Numa data passada, falta um horário guardado; numa data atual ou futura, ainda não foi recebido."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Partilhar horário de $DATE$: $ADDRESS$",
+    "description": "Ecrã de partilha com texto editável e código QR. Rótulo ou nome acessível para leitores de ecrã. Variáveis: DATE — data localizada; ADDRESS — morada completa.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Copiar horário de cortes",
+    "description": "Ecrã de partilha com texto editável e código QR. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "schedule_share_copy_error": {
+    "message": "Não foi possível copiar o horário. Tente novamente.",
+    "description": "Ecrã de partilha com texto editável e código QR. Mensagem de erro ou de dados inválidos."
+  },
+  "schedule_share_copy_success": {
+    "message": "Horário copiado.",
+    "description": "Ecrã de partilha com texto editável e código QR. Mensagem de estado ou resultado de uma ação."
+  },
+  "schedule_share_date_text": {
+    "message": "$WEEKDAY$, $DAY$ de $MONTH$ de $YEAR$",
+    "description": "Data integrada na frase sobre cortes. WEEKDAY inclui a contração na ou no conforme o género do dia; DAY é o dia, MONTH o mês e YEAR o ano. A versão curta omite o ano. Mantenha todas as definições de variáveis, incluindo FULL_DATE não utilizada.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Leia o código QR com a câmara do telemóvel para obter o texto do horário.",
+    "description": "Ecrã de partilha com texto editável e código QR. Explicação ou instrução para o utilizador."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Leia o código para obter o texto do horário.",
+    "description": "Ecrã de partilha com texto editável e código QR. Explicação ou instrução para o utilizador."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Introduza texto para criar um código QR.",
+    "description": "Ecrã de partilha com texto editável e código QR. Explicação ou instrução para o utilizador."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "A gerar código QR…",
+    "description": "Ecrã de partilha com texto editável e código QR. Mensagem de estado ou resultado de uma ação."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "Não foi possível criar o código QR. Utilize o botão de copiar.",
+    "description": "Ecrã de partilha com texto editável e código QR. Mensagem de erro ou de dados inválidos."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "O horário ainda não foi recebido.",
+    "description": "Ecrã de partilha com texto editável e código QR. Mensagem de erro ou de dados inválidos."
+  },
+  "schedule_share_screen_title": {
+    "message": "Partilhar horário",
+    "description": "Ecrã de partilha com texto editável e código QR. Título de ecrã ou grupo."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Texto do horário para partilha",
+    "description": "Ecrã de partilha com texto editável e código QR. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "schedule_share_text_header": {
+    "message": "Cortes de eletricidade $DATE$ ($PLACE$, grupo $GROUP$):",
+    "description": "Início natural do texto partilhado. Os cortes de eletricidade são mencionados primeiro, seguidos da data DATE ligada gramaticalmente à frase. PLACE é a região e localidade, GROUP o grupo de cortes da DTEK, por exemplo 5.2.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Ainda não há horário para a data selecionada",
+    "description": "Ecrã de partilha com texto editável e código QR. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "schedule_share_weekday_0": {
+    "message": "no domingo",
+    "description": "Dia da semana com a contração adequada, na para dias femininos e no para sábado e domingo; WEEKDAY em ambos os modelos."
+  },
+  "schedule_share_weekday_1": {
+    "message": "na segunda-feira",
+    "description": "Dia da semana com a contração adequada, na para dias femininos e no para sábado e domingo; WEEKDAY em ambos os modelos."
+  },
+  "schedule_share_weekday_2": {
+    "message": "na terça-feira",
+    "description": "Dia da semana com a contração adequada, na para dias femininos e no para sábado e domingo; WEEKDAY em ambos os modelos."
+  },
+  "schedule_share_weekday_3": {
+    "message": "na quarta-feira",
+    "description": "Dia da semana com a contração adequada, na para dias femininos e no para sábado e domingo; WEEKDAY em ambos os modelos."
+  },
+  "schedule_share_weekday_4": {
+    "message": "na quinta-feira",
+    "description": "Dia da semana com a contração adequada, na para dias femininos e no para sábado e domingo; WEEKDAY em ambos os modelos."
+  },
+  "schedule_share_weekday_5": {
+    "message": "na sexta-feira",
+    "description": "Dia da semana com a contração adequada, na para dias femininos e no para sábado e domingo; WEEKDAY em ambos os modelos."
+  },
+  "schedule_share_weekday_6": {
+    "message": "no sábado",
+    "description": "Dia da semana com a contração adequada, na para dias femininos e no para sábado e domingo; WEEKDAY em ambos os modelos."
+  },
+  "schedule_storage_save_error": {
+    "message": "Não foi possível guardar o horário.",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Mensagem de erro ou de dados inválidos."
+  },
+  "schedule_supply_line_label": {
+    "message": "Linha $LINE$",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Rótulo ou nome acessível para leitores de ecrã. Linha designa uma linha independente de alimentação elétrica do edifício. Variáveis: LINE — número da linha de alimentação.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "O grupo desta morada ainda não foi confirmado no site.",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Texto apresentado neste contexto."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Horários inválidos.",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Mensagem de erro ou de dados inválidos."
+  },
+  "schedule_validation_group_error": {
+    "message": "Grupo inválido.",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Mensagem de erro ou de dados inválidos. Grupo designa o grupo de cortes da DTEK, por exemplo 5.2, e não uma fila de espera."
+  },
+  "schedule_validation_single_error": {
+    "message": "Horário inválido.",
+    "description": "Horário de cortes de eletricidade e respetivo armazenamento. Mensagem de erro ou de dados inválidos."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Os dados mais antigos são eliminados automaticamente sem possibilidade de recuperação.",
+    "description": "Definições da extensão. Explicação ou instrução para o utilizador."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Introduza um número inteiro de dias igual ou superior a 1.",
+    "description": "Definições da extensão. Mensagem de erro ou de dados inválidos."
+  },
+  "settings_archive_retention_label": {
+    "message": "Prazo de conservação dos arquivos (dias)",
+    "description": "Definições da extensão. Rótulo ou nome acessível para leitores de ecrã. Conservação predefinida de 365 dias; atualização automática ativa a cada 30 minutos. Apenas números inteiros positivos."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "O intervalo de cada morada conta a partir da última atualização.",
+    "description": "Definições da extensão. Explicação ou instrução para o utilizador."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Intervalo de atualização (minutos)",
+    "description": "Definições da extensão. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Introduza um número inteiro entre 1 e 1440 minutos.",
+    "description": "Definições da extensão. Mensagem de erro ou de dados inválidos."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Atualizar horários automaticamente",
+    "description": "Definições da extensão. Rótulo ou nome acessível para leitores de ecrã. Conservação predefinida de 365 dias; atualização automática ativa a cada 30 minutos. Apenas números inteiros positivos."
+  },
+  "settings_language_label": {
+    "message": "Idioma da interface",
+    "description": "Definições da extensão. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "settings_language_system_option": {
+    "message": "Igual ao navegador",
+    "description": "Escolha automática predefinida: primeiro idioma preferido suportado do navegador, depois o idioma da interface do Chrome e o inglês."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Fechar janelas sobrepostas automaticamente",
+    "description": "Definições da extensão. Texto apresentado neste contexto."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "O fecho automático de janelas sobrepostas está ativado.",
+    "description": "Definições da extensão. Mensagem de estado ou resultado de uma ação."
+  },
+  "settings_save_error": {
+    "message": "Não foi possível guardar as definições. Tente novamente.",
+    "description": "Definições da extensão. Mensagem de erro ou de dados inválidos."
+  },
+  "settings_save_success": {
+    "message": "Definições guardadas.",
+    "description": "Definições da extensão. Mensagem de estado ou resultado de uma ação."
+  },
+  "settings_screen_title": {
+    "message": "Definições",
+    "description": "Definições da extensão. Título de ecrã ou grupo."
+  },
+  "storage_format_unsupported": {
+    "message": "O formato dos dados guardados não é suportado. Os dados foram mantidos sem alterações.",
+    "description": "Validação dos dados armazenados no navegador. Mensagem de erro ou de dados inválidos. Perante um esquema desconhecido ou misto, o acesso é interrompido sem substituir os dados."
+  },
+  "popup_notice_description": {
+    "message": "Uma janela sobreposta no site da DTEK está a tapar a página. Fechá-la?",
+    "description": "Aviso de janela que tapa a página da DTEK. Explicação ou instrução para o utilizador."
+  },
+  "popup_notice_checkbox": {
+    "message": "Fechar todas as janelas sobrepostas ao consultar os horários",
+    "description": "Aviso de janela que tapa a página da DTEK. Texto apresentado neste contexto."
+  },
+  "popup_notice_close_action": {
+    "message": "Fechar",
+    "description": "Aviso de janela que tapa a página da DTEK. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "popup_notice_close_error": {
+    "message": "Não foi possível fechar a janela. Tente novamente.",
+    "description": "Aviso de janela que tapa a página da DTEK. Mensagem de erro ou de dados inválidos."
+  },
+  "address_city_missing": {
+    "message": "Esta localidade não consta da lista da DTEK.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos. A lista da DTEK foi carregada, mas não contém o valor. Não é um erro de rede."
+  },
+  "address_house_missing": {
+    "message": "Este edifício não consta da lista da DTEK.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos. A lista da DTEK foi carregada, mas não contém o valor. Não é um erro de rede."
+  },
+  "address_street_missing": {
+    "message": "Esta rua não consta da lista da DTEK.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos. A lista da DTEK foi carregada, mas não contém o valor. Não é um erro de rede."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Não foi possível atualizar o horário automaticamente. Para continuar a atualização, abra um novo separador com o site da DTEK.",
+    "description": "Cartão de morada na lista principal. Explicação ou instrução para o utilizador."
+  },
+  "address_city_required": {
+    "message": "Introduza a localidade.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "address_street_required": {
+    "message": "Introduza a rua.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "address_house_required": {
+    "message": "Introduza o número do edifício.",
+    "description": "Cartão de morada na lista principal. Mensagem de erro ou de dados inválidos."
+  },
+  "settings_save_action": {
+    "message": "Guardar",
+    "description": "Definições da extensão. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_view_site_action": {
+    "message": "Ver no site da DTEK",
+    "description": "Cartão de morada na lista principal. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "help_screen_title": {
+    "message": "Ajuda",
+    "description": "Ajuda e ligações para a documentação. Título de ecrã ou grupo."
+  },
+  "help_summary": {
+    "message": "Horários de cortes de eletricidade para as suas moradas: atualização automática a partir dos sites da DTEK, arquivos e partilha.",
+    "description": "Ajuda e ligações para a documentação. Texto apresentado neste contexto."
+  },
+  "help_usage_heading": {
+    "message": "Como utilizar",
+    "description": "Ajuda e ligações para a documentação. Título de ecrã ou grupo."
+  },
+  "help_add_hint": {
+    "message": "Clique em «+», selecione uma delegação e adicione a morada em ucraniano.",
+    "description": "Ajuda e ligações para a documentação. Explicação ou instrução para o utilizador. A morada deve ser introduzida em ucraniano como no site da DTEK; caso contrário, não será encontrada."
+  },
+  "help_view_hint": {
+    "message": "Selecione uma data acima da lista de moradas para consultar o horário desse dia. Pode consultar os horários guardados sem internet.",
+    "description": "Ajuda e ligações para a documentação. Explicação ou instrução para o utilizador."
+  },
+  "help_update_hint": {
+    "message": "Os horários são atualizados automaticamente. Para atualizar manualmente, clique no ícone por baixo da morada.",
+    "description": "Ajuda e ligações para a documentação. Explicação ou instrução para o utilizador."
+  },
+  "help_share_hint": {
+    "message": "Clique no botão de partilha junto à morada para copiar o horário ou transferi-lo para o telemóvel.",
+    "description": "Ajuda e ligações para a documentação. Explicação ou instrução para o utilizador."
+  },
+  "help_privacy_link": {
+    "message": "Privacidade",
+    "description": "Ajuda e ligações para a documentação. Ligação para a documentação ou para o projeto. A documentação existe apenas em ucraniano e inglês; não prometa documentação noutros idiomas."
+  },
+  "help_changelog_link": {
+    "message": "Histórico de alterações",
+    "description": "Ajuda e ligações para a documentação. Ligação para a documentação ou para o projeto. A documentação existe apenas em ucraniano e inglês; não prometa documentação noutros idiomas."
+  },
+  "help_issues_link": {
+    "message": "Comunicar um problema",
+    "description": "Ajuda e ligações para a documentação. Ligação para a documentação ou para o projeto. A documentação existe apenas em ucraniano e inglês; não prometa documentação noutros idiomas."
+  },
+  "help_links_label": {
+    "message": "Documentação e apoio",
+    "description": "Ajuda e ligações para a documentação. Rótulo ou nome acessível para leitores de ecrã."
+  },
+  "help_guide_link": {
+    "message": "Instruções detalhadas",
+    "description": "Ajuda e ligações para a documentação. Ligação para a documentação ou para o projeto. A documentação existe apenas em ucraniano e inglês; não prometa documentação noutros idiomas."
+  },
+  "help_version_text": {
+    "message": "Versão: $version$",
+    "description": "Ajuda e ligações para a documentação. Texto apresentado neste contexto. Variáveis: VERSION — versão do manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Projeto de $source$ sob licença MIT. Programador: $developer$.",
+    "description": "Ajuda e ligações para a documentação. Texto apresentado neste contexto. Variáveis: SOURCE — ligação para o repositório; DEVELOPER — ligação para o perfil do programador.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "відкритим кодом"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Юрій Апостол"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "código aberto",
+    "description": "Ajuda e ligações para a documentação. Ligação para a documentação ou para o projeto. A documentação existe apenas em ucraniano e inglês; não prometa documentação noutros idiomas."
+  },
+  "help_developer_name": {
+    "message": "Юрій Апостол",
+    "description": "Ajuda e ligações para a documentação. Texto apresentado neste contexto."
+  },
+  "address_menu_delete": {
+    "message": "Eliminar",
+    "description": "Menu de ações adicionais da morada. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_menu_edit": {
+    "message": "Editar",
+    "description": "Menu de ações adicionais da morada. Botão, descrição e nome acessível para leitores de ecrã."
+  },
+  "address_menu_move_down": {
+    "message": "Mover para baixo",
+    "description": "Menu de ações adicionais da morada. Botão, descrição e nome acessível para leitores de ecrã. Move uma posição dentro da mesma região. Oculto para a primeira ou última morada, respetivamente."
+  },
+  "address_menu_move_error": {
+    "message": "Não foi possível mover a morada. Tente novamente.",
+    "description": "Menu de ações adicionais da morada. Mensagem de erro ou de dados inválidos."
+  },
+  "address_menu_move_up": {
+    "message": "Mover para cima",
+    "description": "Menu de ações adicionais da morada. Botão, descrição e nome acessível para leitores de ecrã. Move uma posição dentro da mesma região. Oculto para a primeira ou última morada, respetivamente."
+  },
+  "address_menu_title": {
+    "message": "Ações da morada",
+    "description": "Menu de ações adicionais da morada. Título de ecrã ou grupo."
+  },
+  "schedule_share_template_previous": {
+    "message": "Modelo de texto anterior",
+    "description": "Ecrã de partilha com texto editável e código QR. Texto apresentado neste contexto. Navegação entre modelos de texto; oculta no primeiro ou último modelo, respetivamente."
+  },
+  "schedule_share_template_next": {
+    "message": "Modelo de texto seguinte",
+    "description": "Ecrã de partilha com texto editável e código QR. Texto apresentado neste contexto. Navegação entre modelos de texto; oculta no primeiro ou último modelo, respetivamente."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Cortes de eletricidade $DATE$:",
+    "description": "Frase curta que começa pelos cortes de eletricidade e integra naturalmente DATE sem ano; omite local e grupo.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$WEEKDAY$, $DAY$ de $MONTH$",
+    "description": "Data integrada na frase sobre cortes. WEEKDAY inclui a contração na ou no conforme o género do dia; DAY é o dia, MONTH o mês e YEAR o ano. A versão curta omite o ano. Mantenha todas as definições de variáveis, incluindo FULL_DATE não utilizada.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  }
+}

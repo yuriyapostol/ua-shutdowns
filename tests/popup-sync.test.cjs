@@ -164,9 +164,11 @@ test('settings language applies immediately, keeps settings open and is restored
   const p = await popup({ url: 'https://example.com/' });
   const select = p.elements.get('interface-language');
   assert.deepEqual(select.children.map(option => [option.value, option.textContent]),
-    [['cs', 'Čeština'], ['de', 'Deutsch'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'],
-      ['it', 'Italiano'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['ro', 'Română'],
-      ['sk', 'Slovenčina'], ['uk', 'Українська']]);
+    [['bg', 'Български'], ['crh', 'Qırımtatarca'], ['cs', 'Čeština'], ['da', 'Dansk'],
+      ['de', 'Deutsch'], ['en', 'English'], ['es', 'Español'], ['et', 'Eesti'], ['fi', 'Suomi'],
+      ['fr', 'Français'], ['hu', 'Magyar'], ['it', 'Italiano'], ['lt', 'Lietuvių'], ['lv', 'Latviešu'],
+      ['nl', 'Nederlands'], ['no', 'Norsk bokmål'], ['pl', 'Polski'], ['pt_PT', 'Português (Portugal)'],
+      ['ro', 'Română'], ['sk', 'Slovenčina'], ['sv', 'Svenska'], ['uk', 'Українська']]);
   assert.equal(select.value, 'system');
   select.value = 'en';
   await select.dispatch('change');
@@ -849,6 +851,24 @@ test('the address row opens viewing while the refresh timestamp keeps its refres
   assert.equal(p.navigation[1].type, 'view-address');
   assert.equal(p.navigation[1].addressId, 'fixture');
   assert.equal(p.closed, true);
+});
+
+test('refresh tooltip and accessible label use the selected language, including Crimean Tatar date names', async () => {
+  const observedAt = Date.UTC(2026, 10, 19, 9, 7);
+  const p = await popup({ unavailable: true, observedAt, uiLocale: 'uk', interfaceLanguage: 'crh' });
+  const refresh = () => addressCards(p)[0].children[0].children[2].children[0];
+  assert.match(refresh().title, /^Yañartıldı: 19 noyabr 2026, \d{2}:\d{2}$/);
+  assert.match(refresh().title, /\d{2}:\d{2}/);
+  assert.doesNotMatch(refresh().title, /листопада|November|Оновлено| at /);
+  assert.ok(refresh().getAttribute('aria-label').includes(refresh().title));
+  assert.equal(refresh().children[1].dateTime, new Date(observedAt).toISOString());
+  const select = p.elements.get('interface-language');
+  select.value = 'en';
+  await select.dispatch('change');
+  assert.match(refresh().title, /^Updated: November 19, 2026/);
+  select.value = 'crh';
+  await select.dispatch('change');
+  assert.match(refresh().title, /^Yañartıldı: 19 noyabr 2026, \d{2}:\d{2}$/);
 });
 
 test('queue records without a retrieval timestamp keep an available refresh action', async () => {

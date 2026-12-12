@@ -67,11 +67,11 @@ function inlineCss(source, from = root) {
   });
 }
 
-function previewHtml({ history = false } = {}) {
+function previewHtml({ history = false, interfaceLanguage = 'uk', uiLocale = 'uk', preferredLanguages = [uiLocale], observedAt } = {}) {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' }).format(new Date());
   const shift = days => new Date(Date.parse(today + 'T12:00:00Z') + days * 86400000).toISOString().slice(0, 10);
   const day = { date: today, lines: [[[60, 120], [240, 360]]] };
-  const data = { interfaceLanguage: 'uk', autoClosePopups: true, scheduleData: fixtureState([
+  const data = { interfaceLanguage, autoClosePopups: true, scheduleData: fixtureState([
     { id: 'fixture-1', region: 'krem', city: 'Обухів', street: 'Миру', house: '12 А', queue: '4.1', ...(history ? { schedules: {
       [today]: day,
       [shift(-1)]: { date: shift(-1), queue: '4.2', lines: [[[60, 120]]] },
@@ -80,10 +80,17 @@ function previewHtml({ history = false } = {}) {
     { id: 'fixture-2', region: 'krem', city: 'Обухів', street: 'Київська', house: '7', queue: '4.1', schedule: day },
     { id: 'fixture-3', region: 'oem', city: 'Одеса', street: 'Миру', house: '25' }
   ]) };
+  if (observedAt !== undefined) {
+    for (const archive of Object.values(data.scheduleData.archives)) {
+      for (const versions of Object.values(archive.days)) {
+        for (const version of versions) version.observedAt = observedAt;
+      }
+    }
+  }
   const inline = source => '<script>' + source.replace(/<\/script/gi, '<\\/script') + '</script>';
   let html = read('popup.html').replace('<head>', '<head>\n<base href="' + pathToFileURL(root + '/').href + '">');
   html = html.replace('  <script src="i18n-catalogs.js" defer></script>',
-    () => inline('(' + installFixture.toString() + ')(' + JSON.stringify(data) + ',' + JSON.stringify(JSON.parse(read('manifest.json')).version) + ');\n' + i18nFixtureSource()));
+    () => inline('(' + installFixture.toString() + ')(' + JSON.stringify(data) + ',' + JSON.stringify(JSON.parse(read('manifest.json')).version) + ');\n' + i18nFixtureSource(uiLocale, {}, preferredLanguages)));
   html = html.replace('  <script src="i18n.js" defer></script>', '');
   html = html.replace('  <script src="ui/sharing.js" defer></script>', () => inline(read('ui/sharing.js')
     .replace("import('../schedule-sharing.mjs')", 'import(' + JSON.stringify(moduleUrl('schedule-sharing.mjs')) + ')')));

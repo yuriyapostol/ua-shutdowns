@@ -829,7 +829,7 @@
   },
   "settings_language_system_option": {
     "message": "Taal van de browser",
-    "description": "Standaardoptie die de Chrome-taal volgt en bij niet-ondersteunde talen Engels gebruikt."
+    "description": "Automatische standaardkeuze: de eerste ondersteunde voorkeurstaal van de browser, daarna de interfacetaal van Chrome en Engels."
   },
   "settings_popup_closing_checkbox": {
     "message": "Pop-ups automatisch sluiten",

@@ -829,7 +829,7 @@
   },
   "settings_language_system_option": {
     "message": "Same as browser",
-    "description": "Default language option that follows Chrome’s interface language, with English as the fallback."
+    "description": "Default automatic choice: use the first supported preferred browser language, then Chrome’s interface-language resolution and English."
   },
   "settings_popup_closing_checkbox": {
     "message": "Automatically close popups",

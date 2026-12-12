@@ -829,7 +829,7 @@
   },
   "settings_language_system_option": {
     "message": "Comme le navigateur",
-    "description": "Section : Paramètres. Commande ou indication : « Comme le navigateur »."
+    "description": "Choix automatique par défaut : première langue préférée prise en charge du navigateur, puis langue de l’interface de Chrome et anglais."
   },
   "settings_popup_closing_checkbox": {
     "message": "Fermer automatiquement les fenêtres surgissantes",

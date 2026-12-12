@@ -1,0 +1,1058 @@
+{
+  "address_add_action": {
+    "message": "Pridėti adresą",
+    "description": "Adreso pridėjimo arba redagavimo forma. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_add_screen_title": {
+    "message": "Adreso pridėjimas",
+    "description": "Adreso pridėjimo arba redagavimo forma. Ekrano arba grupės antraštė."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "Grupės $GROUP$ grafikų archyvas bus išsaugotas be sąsajos su adresu. Archyvus galite tvarkyti nustatymuose.",
+    "description": "Adreso ištrynimo patvirtinimas. Paaiškinimas arba nurodymas naudotojui. Archyvai bendri gyvenvietei ir grupei. Rodomi dabartiniai adresai; ištrynus adresą archyvai lieka be sąsajos su juo. Kintamieji: GROUP — atjungimų grupės numeris arba grupių sąrašas.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Grafikų archyvai bus išsaugoti be sąsajos su adresu. Archyvus galite tvarkyti nustatymuose.",
+    "description": "Adreso ištrynimo patvirtinimas. Paaiškinimas arba nurodymas naudotojui. Archyvai bendri gyvenvietei ir grupei. Rodomi dabartiniai adresai; ištrynus adresą archyvai lieka be sąsajos su juo."
+  },
+  "address_delete_confirm_action": {
+    "message": "Ištrinti",
+    "description": "Adreso ištrynimo patvirtinimas. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Ištrinti adresą „$ADDRESS$“ iš sąrašo?",
+    "description": "Adreso ištrynimo patvirtinimas. Klausimas prieš patvirtinant pakeitimą. Kintamieji: ADDRESS — visas adresas.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Nepavyko ištrinti adreso. Bandykite dar kartą.",
+    "description": "Adreso ištrynimo patvirtinimas. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Adresas ištrintas. Grupių archyvai išsaugoti.",
+    "description": "Adreso ištrynimo patvirtinimas. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "address_delete_screen_title": {
+    "message": "Adreso ištrynimas",
+    "description": "Adreso ištrynimo patvirtinimas. Ekrano arba grupės antraštė."
+  },
+  "address_edit_conflict": {
+    "message": "Adresas pakeistas kitame lange. Iš naujo atverkite jį redaguoti.",
+    "description": "Adreso pridėjimo arba redagavimo forma. Klaidos arba netinkamų duomenų pranešimas. Pasenęs redagavimas neturi perrašyti naujesnių duomenų iš kito lango."
+  },
+  "address_edit_screen_title": {
+    "message": "Adreso redagavimas",
+    "description": "Adreso pridėjimo arba redagavimo forma. Ekrano arba grupės antraštė."
+  },
+  "address_form_building_label": {
+    "message": "Namas",
+    "description": "Adreso pridėjimo arba redagavimo forma. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_form_building_placeholder": {
+    "message": "Įveskite namo numerį",
+    "description": "Adreso pridėjimo arba redagavimo forma. Užuomina tuščiame lauke arba nepasirinktame sąrašo elemente."
+  },
+  "address_form_city_label": {
+    "message": "Miestas / gyvenvietė",
+    "description": "Adreso pridėjimo arba redagavimo forma. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_form_city_placeholder": {
+    "message": "Įveskite gyvenvietę",
+    "description": "Adreso pridėjimo arba redagavimo forma. Užuomina tuščiame lauke arba nepasirinktame sąrašo elemente."
+  },
+  "address_form_delete_action": {
+    "message": "Ištrinti adresą",
+    "description": "Adreso pridėjimo arba redagavimo forma. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_form_language_hint": {
+    "message": "Adresą įveskite ukrainiečių kalba, kaip DTEK svetainėje, neatsižvelgdami į sąsajos kalbą. Kitaip adresas nebus rastas.",
+    "description": "Adreso pridėjimo arba redagavimo forma. Paaiškinimas arba nurodymas naudotojui. Adresą būtina įvesti ukrainiečių kalba kaip DTEK svetainėje, kitaip jis nebus rastas."
+  },
+  "address_form_region_not_selected": {
+    "message": "Nepasirinkta",
+    "description": "Adreso pridėjimo arba redagavimo forma. Šiame kontekste rodomas tekstas."
+  },
+  "address_form_region_placeholder": {
+    "message": "Pasirinkite padalinį",
+    "description": "Adreso pridėjimo arba redagavimo forma. Užuomina tuščiame lauke arba nepasirinktame sąrašo elemente."
+  },
+  "address_form_regional_operator_label": {
+    "message": "DTEK regioninis padalinys",
+    "description": "Adreso pridėjimo arba redagavimo forma. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_form_save_action": {
+    "message": "Išsaugoti adresą",
+    "description": "Adreso pridėjimo arba redagavimo forma. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_form_street_label": {
+    "message": "Gatvė",
+    "description": "Adreso pridėjimo arba redagavimo forma. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_form_street_placeholder": {
+    "message": "Įveskite gatvės pavadinimą",
+    "description": "Adreso pridėjimo arba redagavimo forma. Užuomina tuščiame lauke arba nepasirinktame sąrašo elemente."
+  },
+  "address_identity_after": {
+    "message": "Po pakeitimo",
+    "description": "Adreso patikslinimo arba vietos keitimo patvirtinimas. Šiame kontekste rodomas tekstas."
+  },
+  "address_identity_before": {
+    "message": "Prieš pakeitimą",
+    "description": "Adreso patikslinimo arba vietos keitimo patvirtinimas. Šiame kontekste rodomas tekstas."
+  },
+  "address_identity_correction": {
+    "message": "Tikslinu adresą",
+    "description": "Adreso patikslinimo arba vietos keitimo patvirtinimas. Šiame kontekste rodomas tekstas."
+  },
+  "address_identity_explanation": {
+    "message": "Patikslinimas išsaugo adreso istoriją. Kitai vietai istorija pradedama iš naujo, o ankstesni grupių archyvai lieka nustatymuose.",
+    "description": "Adreso patikslinimo arba vietos keitimo patvirtinimas. Paaiškinimas arba nurodymas naudotojui. Archyvai bendri gyvenvietei ir grupei. Rodomi dabartiniai adresai; ištrynus adresą archyvai lieka be sąsajos su juo."
+  },
+  "address_identity_question": {
+    "message": "Tikslinate adresą ar keičiate vietą?",
+    "description": "Adreso patikslinimo arba vietos keitimo patvirtinimas. Klausimas prieš patvirtinant pakeitimą."
+  },
+  "address_identity_replacement": {
+    "message": "Tai kita vieta",
+    "description": "Adreso patikslinimo arba vietos keitimo patvirtinimas. Šiame kontekste rodomas tekstas."
+  },
+  "address_identity_title": {
+    "message": "Adreso keitimas",
+    "description": "Adreso patikslinimo arba vietos keitimo patvirtinimas. Ekrano arba grupės antraštė."
+  },
+  "address_last_updated": {
+    "message": "Atnaujinta: $TIME$",
+    "description": "Adreso kortelė pagrindiniame sąraše. Šiame kontekste rodomas tekstas. Naujausias adreso grafikų gavimo laikas, nepriklausantis nuo pasirinktos datos. Kintamieji: TIME — lokalizuota data ir laikas.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Neatnaujinta",
+    "description": "Adreso kortelė pagrindiniame sąraše. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Redaguoti: $ADDRESS$",
+    "description": "Adreso kortelė pagrindiniame sąraše. Lauko arba prieinamas pavadinimas ekrano skaitytuvams. Kintamieji: ADDRESS — visas adresas.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Redaguoti adresą",
+    "description": "Adreso kortelė pagrindiniame sąraše. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_list_empty_hint": {
+    "message": "Pridėkite adresą ir stebėkite elektros atjungimų grafiką.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "address_list_load_error": {
+    "message": "Nepavyko įkelti adresų. Uždarykite ir vėl atverkite langą, kad bandytumėte dar kartą.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Atverti grafiką",
+    "description": "Adreso kortelė pagrindiniame sąraše. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_list_outage_group_label": {
+    "message": "Grupė $GROUP$",
+    "description": "Adreso kortelė pagrindiniame sąraše. Lauko arba prieinamas pavadinimas ekrano skaitytuvams. Grupė reiškia DTEK elektros atjungimų grupę, pavyzdžiui, 5.2, o ne laukiančiųjų eilę. Kintamieji: GROUP — atjungimų grupės numeris arba grupių sąrašas.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_outage_group_unknown": {
+    "message": "Grupė nežinoma",
+    "description": "Adreso kortelė pagrindiniame sąraše. Būsenos pranešimas arba veiksmo rezultatas. Grupė reiškia DTEK elektros atjungimų grupę, pavyzdžiui, 5.2, o ne laukiančiųjų eilę."
+  },
+  "address_list_select_region_action": {
+    "message": "Pasirinkti regioną",
+    "description": "Adreso kortelė pagrindiniame sąraše. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_list_storage_read_error": {
+    "message": "Nepavyko perskaityti adresų sąrašo.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Patikslinkite padalinį",
+    "description": "Adreso kortelė pagrindiniame sąraše. Ekrano arba grupės antraštė."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Anksčiau išsaugotam adresui reikia pasirinkti regioną.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "address_navigation_open_error": {
+    "message": "Nepavyko atverti grafiko.",
+    "description": "Adreso atvėrimas arba grįžimas tarp ekranų. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Pirmiausia pasirinkite šio adreso regioną.",
+    "description": "Adreso atvėrimas arba grįžimas tarp ekranų. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Adresas kortelėje pakeistas.",
+    "description": "Adreso atvėrimas arba grįžimas tarp ekranų. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_open_schedule_pending": {
+    "message": "Atveriamas grafikas…",
+    "description": "Adreso kortelė pagrindiniame sąraše. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Nepavyko atverti grafiko. Bandykite dar kartą.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_refresh_action": {
+    "message": "Atnaujinti grafiką",
+    "description": "Adreso kortelė pagrindiniame sąraše. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Adresas jau ištrintas.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_save_duplicate_error": {
+    "message": "Šis adresas jau pridėtas.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_save_error": {
+    "message": "Nepavyko išsaugoti adreso.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_save_pending": {
+    "message": "Išsaugoma…",
+    "description": "Adreso kortelė pagrindiniame sąraše. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "address_save_success": {
+    "message": "Adresas išsaugotas.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "address_setup_not_found": {
+    "message": "Adresas svetainėje nerastas. Patikrinkite gyvenvietę, gatvę ir namą.",
+    "description": "Adreso pridėjimo arba redagavimo forma. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_setup_open_action": {
+    "message": "Atverti",
+    "description": "Adreso pridėjimo arba redagavimo forma. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_setup_open_hint": {
+    "message": "Atverkite regiono „$REGION$“ DTEK svetainę, kad gautumėte duomenis.",
+    "description": "Adreso pridėjimo arba redagavimo forma. Paaiškinimas arba nurodymas naudotojui. Kintamieji: REGION — išverstas regiono pavadinimas.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Išsaugoti ir gauti grafiką",
+    "description": "Adreso pridėjimo arba redagavimo forma. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_setup_saved_retry": {
+    "message": "Adresas išsaugotas, bet nepavyko atverti grafiko. Norėdami bandyti dar kartą, spustelėkite atnaujinimo piktogramą prie adreso.",
+    "description": "Adreso pridėjimo arba redagavimo forma. Šiame kontekste rodomas tekstas."
+  },
+  "address_setup_unavailable": {
+    "message": "Nepavyko susisiekti su DTEK svetaine. Bandykite ją atverti dar kartą.",
+    "description": "Adreso pridėjimo arba redagavimo forma. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Adreso įrašas sugadintas.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_validation_fields_required": {
+    "message": "Įveskite gyvenvietę, gatvę ir namo numerį.",
+    "description": "Adreso pridėjimo arba redagavimo forma. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_validation_region_required": {
+    "message": "Pasirinkite regioninį padalinį.",
+    "description": "Adreso pridėjimo arba redagavimo forma. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_website_load_error": {
+    "message": "Nepavyko įkelti adreso.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "application_loading_status": {
+    "message": "Įkeliama…",
+    "description": "Pradinis adresų ir nustatymų įkėlimas. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "archive_back": {
+    "message": "Atgal",
+    "description": "Grafikų archyvų tvarkymas. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "archive_counts": {
+    "message": "Dienų: $DAYS$\nĮrašų: $RECORDS$",
+    "description": "Grafikų archyvų tvarkymas. Šiame kontekste rodomas tekstas. Dvi eilutės: skirtingų datų skaičius ir bendras išsaugotų versijų skaičius. Kintamieji: DAYS — skirtingų dienų skaičius; RECORDS — įrašų arba versijų skaičius.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Ištrinti grafikų archyvą",
+    "description": "Grafikų archyvų tvarkymas. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "archive_delete_error": {
+    "message": "Nepavyko ištrinti archyvo. Bandykite dar kartą.",
+    "description": "Grafikų archyvų tvarkymas. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "archive_delete_warning": {
+    "message": "Grafikai taip pat bus ištrinti iš visų susietų adresų istorijos. Šio veiksmo negalima atšaukti.",
+    "description": "Grafikų archyvų tvarkymas. Įspėjimas prieš neatšaukiamą veiksmą."
+  },
+  "archive_deleted": {
+    "message": "Grafikų archyvas ištrintas.",
+    "description": "Grafikų archyvų tvarkymas. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "archive_linked_addresses": {
+    "message": "Susietų adresų: $COUNT$",
+    "description": "Grafikų archyvų tvarkymas. Šiame kontekste rodomas tekstas. Kintamieji: COUNT — adresų skaičius.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Gauta: $TIME$",
+    "description": "Grafikų archyvų tvarkymas. Šiame kontekste rodomas tekstas. Pirmojo versijos gavimo laikas; nerodomas importuotoms versijoms, kurių laikas nežinomas. Kintamieji: TIME — lokalizuota data ir laikas.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Variantas $NUMBER$",
+    "description": "Grafikų archyvų tvarkymas. Šiame kontekste rodomas tekstas. Kintamieji: NUMBER — varianto eilės numeris.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Grafikų archyvai susieti su gyvenvietėmis ir grupėmis. Adresai archyvuose nesaugomi; čia rodomi tik dabartiniai adresai.",
+    "description": "Grafikų archyvų tvarkymas. Paaiškinimas arba nurodymas naudotojui. Archyvai bendri gyvenvietei ir grupei. Rodomi dabartiniai adresai; ištrynus adresą archyvai lieka be sąsajos su juo."
+  },
+  "archives_empty": {
+    "message": "Išsaugotų grafikų nėra.",
+    "description": "Grafikų archyvų tvarkymas. Šiame kontekste rodomas tekstas."
+  },
+  "archives_title": {
+    "message": "Grafikų archyvai",
+    "description": "Grafikų archyvų tvarkymas. Ekrano arba grupės antraštė."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Grafiko datos pasirinkimas",
+    "description": "Datos pasirinkimo kalendorius. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Mėnesio dienos",
+    "description": "Datos pasirinkimo kalendorius. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_calendar_month_label": {
+    "message": "Mėnuo",
+    "description": "Datos pasirinkimo kalendorius. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Kitas mėnuo",
+    "description": "Datos pasirinkimo kalendorius. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Kiti metai",
+    "description": "Datos pasirinkimo kalendorius. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_calendar_open_action": {
+    "message": "Atverti kalendorių",
+    "description": "Datos pasirinkimo kalendorius. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Ankstesnis mėnuo",
+    "description": "Datos pasirinkimo kalendorius. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Ankstesni metai",
+    "description": "Datos pasirinkimo kalendorius. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_calendar_year_label": {
+    "message": "Metai",
+    "description": "Datos pasirinkimo kalendorius. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_input_accessible_label": {
+    "message": "Grafiko data",
+    "description": "Grafiko datos laukas ir datų naršymas. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_input_invalid_error": {
+    "message": "Įveskite tinkamą datą formatu $DATE_FORMAT$.",
+    "description": "Grafiko datos laukas ir datų naršymas. Klaidos arba netinkamų duomenų pranešimas. Kintamieji: DATE_FORMAT — numatytas datos formatas.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Kita diena",
+    "description": "Grafiko datos laukas ir datų naršymas. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_previous_day_action": {
+    "message": "Ankstesnė diena",
+    "description": "Grafiko datos laukas ir datų naršymas. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_shortcut_other": {
+    "message": "datai",
+    "description": "Spartusis datos pasirinkimas virš adresų sąrašo. Šiame kontekste rodomas tekstas."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Pasirinkti kitą datą kalendoriuje",
+    "description": "Spartusis datos pasirinkimas virš adresų sąrašo. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_shortcut_today": {
+    "message": "šiandienai",
+    "description": "Spartusis datos pasirinkimas virš adresų sąrašo. Šiame kontekste rodomas tekstas."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "rytojui",
+    "description": "Spartusis datos pasirinkimas virš adresų sąrašo. Šiame kontekste rodomas tekstas."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Spartusis datos pasirinkimas",
+    "description": "Spartusis datos pasirinkimas virš adresų sąrašo. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "arba kitai ",
+    "description": "Spartusis datos pasirinkimas virš adresų sąrašo. Šiame kontekste rodomas tekstas. Išsaugokite galinį tarpą, jei jo reikia mygtukams sujungti į natūralų sakinį."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "",
+    "description": "Antraštę tęsiančios datos frazės pradžia. Lietuvių kalboje papildomo žodžio nereikia; tuščias tekstas yra sąmoningas, o ne trūkstamas vertimas."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Donecko elektros tinklai",
+    "description": "DTEK regioninio operatoriaus pavadinimas sąsajoje. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Dnipro elektros tinklai",
+    "description": "DTEK regioninio operatoriaus pavadinimas sąsajoje. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Kyjivo elektros tinklai",
+    "description": "DTEK regioninio operatoriaus pavadinimas sąsajoje. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Kyjivo regioniniai elektros tinklai",
+    "description": "DTEK regioninio operatoriaus pavadinimas sąsajoje. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Odesos elektros tinklai",
+    "description": "DTEK regioninio operatoriaus pavadinimas sąsajoje. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_dem_name": {
+    "message": "Donecko sritis",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_dem_short": {
+    "message": "Donecko sr.",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Dnipropetrovsko sritis",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Dnipropetrovsko sr.",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kyjivas",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kyjivas",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_krem_name": {
+    "message": "Kyjivo sritis",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_krem_short": {
+    "message": "Kyjivo sr.",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_oem_name": {
+    "message": "Odesos sritis",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "dtek_region_oem_short": {
+    "message": "Odesos sr.",
+    "description": "Regiono pavadinimas; išsaugotos ukrainietiškos adresų reikšmės nekeičiamos. Šiame kontekste rodomas tekstas."
+  },
+  "extension_description": {
+    "message": "Gaukite, peržiūrėkite ir bendrinkite DTEK elektros atjungimų grafikus savo adresams.",
+    "description": "Chrome Web Store ir plėtinių tvarkymo puslapis. Paaiškinimas arba nurodymas naudotojui. Pavadinimas iki 75 ženklų, aprašas iki 132. Išsaugokite UA Shutdowns ir DTEK prekių ženklus."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — DTEK elektros atjungimų grafikai",
+    "description": "Chrome Web Store ir plėtinių tvarkymo puslapis. Šiame kontekste rodomas tekstas. Pavadinimas iki 75 ženklų, aprašas iki 132. Išsaugokite UA Shutdowns ir DTEK prekių ženklus."
+  },
+  "footer_github_project_link": {
+    "message": "Projektas „GitHub“",
+    "description": "Plėtinio lango poraštė. Nuoroda į dokumentaciją arba projektą."
+  },
+  "home_screen_title": {
+    "message": "Elektros atjungimų grafikas",
+    "description": "Pagrindinio ekrano antraštė su datos pasirinkimu sudaro vieną frazę: «Elektros atjungimų grafikas šiandienai, rytojui arba kitai datai». Nekartokite žodžio Grafikas kaip atskiros etiketės."
+  },
+  "locale_date_day_token": {
+    "message": "DD",
+    "description": "Kalbos metaduomenys; ne sąsajos sakinys. Šiame kontekste rodomas tekstas. Dienos, mėnesio arba keturženklio metų skaičiaus raidės formato užuominoje, be skirtukų."
+  },
+  "locale_date_month_token": {
+    "message": "MM",
+    "description": "Kalbos metaduomenys; ne sąsajos sakinys. Šiame kontekste rodomas tekstas. Dienos, mėnesio arba keturženklio metų skaičiaus raidės formato užuominoje, be skirtukų."
+  },
+  "locale_date_year_token": {
+    "message": "MMMM",
+    "description": "Kalbos metaduomenys; ne sąsajos sakinys. Šiame kontekste rodomas tekstas. Dienos, mėnesio arba keturženklio metų skaičiaus raidės formato užuominoje, be skirtukų."
+  },
+  "locale_format": {
+    "message": "lt-LT",
+    "description": "Kalbos metaduomenys; ne sąsajos sakinys. Šiame kontekste rodomas tekstas. BCP 47 kalbos žyma: locale_language atitinka katalogą, o locale_format nustato numatytąjį regioninį formatą."
+  },
+  "locale_language": {
+    "message": "lt",
+    "description": "Kalbos metaduomenys; ne sąsajos sakinys. Šiame kontekste rodomas tekstas. BCP 47 kalbos žyma: locale_language atitinka katalogą, o locale_format nustato numatytąjį regioninį formatą."
+  },
+  "locale_native_name": {
+    "message": "Lietuvių",
+    "description": "Kalbos metaduomenys; ne sąsajos sakinys. Šiame kontekste rodomas tekstas."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Kalbos metaduomenys; ne sąsajos sakinys. Šiame kontekste rodomas tekstas. Atsarginė pirmoji savaitės diena, jei Intl jos nepateikia: 0 sekmadienis, 1 pirmadienis, iki 6 šeštadienio."
+  },
+  "locality_ambiguous": {
+    "message": "Rastos kelios gyvenvietės tuo pačiu pavadinimu. Patikslinkite jį, pavyzdžiui, pridėkite rajoną.",
+    "description": "Adreso pridėjimo arba redagavimo forma. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Grįžti į adreso redagavimą",
+    "description": "Adreso atvėrimas arba grįžimas tarp ekranų. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "navigation_back_to_home": {
+    "message": "Į pradžią",
+    "description": "Adreso atvėrimas arba grįžimas tarp ekranų. Šiame kontekste rodomas tekstas."
+  },
+  "popup_offer_description": {
+    "message": "DTEK svetainėje aptiktas puslapį uždengiantis iškylantysis langas. Įjungti automatinį tokių langų uždarymą?",
+    "description": "Pasiūlymas automatiškai uždaryti iškylančiuosius langus. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Neįjungti",
+    "description": "Pasiūlymas automatiškai uždaryti iškylančiuosius langus. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "popup_offer_enable_action": {
+    "message": "Įjungti",
+    "description": "Pasiūlymas automatiškai uždaryti iškylančiuosius langus. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Atsisakius pasiūlysime dar kartą ne anksčiau kaip po mėnesio. Ši parinktis taip pat pasiekiama nustatymuose.",
+    "description": "Pasiūlymas automatiškai uždaryti iškylančiuosius langus. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Nepavyko išsaugoti atsakymo. Bandykite dar kartą.",
+    "description": "Pasiūlymas automatiškai uždaryti iškylančiuosius langus. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "popup_offer_screen_title": {
+    "message": "Automatinis grafiką uždengiančių langų uždarymas",
+    "description": "Pasiūlymas automatiškai uždaryti iškylančiuosius langus. Ekrano arba grupės antraštė."
+  },
+  "schedule_archive_read_error": {
+    "message": "Nepavyko perskaityti grafikų archyvo.",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Atjungimai $DATE$",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Lauko arba prieinamas pavadinimas ekrano skaitytuvams. Kintamieji: DATE — lokalizuota data.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Nepavyko išsaugoti grupės.",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Klaidos arba netinkamų duomenų pranešimas. Grupė reiškia DTEK elektros atjungimų grupę, pavyzdžiui, 5.2, o ne laukiančiųjų eilę."
+  },
+  "schedule_history_date_missing": {
+    "message": "Grafikas neišsaugotas",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Klaidos arba netinkamų duomenų pranešimas. Grafiko nebuvimas nereiškia, kad nėra atjungimų. Praeities datai nėra išsaugoto grafiko; dabartinei arba būsimai datai jis dar negautas."
+  },
+  "schedule_no_outages": {
+    "message": "Atjungimų nėra",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Šiame kontekste rodomas tekstas. Grafiko nebuvimas nereiškia, kad nėra atjungimų. Praeities datai nėra išsaugoto grafiko; dabartinei arba būsimai datai jis dar negautas."
+  },
+  "schedule_refresh_error": {
+    "message": "Nepavyko atnaujinti grafikų. Bandykite iš naujo atverti plėtinį.",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Grafikas negautas",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Šiame kontekste rodomas tekstas. Grafiko nebuvimas nereiškia, kad nėra atjungimų. Praeities datai nėra išsaugoto grafiko; dabartinei arba būsimai datai jis dar negautas."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Bendrinti $DATE$ grafiką: $ADDRESS$",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Lauko arba prieinamas pavadinimas ekrano skaitytuvams. Kintamieji: DATE — lokalizuota data; ADDRESS — visas adresas.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Kopijuoti atjungimų grafiką",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "schedule_share_copy_error": {
+    "message": "Nepavyko nukopijuoti grafiko. Bandykite dar kartą.",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "schedule_share_copy_success": {
+    "message": "Grafikas nukopijuotas.",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "schedule_share_date_text": {
+    "message": "$YEAR$ m. $MONTH$ $DAY$ d., $WEEKDAY$",
+    "description": "Į sakinį apie atjungimus įterpta data. WEEKDAY yra laiko aplinkybės galininkas, MONTH mėnesio kilmininkas, DAY diena, YEAR metai. Trumpame variante metų nėra. Išsaugokite visus kintamųjų apibrėžimus, įskaitant nenaudojamą FULL_DATE.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Nuskaitykite QR kodą telefono kamera, kad gautumėte grafiko tekstą.",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Nuskaitykite, kad gautumėte grafiko tekstą.",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Įveskite tekstą, kad sukurtumėte QR kodą.",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "Kuriamas QR kodas…",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "Nepavyko sukurti QR kodo. Naudokite kopijavimo mygtuką.",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Grafikas dar negautas.",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "schedule_share_screen_title": {
+    "message": "Bendrinti grafiką",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Ekrano arba grupės antraštė."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Bendrinamo grafiko tekstas",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "schedule_share_text_header": {
+    "message": "Elektros atjungimai $DATE$ ($PLACE$, grupė $GROUP$):",
+    "description": "Natūrali bendrinamo teksto pradžia. Pirmiausia įvardijami elektros atjungimai, tada gramatiškai prijungiama DATE data. PLACE yra regionas ir gyvenvietė, GROUP DTEK atjungimų grupė, pavyzdžiui, 5.2.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Pasirinktai datai grafiko dar nėra",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "schedule_share_weekday_0": {
+    "message": "sekmadienį",
+    "description": "Savaitės dienos galininkas laikui nusakyti, pavyzdžiui, pirmadienį; WEEKDAY abiejuose bendrinimo šablonuose."
+  },
+  "schedule_share_weekday_1": {
+    "message": "pirmadienį",
+    "description": "Savaitės dienos galininkas laikui nusakyti, pavyzdžiui, pirmadienį; WEEKDAY abiejuose bendrinimo šablonuose."
+  },
+  "schedule_share_weekday_2": {
+    "message": "antradienį",
+    "description": "Savaitės dienos galininkas laikui nusakyti, pavyzdžiui, pirmadienį; WEEKDAY abiejuose bendrinimo šablonuose."
+  },
+  "schedule_share_weekday_3": {
+    "message": "trečiadienį",
+    "description": "Savaitės dienos galininkas laikui nusakyti, pavyzdžiui, pirmadienį; WEEKDAY abiejuose bendrinimo šablonuose."
+  },
+  "schedule_share_weekday_4": {
+    "message": "ketvirtadienį",
+    "description": "Savaitės dienos galininkas laikui nusakyti, pavyzdžiui, pirmadienį; WEEKDAY abiejuose bendrinimo šablonuose."
+  },
+  "schedule_share_weekday_5": {
+    "message": "penktadienį",
+    "description": "Savaitės dienos galininkas laikui nusakyti, pavyzdžiui, pirmadienį; WEEKDAY abiejuose bendrinimo šablonuose."
+  },
+  "schedule_share_weekday_6": {
+    "message": "šeštadienį",
+    "description": "Savaitės dienos galininkas laikui nusakyti, pavyzdžiui, pirmadienį; WEEKDAY abiejuose bendrinimo šablonuose."
+  },
+  "schedule_storage_save_error": {
+    "message": "Nepavyko išsaugoti grafiko.",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "schedule_supply_line_label": {
+    "message": "Linija $LINE$",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Lauko arba prieinamas pavadinimas ekrano skaitytuvams. Linija reiškia atskirą pastato elektros tiekimo liniją. Kintamieji: LINE — maitinimo linijos numeris.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "Šio adreso grupė svetainėje dar nepatvirtinta.",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Šiame kontekste rodomas tekstas."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Netinkami grafikai.",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "schedule_validation_group_error": {
+    "message": "Netinkama grupė.",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Klaidos arba netinkamų duomenų pranešimas. Grupė reiškia DTEK elektros atjungimų grupę, pavyzdžiui, 5.2, o ne laukiančiųjų eilę."
+  },
+  "schedule_validation_single_error": {
+    "message": "Netinkamas grafikas.",
+    "description": "Elektros atjungimų grafikas ir jo saugojimas. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Senesni duomenys automatiškai ištrinami be galimybės atkurti.",
+    "description": "Plėtinio nustatymai. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Įveskite sveiką dienų skaičių, ne mažesnį kaip 1.",
+    "description": "Plėtinio nustatymai. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "settings_archive_retention_label": {
+    "message": "Archyvų saugojimo trukmė (dienomis)",
+    "description": "Plėtinio nustatymai. Lauko arba prieinamas pavadinimas ekrano skaitytuvams. Numatytasis archyvų saugojimas — 365 dienos; automatinis atnaujinimas įjungtas kas 30 minučių. Tik teigiami sveikieji skaičiai."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Kiekvieno adreso laikas skaičiuojamas nuo paskutinio atnaujinimo.",
+    "description": "Plėtinio nustatymai. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Atnaujinimo intervalas (minutėmis)",
+    "description": "Plėtinio nustatymai. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Įveskite sveiką skaičių nuo 1 iki 1440 minučių.",
+    "description": "Plėtinio nustatymai. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Automatiškai atnaujinti grafikus",
+    "description": "Plėtinio nustatymai. Lauko arba prieinamas pavadinimas ekrano skaitytuvams. Numatytasis archyvų saugojimas — 365 dienos; automatinis atnaujinimas įjungtas kas 30 minučių. Tik teigiami sveikieji skaičiai."
+  },
+  "settings_language_label": {
+    "message": "Sąsajos kalba",
+    "description": "Plėtinio nustatymai. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "settings_language_system_option": {
+    "message": "Kaip naršyklėje",
+    "description": "Numatytasis automatinis pasirinkimas: pirmoji palaikoma pageidaujama naršyklės kalba, tada Chrome sąsajos kalba ir anglų kalba."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Automatiškai uždaryti iškylančiuosius langus",
+    "description": "Plėtinio nustatymai. Šiame kontekste rodomas tekstas."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Automatinis iškylančiųjų langų uždarymas įjungtas.",
+    "description": "Plėtinio nustatymai. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "settings_save_error": {
+    "message": "Nepavyko išsaugoti nustatymų. Bandykite dar kartą.",
+    "description": "Plėtinio nustatymai. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "settings_save_success": {
+    "message": "Nustatymai išsaugoti.",
+    "description": "Plėtinio nustatymai. Būsenos pranešimas arba veiksmo rezultatas."
+  },
+  "settings_screen_title": {
+    "message": "Nustatymai",
+    "description": "Plėtinio nustatymai. Ekrano arba grupės antraštė."
+  },
+  "storage_format_unsupported": {
+    "message": "Išsaugotų duomenų formatas nepalaikomas. Duomenys palikti nepakeisti.",
+    "description": "Naršyklės saugyklos duomenų tikrinimas. Klaidos arba netinkamų duomenų pranešimas. Esant nežinomai arba mišriai saugojimo schemai prieiga sustabdoma neperrašant duomenų."
+  },
+  "popup_notice_description": {
+    "message": "DTEK svetainės iškylantysis langas uždengia puslapį. Uždaryti?",
+    "description": "Pranešimas apie DTEK puslapį uždengiantį langą. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "popup_notice_checkbox": {
+    "message": "Uždaryti visus iškylančiuosius langus peržiūrint grafikus",
+    "description": "Pranešimas apie DTEK puslapį uždengiantį langą. Šiame kontekste rodomas tekstas."
+  },
+  "popup_notice_close_action": {
+    "message": "Uždaryti",
+    "description": "Pranešimas apie DTEK puslapį uždengiantį langą. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "popup_notice_close_error": {
+    "message": "Nepavyko uždaryti lango. Bandykite dar kartą.",
+    "description": "Pranešimas apie DTEK puslapį uždengiantį langą. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_city_missing": {
+    "message": "Šios gyvenvietės nėra DTEK sąraše.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas. DTEK sąrašas įkeltas, tačiau reikšmės jame nėra. Tai ne tinklo klaida."
+  },
+  "address_house_missing": {
+    "message": "Šio namo nėra DTEK sąraše.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas. DTEK sąrašas įkeltas, tačiau reikšmės jame nėra. Tai ne tinklo klaida."
+  },
+  "address_street_missing": {
+    "message": "Šios gatvės nėra DTEK sąraše.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas. DTEK sąrašas įkeltas, tačiau reikšmės jame nėra. Tai ne tinklo klaida."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Nepavyko automatiškai atnaujinti grafiko. Norėdami tęsti atnaujinimą, atverkite naują kortelę su DTEK svetaine.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "address_city_required": {
+    "message": "Įveskite gyvenvietę.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_street_required": {
+    "message": "Įveskite gatvę.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_house_required": {
+    "message": "Įveskite namo numerį.",
+    "description": "Adreso kortelė pagrindiniame sąraše. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "settings_save_action": {
+    "message": "Išsaugoti",
+    "description": "Plėtinio nustatymai. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_view_site_action": {
+    "message": "Peržiūrėti DTEK svetainėje",
+    "description": "Adreso kortelė pagrindiniame sąraše. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "help_screen_title": {
+    "message": "Žinynas",
+    "description": "Žinynas ir dokumentacijos nuorodos. Ekrano arba grupės antraštė."
+  },
+  "help_summary": {
+    "message": "Elektros atjungimų grafikai jūsų adresams: automatinis atnaujinimas iš DTEK svetainių, archyvai ir bendrinimas.",
+    "description": "Žinynas ir dokumentacijos nuorodos. Šiame kontekste rodomas tekstas."
+  },
+  "help_usage_heading": {
+    "message": "Kaip naudotis",
+    "description": "Žinynas ir dokumentacijos nuorodos. Ekrano arba grupės antraštė."
+  },
+  "help_add_hint": {
+    "message": "Spustelėkite „+“, pasirinkite padalinį ir pridėkite adresą ukrainiečių kalba.",
+    "description": "Žinynas ir dokumentacijos nuorodos. Paaiškinimas arba nurodymas naudotojui. Adresą būtina įvesti ukrainiečių kalba kaip DTEK svetainėje, kitaip jis nebus rastas."
+  },
+  "help_view_hint": {
+    "message": "Pasirinkite datą virš adresų sąrašo, kad peržiūrėtumėte norimos dienos grafiką. Išsaugotus grafikus galima peržiūrėti be interneto.",
+    "description": "Žinynas ir dokumentacijos nuorodos. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "help_update_hint": {
+    "message": "Grafikai atnaujinami automatiškai. Norėdami atnaujinti rankiniu būdu, spustelėkite piktogramą po adresu.",
+    "description": "Žinynas ir dokumentacijos nuorodos. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "help_share_hint": {
+    "message": "Spustelėkite bendrinimo mygtuką prie adreso, kad nukopijuotumėte grafiką arba perkeltumėte jį į telefoną.",
+    "description": "Žinynas ir dokumentacijos nuorodos. Paaiškinimas arba nurodymas naudotojui."
+  },
+  "help_privacy_link": {
+    "message": "Privatumas",
+    "description": "Žinynas ir dokumentacijos nuorodos. Nuoroda į dokumentaciją arba projektą. Dokumentacija prieinama tik ukrainiečių ir anglų kalbomis; nežadėkite dokumentacijos kitomis kalbomis."
+  },
+  "help_changelog_link": {
+    "message": "Pakeitimų istorija",
+    "description": "Žinynas ir dokumentacijos nuorodos. Nuoroda į dokumentaciją arba projektą. Dokumentacija prieinama tik ukrainiečių ir anglų kalbomis; nežadėkite dokumentacijos kitomis kalbomis."
+  },
+  "help_issues_link": {
+    "message": "Pranešti apie problemą",
+    "description": "Žinynas ir dokumentacijos nuorodos. Nuoroda į dokumentaciją arba projektą. Dokumentacija prieinama tik ukrainiečių ir anglų kalbomis; nežadėkite dokumentacijos kitomis kalbomis."
+  },
+  "help_links_label": {
+    "message": "Dokumentacija ir pagalba",
+    "description": "Žinynas ir dokumentacijos nuorodos. Lauko arba prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "help_guide_link": {
+    "message": "Išsami instrukcija",
+    "description": "Žinynas ir dokumentacijos nuorodos. Nuoroda į dokumentaciją arba projektą. Dokumentacija prieinama tik ukrainiečių ir anglų kalbomis; nežadėkite dokumentacijos kitomis kalbomis."
+  },
+  "help_version_text": {
+    "message": "Versija: $version$",
+    "description": "Žinynas ir dokumentacijos nuorodos. Šiame kontekste rodomas tekstas. Kintamieji: VERSION — versija iš manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "$source$ projektas pagal MIT licenciją. Kūrėjas: $developer$.",
+    "description": "Žinynas ir dokumentacijos nuorodos. Šiame kontekste rodomas tekstas. Kintamieji: SOURCE — nuoroda į kodo saugyklą; DEVELOPER — nuoroda į kūrėjo profilį.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "відкритим кодом"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Юрій Апостол"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "Atvirojo kodo",
+    "description": "Žinynas ir dokumentacijos nuorodos. Nuoroda į dokumentaciją arba projektą. Dokumentacija prieinama tik ukrainiečių ir anglų kalbomis; nežadėkite dokumentacijos kitomis kalbomis."
+  },
+  "help_developer_name": {
+    "message": "Юрій Апостол",
+    "description": "Žinynas ir dokumentacijos nuorodos. Šiame kontekste rodomas tekstas."
+  },
+  "address_menu_delete": {
+    "message": "Ištrinti",
+    "description": "Papildomų adreso veiksmų meniu. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_menu_edit": {
+    "message": "Redaguoti",
+    "description": "Papildomų adreso veiksmų meniu. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams."
+  },
+  "address_menu_move_down": {
+    "message": "Perkelti žemyn",
+    "description": "Papildomų adreso veiksmų meniu. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams. Perkelia viena pozicija tame pačiame regione. Paslėpta atitinkamai pirmajam arba paskutiniam adresui."
+  },
+  "address_menu_move_error": {
+    "message": "Nepavyko perkelti adreso. Bandykite dar kartą.",
+    "description": "Papildomų adreso veiksmų meniu. Klaidos arba netinkamų duomenų pranešimas."
+  },
+  "address_menu_move_up": {
+    "message": "Perkelti aukštyn",
+    "description": "Papildomų adreso veiksmų meniu. Mygtukas, paaiškinimas ir prieinamas pavadinimas ekrano skaitytuvams. Perkelia viena pozicija tame pačiame regione. Paslėpta atitinkamai pirmajam arba paskutiniam adresui."
+  },
+  "address_menu_title": {
+    "message": "Adreso veiksmai",
+    "description": "Papildomų adreso veiksmų meniu. Ekrano arba grupės antraštė."
+  },
+  "schedule_share_template_previous": {
+    "message": "Ankstesnis teksto šablonas",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Šiame kontekste rodomas tekstas. Teksto šablonų naršymas; paslėpta atitinkamai pirmajame arba paskutiniame šablone."
+  },
+  "schedule_share_template_next": {
+    "message": "Kitas teksto šablonas",
+    "description": "Bendrinimo ekranas su redaguojamu tekstu ir QR kodu. Šiame kontekste rodomas tekstas. Teksto šablonų naršymas; paslėpta atitinkamai pirmajame arba paskutiniame šablone."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Elektros atjungimai $DATE$:",
+    "description": "Trumpa frazė pradedama elektros atjungimais ir gramatiškai prijungta DATE data be metų; vieta ir grupė neįtraukiamos.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$MONTH$ $DAY$ d., $WEEKDAY$",
+    "description": "Į sakinį apie atjungimus įterpta data. WEEKDAY yra laiko aplinkybės galininkas, MONTH mėnesio kilmininkas, DAY diena, YEAR metai. Trumpame variante metų nėra. Išsaugokite visus kintamųjų apibrėžimus, įskaitant nenaudojamą FULL_DATE.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  }
+}

@@ -658,8 +658,8 @@
     "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Komunikat o stanie: „Harmonogram skopiowany.”."
   },
   "schedule_share_date_text": {
-    "message": "$FULL_DATE$",
-    "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „$FULL_DATE$”.",
+    "message": "$WEEKDAY$, $DAY$ $MONTH$ $YEAR$",
+    "description": "Data w zdaniu o wyłączeniach. WEEKDAY zawiera właściwy przyimek i biernik; DAY to dzień, MONTH miesiąc w dopełniaczu, YEAR rok. Krótka wersja pomija rok. Zachowaj wszystkie definicje zmiennych, również nieużywaną FULL_DATE.",
     "placeholders": {
       "full_date": {
         "content": "$1",
@@ -716,8 +716,8 @@
     "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Etykieta dostępności: „Tekst harmonogramu do udostępnienia”."
   },
   "schedule_share_text_header": {
-    "message": "Wyłączenia prądu na $DATE$ ($PLACE$, grupa $GROUP$):",
-    "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „Wyłączenia prądu na $DATE$ ($PLACE$, grupa $GROUP$):”.",
+    "message": "Wyłączenia prądu $DATE$ ($PLACE$, grupa $GROUP$):",
+    "description": "Naturalny początek udostępnianego tekstu. Najpierw nazywa wyłączenia prądu, a następnie łączy z nimi datę DATE we właściwej formie. PLACE to region i miejscowość, GROUP grupa wyłączeń DTEK, np. 5.2.",
     "placeholders": {
       "date": {
         "content": "$1",
@@ -738,32 +738,32 @@
     "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „Brak harmonogramu dla wybranej daty”."
   },
   "schedule_share_weekday_0": {
-    "message": "niedziela",
-    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
+    "message": "w niedzielę",
+    "description": "Dzień tygodnia z przyimkiem w lub we i właściwym przypadkiem, np. w niedzielę; WEEKDAY w obu szablonach."
   },
   "schedule_share_weekday_1": {
-    "message": "poniedziałek",
-    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
+    "message": "w poniedziałek",
+    "description": "Dzień tygodnia z przyimkiem w lub we i właściwym przypadkiem, np. w niedzielę; WEEKDAY w obu szablonach."
   },
   "schedule_share_weekday_2": {
-    "message": "wtorek",
-    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
+    "message": "we wtorek",
+    "description": "Dzień tygodnia z przyimkiem w lub we i właściwym przypadkiem, np. w niedzielę; WEEKDAY w obu szablonach."
   },
   "schedule_share_weekday_3": {
-    "message": "środa",
-    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
+    "message": "w środę",
+    "description": "Dzień tygodnia z przyimkiem w lub we i właściwym przypadkiem, np. w niedzielę; WEEKDAY w obu szablonach."
   },
   "schedule_share_weekday_4": {
-    "message": "czwartek",
-    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
+    "message": "w czwartek",
+    "description": "Dzień tygodnia z przyimkiem w lub we i właściwym przypadkiem, np. w niedzielę; WEEKDAY w obu szablonach."
   },
   "schedule_share_weekday_5": {
-    "message": "piątek",
-    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
+    "message": "w piątek",
+    "description": "Dzień tygodnia z przyimkiem w lub we i właściwym przypadkiem, np. w niedzielę; WEEKDAY w obu szablonach."
   },
   "schedule_share_weekday_6": {
-    "message": "sobota",
-    "description": "Wyrażenie dnia dla $WEEKDAY$ w schedule_share_date_text lub schedule_share_short_date_text; może zawierać wymagany przyimek."
+    "message": "w sobotę",
+    "description": "Dzień tygodnia z przyimkiem w lub we i właściwym przypadkiem, np. w niedzielę; WEEKDAY w obu szablonach."
   },
   "schedule_storage_save_error": {
     "message": "Nie udało się zapisać harmonogramu.",
@@ -829,7 +829,7 @@
   },
   "settings_language_system_option": {
     "message": "Jak w przeglądarce",
-    "description": "Sekcja: Ustawienia. Element sterujący lub wskazówka: „Jak w przeglądarce”."
+    "description": "Domyślny wybór automatyczny: pierwszy obsługiwany preferowany język przeglądarki, następnie język interfejsu Chrome i angielski."
   },
   "settings_popup_closing_checkbox": {
     "message": "Automatycznie zamykaj okna wyskakujące",
@@ -1020,8 +1020,8 @@
     "description": "Podpowiedź i nazwa dostępności przycisku następnego szablonu tekstu; ukryty przy ostatnim szablonie."
   },
   "schedule_share_short_text_header": {
-    "message": "Wyłączenia prądu na $DATE$:",
-    "description": "Nagłówek krótkiego harmonogramu bez miejscowości i grupy wyłączeń. DATE to zlokalizowana data bez roku.",
+    "message": "Wyłączenia prądu $DATE$:",
+    "description": "Krótka fraza zaczyna się od wyłączeń prądu i naturalnie dołącza datę DATE bez roku; miejsce i grupa są pominięte.",
     "placeholders": {
       "date": {
         "content": "$1",
@@ -1030,8 +1030,8 @@
     }
   },
   "schedule_share_short_date_text": {
-    "message": "$FULL_DATE$",
-    "description": "Data krótkiego szablonu bez roku. FULL_DATE już nie zawiera roku; WEEKDAY, DAY i MONTH pozwalają dostosować gramatykę. Nieużywane znaczniki, w tym YEAR, zachowano celowo.",
+    "message": "$WEEKDAY$, $DAY$ $MONTH$",
+    "description": "Data w zdaniu o wyłączeniach. WEEKDAY zawiera właściwy przyimek i biernik; DAY to dzień, MONTH miesiąc w dopełniaczu, YEAR rok. Krótka wersja pomija rok. Zachowaj wszystkie definicje zmiennych, również nieużywaną FULL_DATE.",
     "placeholders": {
       "full_date": {
         "content": "$1",

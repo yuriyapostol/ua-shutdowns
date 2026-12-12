@@ -1,0 +1,39 @@
+Se strømbruddsplaner for adressene dine, følg endringer og del dem med familie og venner.
+
+Med utvidelsen kan du:
+• Åpne strømbruddsplanen på DTEKs regionale nettsted og fylle ut adressen automatisk.
+• Følge endringer i utkoblingsgrupper og planer for flere adresser samtidig.
+• Oppdatere planer automatisk med det valgte intervallet.
+• Lagre hentede planer og bla gjennom arkiver etter dato uten internett.
+• Kopiere en plan som tekst og overføre den til telefonen med en QR-kode.
+• Velge å lukke sprettoppvinduer på DTEKs nettsteder som forstyrrer visningen.
+
+Nytt i 1.1.*:
+• Grensesnittet er nå tilgjengelig på 22 språk, inkludert krimtatarisk, som nettleseren ikke støtter.
+• Automatisk språkvalg tar hensyn til alle brukerens språk i nettleserinnstillingene. Hvis ingen av dem har en oversettelse, men russisk er blant dem, velges ukrainsk. Ellers velges engelsk.
+• Forbedrede formuleringer på startskjermen og i teksten for deling av planer.
+• Lagt til en adressemeny for redigering, endring av rekkefølge og sletting.
+• Lagt til en kort tekstmal for deling av planer.
+• Når nettstedet lastes inn på nytt, fylles regionens første adresse ut igjen.
+• Oppdatert utforming og forbedrede oversettelser.
+• Forbedret automatisk oppdatering av planer.
+• Lagt til innlastingsindikatorer ved oppdatering av planer og lagring av adresser.
+• Rettet tilfeller der adresseendringer ikke ble sendt til DTEKs nettsted, og et varsel om en ubekreftet utkoblingsgruppe ble stående etter lagring.
+• Kobler automatisk til en allerede åpen DTEK-side igjen etter en oppdatering av utvidelsen.
+
+Støtter DTEK i Kyiv og regionene Kyiv, Dnipropetrovsk, Odesa og Donetsk. Skriv inn adresser på ukrainsk, slik de står på DTEKs nettsted.
+
+Oppdaterte planer krever internett og en nettleser som kjører. Utvidelsen bruker DTEK-faner eller åpner en midlertidig fane i bakgrunnen. Uten internett er bare lagrede planer tilgjengelige. Manglende data betyr ikke at det ikke blir strømbrudd.
+
+Adresser, innstillinger og planer lagres i nettleseren din. Utvidelsen sender dem ikke til utvikleren og bruker verken analyseverktøy eller sporing. DTEKs nettsted behandler adressen din for å hente en plan. QR-koder opprettes lokalt, og du bestemmer når du vil dele. Arkiver lagres som standard i 365 dager; slett dem eller endre lagringstiden i innstillingene.
+
+Et uavhengig prosjekt, ikke en offisiell DTEK-utvidelse.
+
+Personvernerklæring (på engelsk):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Dokumentasjon (på engelsk):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Endringshistorikk (på engelsk):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

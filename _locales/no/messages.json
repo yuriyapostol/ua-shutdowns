@@ -1,0 +1,1058 @@
+{
+  "address_add_action": {
+    "message": "Legg til adresse",
+    "description": "Skjema for å legge til eller redigere en adresse. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_add_screen_title": {
+    "message": "Legg til adresse",
+    "description": "Skjema for å legge til eller redigere en adresse. Tittel på skjerm eller gruppe."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "Planarkivet for gruppe $GROUP$ beholdes uten tilknytning til adressen. Du kan administrere arkivene i innstillingene.",
+    "description": "Bekreftelse av sletting av adresse. Forklaring eller instruksjon til brukeren. Arkivene er felles for sted og gruppe. Gjeldende adresser vises; sletting av en adresse beholder arkivene uten tilknytning til den. Plassholdere: GROUP — nummer eller liste over strømbruddsgrupper.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Planarkivene beholdes uten tilknytning til adressen. Du kan administrere arkivene i innstillingene.",
+    "description": "Bekreftelse av sletting av adresse. Forklaring eller instruksjon til brukeren. Arkivene er felles for sted og gruppe. Gjeldende adresser vises; sletting av en adresse beholder arkivene uten tilknytning til den."
+  },
+  "address_delete_confirm_action": {
+    "message": "Slett",
+    "description": "Bekreftelse av sletting av adresse. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Vil du slette adressen «$ADDRESS$» fra listen?",
+    "description": "Bekreftelse av sletting av adresse. Spørsmål før bekreftelse av endringen. Plassholdere: ADDRESS — fullstendig adresse.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Kunne ikke slette adressen. Prøv igjen.",
+    "description": "Bekreftelse av sletting av adresse. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Adressen er slettet. Gruppearkivene er beholdt.",
+    "description": "Bekreftelse av sletting av adresse. Statusmelding eller resultat av en handling."
+  },
+  "address_delete_screen_title": {
+    "message": "Slett adresse",
+    "description": "Bekreftelse av sletting av adresse. Tittel på skjerm eller gruppe."
+  },
+  "address_edit_conflict": {
+    "message": "Adressen er endret i et annet vindu. Åpne den for redigering på nytt.",
+    "description": "Skjema for å legge til eller redigere en adresse. Feilmelding eller melding om ugyldige opplysninger. En utdatert redigering må ikke overskrive nyere opplysninger fra et annet vindu."
+  },
+  "address_edit_screen_title": {
+    "message": "Rediger adresse",
+    "description": "Skjema for å legge til eller redigere en adresse. Tittel på skjerm eller gruppe."
+  },
+  "address_form_building_label": {
+    "message": "Husnummer",
+    "description": "Skjema for å legge til eller redigere en adresse. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "address_form_building_placeholder": {
+    "message": "Skriv inn husnummer",
+    "description": "Skjema for å legge til eller redigere en adresse. Ledetekst i tomt felt eller listevalg som ikke er valgt."
+  },
+  "address_form_city_label": {
+    "message": "By / tettsted",
+    "description": "Skjema for å legge til eller redigere en adresse. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "address_form_city_placeholder": {
+    "message": "Skriv inn sted",
+    "description": "Skjema for å legge til eller redigere en adresse. Ledetekst i tomt felt eller listevalg som ikke er valgt."
+  },
+  "address_form_delete_action": {
+    "message": "Slett adresse",
+    "description": "Skjema for å legge til eller redigere en adresse. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_form_language_hint": {
+    "message": "Skriv inn adressen på ukrainsk, slik den står på DTEKs nettsted, uansett grensesnittspråk. Ellers blir ikke adressen funnet.",
+    "description": "Skjema for å legge til eller redigere en adresse. Forklaring eller instruksjon til brukeren. Adressen må skrives på ukrainsk som på DTEKs nettsted, ellers blir den ikke funnet."
+  },
+  "address_form_region_not_selected": {
+    "message": "Ikke valgt",
+    "description": "Skjema for å legge til eller redigere en adresse. Tekst som vises i denne sammenhengen."
+  },
+  "address_form_region_placeholder": {
+    "message": "Velg regionkontor",
+    "description": "Skjema for å legge til eller redigere en adresse. Ledetekst i tomt felt eller listevalg som ikke er valgt."
+  },
+  "address_form_regional_operator_label": {
+    "message": "DTEKs regionkontor",
+    "description": "Skjema for å legge til eller redigere en adresse. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "address_form_save_action": {
+    "message": "Lagre adresse",
+    "description": "Skjema for å legge til eller redigere en adresse. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_form_street_label": {
+    "message": "Gate",
+    "description": "Skjema for å legge til eller redigere en adresse. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "address_form_street_placeholder": {
+    "message": "Skriv inn gatenavn",
+    "description": "Skjema for å legge til eller redigere en adresse. Ledetekst i tomt felt eller listevalg som ikke er valgt."
+  },
+  "address_identity_after": {
+    "message": "Etter",
+    "description": "Bekreftelse av adressekorrigering eller bytte av sted. Tekst som vises i denne sammenhengen."
+  },
+  "address_identity_before": {
+    "message": "Før",
+    "description": "Bekreftelse av adressekorrigering eller bytte av sted. Tekst som vises i denne sammenhengen."
+  },
+  "address_identity_correction": {
+    "message": "Jeg korrigerer adressen",
+    "description": "Bekreftelse av adressekorrigering eller bytte av sted. Tekst som vises i denne sammenhengen."
+  },
+  "address_identity_explanation": {
+    "message": "En korrigering bevarer adressens historikk. For et annet sted starter historikken på nytt, mens tidligere gruppearkiver beholdes i innstillingene.",
+    "description": "Bekreftelse av adressekorrigering eller bytte av sted. Forklaring eller instruksjon til brukeren. Arkivene er felles for sted og gruppe. Gjeldende adresser vises; sletting av en adresse beholder arkivene uten tilknytning til den."
+  },
+  "address_identity_question": {
+    "message": "Korrigerer du adressen eller bytter du sted?",
+    "description": "Bekreftelse av adressekorrigering eller bytte av sted. Spørsmål før bekreftelse av endringen."
+  },
+  "address_identity_replacement": {
+    "message": "Dette er et annet sted",
+    "description": "Bekreftelse av adressekorrigering eller bytte av sted. Tekst som vises i denne sammenhengen."
+  },
+  "address_identity_title": {
+    "message": "Endre adresse",
+    "description": "Bekreftelse av adressekorrigering eller bytte av sted. Tittel på skjerm eller gruppe."
+  },
+  "address_last_updated": {
+    "message": "Oppdatert: $TIME$",
+    "description": "Adressekort i hovedlisten. Tekst som vises i denne sammenhengen. Nyeste hentetid blant adressens planer, uavhengig av valgt dato. Plassholdere: TIME — lokalisert dato og klokkeslett.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Ikke oppdatert",
+    "description": "Adressekort i hovedlisten. Statusmelding eller resultat av en handling."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Rediger: $ADDRESS$",
+    "description": "Adressekort i hovedlisten. Etikett eller tilgjengelig navn for skjermlesere. Plassholdere: ADDRESS — fullstendig adresse.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Rediger adresse",
+    "description": "Adressekort i hovedlisten. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "address_list_empty_hint": {
+    "message": "Legg til en adresse og følg planen for strømbrudd.",
+    "description": "Adressekort i hovedlisten. Forklaring eller instruksjon til brukeren."
+  },
+  "address_list_load_error": {
+    "message": "Kunne ikke laste inn adressene. Lukk og åpne vinduet for å prøve igjen.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Åpne plan",
+    "description": "Adressekort i hovedlisten. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_list_outage_group_label": {
+    "message": "Gruppe $GROUP$",
+    "description": "Adressekort i hovedlisten. Etikett eller tilgjengelig navn for skjermlesere. Gruppe betyr DTEKs strømbruddsgruppe, for eksempel 5.2, ikke en ventekø. Plassholdere: GROUP — nummer eller liste over strømbruddsgrupper.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_outage_group_unknown": {
+    "message": "Ukjent gruppe",
+    "description": "Adressekort i hovedlisten. Statusmelding eller resultat av en handling. Gruppe betyr DTEKs strømbruddsgruppe, for eksempel 5.2, ikke en ventekø."
+  },
+  "address_list_select_region_action": {
+    "message": "Velg region",
+    "description": "Adressekort i hovedlisten. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_list_storage_read_error": {
+    "message": "Kunne ikke lese adresselisten.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Angi regionkontor",
+    "description": "Adressekort i hovedlisten. Tittel på skjerm eller gruppe."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Du må velge en region for den tidligere lagrede adressen.",
+    "description": "Adressekort i hovedlisten. Forklaring eller instruksjon til brukeren."
+  },
+  "address_navigation_open_error": {
+    "message": "Kunne ikke åpne planen.",
+    "description": "Åpning av adresse eller tilbakegang mellom skjermer. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Velg først en region for denne adressen.",
+    "description": "Åpning av adresse eller tilbakegang mellom skjermer. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Adressen i fanen er endret.",
+    "description": "Åpning av adresse eller tilbakegang mellom skjermer. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_open_schedule_pending": {
+    "message": "Åpner plan…",
+    "description": "Adressekort i hovedlisten. Statusmelding eller resultat av en handling."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Kunne ikke åpne planen. Prøv igjen.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_refresh_action": {
+    "message": "Oppdater plan",
+    "description": "Adressekort i hovedlisten. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Adressen er allerede slettet.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_save_duplicate_error": {
+    "message": "Denne adressen er allerede lagt til.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_save_error": {
+    "message": "Kunne ikke lagre adressen.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_save_pending": {
+    "message": "Lagrer…",
+    "description": "Adressekort i hovedlisten. Statusmelding eller resultat av en handling."
+  },
+  "address_save_success": {
+    "message": "Adressen er lagret.",
+    "description": "Adressekort i hovedlisten. Statusmelding eller resultat av en handling."
+  },
+  "address_setup_not_found": {
+    "message": "Fant ikke adressen på nettstedet. Kontroller sted, gate og husnummer.",
+    "description": "Skjema for å legge til eller redigere en adresse. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_setup_open_action": {
+    "message": "Åpne",
+    "description": "Skjema for å legge til eller redigere en adresse. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_setup_open_hint": {
+    "message": "Åpne DTEKs nettsted for regionen «$REGION$» for å hente opplysningene.",
+    "description": "Skjema for å legge til eller redigere en adresse. Forklaring eller instruksjon til brukeren. Plassholdere: REGION — oversatt regionnavn.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Lagre og hent plan",
+    "description": "Skjema for å legge til eller redigere en adresse. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_setup_saved_retry": {
+    "message": "Adressen er lagret, men planen kunne ikke åpnes. Klikk på oppdateringsikonet ved adressen for å prøve igjen.",
+    "description": "Skjema for å legge til eller redigere en adresse. Tekst som vises i denne sammenhengen."
+  },
+  "address_setup_unavailable": {
+    "message": "Kunne ikke kontakte DTEKs nettsted. Prøv å åpne det igjen.",
+    "description": "Skjema for å legge til eller redigere en adresse. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Adresseoppføringen er skadet.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_validation_fields_required": {
+    "message": "Fyll inn sted, gate og husnummer.",
+    "description": "Skjema for å legge til eller redigere en adresse. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_validation_region_required": {
+    "message": "Velg et regionkontor.",
+    "description": "Skjema for å legge til eller redigere en adresse. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_website_load_error": {
+    "message": "Kunne ikke laste inn adressen.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "application_loading_status": {
+    "message": "Laster inn…",
+    "description": "Første innlasting av adresser og innstillinger. Statusmelding eller resultat av en handling."
+  },
+  "archive_back": {
+    "message": "Tilbake",
+    "description": "Administrasjon av planarkiver. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "archive_counts": {
+    "message": "Dager: $DAYS$\nOppføringer: $RECORDS$",
+    "description": "Administrasjon av planarkiver. Tekst som vises i denne sammenhengen. To linjer: antall ulike datoer og totalt antall lagrede versjoner. Plassholdere: DAYS — antall ulike dager; RECORDS — antall oppføringer eller versjoner.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Slett planarkiv",
+    "description": "Administrasjon av planarkiver. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "archive_delete_error": {
+    "message": "Kunne ikke slette arkivet. Prøv igjen.",
+    "description": "Administrasjon av planarkiver. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "archive_delete_warning": {
+    "message": "Planene slettes også fra historikken til alle tilknyttede adresser. Denne handlingen kan ikke angres.",
+    "description": "Administrasjon av planarkiver. Advarsel før en handling som ikke kan angres."
+  },
+  "archive_deleted": {
+    "message": "Planarkivet er slettet.",
+    "description": "Administrasjon av planarkiver. Statusmelding eller resultat av en handling."
+  },
+  "archive_linked_addresses": {
+    "message": "Tilknyttede adresser: $COUNT$",
+    "description": "Administrasjon av planarkiver. Tekst som vises i denne sammenhengen. Plassholdere: COUNT — antall adresser.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Hentet: $TIME$",
+    "description": "Administrasjon av planarkiver. Tekst som vises i denne sammenhengen. Tidspunktet da versjonen først ble hentet; skjult for importerte versjoner uten kjent tidspunkt. Plassholdere: TIME — lokalisert dato og klokkeslett.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Variant $NUMBER$",
+    "description": "Administrasjon av planarkiver. Tekst som vises i denne sammenhengen. Plassholdere: NUMBER — variantens løpenummer.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Planarkivene er knyttet til steder og grupper. Adresser lagres ikke i arkivene; her vises bare de gjeldende adressene.",
+    "description": "Administrasjon av planarkiver. Forklaring eller instruksjon til brukeren. Arkivene er felles for sted og gruppe. Gjeldende adresser vises; sletting av en adresse beholder arkivene uten tilknytning til den."
+  },
+  "archives_empty": {
+    "message": "Ingen lagrede planer.",
+    "description": "Administrasjon av planarkiver. Tekst som vises i denne sammenhengen."
+  },
+  "archives_title": {
+    "message": "Planarkiver",
+    "description": "Administrasjon av planarkiver. Tittel på skjerm eller gruppe."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Velg dato for planen",
+    "description": "Kalender for datovalg. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Dager i måneden",
+    "description": "Kalender for datovalg. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "date_calendar_month_label": {
+    "message": "Måned",
+    "description": "Kalender for datovalg. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Neste måned",
+    "description": "Kalender for datovalg. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Neste år",
+    "description": "Kalender for datovalg. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "date_calendar_open_action": {
+    "message": "Åpne kalender",
+    "description": "Kalender for datovalg. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Forrige måned",
+    "description": "Kalender for datovalg. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Forrige år",
+    "description": "Kalender for datovalg. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "date_calendar_year_label": {
+    "message": "År",
+    "description": "Kalender for datovalg. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "date_input_accessible_label": {
+    "message": "Dato for planen",
+    "description": "Planens datofelt og datonavigering. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "date_input_invalid_error": {
+    "message": "Skriv inn en gyldig dato i formatet $DATE_FORMAT$.",
+    "description": "Planens datofelt og datonavigering. Feilmelding eller melding om ugyldige opplysninger. Plassholdere: DATE_FORMAT — forventet datoformat.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Neste dag",
+    "description": "Planens datofelt og datonavigering. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "date_previous_day_action": {
+    "message": "Forrige dag",
+    "description": "Planens datofelt og datonavigering. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "date_shortcut_other": {
+    "message": "dato",
+    "description": "Hurtigvalg av dato over adresselisten. Tekst som vises i denne sammenhengen."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Velg en annen dato i kalenderen",
+    "description": "Hurtigvalg av dato over adresselisten. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "date_shortcut_today": {
+    "message": "i dag",
+    "description": "Hurtigvalg av dato over adresselisten. Tekst som vises i denne sammenhengen."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "i morgen",
+    "description": "Hurtigvalg av dato over adresselisten. Tekst som vises i denne sammenhengen."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Hurtigvalg av dato",
+    "description": "Hurtigvalg av dato over adresselisten. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "eller en annen ",
+    "description": "Hurtigvalg av dato over adresselisten. Tekst som vises i denne sammenhengen. Behold avsluttende mellomrom som trengs for å sette sammen knappene til en naturlig setning."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "for ",
+    "description": "Hurtigvalg av dato over adresselisten. Tekst som vises i denne sammenhengen. Behold avsluttende mellomrom som trengs for å sette sammen knappene til en naturlig setning."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Donetsk strømnett",
+    "description": "Navn på DTEKs regionale nettoperatør i grensesnittet. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Dnipro strømnett",
+    "description": "Navn på DTEKs regionale nettoperatør i grensesnittet. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Kyiv strømnett",
+    "description": "Navn på DTEKs regionale nettoperatør i grensesnittet. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Kyiv regionale strømnett",
+    "description": "Navn på DTEKs regionale nettoperatør i grensesnittet. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Odesa strømnett",
+    "description": "Navn på DTEKs regionale nettoperatør i grensesnittet. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_dem_name": {
+    "message": "Donetsk-regionen",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_dem_short": {
+    "message": "Donetsk-reg.",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Dnipropetrovsk-regionen",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Dnipropetrovsk-reg.",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kyiv",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kyiv",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_krem_name": {
+    "message": "Kyiv-regionen",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_krem_short": {
+    "message": "Kyiv-reg.",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_oem_name": {
+    "message": "Odesa-regionen",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "dtek_region_oem_short": {
+    "message": "Odesa-reg.",
+    "description": "Regionnavn; lagrede ukrainske adresseverdier endres ikke. Tekst som vises i denne sammenhengen."
+  },
+  "extension_description": {
+    "message": "Hent, vis og del DTEKs planer for strømbrudd for adressene dine.",
+    "description": "Chrome Web Store og siden for administrasjon av utvidelser. Forklaring eller instruksjon til brukeren. Navn inntil 75 tegn; beskrivelse inntil 132. Behold merkenavnene UA Shutdowns og DTEK."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — DTEKs planer for strømbrudd",
+    "description": "Chrome Web Store og siden for administrasjon av utvidelser. Tekst som vises i denne sammenhengen. Navn inntil 75 tegn; beskrivelse inntil 132. Behold merkenavnene UA Shutdowns og DTEK."
+  },
+  "footer_github_project_link": {
+    "message": "Prosjekt på GitHub",
+    "description": "Bunntekst i utvidelsesvinduet. Lenke til dokumentasjon eller prosjektet."
+  },
+  "home_screen_title": {
+    "message": "Plan for strømbrudd",
+    "description": "Startskjerm med lagrede adresser og planer. Tittel på skjerm eller gruppe."
+  },
+  "locale_date_day_token": {
+    "message": "DD",
+    "description": "Språkmetadata; ikke en synlig setning i grensesnittet. Tekst som vises i denne sammenhengen. Bokstaver for dag, måned eller firesifret år i formatveiledningen, uten skilletegn."
+  },
+  "locale_date_month_token": {
+    "message": "MM",
+    "description": "Språkmetadata; ikke en synlig setning i grensesnittet. Tekst som vises i denne sammenhengen. Bokstaver for dag, måned eller firesifret år i formatveiledningen, uten skilletegn."
+  },
+  "locale_date_year_token": {
+    "message": "ÅÅÅÅ",
+    "description": "Språkmetadata; ikke en synlig setning i grensesnittet. Tekst som vises i denne sammenhengen. Bokstaver for dag, måned eller firesifret år i formatveiledningen, uten skilletegn."
+  },
+  "locale_format": {
+    "message": "no-NO",
+    "description": "Språkmetadata; ikke en synlig setning i grensesnittet. Tekst som vises i denne sammenhengen. BCP 47-språkkode: locale_language tilsvarer katalogen, mens locale_format angir regionalt standardformat."
+  },
+  "locale_language": {
+    "message": "no",
+    "description": "Språkmetadata; ikke en synlig setning i grensesnittet. Tekst som vises i denne sammenhengen. BCP 47-språkkode: locale_language tilsvarer katalogen, mens locale_format angir regionalt standardformat."
+  },
+  "locale_native_name": {
+    "message": "Norsk bokmål",
+    "description": "Språkmetadata; ikke en synlig setning i grensesnittet. Tekst som vises i denne sammenhengen."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Språkmetadata; ikke en synlig setning i grensesnittet. Tekst som vises i denne sammenhengen. Første ukedag hvis Intl ikke gir opplysningen: 0 søndag, 1 mandag, til 6 lørdag."
+  },
+  "locality_ambiguous": {
+    "message": "Fant flere steder med samme navn. Presiser navnet, for eksempel ved å legge til distriktet.",
+    "description": "Skjema for å legge til eller redigere en adresse. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Tilbake til adresseredigering",
+    "description": "Åpning av adresse eller tilbakegang mellom skjermer. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "navigation_back_to_home": {
+    "message": "Til startsiden",
+    "description": "Åpning av adresse eller tilbakegang mellom skjermer. Tekst som vises i denne sammenhengen."
+  },
+  "popup_offer_description": {
+    "message": "Et sprettoppvindu på DTEKs nettsted dekker siden. Vil du aktivere automatisk lukking av slike vinduer?",
+    "description": "Tilbud om automatisk lukking av sprettoppvinduer. Forklaring eller instruksjon til brukeren."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Ikke aktiver",
+    "description": "Tilbud om automatisk lukking av sprettoppvinduer. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "popup_offer_enable_action": {
+    "message": "Aktiver",
+    "description": "Tilbud om automatisk lukking av sprettoppvinduer. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Hvis du avslår, spør vi igjen tidligst om en måned. Alternativet er også tilgjengelig i innstillingene.",
+    "description": "Tilbud om automatisk lukking av sprettoppvinduer. Forklaring eller instruksjon til brukeren."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Kunne ikke lagre svaret. Prøv igjen.",
+    "description": "Tilbud om automatisk lukking av sprettoppvinduer. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "popup_offer_screen_title": {
+    "message": "Lukk vinduer over planen automatisk",
+    "description": "Tilbud om automatisk lukking av sprettoppvinduer. Tittel på skjerm eller gruppe."
+  },
+  "schedule_archive_read_error": {
+    "message": "Kunne ikke lese planarkivet.",
+    "description": "Plan for strømbrudd og lagring av den. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Strømbrudd $DATE$",
+    "description": "Plan for strømbrudd og lagring av den. Etikett eller tilgjengelig navn for skjermlesere. Plassholdere: DATE — lokalisert dato.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Kunne ikke lagre gruppen.",
+    "description": "Plan for strømbrudd og lagring av den. Feilmelding eller melding om ugyldige opplysninger. Gruppe betyr DTEKs strømbruddsgruppe, for eksempel 5.2, ikke en ventekø."
+  },
+  "schedule_history_date_missing": {
+    "message": "Planen er ikke lagret",
+    "description": "Plan for strømbrudd og lagring av den. Feilmelding eller melding om ugyldige opplysninger. Manglende plan betyr ikke at det ikke blir strømbrudd. For en tidligere dato mangler en lagret plan; for dagens eller en fremtidig dato er planen ikke hentet."
+  },
+  "schedule_no_outages": {
+    "message": "Ingen strømbrudd",
+    "description": "Plan for strømbrudd og lagring av den. Tekst som vises i denne sammenhengen. Manglende plan betyr ikke at det ikke blir strømbrudd. For en tidligere dato mangler en lagret plan; for dagens eller en fremtidig dato er planen ikke hentet."
+  },
+  "schedule_refresh_error": {
+    "message": "Kunne ikke oppdatere planene. Prøv å åpne utvidelsen igjen.",
+    "description": "Plan for strømbrudd og lagring av den. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Planen er ikke hentet",
+    "description": "Plan for strømbrudd og lagring av den. Tekst som vises i denne sammenhengen. Manglende plan betyr ikke at det ikke blir strømbrudd. For en tidligere dato mangler en lagret plan; for dagens eller en fremtidig dato er planen ikke hentet."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Del planen for $DATE$: $ADDRESS$",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Etikett eller tilgjengelig navn for skjermlesere. Plassholdere: DATE — lokalisert dato; ADDRESS — fullstendig adresse.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Kopier planen for strømbrudd",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "schedule_share_copy_error": {
+    "message": "Kunne ikke kopiere planen. Prøv igjen.",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "schedule_share_copy_success": {
+    "message": "Planen er kopiert.",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Statusmelding eller resultat av en handling."
+  },
+  "schedule_share_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Tekst som vises i denne sammenhengen. FULL_DATE er den lokaliserte datoen; den korte malen har ikke år. Behold alle plassholderdefinisjoner, også de ubrukte. Plassholdere: FULL_DATE — fullstendig lokalisert dato; uten år i den korte malen; WEEKDAY — ukedag; DAY — dag i måneden; MONTH — månedsnavn i datoen; YEAR — firesifret år.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Skann QR-koden med mobilkameraet for å få planteksten.",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Forklaring eller instruksjon til brukeren."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Skann for å få planteksten.",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Forklaring eller instruksjon til brukeren."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Skriv inn tekst for å opprette en QR-kode.",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Forklaring eller instruksjon til brukeren."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "Oppretter QR-kode…",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Statusmelding eller resultat av en handling."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "Kunne ikke opprette QR-koden. Bruk kopieringsknappen.",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Planen er ikke hentet ennå.",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "schedule_share_screen_title": {
+    "message": "Del plan",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Tittel på skjerm eller gruppe."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Plantekst for deling",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "schedule_share_text_header": {
+    "message": "Strømbrudd $DATE$ ($PLACE$, gruppe $GROUP$):",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Tekst som vises i denne sammenhengen. Gruppe betyr DTEKs strømbruddsgruppe, for eksempel 5.2, ikke en ventekø. Plassholdere: DATE — lokalisert dato; PLACE — region og sted; GROUP — nummer eller liste over strømbruddsgrupper.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Det finnes ingen plan for den valgte datoen ennå",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "schedule_share_weekday_0": {
+    "message": "søndag",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Ukedagsnavn for WEEKDAY i delte datoer."
+  },
+  "schedule_share_weekday_1": {
+    "message": "mandag",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Ukedagsnavn for WEEKDAY i delte datoer."
+  },
+  "schedule_share_weekday_2": {
+    "message": "tirsdag",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Ukedagsnavn for WEEKDAY i delte datoer."
+  },
+  "schedule_share_weekday_3": {
+    "message": "onsdag",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Ukedagsnavn for WEEKDAY i delte datoer."
+  },
+  "schedule_share_weekday_4": {
+    "message": "torsdag",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Ukedagsnavn for WEEKDAY i delte datoer."
+  },
+  "schedule_share_weekday_5": {
+    "message": "fredag",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Ukedagsnavn for WEEKDAY i delte datoer."
+  },
+  "schedule_share_weekday_6": {
+    "message": "lørdag",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Ukedagsnavn for WEEKDAY i delte datoer."
+  },
+  "schedule_storage_save_error": {
+    "message": "Kunne ikke lagre planen.",
+    "description": "Plan for strømbrudd og lagring av den. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "schedule_supply_line_label": {
+    "message": "Ledning $LINE$",
+    "description": "Plan for strømbrudd og lagring av den. Etikett eller tilgjengelig navn for skjermlesere. Ledning betyr en separat elektrisk forsyningslinje til bygningen. Plassholdere: LINE — nummeret på forsyningslinjen.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "Gruppen for denne adressen er ikke bekreftet på nettstedet ennå.",
+    "description": "Plan for strømbrudd og lagring av den. Tekst som vises i denne sammenhengen."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Ugyldige planer.",
+    "description": "Plan for strømbrudd og lagring av den. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "schedule_validation_group_error": {
+    "message": "Ugyldig gruppe.",
+    "description": "Plan for strømbrudd og lagring av den. Feilmelding eller melding om ugyldige opplysninger. Gruppe betyr DTEKs strømbruddsgruppe, for eksempel 5.2, ikke en ventekø."
+  },
+  "schedule_validation_single_error": {
+    "message": "Ugyldig plan.",
+    "description": "Plan for strømbrudd og lagring av den. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Eldre opplysninger slettes automatisk og kan ikke gjenopprettes.",
+    "description": "Innstillinger for utvidelsen. Forklaring eller instruksjon til brukeren."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Skriv inn et helt antall dager, minst 1.",
+    "description": "Innstillinger for utvidelsen. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "settings_archive_retention_label": {
+    "message": "Lagringstid for arkiver (dager)",
+    "description": "Innstillinger for utvidelsen. Etikett eller tilgjengelig navn for skjermlesere. Arkiver lagres normalt i 365 dager; automatisk oppdatering er aktivert hvert 30. minutt. Bare positive heltall."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Tiden regnes fra siste oppdatering for hver adresse.",
+    "description": "Innstillinger for utvidelsen. Forklaring eller instruksjon til brukeren."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Oppdateringsintervall (minutter)",
+    "description": "Innstillinger for utvidelsen. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Skriv inn et heltall mellom 1 og 1440 minutter.",
+    "description": "Innstillinger for utvidelsen. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Oppdater planer automatisk",
+    "description": "Innstillinger for utvidelsen. Etikett eller tilgjengelig navn for skjermlesere. Arkiver lagres normalt i 365 dager; automatisk oppdatering er aktivert hvert 30. minutt. Bare positive heltall."
+  },
+  "settings_language_label": {
+    "message": "Grensesnittspråk",
+    "description": "Innstillinger for utvidelsen. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "settings_language_system_option": {
+    "message": "Samme som nettleseren",
+    "description": "Automatisk standardvalg: nettleserens første støttede foretrukne språk, deretter Chromes grensesnittspråk og engelsk."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Lukk sprettoppvinduer automatisk",
+    "description": "Innstillinger for utvidelsen. Tekst som vises i denne sammenhengen."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Automatisk lukking av sprettoppvinduer er aktivert.",
+    "description": "Innstillinger for utvidelsen. Statusmelding eller resultat av en handling."
+  },
+  "settings_save_error": {
+    "message": "Kunne ikke lagre innstillingene. Prøv igjen.",
+    "description": "Innstillinger for utvidelsen. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "settings_save_success": {
+    "message": "Innstillingene er lagret.",
+    "description": "Innstillinger for utvidelsen. Statusmelding eller resultat av en handling."
+  },
+  "settings_screen_title": {
+    "message": "Innstillinger",
+    "description": "Innstillinger for utvidelsen. Tittel på skjerm eller gruppe."
+  },
+  "storage_format_unsupported": {
+    "message": "Formatet på de lagrede dataene støttes ikke. Dataene er beholdt uendret.",
+    "description": "Validering av opplysninger i nettleserens lagring. Feilmelding eller melding om ugyldige opplysninger. Ved ukjent eller blandet lagringsskjema stoppes tilgangen uten å overskrive data."
+  },
+  "popup_notice_description": {
+    "message": "Et sprettoppvindu på DTEKs nettsted dekker siden. Vil du lukke det?",
+    "description": "Varsel om et vindu som dekker DTEKs side. Forklaring eller instruksjon til brukeren."
+  },
+  "popup_notice_checkbox": {
+    "message": "Lukk alle sprettoppvinduer når planer vises",
+    "description": "Varsel om et vindu som dekker DTEKs side. Tekst som vises i denne sammenhengen."
+  },
+  "popup_notice_close_action": {
+    "message": "Lukk",
+    "description": "Varsel om et vindu som dekker DTEKs side. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "popup_notice_close_error": {
+    "message": "Kunne ikke lukke vinduet. Prøv igjen.",
+    "description": "Varsel om et vindu som dekker DTEKs side. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_city_missing": {
+    "message": "Dette stedet finnes ikke i DTEKs liste.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger. DTEKs liste er lastet inn, men verdien mangler. Dette er ikke en nettverksfeil."
+  },
+  "address_house_missing": {
+    "message": "Dette huset finnes ikke i DTEKs liste.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger. DTEKs liste er lastet inn, men verdien mangler. Dette er ikke en nettverksfeil."
+  },
+  "address_street_missing": {
+    "message": "Denne gaten finnes ikke i DTEKs liste.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger. DTEKs liste er lastet inn, men verdien mangler. Dette er ikke en nettverksfeil."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Kunne ikke oppdatere planen automatisk. Åpne en ny fane med DTEKs nettsted for å fortsette oppdateringen.",
+    "description": "Adressekort i hovedlisten. Forklaring eller instruksjon til brukeren."
+  },
+  "address_city_required": {
+    "message": "Skriv inn sted.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_street_required": {
+    "message": "Skriv inn gate.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_house_required": {
+    "message": "Skriv inn husnummer.",
+    "description": "Adressekort i hovedlisten. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "settings_save_action": {
+    "message": "Lagre",
+    "description": "Innstillinger for utvidelsen. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_view_site_action": {
+    "message": "Vis på DTEKs nettsted",
+    "description": "Adressekort i hovedlisten. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "help_screen_title": {
+    "message": "Hjelp",
+    "description": "Hjelp og dokumentasjonslenker. Tittel på skjerm eller gruppe."
+  },
+  "help_summary": {
+    "message": "Planer for strømbrudd for adressene dine: automatisk oppdatering fra DTEKs nettsteder, arkiver og deling.",
+    "description": "Hjelp og dokumentasjonslenker. Tekst som vises i denne sammenhengen."
+  },
+  "help_usage_heading": {
+    "message": "Slik bruker du utvidelsen",
+    "description": "Hjelp og dokumentasjonslenker. Tittel på skjerm eller gruppe."
+  },
+  "help_add_hint": {
+    "message": "Klikk på «+», velg regionkontor og legg til adressen på ukrainsk.",
+    "description": "Hjelp og dokumentasjonslenker. Forklaring eller instruksjon til brukeren. Adressen må skrives på ukrainsk som på DTEKs nettsted, ellers blir den ikke funnet."
+  },
+  "help_view_hint": {
+    "message": "Velg en dato over adresselisten for å se planen for ønsket dag. Lagrede planer kan vises uten internett.",
+    "description": "Hjelp og dokumentasjonslenker. Forklaring eller instruksjon til brukeren."
+  },
+  "help_update_hint": {
+    "message": "Planene oppdateres automatisk. Klikk på ikonet under adressen for å oppdatere manuelt.",
+    "description": "Hjelp og dokumentasjonslenker. Forklaring eller instruksjon til brukeren."
+  },
+  "help_share_hint": {
+    "message": "Klikk på delingsknappen ved adressen for å kopiere planen eller overføre den til mobilen.",
+    "description": "Hjelp og dokumentasjonslenker. Forklaring eller instruksjon til brukeren."
+  },
+  "help_privacy_link": {
+    "message": "Personvern",
+    "description": "Hjelp og dokumentasjonslenker. Lenke til dokumentasjon eller prosjektet. Dokumentasjonen finnes bare på ukrainsk og engelsk; ikke lov dokumentasjon på andre språk."
+  },
+  "help_changelog_link": {
+    "message": "Endringslogg",
+    "description": "Hjelp og dokumentasjonslenker. Lenke til dokumentasjon eller prosjektet. Dokumentasjonen finnes bare på ukrainsk og engelsk; ikke lov dokumentasjon på andre språk."
+  },
+  "help_issues_link": {
+    "message": "Rapporter et problem",
+    "description": "Hjelp og dokumentasjonslenker. Lenke til dokumentasjon eller prosjektet. Dokumentasjonen finnes bare på ukrainsk og engelsk; ikke lov dokumentasjon på andre språk."
+  },
+  "help_links_label": {
+    "message": "Dokumentasjon og støtte",
+    "description": "Hjelp og dokumentasjonslenker. Etikett eller tilgjengelig navn for skjermlesere."
+  },
+  "help_guide_link": {
+    "message": "Detaljert veiledning",
+    "description": "Hjelp og dokumentasjonslenker. Lenke til dokumentasjon eller prosjektet. Dokumentasjonen finnes bare på ukrainsk og engelsk; ikke lov dokumentasjon på andre språk."
+  },
+  "help_version_text": {
+    "message": "Versjon: $version$",
+    "description": "Hjelp og dokumentasjonslenker. Tekst som vises i denne sammenhengen. Plassholdere: VERSION — versjon fra manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "Prosjekt med $source$ under MIT-lisens. Utvikler: $developer$.",
+    "description": "Hjelp og dokumentasjonslenker. Tekst som vises i denne sammenhengen. Plassholdere: SOURCE — lenke til kodelageret; DEVELOPER — lenke til utviklerens profil.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "відкритим кодом"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Юрій Апостол"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "åpen kildekode",
+    "description": "Hjelp og dokumentasjonslenker. Lenke til dokumentasjon eller prosjektet. Dokumentasjonen finnes bare på ukrainsk og engelsk; ikke lov dokumentasjon på andre språk."
+  },
+  "help_developer_name": {
+    "message": "Юрій Апостол",
+    "description": "Hjelp og dokumentasjonslenker. Tekst som vises i denne sammenhengen."
+  },
+  "address_menu_delete": {
+    "message": "Slett",
+    "description": "Meny med flere adressehandlinger. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_menu_edit": {
+    "message": "Rediger",
+    "description": "Meny med flere adressehandlinger. Knapp, verktøytips og tilgjengelig navn for skjermlesere."
+  },
+  "address_menu_move_down": {
+    "message": "Flytt ned",
+    "description": "Meny med flere adressehandlinger. Knapp, verktøytips og tilgjengelig navn for skjermlesere. Flytter én plass innenfor samme region. Skjult for henholdsvis første og siste adresse."
+  },
+  "address_menu_move_error": {
+    "message": "Kunne ikke flytte adressen. Prøv igjen.",
+    "description": "Meny med flere adressehandlinger. Feilmelding eller melding om ugyldige opplysninger."
+  },
+  "address_menu_move_up": {
+    "message": "Flytt opp",
+    "description": "Meny med flere adressehandlinger. Knapp, verktøytips og tilgjengelig navn for skjermlesere. Flytter én plass innenfor samme region. Skjult for henholdsvis første og siste adresse."
+  },
+  "address_menu_title": {
+    "message": "Adressehandlinger",
+    "description": "Meny med flere adressehandlinger. Tittel på skjerm eller gruppe."
+  },
+  "schedule_share_template_previous": {
+    "message": "Forrige tekstmal",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Tekst som vises i denne sammenhengen. Navigering mellom tekstmaler; skjult ved henholdsvis første og siste mal."
+  },
+  "schedule_share_template_next": {
+    "message": "Neste tekstmal",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Tekst som vises i denne sammenhengen. Navigering mellom tekstmaler; skjult ved henholdsvis første og siste mal."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Strømbrudd $DATE$:",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Tekst som vises i denne sammenhengen. FULL_DATE er den lokaliserte datoen; den korte malen har ikke år. Behold alle plassholderdefinisjoner, også de ubrukte. Plassholdere: DATE — lokalisert dato.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$FULL_DATE$",
+    "description": "Delingsskjerm med redigerbar tekst og QR-kode. Tekst som vises i denne sammenhengen. FULL_DATE er den lokaliserte datoen; den korte malen har ikke år. Behold alle plassholderdefinisjoner, også de ubrukte. Plassholdere: FULL_DATE — fullstendig lokalisert dato; uten år i den korte malen; WEEKDAY — ukedag; DAY — dag i måneden; MONTH — månedsnavn i datoen; YEAR — firesifret år.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  }
+}

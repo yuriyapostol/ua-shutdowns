@@ -72,7 +72,7 @@ const PopupAddressList = {
           refresh.disabled = busy;
           const updatedAt = DtekSchedule.lastUpdatedAt(address);
           const label = I18n.formatUpdatedAt(updatedAt);
-          const lastUpdated = label ? I18n.t('address_last_updated', [new Intl.DateTimeFormat(I18n.locale, {
+          const lastUpdated = label ? I18n.t('address_last_updated', [I18n.dateTimeFormat({
             dateStyle: 'long', timeStyle: 'short'
           }).format(new Date(updatedAt))]) : I18n.t('address_last_updated_unknown');
           refresh.title = lastUpdated;

@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { mkdtemp, readFile, rm } = require('node:fs/promises');
+const { mkdtemp, readFile, rm, mkdir } = require('node:fs/promises');
 const { join } = require('node:path');
 const { tmpdir } = require('node:os');
 const script = import('../scripts/store-sync.mjs');
@@ -73,13 +73,36 @@ test('a failed preview restores the original view and records failure without ed
 
 test('store sync validates all current locale assets and fingerprints change by operation mode', async () => {
   const { buildPlan } = await script;
-  const full = await buildPlan({});
-  assert.deepEqual(full.map(x => x.locale), require('../scripts/check-locales.cjs').checkLocales().languages);
+  const textPlan = await buildPlan({ 'text-only': true });
+  const listingLanguages = require('node:fs').readdirSync(require('node:path').resolve(__dirname, '../store'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+  const { isChromeStoreLocale } = require('../scripts/chrome-locales.cjs');
+  const interfaceLanguages = Object.keys(require('../scripts/check-locales.cjs').readCatalogs());
+  assert.deepEqual(listingLanguages, interfaceLanguages.filter(isChromeStoreLocale).sort());
+  assert.equal(textPlan.length, 21);
+  assert.deepEqual(textPlan.map(x => x.locale), listingLanguages);
+  assert.ok(textPlan.every(x => x.images.length === 0));
+  const imageLanguages = listingLanguages.filter(locale => require('node:fs').existsSync(
+    require('node:path').resolve(__dirname, '../store', locale, 'screenshots')));
+  const full = await buildPlan({ languages: imageLanguages });
   assert.ok(full.every(x => x.images.length === 5));
   const text = await buildPlan({ languages: ['uk'], 'text-only': true });
   assert.equal(text[0].images.length, 0);
   assert.notEqual(text[0].fingerprint, full.find(x => x.locale === 'uk').fingerprint);
   await assert.rejects(buildPlan({ languages: ['zz'] }), /Unsupported locale/);
+  await assert.rejects(buildPlan({ languages: ['crh'] }), /Chrome Web Store does not support locale: crh/);
+  assert.equal(full.some(x => x.locale === 'crh'), false);
+});
+
+test('interface-only store folders are rejected before reading assets or connecting to the dashboard', async () => {
+  const { buildPlan } = await script;
+  const directory = await mkdtemp(join(tmpdir(), 'store-unsupported-locale-'));
+  try {
+    await mkdir(join(directory, '_locales/crh'), { recursive: true });
+    await mkdir(join(directory, 'store/crh'), { recursive: true });
+    await assert.rejects(buildPlan({}, directory), /Chrome Web Store does not support locale: crh/);
+    await assert.rejects(buildPlan({ languages: ['crh'], 'text-only': true }, directory), /Chrome Web Store does not support locale: crh/);
+  } finally { await rm(directory, { recursive: true, force: true }); }
 });
 
 test('retry binds verified content to the extension and operation mode, retaining failed and changed locales', async () => {

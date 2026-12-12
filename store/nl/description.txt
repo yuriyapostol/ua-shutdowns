@@ -9,6 +9,9 @@ Met de extensie kun je:
 • Desgewenst pop-ups op DTEK-websites sluiten die het bekijken hinderen.
 
 Nieuw in versie 1.1.*:
+• De interface is nu beschikbaar in 22 talen, waaronder Krim-Tataars, dat niet door de browser wordt ondersteund.
+• De automatische taalkeuze houdt rekening met alle talen van de gebruiker in de browserinstellingen. Als geen daarvan een vertaling heeft maar Russisch erbij staat, wordt Oekraïens gebruikt. In andere gevallen wordt Engels gebruikt.
+• Verbeterde formuleringen op het startscherm en in gedeelde schemateksten.
 • Adresmenu toegevoegd voor bewerken, herschikken en verwijderen.
 • Kort tekstsjabloon toegevoegd om schema’s te delen.
 • Na het herladen van de website wordt weer het eerste adres van de regio ingevuld.

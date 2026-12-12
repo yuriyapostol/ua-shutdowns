@@ -1,0 +1,1106 @@
+{
+  "address_add_action": {
+    "message": "Pievienot adresi",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_add_screen_title": {
+    "message": "Adreses pievienošana",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Ekrāna vai grupas virsraksts."
+  },
+  "address_delete_archive_retention_hint": {
+    "message": "Grupas $GROUP$ grafiku arhīvs tiks saglabāts bez piesaistes adresei. Arhīvus var pārvaldīt iestatījumos.",
+    "description": "Adreses dzēšanas apstiprinājums. Paskaidrojums vai norādījums lietotājam. Arhīvi ir kopīgi apdzīvotajai vietai un grupai. Tiek rādītas pašreizējās adreses; pēc adreses dzēšanas arhīvi saglabājas bez piesaistes tai. Mainīgie: GROUP — atslēgumu grupas numurs vai grupu saraksts.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_delete_archive_retention_unknown_hint": {
+    "message": "Grafiku arhīvi tiks saglabāti bez piesaistes adresei. Arhīvus var pārvaldīt iestatījumos.",
+    "description": "Adreses dzēšanas apstiprinājums. Paskaidrojums vai norādījums lietotājam. Arhīvi ir kopīgi apdzīvotajai vietai un grupai. Tiek rādītas pašreizējās adreses; pēc adreses dzēšanas arhīvi saglabājas bez piesaistes tai."
+  },
+  "address_delete_confirm_action": {
+    "message": "Dzēst",
+    "description": "Adreses dzēšanas apstiprinājums. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_delete_confirmation_question": {
+    "message": "Vai dzēst adresi “$ADDRESS$” no saraksta?",
+    "description": "Adreses dzēšanas apstiprinājums. Jautājums pirms izmaiņu apstiprināšanas. Mainīgie: ADDRESS — pilna adrese.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_delete_error": {
+    "message": "Neizdevās dzēst adresi. Mēģiniet vēlreiz.",
+    "description": "Adreses dzēšanas apstiprinājums. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_delete_keep_archive_success": {
+    "message": "Adrese izdzēsta. Grupu arhīvi saglabāti.",
+    "description": "Adreses dzēšanas apstiprinājums. Statusa paziņojums vai darbības rezultāts."
+  },
+  "address_delete_screen_title": {
+    "message": "Adreses dzēšana",
+    "description": "Adreses dzēšanas apstiprinājums. Ekrāna vai grupas virsraksts."
+  },
+  "address_edit_conflict": {
+    "message": "Adrese ir mainīta citā logā. Atveriet to rediģēšanai vēlreiz.",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Kļūdas vai nederīgu datu paziņojums. Novecojis rediģējums nedrīkst pārrakstīt jaunākus datus no cita loga."
+  },
+  "address_edit_screen_title": {
+    "message": "Adreses rediģēšana",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Ekrāna vai grupas virsraksts."
+  },
+  "address_form_building_label": {
+    "message": "Māja",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_form_building_placeholder": {
+    "message": "Ievadiet mājas numuru",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Norāde tukšā laukā vai vēl neizvēlētā saraksta vērtībā."
+  },
+  "address_form_city_label": {
+    "message": "Pilsēta / apdzīvota vieta",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_form_city_placeholder": {
+    "message": "Ievadiet apdzīvoto vietu",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Norāde tukšā laukā vai vēl neizvēlētā saraksta vērtībā."
+  },
+  "address_form_delete_action": {
+    "message": "Dzēst adresi",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_form_language_hint": {
+    "message": "Ievadiet adresi ukraiņu valodā tāpat kā DTEK vietnē neatkarīgi no saskarnes valodas. Pretējā gadījumā adrese netiks atrasta.",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Paskaidrojums vai norādījums lietotājam. Adrese jāievada ukraiņu valodā kā DTEK vietnē; pretējā gadījumā tā netiks atrasta."
+  },
+  "address_form_region_not_selected": {
+    "message": "Nav izvēlēts",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Šajā kontekstā parādītais teksts."
+  },
+  "address_form_region_placeholder": {
+    "message": "Izvēlieties pārstāvniecību",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Norāde tukšā laukā vai vēl neizvēlētā saraksta vērtībā."
+  },
+  "address_form_regional_operator_label": {
+    "message": "DTEK reģionālā pārstāvniecība",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_form_save_action": {
+    "message": "Saglabāt adresi",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_form_street_label": {
+    "message": "Iela",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_form_street_placeholder": {
+    "message": "Ievadiet ielas nosaukumu",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Norāde tukšā laukā vai vēl neizvēlētā saraksta vērtībā."
+  },
+  "address_identity_after": {
+    "message": "Pēc izmaiņām",
+    "description": "Adreses precizēšanas vai vietas maiņas apstiprinājums. Šajā kontekstā parādītais teksts."
+  },
+  "address_identity_before": {
+    "message": "Pirms izmaiņām",
+    "description": "Adreses precizēšanas vai vietas maiņas apstiprinājums. Šajā kontekstā parādītais teksts."
+  },
+  "address_identity_correction": {
+    "message": "Precizēju adresi",
+    "description": "Adreses precizēšanas vai vietas maiņas apstiprinājums. Šajā kontekstā parādītais teksts."
+  },
+  "address_identity_explanation": {
+    "message": "Precizējums saglabā adreses vēsturi. Citai vietai vēsture sākas no jauna, bet iepriekšējie grupu arhīvi paliek iestatījumos.",
+    "description": "Adreses precizēšanas vai vietas maiņas apstiprinājums. Paskaidrojums vai norādījums lietotājam. Arhīvi ir kopīgi apdzīvotajai vietai un grupai. Tiek rādītas pašreizējās adreses; pēc adreses dzēšanas arhīvi saglabājas bez piesaistes tai."
+  },
+  "address_identity_question": {
+    "message": "Vai precizējat adresi vai maināt vietu?",
+    "description": "Adreses precizēšanas vai vietas maiņas apstiprinājums. Jautājums pirms izmaiņu apstiprināšanas."
+  },
+  "address_identity_replacement": {
+    "message": "Tā ir cita vieta",
+    "description": "Adreses precizēšanas vai vietas maiņas apstiprinājums. Šajā kontekstā parādītais teksts."
+  },
+  "address_identity_title": {
+    "message": "Adreses maiņa",
+    "description": "Adreses precizēšanas vai vietas maiņas apstiprinājums. Ekrāna vai grupas virsraksts."
+  },
+  "address_last_updated": {
+    "message": "Atjaunināts: $TIME$",
+    "description": "Adreses kartīte galvenajā sarakstā. Šajā kontekstā parādītais teksts. Jaunākais adreses grafiku saņemšanas laiks neatkarīgi no izvēlētā datuma. Mainīgie: TIME — lokalizēts datums un laiks.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 листопада 2026 р. о 15:30"
+      }
+    }
+  },
+  "address_last_updated_unknown": {
+    "message": "Nav atjaunināts",
+    "description": "Adreses kartīte galvenajā sarakstā. Statusa paziņojums vai darbības rezultāts."
+  },
+  "address_list_edit_accessible_label": {
+    "message": "Rediģēt: $ADDRESS$",
+    "description": "Adreses kartīte galvenajā sarakstā. Lauka vai pieejamais nosaukums ekrāna lasītājiem. Mainīgie: ADDRESS — pilna adrese.",
+    "placeholders": {
+      "address": {
+        "content": "$1",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "address_list_edit_address_tooltip": {
+    "message": "Rediģēt adresi",
+    "description": "Adreses kartīte galvenajā sarakstā. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_list_empty_hint": {
+    "message": "Pievienojiet adresi un sekojiet elektrības atslēgumu grafikam.",
+    "description": "Adreses kartīte galvenajā sarakstā. Paskaidrojums vai norādījums lietotājam."
+  },
+  "address_list_load_error": {
+    "message": "Neizdevās ielādēt adreses. Aizveriet un atveriet logu, lai mēģinātu vēlreiz.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_list_open_schedule_action": {
+    "message": "Atvērt grafiku",
+    "description": "Adreses kartīte galvenajā sarakstā. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_list_outage_group_label": {
+    "message": "Grupa $GROUP$",
+    "description": "Adreses kartīte galvenajā sarakstā. Lauka vai pieejamais nosaukums ekrāna lasītājiem. Grupa nozīmē DTEK elektrības atslēgumu grupu, piemēram, 5.2, nevis gaidīšanas rindu. Mainīgie: GROUP — atslēgumu grupas numurs vai grupu saraksts.",
+    "placeholders": {
+      "group": {
+        "content": "$1",
+        "example": "5.2"
+      }
+    }
+  },
+  "address_list_outage_group_unknown": {
+    "message": "Grupa nav zināma",
+    "description": "Adreses kartīte galvenajā sarakstā. Statusa paziņojums vai darbības rezultāts. Grupa nozīmē DTEK elektrības atslēgumu grupu, piemēram, 5.2, nevis gaidīšanas rindu."
+  },
+  "address_list_select_region_action": {
+    "message": "Izvēlēties reģionu",
+    "description": "Adreses kartīte galvenajā sarakstā. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_list_storage_read_error": {
+    "message": "Neizdevās nolasīt adrešu sarakstu.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_list_unassigned_region_heading": {
+    "message": "Precizējiet pārstāvniecību",
+    "description": "Adreses kartīte galvenajā sarakstā. Ekrāna vai grupas virsraksts."
+  },
+  "address_list_unassigned_region_hint": {
+    "message": "Iepriekš saglabātajai adresei jāizvēlas reģions.",
+    "description": "Adreses kartīte galvenajā sarakstā. Paskaidrojums vai norādījums lietotājam."
+  },
+  "address_navigation_open_error": {
+    "message": "Neizdevās atvērt grafiku.",
+    "description": "Adreses atvēršana vai atgriešanās starp ekrāniem. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_navigation_region_required_error": {
+    "message": "Vispirms izvēlieties šīs adreses reģionu.",
+    "description": "Adreses atvēršana vai atgriešanās starp ekrāniem. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_navigation_tab_changed_error": {
+    "message": "Adrese cilnē ir mainīta.",
+    "description": "Adreses atvēršana vai atgriešanās starp ekrāniem. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_open_schedule_pending": {
+    "message": "Atver grafiku…",
+    "description": "Adreses kartīte galvenajā sarakstā. Statusa paziņojums vai darbības rezultāts."
+  },
+  "address_open_schedule_retry_error": {
+    "message": "Neizdevās atvērt grafiku. Mēģiniet vēlreiz.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_refresh_action": {
+    "message": "Atjaunināt grafiku",
+    "description": "Adreses kartīte galvenajā sarakstā. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_save_already_deleted_error": {
+    "message": "Adrese jau ir izdzēsta.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_save_duplicate_error": {
+    "message": "Šī adrese jau ir pievienota.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_save_error": {
+    "message": "Neizdevās saglabāt adresi.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_save_pending": {
+    "message": "Saglabā…",
+    "description": "Adreses kartīte galvenajā sarakstā. Statusa paziņojums vai darbības rezultāts."
+  },
+  "address_save_success": {
+    "message": "Adrese saglabāta.",
+    "description": "Adreses kartīte galvenajā sarakstā. Statusa paziņojums vai darbības rezultāts."
+  },
+  "address_setup_not_found": {
+    "message": "Vietnē neizdevās atrast adresi. Pārbaudiet apdzīvoto vietu, ielu un māju.",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_setup_open_action": {
+    "message": "Atvērt",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_setup_open_hint": {
+    "message": "Atveriet DTEK vietni reģionam “$REGION$”, lai iegūtu datus.",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Paskaidrojums vai norādījums lietotājam. Mainīgie: REGION — tulkotais reģiona nosaukums.",
+    "placeholders": {
+      "region": {
+        "content": "$1",
+        "example": "Київська область"
+      }
+    }
+  },
+  "address_setup_save_action": {
+    "message": "Saglabāt un iegūt grafiku",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_setup_saved_retry": {
+    "message": "Adrese ir saglabāta, bet neizdevās atvērt grafiku. Lai mēģinātu vēlreiz, nospiediet atjaunināšanas ikonu pie adreses.",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Šajā kontekstā parādītais teksts."
+  },
+  "address_setup_unavailable": {
+    "message": "Neizdevās sazināties ar DTEK vietni. Mēģiniet to atvērt vēlreiz.",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_storage_record_invalid_error": {
+    "message": "Adreses ieraksts ir bojāts.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_validation_fields_required": {
+    "message": "Norādiet apdzīvoto vietu, ielu un mājas numuru.",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_validation_region_required": {
+    "message": "Izvēlieties reģionālo pārstāvniecību.",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_website_load_error": {
+    "message": "Neizdevās ielādēt adresi.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "application_loading_status": {
+    "message": "Ielādē…",
+    "description": "Sākotnējā adrešu un iestatījumu ielāde. Statusa paziņojums vai darbības rezultāts."
+  },
+  "archive_back": {
+    "message": "Atpakaļ",
+    "description": "Grafiku arhīvu pārvaldība. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "archive_counts": {
+    "message": "Dienas: $DAYS$\nIeraksti: $RECORDS$",
+    "description": "Grafiku arhīvu pārvaldība. Šajā kontekstā parādītais teksts. Divas rindas: atšķirīgo datumu skaits un kopējais saglabāto versiju skaits. Mainīgie: DAYS — atšķirīgo dienu skaits; RECORDS — ierakstu vai versiju skaits.",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "12"
+      },
+      "records": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "archive_delete_action": {
+    "message": "Dzēst grafiku arhīvu",
+    "description": "Grafiku arhīvu pārvaldība. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "archive_delete_error": {
+    "message": "Neizdevās dzēst arhīvu. Mēģiniet vēlreiz.",
+    "description": "Grafiku arhīvu pārvaldība. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "archive_delete_warning": {
+    "message": "Grafiki tiks dzēsti arī no visu saistīto adrešu vēstures. Šo darbību nevar atsaukt.",
+    "description": "Grafiku arhīvu pārvaldība. Brīdinājums pirms neatgriezeniskas darbības."
+  },
+  "archive_deleted": {
+    "message": "Grafiku arhīvs izdzēsts.",
+    "description": "Grafiku arhīvu pārvaldība. Statusa paziņojums vai darbības rezultāts."
+  },
+  "archive_linked_addresses": {
+    "message": "Saistītās adreses: $COUNT$",
+    "description": "Grafiku arhīvu pārvaldība. Šajā kontekstā parādītais teksts. Mainīgie: COUNT — adrešu skaits.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archive_received_at": {
+    "message": "Saņemts: $TIME$",
+    "description": "Grafiku arhīvu pārvaldība. Šajā kontekstā parādītais teksts. Versijas pirmās saņemšanas laiks; netiek rādīts importētām versijām ar nezināmu laiku. Mainīgie: TIME — lokalizēts datums un laiks.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "25.11.2026, 12:30"
+      }
+    }
+  },
+  "archive_variant": {
+    "message": "Variants $NUMBER$",
+    "description": "Grafiku arhīvu pārvaldība. Šajā kontekstā parādītais teksts. Mainīgie: NUMBER — varianta kārtas numurs.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "archives_description": {
+    "message": "Grafiku arhīvi ir piesaistīti apdzīvotām vietām un grupām. Adreses arhīvos netiek glabātas; šeit redzamas tikai pašreizējās adreses.",
+    "description": "Grafiku arhīvu pārvaldība. Paskaidrojums vai norādījums lietotājam. Arhīvi ir kopīgi apdzīvotajai vietai un grupai. Tiek rādītas pašreizējās adreses; pēc adreses dzēšanas arhīvi saglabājas bez piesaistes tai."
+  },
+  "archives_empty": {
+    "message": "Nav saglabātu grafiku.",
+    "description": "Grafiku arhīvu pārvaldība. Šajā kontekstā parādītais teksts."
+  },
+  "archives_title": {
+    "message": "Grafiku arhīvi",
+    "description": "Grafiku arhīvu pārvaldība. Ekrāna vai grupas virsraksts."
+  },
+  "date_calendar_accessible_label": {
+    "message": "Grafika datuma izvēle",
+    "description": "Datuma izvēles kalendārs. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_calendar_days_accessible_label": {
+    "message": "Mēneša dienas",
+    "description": "Datuma izvēles kalendārs. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_calendar_month_label": {
+    "message": "Mēnesis",
+    "description": "Datuma izvēles kalendārs. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_calendar_next_month_action": {
+    "message": "Nākamais mēnesis",
+    "description": "Datuma izvēles kalendārs. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_calendar_next_year_action": {
+    "message": "Nākamais gads",
+    "description": "Datuma izvēles kalendārs. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_calendar_open_action": {
+    "message": "Atvērt kalendāru",
+    "description": "Datuma izvēles kalendārs. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_calendar_previous_month_action": {
+    "message": "Iepriekšējais mēnesis",
+    "description": "Datuma izvēles kalendārs. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_calendar_previous_year_action": {
+    "message": "Iepriekšējais gads",
+    "description": "Datuma izvēles kalendārs. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_calendar_year_label": {
+    "message": "Gads",
+    "description": "Datuma izvēles kalendārs. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_input_accessible_label": {
+    "message": "Grafika datums",
+    "description": "Grafika datuma lauks un datumu navigācija. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_input_invalid_error": {
+    "message": "Ievadiet derīgu datumu formātā $DATE_FORMAT$.",
+    "description": "Grafika datuma lauks un datumu navigācija. Kļūdas vai nederīgu datu paziņojums. Mainīgie: DATE_FORMAT — paredzētais datuma formāts.",
+    "placeholders": {
+      "date_format": {
+        "content": "$1",
+        "example": "MM/DD/YYYY"
+      }
+    }
+  },
+  "date_next_day_action": {
+    "message": "Nākamā diena",
+    "description": "Grafika datuma lauks un datumu navigācija. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_previous_day_action": {
+    "message": "Iepriekšējā diena",
+    "description": "Grafika datuma lauks un datumu navigācija. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_shortcut_other": {
+    "message": "dienai",
+    "description": "Kalendāra atvēršanas poga, kas pabeidz frāzi “vai citai dienai”. Lietojiet datīvu, lai tā saskanētu ar virsrakstu."
+  },
+  "date_shortcut_other_accessible_label": {
+    "message": "Izvēlēties citu datumu kalendārā",
+    "description": "Ātrā datuma izvēle virs adrešu saraksta. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_shortcut_today": {
+    "message": "šodienai",
+    "description": "Šodienas datuma poga virsraksta turpinājumā; izmantojiet datīvu, lai tā dabiski saskanētu ar vārdu grafiks."
+  },
+  "date_shortcut_tomorrow": {
+    "message": "rītdienai",
+    "description": "Rītdienas datuma poga virsraksta turpinājumā; izmantojiet datīvu, lai tā dabiski saskanētu ar vārdu grafiks."
+  },
+  "date_shortcuts_accessible_label": {
+    "message": "Ātrā datuma izvēle",
+    "description": "Ātrā datuma izvēle virs adrešu saraksta. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "date_shortcuts_sentence_join": {
+    "message": "vai citai ",
+    "description": "Saiknes teksts starp rītdienas un citas dienas pogu; veido frāzi “vai citai dienai”. Saglabājiet beigu atstarpi."
+  },
+  "date_shortcuts_sentence_prefix": {
+    "message": "",
+    "description": "Virsrakstu turpinošās datuma frāzes sākums. Latviešu valodā papildu vārds nav vajadzīgs; tukšs teksts ir apzināts, nevis trūkstošs tulkojums."
+  },
+  "dtek_operator_dem_name": {
+    "message": "Doneckas elektrotīkli",
+    "description": "DTEK reģionālā operatora nosaukums saskarnē. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_operator_dnem_name": {
+    "message": "Dnipro elektrotīkli",
+    "description": "DTEK reģionālā operatora nosaukums saskarnē. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_operator_kem_name": {
+    "message": "Kijivas elektrotīkli",
+    "description": "DTEK reģionālā operatora nosaukums saskarnē. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_operator_krem_name": {
+    "message": "Kijivas reģionālie elektrotīkli",
+    "description": "DTEK reģionālā operatora nosaukums saskarnē. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_operator_oem_name": {
+    "message": "Odesas elektrotīkli",
+    "description": "DTEK reģionālā operatora nosaukums saskarnē. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_dem_name": {
+    "message": "Doneckas apgabals",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_dem_short": {
+    "message": "Doneckas apg.",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_dnem_name": {
+    "message": "Dņipropetrovskas apgabals",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_dnem_short": {
+    "message": "Dņipropetrovskas apg.",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_kem_name": {
+    "message": "Kijiva",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_kem_short": {
+    "message": "Kijiva",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_krem_name": {
+    "message": "Kijivas apgabals",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_krem_short": {
+    "message": "Kijivas apg.",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_oem_name": {
+    "message": "Odesas apgabals",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "dtek_region_oem_short": {
+    "message": "Odesas apg.",
+    "description": "Reģiona nosaukums; saglabātās ukraiņu adrešu vērtības netiek mainītas. Šajā kontekstā parādītais teksts."
+  },
+  "extension_description": {
+    "message": "Iegūstiet, skatiet un kopīgojiet DTEK elektrības atslēgumu grafikus savām adresēm.",
+    "description": "Chrome Web Store un paplašinājumu pārvaldības lapa. Paskaidrojums vai norādījums lietotājam. Nosaukums līdz 75 rakstzīmēm, apraksts līdz 132. Saglabājiet zīmolus UA Shutdowns un DTEK."
+  },
+  "extension_name": {
+    "message": "UA Shutdowns — DTEK elektrības atslēgumu grafiki",
+    "description": "Chrome Web Store un paplašinājumu pārvaldības lapa. Šajā kontekstā parādītais teksts. Nosaukums līdz 75 rakstzīmēm, apraksts līdz 132. Saglabājiet zīmolus UA Shutdowns un DTEK."
+  },
+  "footer_github_project_link": {
+    "message": "Projekts GitHub",
+    "description": "Paplašinājuma loga kājene. Saite uz dokumentāciju vai projektu."
+  },
+  "home_screen_title": {
+    "message": "Elektrības atslēgumu grafiks",
+    "description": "Sākuma ekrāna virsraksts kopā ar datuma izvēli veido vienu frāzi: “Elektrības atslēgumu grafiks šodienai, rītdienai vai citai dienai”. Nepievienojiet atsevišķu datuma etiķeti."
+  },
+  "locale_date_day_token": {
+    "message": "DD",
+    "description": "Valodas metadati; nav saskarnē redzams teikums. Šajā kontekstā parādītais teksts. Dienas, mēneša vai četrciparu gada burti formāta norādē, bez atdalītājiem."
+  },
+  "locale_date_month_token": {
+    "message": "MM",
+    "description": "Valodas metadati; nav saskarnē redzams teikums. Šajā kontekstā parādītais teksts. Dienas, mēneša vai četrciparu gada burti formāta norādē, bez atdalītājiem."
+  },
+  "locale_date_year_token": {
+    "message": "GGGG",
+    "description": "Valodas metadati; nav saskarnē redzams teikums. Šajā kontekstā parādītais teksts. Dienas, mēneša vai četrciparu gada burti formāta norādē, bez atdalītājiem."
+  },
+  "locale_format": {
+    "message": "lv-LV",
+    "description": "Valodas metadati; nav saskarnē redzams teikums. Šajā kontekstā parādītais teksts. BCP 47 valodas tags: locale_language atbilst katalogam, bet locale_format nosaka noklusējuma reģionālo formātu."
+  },
+  "locale_language": {
+    "message": "lv",
+    "description": "Valodas metadati; nav saskarnē redzams teikums. Šajā kontekstā parādītais teksts. BCP 47 valodas tags: locale_language atbilst katalogam, bet locale_format nosaka noklusējuma reģionālo formātu."
+  },
+  "locale_native_name": {
+    "message": "Latviešu",
+    "description": "Valodas metadati; nav saskarnē redzams teikums. Šajā kontekstā parādītais teksts."
+  },
+  "locale_week_first_day": {
+    "message": "1",
+    "description": "Valodas metadati; nav saskarnē redzams teikums. Šajā kontekstā parādītais teksts. Rezerves pirmā nedēļas diena, ja Intl to nenorāda: 0 svētdiena, 1 pirmdiena, līdz 6 sestdienai."
+  },
+  "locality_ambiguous": {
+    "message": "Atrastas vairākas apdzīvotas vietas ar vienādu nosaukumu. Precizējiet to, piemēram, pievienojot rajonu.",
+    "description": "Adreses pievienošanas vai rediģēšanas veidlapa. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "navigation_back_to_address_edit": {
+    "message": "Atpakaļ uz adreses rediģēšanu",
+    "description": "Adreses atvēršana vai atgriešanās starp ekrāniem. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "navigation_back_to_home": {
+    "message": "Uz sākumu",
+    "description": "Adreses atvēršana vai atgriešanās starp ekrāniem. Šajā kontekstā parādītais teksts."
+  },
+  "popup_offer_description": {
+    "message": "DTEK vietnē konstatēts uznirstošais logs, kas aizsedz lapu. Vai ieslēgt šādu logu automātisku aizvēršanu?",
+    "description": "Piedāvājums automātiski aizvērt uznirstošos logus. Paskaidrojums vai norādījums lietotājam."
+  },
+  "popup_offer_dismiss_action": {
+    "message": "Neieslēgt",
+    "description": "Piedāvājums automātiski aizvērt uznirstošos logus. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "popup_offer_enable_action": {
+    "message": "Ieslēgt",
+    "description": "Piedāvājums automātiski aizvērt uznirstošos logus. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "popup_offer_repeat_hint": {
+    "message": "Pēc atteikuma piedāvāsim vēlreiz ne agrāk kā pēc mēneša. Šī iespēja ir pieejama arī iestatījumos.",
+    "description": "Piedāvājums automātiski aizvērt uznirstošos logus. Paskaidrojums vai norādījums lietotājam."
+  },
+  "popup_offer_response_save_error": {
+    "message": "Neizdevās saglabāt atbildi. Mēģiniet vēlreiz.",
+    "description": "Piedāvājums automātiski aizvērt uznirstošos logus. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "popup_offer_screen_title": {
+    "message": "Automātiska logu aizvēršana virs grafika",
+    "description": "Piedāvājums automātiski aizvērt uznirstošos logus. Ekrāna vai grupas virsraksts."
+  },
+  "schedule_archive_read_error": {
+    "message": "Neizdevās nolasīt grafiku arhīvu.",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "schedule_date_accessible_label": {
+    "message": "Atslēgumi $DATE$",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Lauka vai pieejamais nosaukums ekrāna lasītājiem. Mainīgie: DATE — lokalizēts datums.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      }
+    }
+  },
+  "schedule_group_save_error": {
+    "message": "Neizdevās saglabāt grupu.",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Kļūdas vai nederīgu datu paziņojums. Grupa nozīmē DTEK elektrības atslēgumu grupu, piemēram, 5.2, nevis gaidīšanas rindu."
+  },
+  "schedule_history_date_missing": {
+    "message": "Grafiks nav saglabāts",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Kļūdas vai nederīgu datu paziņojums. Grafika neesamība nenozīmē, ka atslēgumu nav. Pagātnes datumam nav saglabāta grafika; pašreizējam vai nākotnes datumam grafiks vēl nav saņemts."
+  },
+  "schedule_no_outages": {
+    "message": "Atslēgumu nav",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Šajā kontekstā parādītais teksts. Grafika neesamība nenozīmē, ka atslēgumu nav. Pagātnes datumam nav saglabāta grafika; pašreizējam vai nākotnes datumam grafiks vēl nav saņemts."
+  },
+  "schedule_refresh_error": {
+    "message": "Neizdevās atjaunināt grafikus. Mēģiniet atvērt paplašinājumu vēlreiz.",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "schedule_selected_date_not_received": {
+    "message": "Grafiks nav saņemts",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Šajā kontekstā parādītais teksts. Grafika neesamība nenozīmē, ka atslēgumu nav. Pagātnes datumam nav saglabāta grafika; pašreizējam vai nākotnes datumam grafiks vēl nav saņemts."
+  },
+  "schedule_share_address_accessible_label": {
+    "message": "Kopīgot $DATE$ grafiku: $ADDRESS$",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Lauka vai pieejamais nosaukums ekrāna lasītājiem. Mainīgie: DATE — lokalizēts datums; ADDRESS — pilna adrese.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "11/23/2026"
+      },
+      "address": {
+        "content": "$2",
+        "example": "Київ, Хрещатик, 4"
+      }
+    }
+  },
+  "schedule_share_copy_action": {
+    "message": "Kopēt atslēgumu grafiku",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "schedule_share_copy_error": {
+    "message": "Neizdevās kopēt grafiku. Mēģiniet vēlreiz.",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "schedule_share_copy_success": {
+    "message": "Grafiks nokopēts.",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Statusa paziņojums vai darbības rezultāts."
+  },
+  "schedule_share_date_text": {
+    "message": "$WEEKDAY$, $YEAR$. gada $DAY$. $MONTH$",
+    "description": "Atslēgumu frāzē iekļauts datums. WEEKDAY ir laika apstākļa vārds, MONTH ir lokatīvā, DAY ir diena, YEAR ir gads. Īsajā variantā gada nav. Saglabājiet visas mainīgo definīcijas, arī neizmantoto FULL_DATE.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_phone_scan_hint": {
+    "message": "Noskenējiet QR kodu ar tālruņa kameru, lai saņemtu grafika tekstu.",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Paskaidrojums vai norādījums lietotājam."
+  },
+  "schedule_share_qr_accessible_description": {
+    "message": "Noskenējiet, lai saņemtu grafika tekstu.",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Paskaidrojums vai norādījums lietotājam."
+  },
+  "schedule_share_qr_empty_text_hint": {
+    "message": "Ievadiet tekstu, lai izveidotu QR kodu.",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Paskaidrojums vai norādījums lietotājam."
+  },
+  "schedule_share_qr_generating_status": {
+    "message": "Veido QR kodu…",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Statusa paziņojums vai darbības rezultāts."
+  },
+  "schedule_share_qr_generation_error": {
+    "message": "Neizdevās izveidot QR kodu. Izmantojiet kopēšanas pogu.",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "schedule_share_schedule_missing_error": {
+    "message": "Grafiks vēl nav saņemts.",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "schedule_share_screen_title": {
+    "message": "Kopīgot grafiku",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Ekrāna vai grupas virsraksts."
+  },
+  "schedule_share_text_accessible_label": {
+    "message": "Kopīgojamā grafika teksts",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "schedule_share_text_header": {
+    "message": "Elektrības atslēgumi $DATE$ ($PLACE$, grupa $GROUP$):",
+    "description": "Dabisks kopīgojamā teksta sākums. Vispirms nosaukti elektrības atslēgumi, pēc tam DATE gramatiski iekļauts frāzē. PLACE ir reģions un apdzīvotā vieta, GROUP DTEK atslēgumu grupa, piemēram, 5.2.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "place": {
+        "content": "$2",
+        "example": "Київ"
+      },
+      "group": {
+        "content": "$3",
+        "example": "5.2"
+      }
+    }
+  },
+  "schedule_share_unavailable_tooltip": {
+    "message": "Izvēlētajam datumam grafika vēl nav",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "schedule_share_weekday_0": {
+    "message": "svētdien",
+    "description": "Nedēļas diena laika apstākļa vārda formā, piemēram, pirmdien; WEEKDAY abās kopīgošanas veidnēs."
+  },
+  "schedule_share_weekday_1": {
+    "message": "pirmdien",
+    "description": "Nedēļas diena laika apstākļa vārda formā, piemēram, pirmdien; WEEKDAY abās kopīgošanas veidnēs."
+  },
+  "schedule_share_weekday_2": {
+    "message": "otrdien",
+    "description": "Nedēļas diena laika apstākļa vārda formā, piemēram, pirmdien; WEEKDAY abās kopīgošanas veidnēs."
+  },
+  "schedule_share_weekday_3": {
+    "message": "trešdien",
+    "description": "Nedēļas diena laika apstākļa vārda formā, piemēram, pirmdien; WEEKDAY abās kopīgošanas veidnēs."
+  },
+  "schedule_share_weekday_4": {
+    "message": "ceturtdien",
+    "description": "Nedēļas diena laika apstākļa vārda formā, piemēram, pirmdien; WEEKDAY abās kopīgošanas veidnēs."
+  },
+  "schedule_share_weekday_5": {
+    "message": "piektdien",
+    "description": "Nedēļas diena laika apstākļa vārda formā, piemēram, pirmdien; WEEKDAY abās kopīgošanas veidnēs."
+  },
+  "schedule_share_weekday_6": {
+    "message": "sestdien",
+    "description": "Nedēļas diena laika apstākļa vārda formā, piemēram, pirmdien; WEEKDAY abās kopīgošanas veidnēs."
+  },
+  "schedule_storage_save_error": {
+    "message": "Neizdevās saglabāt grafiku.",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "schedule_supply_line_label": {
+    "message": "Līnija $LINE$",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Lauka vai pieejamais nosaukums ekrāna lasītājiem. Līnija nozīmē atsevišķu ēkas elektroapgādes līniju. Mainīgie: LINE — elektroapgādes līnijas numurs.",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "schedule_unverified_address": {
+    "message": "Šīs adreses grupa vietnē vēl nav apstiprināta.",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Šajā kontekstā parādītais teksts."
+  },
+  "schedule_validation_collection_error": {
+    "message": "Nederīgi grafiki.",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "schedule_validation_group_error": {
+    "message": "Nederīga grupa.",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Kļūdas vai nederīgu datu paziņojums. Grupa nozīmē DTEK elektrības atslēgumu grupu, piemēram, 5.2, nevis gaidīšanas rindu."
+  },
+  "schedule_validation_single_error": {
+    "message": "Nederīgs grafiks.",
+    "description": "Elektrības atslēgumu grafiks un tā glabāšana. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "settings_archive_retention_hint": {
+    "message": "Vecāki dati tiek automātiski dzēsti bez atjaunošanas iespējas.",
+    "description": "Paplašinājuma iestatījumi. Paskaidrojums vai norādījums lietotājam."
+  },
+  "settings_archive_retention_invalid": {
+    "message": "Ievadiet veselu dienu skaitu, kas nav mazāks par 1.",
+    "description": "Paplašinājuma iestatījumi. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "settings_archive_retention_label": {
+    "message": "Arhīvu glabāšanas ilgums (dienās)",
+    "description": "Paplašinājuma iestatījumi. Lauka vai pieejamais nosaukums ekrāna lasītājiem. Arhīvu noklusējuma glabāšana ir 365 dienas; automātiska atjaunināšana ir ieslēgta ik pēc 30 minūtēm. Tikai pozitīvi veseli skaitļi."
+  },
+  "settings_auto_refresh_hint": {
+    "message": "Katras adreses laiku skaita no pēdējās atjaunināšanas.",
+    "description": "Paplašinājuma iestatījumi. Paskaidrojums vai norādījums lietotājam."
+  },
+  "settings_auto_refresh_interval_label": {
+    "message": "Atjaunināšanas intervāls (minūtēs)",
+    "description": "Paplašinājuma iestatījumi. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "settings_auto_refresh_invalid": {
+    "message": "Ievadiet veselu skaitli no 1 līdz 1440 minūtēm.",
+    "description": "Paplašinājuma iestatījumi. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "settings_auto_refresh_label": {
+    "message": "Automātiski atjaunināt grafikus",
+    "description": "Paplašinājuma iestatījumi. Lauka vai pieejamais nosaukums ekrāna lasītājiem. Arhīvu noklusējuma glabāšana ir 365 dienas; automātiska atjaunināšana ir ieslēgta ik pēc 30 minūtēm. Tikai pozitīvi veseli skaitļi."
+  },
+  "settings_language_label": {
+    "message": "Saskarnes valoda",
+    "description": "Paplašinājuma iestatījumi. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "settings_language_system_option": {
+    "message": "Kā pārlūkā",
+    "description": "Noklusējuma automātiskā izvēle: pārlūka pirmā atbalstītā vēlamā valoda, pēc tam Chrome saskarnes valoda un angļu valoda."
+  },
+  "settings_popup_closing_checkbox": {
+    "message": "Automātiski aizvērt uznirstošos logus",
+    "description": "Paplašinājuma iestatījumi. Šajā kontekstā parādītais teksts."
+  },
+  "settings_popup_closing_enabled_status": {
+    "message": "Uznirstošo logu automātiskā aizvēršana ir ieslēgta.",
+    "description": "Paplašinājuma iestatījumi. Statusa paziņojums vai darbības rezultāts."
+  },
+  "settings_save_error": {
+    "message": "Neizdevās saglabāt iestatījumus. Mēģiniet vēlreiz.",
+    "description": "Paplašinājuma iestatījumi. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "settings_save_success": {
+    "message": "Iestatījumi saglabāti.",
+    "description": "Paplašinājuma iestatījumi. Statusa paziņojums vai darbības rezultāts."
+  },
+  "settings_screen_title": {
+    "message": "Iestatījumi",
+    "description": "Paplašinājuma iestatījumi. Ekrāna vai grupas virsraksts."
+  },
+  "storage_format_unsupported": {
+    "message": "Saglabāto datu formāts netiek atbalstīts. Dati atstāti nemainīti.",
+    "description": "Pārlūka krātuvē esošo datu pārbaude. Kļūdas vai nederīgu datu paziņojums. Nezināmas vai jauktas glabāšanas shēmas gadījumā piekļuve tiek pārtraukta, nepārrakstot datus."
+  },
+  "popup_notice_description": {
+    "message": "Uznirstošais logs DTEK vietnē aizsedz lapu. Vai to aizvērt?",
+    "description": "Paziņojums par logu, kas aizsedz DTEK lapu. Paskaidrojums vai norādījums lietotājam."
+  },
+  "popup_notice_checkbox": {
+    "message": "Aizvērt visus uznirstošos logus grafiku skatīšanas laikā",
+    "description": "Paziņojums par logu, kas aizsedz DTEK lapu. Šajā kontekstā parādītais teksts."
+  },
+  "popup_notice_close_action": {
+    "message": "Aizvērt",
+    "description": "Paziņojums par logu, kas aizsedz DTEK lapu. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "popup_notice_close_error": {
+    "message": "Neizdevās aizvērt logu. Mēģiniet vēlreiz.",
+    "description": "Paziņojums par logu, kas aizsedz DTEK lapu. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_city_missing": {
+    "message": "Šīs apdzīvotās vietas nav DTEK sarakstā.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums. DTEK saraksts ir ielādēts, bet vērtības tajā nav. Tā nav tīkla kļūda."
+  },
+  "address_house_missing": {
+    "message": "Šīs mājas nav DTEK sarakstā.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums. DTEK saraksts ir ielādēts, bet vērtības tajā nav. Tā nav tīkla kļūda."
+  },
+  "address_street_missing": {
+    "message": "Šīs ielas nav DTEK sarakstā.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums. DTEK saraksts ir ielādēts, bet vērtības tajā nav. Tā nav tīkla kļūda."
+  },
+  "auto_refresh_open_tab_hint": {
+    "message": "Neizdevās automātiski atjaunināt grafiku. Lai turpinātu atjaunināšanu, atveriet jaunu cilni ar DTEK vietni.",
+    "description": "Adreses kartīte galvenajā sarakstā. Paskaidrojums vai norādījums lietotājam."
+  },
+  "address_city_required": {
+    "message": "Norādiet apdzīvoto vietu.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_street_required": {
+    "message": "Norādiet ielu.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_house_required": {
+    "message": "Norādiet mājas numuru.",
+    "description": "Adreses kartīte galvenajā sarakstā. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "settings_save_action": {
+    "message": "Saglabāt",
+    "description": "Paplašinājuma iestatījumi. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_view_site_action": {
+    "message": "Skatīt DTEK vietnē",
+    "description": "Adreses kartīte galvenajā sarakstā. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "help_screen_title": {
+    "message": "Palīdzība",
+    "description": "Palīdzība un dokumentācijas saites. Ekrāna vai grupas virsraksts."
+  },
+  "help_summary": {
+    "message": "Elektrības atslēgumu grafiki jūsu adresēm: automātiska atjaunināšana no DTEK vietnēm, arhīvi un kopīgošana.",
+    "description": "Palīdzība un dokumentācijas saites. Šajā kontekstā parādītais teksts."
+  },
+  "help_usage_heading": {
+    "message": "Kā lietot",
+    "description": "Palīdzība un dokumentācijas saites. Ekrāna vai grupas virsraksts."
+  },
+  "help_add_hint": {
+    "message": "Nospiediet “+”, izvēlieties pārstāvniecību un pievienojiet adresi ukraiņu valodā.",
+    "description": "Palīdzība un dokumentācijas saites. Paskaidrojums vai norādījums lietotājam. Adrese jāievada ukraiņu valodā kā DTEK vietnē; pretējā gadījumā tā netiks atrasta."
+  },
+  "help_view_hint": {
+    "message": "Izvēlieties datumu virs adrešu saraksta, lai skatītu vajadzīgās dienas grafiku. Saglabātos grafikus var skatīt bez interneta.",
+    "description": "Palīdzība un dokumentācijas saites. Paskaidrojums vai norādījums lietotājam."
+  },
+  "help_update_hint": {
+    "message": "Grafiki tiek atjaunināti automātiski. Manuālai atjaunināšanai nospiediet ikonu zem adreses.",
+    "description": "Palīdzība un dokumentācijas saites. Paskaidrojums vai norādījums lietotājam."
+  },
+  "help_share_hint": {
+    "message": "Nospiediet kopīgošanas pogu pie adreses, lai kopētu grafiku vai pārsūtītu to uz tālruni.",
+    "description": "Palīdzība un dokumentācijas saites. Paskaidrojums vai norādījums lietotājam."
+  },
+  "help_privacy_link": {
+    "message": "Privātums",
+    "description": "Palīdzība un dokumentācijas saites. Saite uz dokumentāciju vai projektu. Dokumentācija ir tikai ukraiņu un angļu valodā; nesoliet dokumentāciju citās valodās."
+  },
+  "help_changelog_link": {
+    "message": "Izmaiņu vēsture",
+    "description": "Palīdzība un dokumentācijas saites. Saite uz dokumentāciju vai projektu. Dokumentācija ir tikai ukraiņu un angļu valodā; nesoliet dokumentāciju citās valodās."
+  },
+  "help_issues_link": {
+    "message": "Ziņot par problēmu",
+    "description": "Palīdzība un dokumentācijas saites. Saite uz dokumentāciju vai projektu. Dokumentācija ir tikai ukraiņu un angļu valodā; nesoliet dokumentāciju citās valodās."
+  },
+  "help_links_label": {
+    "message": "Dokumentācija un atbalsts",
+    "description": "Palīdzība un dokumentācijas saites. Lauka vai pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "help_guide_link": {
+    "message": "Detalizēta instrukcija",
+    "description": "Palīdzība un dokumentācijas saites. Saite uz dokumentāciju vai projektu. Dokumentācija ir tikai ukraiņu un angļu valodā; nesoliet dokumentāciju citās valodās."
+  },
+  "help_version_text": {
+    "message": "Versija: $version$",
+    "description": "Palīdzība un dokumentācijas saites. Šajā kontekstā parādītais teksts. Mainīgie: VERSION — versija no manifest.json.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "help_project_text": {
+    "message": "$source$ projekts ar MIT licenci. Izstrādātājs: $developer$.",
+    "description": "Palīdzība un dokumentācijas saites. Šajā kontekstā parādītais teksts. Mainīgie: SOURCE — saite uz pirmkoda krātuvi; DEVELOPER — saite uz izstrādātāja profilu.",
+    "placeholders": {
+      "source": {
+        "content": "$1",
+        "example": "відкритим кодом"
+      },
+      "developer": {
+        "content": "$2",
+        "example": "Юрій Апостол"
+      }
+    }
+  },
+  "help_source_link": {
+    "message": "Atvērtā pirmkoda",
+    "description": "Palīdzība un dokumentācijas saites. Saite uz dokumentāciju vai projektu. Dokumentācija ir tikai ukraiņu un angļu valodā; nesoliet dokumentāciju citās valodās."
+  },
+  "help_developer_name": {
+    "message": "Юрій Апостол",
+    "description": "Palīdzība un dokumentācijas saites. Šajā kontekstā parādītais teksts."
+  },
+  "address_menu_delete": {
+    "message": "Dzēst",
+    "description": "Adreses papildu darbību izvēlne. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_menu_edit": {
+    "message": "Rediģēt",
+    "description": "Adreses papildu darbību izvēlne. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem."
+  },
+  "address_menu_move_down": {
+    "message": "Pārvietot zemāk",
+    "description": "Adreses papildu darbību izvēlne. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem. Pārvieto vienu vietu tajā pašā reģionā. Attiecīgi paslēpts pirmajai vai pēdējai adresei."
+  },
+  "address_menu_move_error": {
+    "message": "Neizdevās pārvietot adresi. Mēģiniet vēlreiz.",
+    "description": "Adreses papildu darbību izvēlne. Kļūdas vai nederīgu datu paziņojums."
+  },
+  "address_menu_move_up": {
+    "message": "Pārvietot augstāk",
+    "description": "Adreses papildu darbību izvēlne. Poga, rīka padoms un pieejamais nosaukums ekrāna lasītājiem. Pārvieto vienu vietu tajā pašā reģionā. Attiecīgi paslēpts pirmajai vai pēdējai adresei."
+  },
+  "address_menu_title": {
+    "message": "Darbības ar adresi",
+    "description": "Adreses papildu darbību izvēlne. Ekrāna vai grupas virsraksts."
+  },
+  "schedule_share_template_previous": {
+    "message": "Iepriekšējā teksta veidne",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Šajā kontekstā parādītais teksts. Navigācija starp teksta veidnēm; attiecīgi paslēpta pirmajā vai pēdējā veidnē."
+  },
+  "schedule_share_template_next": {
+    "message": "Nākamā teksta veidne",
+    "description": "Kopīgošanas ekrāns ar rediģējamu tekstu un QR kodu. Šajā kontekstā parādītais teksts. Navigācija starp teksta veidnēm; attiecīgi paslēpta pirmajā vai pēdējā veidnē."
+  },
+  "schedule_share_short_text_header": {
+    "message": "Elektrības atslēgumi $DATE$:",
+    "description": "Īsā frāze sākas ar elektrības atslēgumiem, pēc tam gramatiski iekļauts DATE bez gada; vieta un grupa netiek iekļauta.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "вівторок, 8 грудня"
+      }
+    }
+  },
+  "schedule_share_short_date_text": {
+    "message": "$WEEKDAY$, $DAY$. $MONTH$",
+    "description": "Atslēgumu frāzē iekļauts datums. WEEKDAY ir laika apstākļa vārds, MONTH ir lokatīvā, DAY ir diena, YEAR ir gads. Īsajā variantā gada nav. Saglabājiet visas mainīgo definīcijas, arī neizmantoto FULL_DATE.",
+    "placeholders": {
+      "full_date": {
+        "content": "$1",
+        "example": "Monday, November 23, 2026"
+      },
+      "weekday": {
+        "content": "$2",
+        "example": "в понеділок"
+      },
+      "day": {
+        "content": "$3",
+        "example": "23"
+      },
+      "month": {
+        "content": "$4",
+        "example": "листопада"
+      },
+      "year": {
+        "content": "$5",
+        "example": "2026"
+      }
+    }
+  },
+  "schedule_share_month_1": {
+    "message": "janvārī",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_2": {
+    "message": "februārī",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_3": {
+    "message": "martā",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_4": {
+    "message": "aprīlī",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_5": {
+    "message": "maijā",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_6": {
+    "message": "jūnijā",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_7": {
+    "message": "jūlijā",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_8": {
+    "message": "augustā",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_9": {
+    "message": "septembrī",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_10": {
+    "message": "oktobrī",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_11": {
+    "message": "novembrī",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  },
+  "schedule_share_month_12": {
+    "message": "decembrī",
+    "description": "Mēneša nosaukums lokatīvā kopīgotā datuma MONTH mainīgajam, piemēram, novembrī. Izmanto tikai kopīgošanas tekstā; kalendāra nosaukumi nemainās."
+  }
+}

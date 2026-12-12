@@ -2,6 +2,13 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 1.1.3 — 2026-12-12
+
+- Reduced the release package size by omitting translator descriptions and placeholder examples, and compacting locale JSON files. Source catalogs retain all translation context.
+- Added Bulgarian, Hungarian, Portuguese (Portugal), Swedish, Norwegian Bokmål, Danish, Finnish, Lithuanian, Latvian, Estonian and Crimean Tatar (Latin script), bringing the interface to 22 languages with localized dates and calendars. Detailed store descriptions and localized screenshots are available in 21 languages.
+- Automatic language selection uses the first supported language from the browser’s preferences, with regional variants taken into account. If none has a translation but Russian is listed, it uses Ukrainian. Manual choices keep their priority.
+- Improved wording on the home screen and in both sharing templates so dates read naturally as part of each language’s phrases.
+
 ## 1.1.2 — 2026-12-11
 
 - Added an animated loading indicator beside an address during manual and automatic schedule updates, and on the save button while address fields load or the address is being saved.

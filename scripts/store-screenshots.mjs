@@ -3,14 +3,17 @@
 import { execFile as execFileCallback } from 'node:child_process';
 import { promisify, parseArgs } from 'node:util';
 import { access, mkdir, readFile, rename, rm } from 'node:fs/promises';
-import { readdirSync } from 'node:fs';
+import { readdirSync, existsSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import chromeLocales from './chrome-locales.cjs';
 
 const execFile = promisify(execFileCallback);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const { isChromeStoreLocale } = chromeLocales;
 const supportedLanguages = readdirSync(join(root, '_locales'), { withFileTypes: true })
   .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+const storeLanguages = supportedLanguages.filter(locale => isChromeStoreLocale(locale) && existsSync(join(root, 'store', locale, 'description.txt')));
 export const screens = ['01-schedule', '02-share', '03-date', '04-settings', '05-archive'];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const literal = JSON.stringify;
@@ -19,7 +22,7 @@ export function options(args) {
   const { values } = parseArgs({ args, options: {
     'browser-url': { type: 'string', default: 'http://127.0.0.1:9222' },
     'extension-id': { type: 'string' }, 'address-id': { type: 'string' },
-    languages: { type: 'string', default: supportedLanguages.join(',') },
+    languages: { type: 'string', default: storeLanguages.join(',') },
     output: { type: 'string', default: join(root, 'store') },
     date: { type: 'string' }, 'message-selector': { type: 'string', default: '#showCurOutage' },
     timeout: { type: 'string', default: '90' }, delay: { type: 'string', default: '500' },
@@ -35,6 +38,9 @@ export function options(args) {
   if (!['auto', 'x11', 'gnome'].includes(values['capture-backend'])) throw new Error('--capture-backend must be auto, x11 or gnome.');
   const languages = [...new Set(values.languages.split(',').map(x => x.trim()))];
   if (languages.some(x => !supportedLanguages.includes(x))) throw new Error('Unsupported language.');
+  if (resolve(values.output) === join(root, 'store') && languages.some(locale => !isChromeStoreLocale(locale))) {
+    throw new Error('Chrome Web Store does not support this language. Use --output with a separate preview directory for interface-only translations.');
+  }
   if (values.date && (!/^\d{4}-\d{2}-\d{2}$/.test(values.date) ||
       !Number.isFinite(Date.parse(values.date)) || new Date(values.date).toISOString().slice(0, 10) !== values.date)) {
     throw new Error('--date must be a valid YYYY-MM-DD date.');
@@ -293,7 +299,7 @@ export async function main(config) {
   --list                       List installed UA Shutdowns copies and saved addresses
   --extension-id ID             Select UA Shutdowns if more than one copy is installed
   --address-id ID               Address to open on DTEK (default: first saved address)
-  --languages uk,en             Default: ${supportedLanguages.join(',')}
+  --languages uk,en             Default: ${storeLanguages.join(',')}
   --date YYYY-MM-DD             Schedule date (default: today)
   --output PATH                Default: store/<language>/screenshots/*.png
   --overwrite                  Replace existing screenshots

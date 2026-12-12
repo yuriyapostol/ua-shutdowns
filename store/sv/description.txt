@@ -1,0 +1,39 @@
+Se strömavbrottsscheman för dina adresser, följ ändringar och dela dem med familj och vänner.
+
+Med tillägget kan du:
+• Öppna strömavbrottsschemat på DTEK:s regionala webbplats och fylla i adressen automatiskt.
+• Följa ändringar i avbrottsgrupper och scheman för flera adresser samtidigt.
+• Uppdatera scheman automatiskt med det valda intervallet.
+• Spara hämtade scheman och bläddra i arkiv efter datum utan internet.
+• Kopiera ett schema som text och överföra det till telefonen med en QR-kod.
+• Välja att stänga popupfönster på DTEK:s webbplatser som stör visningen.
+
+Nytt i 1.1.*:
+• Gränssnittet finns nu på 22 språk, inklusive krimtatariska, som webbläsaren inte stöder.
+• Det automatiska språkvalet tar hänsyn till alla användarens språk i webbläsarinställningarna. Om inget av dem har en översättning men ryska finns med, väljs ukrainska. I övriga fall väljs engelska.
+• Förbättrade formuleringar på startskärmen och i texten för delning av scheman.
+• En adressmeny har lagts till för att redigera, ändra ordning och ta bort adresser.
+• En kort textmall för delning av scheman har lagts till.
+• När webbplatsen läses in igen fylls regionens första adress i på nytt.
+• Uppdaterad utformning och förbättrade översättningar.
+• Förbättrad automatisk uppdatering av scheman.
+• Laddningsindikatorer har lagts till vid uppdatering av scheman och när adresser sparas.
+• Åtgärdat fall där adressändringar inte skickades till DTEK:s webbplats och en varning om en obekräftad avbrottsgrupp fanns kvar efter att adressen sparats.
+• Anslutningen till en redan öppen DTEK-sida återställs automatiskt efter en uppdatering av tillägget.
+
+Fungerar med DTEK i Kyiv och regionerna Kyiv, Dnipropetrovsk, Odesa och Donetsk. Ange adresser på ukrainska, som på DTEK:s webbplats.
+
+Aktuella scheman kräver internet och en webbläsare som körs. Tillägget använder DTEK-flikar eller öppnar en tillfällig flik i bakgrunden. Utan internet kan du bara se sparade scheman. Saknade uppgifter betyder inte att det inte blir strömavbrott.
+
+Adresser, inställningar och scheman sparas i din webbläsare. Tillägget skickar dem inte till utvecklaren och använder varken analysverktyg eller spårning. DTEK:s webbplats behandlar din adress för att hämta ett schema. QR-koder skapas lokalt, och du bestämmer när du vill dela. Arkiv sparas som standard i 365 dagar; radera dem eller ändra lagringstiden i inställningarna.
+
+Ett oberoende projekt, inte ett officiellt DTEK-tillägg.
+
+Integritetspolicy (på engelska):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/PRIVACY.md
+
+Dokumentation (på engelska):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/README.md
+
+Ändringshistorik (på engelska):
+https://github.com/yuriyapostol/ua-shutdowns/blob/main/CHANGELOG.md

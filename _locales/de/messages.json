@@ -829,7 +829,7 @@
   },
   "settings_language_system_option": {
     "message": "Wie im Browser",
-    "description": "Bereich: Einstellungen. Bedienelement oder Hinweis: „Wie im Browser“."
+    "description": "Automatische Standardauswahl: erste unterstützte bevorzugte Browsersprache, danach die Auflösung anhand der Chrome-Oberflächensprache und Englisch."
   },
   "settings_popup_closing_checkbox": {
     "message": "Popups automatisch schließen",
