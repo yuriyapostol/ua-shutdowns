@@ -8,18 +8,8 @@ Plėtinys leidžia:
 • Nukopijuoti grafiką kaip tekstą ir perkelti jį į telefoną naudojant QR kodą.
 • Pasirinktinai uždaryti peržiūrai trukdančius iškylančiuosius langus DTEK svetainėse.
 
-Kas naujo 1.1.* versijoje:
-• Sąsaja dabar pasiekiama 22 kalbomis, įskaitant Krymo totorių, kurios naršyklė nepalaiko.
-• Automatinis kalbos parinkimas atsižvelgia į visas naudotojo kalbas naršyklės nuostatose. Jei nė vienai nėra vertimo, bet sąraše yra rusų kalba, pasirenkama ukrainiečių. Kitais atvejais pasirenkama anglų kalba.
-• Patobulintos pagrindinio ekrano ir bendrinamo grafiko teksto formuluotės.
-• Pridėtas adreso meniu adresams redaguoti, perrikiuoti ir šalinti.
-• Pridėtas trumpas grafiko teksto šablonas bendrinimui.
-• Iš naujo įkėlus svetainę vėl įvedamas pirmasis regiono adresas.
-• Atnaujinta išvaizda ir patikslinti vertimai.
-• Patobulintas automatinis grafikų atnaujinimas.
-• Pridėti įkėlimo indikatoriai atnaujinant grafikus ir išsaugant adresus.
-• Ištaisyti atvejai, kai adreso pakeitimai nebuvo perduodami DTEK svetainei, o išsaugojus likdavo įspėjimas apie nepatvirtintą atjungimo grupę.
-• Atnaujinus plėtinį automatiškai atkuriamas ryšys su jau atvertu DTEK puslapiu.
+Kas naujo 1.2.0 versijoje:
+• Avarinio elektros tiekimo atjungimo metu adreso kortelėje rodoma, kad tvarkaraštis negalioja. Pranešimą galite bendrinti kaip tekstą arba QR kodu.
 
 Veikia su DTEK Kyjive ir Kyjivo, Dnipropetrovsko, Odesos bei Donecko srityse. Adresus įveskite ukrainietiškai, kaip DTEK svetainėje.
 

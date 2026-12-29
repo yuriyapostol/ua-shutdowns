@@ -8,18 +8,8 @@ Med udvidelsen kan du:
 • Kopiere en tidsplan som tekst og overføre den til telefonen med en QR-kode.
 • Vælge at lukke pop op-vinduer på DTEK's hjemmesider, som forstyrrer visningen.
 
-Nyt i 1.1.*:
-• Grænsefladen findes nu på 22 sprog, herunder krimtatarisk, som browseren ikke understøtter.
-• Det automatiske sprogvalg tager højde for alle brugerens sprog i browserindstillingerne. Hvis ingen af dem har en oversættelse, men russisk er blandt dem, vælges ukrainsk. Ellers vælges engelsk.
-• Forbedrede formuleringer på startskærmen og i teksten til deling af tidsplaner.
-• Tilføjet en adressemenu til redigering, omarrangering og sletning.
-• Tilføjet en kort tekstskabelon til deling af tidsplaner.
-• Når hjemmesiden genindlæses, udfyldes regionens første adresse igen.
-• Opdateret udseende og forbedrede oversættelser.
-• Forbedret automatisk opdatering af tidsplaner.
-• Tilføjet indlæsningsindikatorer ved opdatering af tidsplaner og lagring af adresser.
-• Rettet tilfælde, hvor adresseændringer ikke blev sendt til DTEK's hjemmeside, og en advarsel om en ubekræftet afbrydelsesgruppe blev stående efter lagring.
-• Forbindelsen til en allerede åben DTEK-side genoprettes automatisk efter en opdatering af udvidelsen.
+Nyt i 1.2.0:
+• Ved nødafbrydelser viser adressekortene en besked om, at tidsplanen ikke gælder. Du kan dele beskeden som tekst eller via en QR-kode.
 
 Understøtter DTEK i Kyiv samt regionerne Kyiv, Dnipropetrovsk, Odesa og Donetsk. Indtast adresser på ukrainsk som på DTEK's hjemmeside.
 

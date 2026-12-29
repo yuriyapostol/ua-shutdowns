@@ -8,18 +8,8 @@ L’estensione consente di:
 • Copiare il programma come testo e trasferirlo al telefono tramite codice QR.
 • Chiudere, se lo desideri, i popup sui siti DTEK che ostacolano la visualizzazione.
 
-Novità della versione 1.1.*:
-• L’interfaccia è ora disponibile in 22 lingue, incluso il tataro di Crimea, che non è supportato dal browser.
-• La selezione automatica della lingua considera tutte le lingue dell’utente nelle impostazioni del browser. Se nessuna ha una traduzione ma il russo è tra queste, viene usato l’ucraino. Negli altri casi viene usato l’inglese.
-• Formulazioni migliorate nella schermata principale e nel testo degli orari condivisi.
-• Aggiunto un menu per modificare, riordinare ed eliminare gli indirizzi.
-• Aggiunto un modello di testo breve per condividere i programmi.
-• Ricaricando il sito viene compilato di nuovo il primo indirizzo della regione.
-• Aspetto aggiornato e traduzioni migliorate.
-• Migliorato l’aggiornamento automatico dei programmi.
-• Aggiunti indicatori di caricamento durante l’aggiornamento degli orari e il salvataggio degli indirizzi.
-• Risolti i casi in cui le modifiche all’indirizzo non venivano trasmesse al sito DTEK e dopo il salvataggio rimaneva un avviso di gruppo di interruzioni non verificato.
-• La connessione a una pagina DTEK già aperta viene ripristinata automaticamente dopo un aggiornamento dell’estensione.
+Novità della versione 1.2.0:
+• Durante le interruzioni di emergenza, le schede degli indirizzi mostrano un avviso che segnala la sospensione degli orari. Puoi condividere l’avviso come testo o tramite un codice QR.
 
 Supporta DTEK a Kyiv e nelle regioni di Kyiv, Dnipropetrovsk, Odesa e Donetsk. Inserisci gli indirizzi in ucraino, come sul sito DTEK.
 

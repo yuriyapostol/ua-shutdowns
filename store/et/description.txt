@@ -8,18 +8,8 @@ Laiendusega saate:
 • Kopeerida ajakava tekstina ja kanda selle QR-koodi abil telefoni.
 • Soovi korral sulgeda vaatamist segavad hüpikaknad DTEKi veebilehtedel.
 
-Uut versioonis 1.1.*:
-• Kasutajaliides on nüüd saadaval 22 keeles, sealhulgas krimmitatari keeles, mida brauser ei toeta.
-• Automaatne keelevalik arvestab kõiki kasutaja keeli brauseri seadetes. Kui ühelegi neist pole tõlget, kuid loendis on vene keel, valitakse ukraina keel. Muudel juhtudel valitakse inglise keel.
-• Parandatud sõnastust avakuval ja ajakava jagamise tekstis.
-• Lisatud aadressimenüü aadresside muutmiseks, ümberjärjestamiseks ja kustutamiseks.
-• Lisatud lühike tekstimall ajakava jagamiseks.
-• Veebilehe uuesti laadimisel täidetakse taas piirkonna esimene aadress.
-• Uuendatud kujundust ja täpsustatud tõlkeid.
-• Parandatud ajakavade automaatset värskendamist.
-• Lisatud laadimisnäidikud ajakavade värskendamisel ja aadresside salvestamisel.
-• Parandatud juhud, kus aadressimuudatusi ei edastatud DTEKi veebilehele ja pärast salvestamist jäi alles hoiatus kinnitamata katkestusrühma kohta.
-• Pärast laienduse uuendamist taastatakse automaatselt ühendus juba avatud DTEKi lehega.
+Uut versioonis 1.2.0:
+• Erakorraliste elektrikatkestuste korral kuvatakse aadressikaardil teade, et ajakava ei kehti. Teadet saab jagada teksti või QR-koodina.
 
 Töötab DTEKiga Kiievis ning Kiievi, Dnipropetrovski, Odessa ja Donetski oblastis. Sisestage aadressid ukraina keeles, nagu DTEKi veebilehel.
 

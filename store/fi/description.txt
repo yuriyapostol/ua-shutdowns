@@ -8,18 +8,8 @@ Laajennuksella voit:
 • Kopioida aikataulun tekstinä ja siirtää sen puhelimeen QR-koodilla.
 • Halutessasi sulkea katselua häiritsevät ponnahdusikkunat DTEKin sivustoilla.
 
-Uutta versiossa 1.1.*:
-• Käyttöliittymä on nyt saatavilla 22 kielellä, myös krimintataariksi, jota selain ei tue.
-• Automaattinen kielivalinta huomioi kaikki käyttäjän kielet selaimen asetuksista. Jos yhdellekään niistä ei ole käännöstä mutta luettelossa on venäjä, valitaan ukraina. Muissa tapauksissa valitaan englanti.
-• Parannettu aloitusnäytön ja jaettavan aikataulutekstin sanamuotoja.
-• Lisätty osoitevalikko osoitteiden muokkaamiseen, järjestämiseen ja poistamiseen.
-• Lisätty lyhyt tekstimalli aikataulun jakamiseen.
-• Sivuston uudelleenlataus täyttää alueen ensimmäisen osoitteen uudelleen.
-• Uudistettu ulkoasua ja tarkennettu käännöksiä.
-• Parannettu aikataulujen automaattista päivitystä.
-• Lisätty latausilmaisimet aikataulujen päivittämiseen ja osoitteiden tallentamiseen.
-• Korjattu tilanteet, joissa osoitteen muutokset eivät välittyneet DTEKin sivustolle ja vahvistamattoman katkoryhmän varoitus jäi näkyviin tallennuksen jälkeen.
-• Yhteys jo avoimeen DTEK-sivuun palautuu automaattisesti laajennuksen päivityksen jälkeen.
+Uutta versiossa 1.2.0:
+• Sähkön hätäkatkojen aikana osoitekortit näyttävät ilmoituksen siitä, että aikataulu ei ole voimassa. Voit jakaa ilmoituksen tekstinä tai QR-koodilla.
 
 Toimii DTEKin kanssa Kiovassa sekä Kiovan, Dnipropetrovskin, Odessan ja Donetskin alueilla. Syötä osoitteet ukrainaksi kuten DTEKin sivustolla.
 

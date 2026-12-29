@@ -8,18 +8,8 @@ Rozšírenie umožňuje:
 • Kopírovať rozvrh ako text a preniesť ho do telefónu pomocou QR kódu.
 • Voliteľne zatvárať vyskakovacie okná na weboch DTEK, ktoré bránia prezeraniu.
 
-Novinky vo verzii 1.1.*:
-• Rozhranie je teraz dostupné v 22 jazykoch vrátane krymskej tatárčiny, ktorú prehliadač nepodporuje.
-• Automatický výber jazyka zohľadňuje všetky jazyky používateľa z nastavení prehliadača. Ak žiadny nemá preklad, ale je medzi nimi ruština, použije sa ukrajinčina. V ostatných prípadoch sa použije angličtina.
-• Vylepšené formulácie na hlavnej obrazovke a v texte zdieľaných rozvrhov.
-• Pridaná ponuka adresy na úpravu, zmenu poradia a odstránenie.
-• Pridaná krátka textová šablóna na zdieľanie rozvrhu.
-• Po obnovení webu sa opäť vyplní prvá adresa regiónu.
-• Aktualizovaný vzhľad a spresnené preklady.
-• Vylepšená automatická aktualizácia rozvrhov.
-• Pridané indikátory načítavania pri aktualizácii rozvrhov a ukladaní adries.
-• Opravené prípady, keď sa zmeny adresy neprenášali na web DTEK a po uložení zostávalo upozornenie na neoverenú skupinu odstávok.
-• Po aktualizácii rozšírenia sa automaticky obnoví spojenie s už otvorenou stránkou DTEK.
+Novinky vo verzii 1.2.0:
+• Pri núdzových odstávkach sa na kartách adries zobrazí upozornenie, že harmonogram neplatí. Upozornenie môžete zdieľať ako text alebo pomocou QR kódu.
 
 Podporuje DTEK v Kyjeve a v Kyjevskej, Dnepropetrovskej, Odeskej a Doneckej oblasti. Adresy zadávajte v ukrajinčine, rovnako ako na webe DTEK.
 

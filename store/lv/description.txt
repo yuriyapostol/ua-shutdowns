@@ -8,18 +8,8 @@ Paplašinājums ļauj:
 • Kopēt grafiku kā tekstu un pārsūtīt to uz tālruni ar QR kodu.
 • Pēc izvēles aizvērt DTEK vietņu uznirstošos logus, kas traucē skatīšanai.
 
-Jaunumi versijā 1.1.*:
-• Saskarne tagad ir pieejama 22 valodās, tostarp Krimas tatāru valodā, kuru pārlūks neatbalsta.
-• Automātiskā valodas izvēle ņem vērā visas lietotāja valodas pārlūka iestatījumos. Ja nevienai nav tulkojuma, bet sarakstā ir krievu valoda, tiek izvēlēta ukraiņu valoda. Pārējos gadījumos tiek izvēlēta angļu valoda.
-• Uzlaboti formulējumi sākuma ekrānā un grafika kopīgošanas tekstā.
-• Pievienota adreses izvēlne adrešu rediģēšanai, pārkārtošanai un dzēšanai.
-• Pievienota īsa teksta veidne grafika kopīgošanai.
-• Pēc vietnes pārlādēšanas atkal tiek aizpildīta reģiona pirmā adrese.
-• Atjaunināts noformējums un precizēti tulkojumi.
-• Uzlabota grafiku automātiskā atjaunināšana.
-• Pievienoti ielādes indikatori grafiku atjaunināšanai un adrešu saglabāšanai.
-• Novērsti gadījumi, kad adreses izmaiņas netika nosūtītas DTEK vietnei un pēc saglabāšanas palika brīdinājums par neapstiprinātu atslēgumu grupu.
-• Pēc paplašinājuma atjaunināšanas automātiski tiek atjaunots savienojums ar jau atvērtu DTEK lapu.
+Jaunumi versijā 1.2.0:
+• Ārkārtas elektroapgādes atslēgumu laikā adrešu kartītēs redzams paziņojums, ka grafiks nav spēkā. Paziņojumu var kopīgot kā tekstu vai ar QR kodu.
 
 Darbojas ar DTEK Kijivā, kā arī Kijivas, Dņipropetrovskas, Odesas un Doneckas apgabalā. Ievadiet adreses ukraiņu valodā, kā DTEK vietnē.
 

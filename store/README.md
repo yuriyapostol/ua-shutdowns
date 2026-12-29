@@ -2,7 +2,7 @@
 
 **English** · [Українська](README.uk.md)
 
-The extension interface supports 22 languages, including Crimean Tatar. Detailed listing descriptions are prepared in the 21 languages listed below; the number of descriptions does not limit the interface languages declared in the package. The cumulative “New in 1.1.*” section includes the significant changes in 1.1.3, without a separate interface-language inventory. They are plain text for pasting into the Developer Dashboard; repository changes do not update the store automatically.
+The extension interface supports 22 languages, including Crimean Tatar. Detailed listing descriptions are prepared in the 21 languages listed below; the number of descriptions does not limit the interface languages declared in the package. The “New in 1.2.0” section explains how the extension shows emergency outage status and how to share it. They are plain text for pasting into the Developer Dashboard; repository changes do not update the store automatically.
 
 Do not repeat the extension name as the first line of the detailed description: the store displays it separately from `extension_name`. Start with the explanation of what the extension helps users do.
 
@@ -61,25 +61,25 @@ Upload the extension ZIP, select each supported listing language and paste its d
 
 Descriptions link to existing English or Ukrainian documentation and clearly label its language. The public policy is maintained in those two languages. Do not imply that help or policies have additional translations.
 
-The descriptions briefly explain the main features, supported regions, refresh requirements and privacy. Keep the “New in 1.1.*” section cumulative across the 1.1 series in all 21 store languages. For 1.1.3 it adds expanded language support, automatic selection from browser language preferences and improved date and sharing phrases. Do not add a separate list of interface languages; technical details belong in the changelog and developer documentation.
+The descriptions briefly explain the main features, supported regions, refresh requirements and privacy. Keep the “New in 1.2.0” section focused on user-visible changes in all 21 store languages. See the changelog for technical details.
 
-The materials reflect version **1.1.3**. The release materials include 21 descriptions and 105 localized screenshots. GitHub Release includes two separate archives:
+The materials reflect version **1.2.0**. The release materials include 21 descriptions and 105 localized screenshots. GitHub Release includes two separate archives:
 
-- `ua-shutdowns-1.1.3.zip`: upload this extension package on the dashboard’s Package tab.
-- `ua-shutdowns-store-1.1.3.zip`: unpack this handoff archive; it contains all 21 descriptions, screenshots, privacy guidance and the complete bilingual release notes. It is not an extension package.
+- `ua-shutdowns-1.2.0.zip`: upload this extension package on the dashboard’s Package tab.
+- `ua-shutdowns-store-1.2.0.zip`: unpack this handoff archive; it contains all 21 descriptions, screenshots, privacy guidance and the complete bilingual release notes. It is not an extension package.
 
 The release extension ZIP is prepared through `scripts/extension-package.cjs --stage`: all language directories are retained, while locale JSON files are compacted without translator `description` fields or placeholder `example` fields. Messages and placeholder `content` values remain unchanged. Repository source files retain descriptions and examples for translators. To prepare files locally, run `node scripts/extension-package.cjs --stage /tmp/ua-shutdowns-release` with an empty directory outside the project.
 
-After uploading the ZIP, compare descriptions with `npm run store:sync -- --preview --text-only`, then save drafts with `npm run store:sync -- --apply --text-only` when ready. The command never submits for review. Check Privacy practices separately; 1.1.3 adds no permissions or host access. Uploading the ZIP does not update listing text or images. See the [sync guide](SYNC.md).
+After uploading the ZIP, compare descriptions with `npm run store:sync -- --preview --text-only`, then save drafts with `npm run store:sync -- --apply --text-only` when ready. The command never submits for review. Check Privacy practices separately; 1.2.0 adds no permissions or host access. Uploading the ZIP does not update listing text or images. See the [sync guide](SYNC.md).
 
-GitHub notes automatically use the preceding published stable GitHub release, rather than the preceding commit or changelog heading. With 1.1.2 as the previous release, 1.1.3 includes only its own changes; an older previous release also includes the intermediate versions. A Web Store release can lag behind GitHub; confirm its published version in the dashboard before updating the listing. Preview the changes with `python3 scripts/release_notes.py 1.1.3 --previous-version 1.1.2`.
+GitHub notes automatically use the preceding published stable GitHub release, rather than the preceding commit or changelog heading. The preceding release for 1.2.0 is 1.1.3. A Web Store release can lag behind GitHub; confirm its published version in the dashboard before updating the listing. Preview the changes with `python3 scripts/release_notes.py 1.2.0 --previous-version 1.1.3`.
 
 Validation: `node scripts/check-locales.cjs` checks catalog completeness, name/summary limits and that each existing store locale has a nonempty description and a matching interface catalog. Review description parity and the store's detailed-description limit when updating materials.
 
-## Publishing update 1.1.3
+## Publishing update 1.2.0
 
-1. Upload `ua-shutdowns-1.1.3.zip` on the Package tab. The package declares all 22 interface languages, including `_locales/crh`. Check the public Languages field after the upload: its handling of `crh` is controlled by Google and is not confirmed by the availability of a translated description.
+1. Upload `ua-shutdowns-1.2.0.zip` on the Package tab. The package declares all 22 interface languages, including `_locales/crh`. Check the public Languages field after the upload: its handling of `crh` is controlled by Google and is not confirmed by the availability of a translated description.
 2. Run `npm run store:sync -- --preview --text-only` to compare materials, then `npm run store:sync -- --apply --text-only` when ready to save descriptions as drafts.
-3. Review the listing preview and the cumulative “New in 1.1.*” sections. The promotional banner is shared across locales; select one prepared variant.
+3. Review the listing preview and the “New in 1.2.0” section. The promotional banner is shared across locales; select one prepared variant.
 4. Check Privacy practices and the policy link.
 5. Submit for review only after release preparation is complete. The sync script does not submit the update.

@@ -8,18 +8,8 @@ Mit der Erweiterung können Sie:
 • Einen Zeitplan als Text kopieren und per QR-Code auf Ihr Telefon übertragen.
 • Auf Wunsch Popups auf DTEK-Websites schließen, die die Ansicht verdecken.
 
-Neu in 1.1.*:
-• Die Oberfläche ist jetzt in 22 Sprachen verfügbar, darunter Krimtatarisch, das vom Browser nicht unterstützt wird.
-• Die automatische Sprachauswahl berücksichtigt alle Sprachen des Nutzers in den Browsereinstellungen. Gibt es für keine davon eine Übersetzung, ist aber Russisch darunter, wird Ukrainisch verwendet. In allen anderen Fällen wird Englisch verwendet.
-• Verbesserte Formulierungen auf der Startseite und im geteilten Zeitplantext.
-• Neues Adressmenü zum Bearbeiten, Sortieren und Löschen.
-• Neue kurze Textvorlage zum Teilen von Zeitplänen.
-• Nach dem Neuladen der Website wird wieder die erste Adresse der Region eingetragen.
-• Gestaltung aktualisiert und Übersetzungen verbessert.
-• Automatische Aktualisierung der Zeitpläne verbessert.
-• Ladeanzeigen beim Aktualisieren von Zeitplänen und Speichern von Adressen hinzugefügt.
-• Fälle behoben, in denen Adressänderungen nicht an die DTEK-Website übertragen wurden und nach dem Speichern weiterhin eine Warnung zur unbestätigten Abschaltgruppe angezeigt wurde.
-• Die Verbindung zu einer bereits geöffneten DTEK-Seite wird nach einem Erweiterungsupdate automatisch wiederhergestellt.
+Neu in 1.2.0:
+• Bei Notabschaltungen zeigen die Adresskarten an, dass der Abschaltplan ausgesetzt ist. Du kannst den Hinweis als Text oder per QR-Code teilen.
 
 Unterstützt DTEK in Kyjiw sowie den Regionen Kyjiw, Dnipropetrowsk, Odesa und Donezk. Geben Sie Adressen auf Ukrainisch ein, wie auf der DTEK-Website.
 

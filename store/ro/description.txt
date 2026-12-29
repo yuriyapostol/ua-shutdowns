@@ -8,18 +8,8 @@ Extensia îți permite:
 • Să copiezi programul ca text și să-l transferi pe telefon prin cod QR.
 • Să închizi, dacă dorești, ferestrele pop-up de pe site-urile DTEK care împiedică vizualizarea.
 
-Noutăți în versiunea 1.1.*:
-• Interfața este acum disponibilă în 22 de limbi, inclusiv tătara crimeeană, care nu este acceptată de browser.
-• Selectarea automată a limbii ține cont de toate limbile utilizatorului din setările browserului. Dacă niciuna nu are traducere, dar rusa se află printre ele, se folosește ucraineana. În celelalte cazuri, se folosește engleza.
-• Formulări îmbunătățite pe ecranul principal și în textul programelor distribuite.
-• Meniu nou pentru editarea, reordonarea și ștergerea adreselor.
-• Șablon de text scurt pentru distribuirea programelor.
-• Reîncărcarea site-ului completează din nou prima adresă a regiunii.
-• Aspect actualizat și traduceri îmbunătățite.
-• Actualizarea automată a programelor a fost îmbunătățită.
-• Au fost adăugați indicatori de încărcare la actualizarea programelor și salvarea adreselor.
-• Au fost remediate cazurile în care modificările adresei nu erau transmise către site-ul DTEK, iar după salvare rămânea afișat un avertisment privind grupa de întreruperi neconfirmată.
-• Conexiunea cu o pagină DTEK deja deschisă este restabilită automat după actualizarea extensiei.
+Noutăți în versiunea 1.2.0:
+• În timpul întreruperilor de urgență, fișele adreselor afișează un mesaj care anunță suspendarea programului. Poți distribui mesajul ca text sau printr-un cod QR.
 
 Funcționează cu DTEK în Kiev și în regiunile Kiev, Dnipropetrovsk, Odesa și Donețk. Introdu adresele în ucraineană, ca pe site-ul DTEK.
 

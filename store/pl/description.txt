@@ -8,18 +8,8 @@ Rozszerzenie pozwala:
 • Kopiować harmonogram jako tekst i przesyłać go na telefon za pomocą kodu QR.
 • Opcjonalnie zamykać wyskakujące okna na stronach DTEK, które utrudniają przeglądanie.
 
-Nowości w wersji 1.1.*:
-• Interfejs jest teraz dostępny w 22 językach, w tym krymskotatarskim, którego przeglądarka nie obsługuje.
-• Automatyczny wybór języka uwzględnia wszystkie języki użytkownika z ustawień przeglądarki. Jeśli żaden nie ma tłumaczenia, ale jest wśród nich rosyjski, zostanie użyty ukraiński. W pozostałych przypadkach zostanie użyty angielski.
-• Poprawiono sformułowania na ekranie głównym i w tekście udostępnianych harmonogramów.
-• Dodano menu do edycji, zmiany kolejności i usuwania adresów.
-• Dodano krótki szablon tekstu do udostępniania harmonogramu.
-• Po odświeżeniu strony ponownie uzupełniany jest pierwszy adres regionu.
-• Odświeżono wygląd i poprawiono tłumaczenia.
-• Usprawniono automatyczne odświeżanie harmonogramów.
-• Dodano wskaźniki ładowania podczas aktualizacji harmonogramów i zapisywania adresów.
-• Naprawiono przypadki, w których zmiany adresu nie były przekazywane na stronę DTEK, a po zapisaniu nadal wyświetlało się ostrzeżenie o niepotwierdzonej grupie wyłączeń.
-• Po aktualizacji rozszerzenia połączenie z już otwartą stroną DTEK jest przywracane automatycznie.
+Nowości w wersji 1.2.0:
+• Podczas awaryjnych wyłączeń prądu na kartach adresów pojawia się informacja o zawieszeniu harmonogramu. Możesz udostępnić ją jako tekst lub za pomocą kodu QR.
 
 Obsługuje DTEK w Kijowie oraz obwodach kijowskim, dniepropetrowskim, odeskim i donieckim. Wpisuj adresy po ukraińsku, tak jak na stronie DTEK.
 

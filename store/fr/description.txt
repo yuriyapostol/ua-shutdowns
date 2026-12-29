@@ -8,18 +8,8 @@ L’extension vous permet de :
 • Copier le planning sous forme de texte et le transférer au téléphone par code QR.
 • Fermer, si vous le souhaitez, les fenêtres surgissantes des sites DTEK qui gênent la consultation.
 
-Nouveautés de la version 1.1.* :
-• L’interface est désormais disponible en 22 langues, dont le tatar de Crimée, qui n’est pas pris en charge par le navigateur.
-• Le choix automatique de la langue tient compte de toutes les langues de l’utilisateur dans les paramètres du navigateur. Si aucune n’a de traduction mais que le russe en fait partie, l’ukrainien est utilisé. Dans les autres cas, l’anglais est utilisé.
-• Formulations améliorées sur l’écran d’accueil et dans le texte des horaires partagés.
-• Ajout d’un menu pour modifier, réorganiser et supprimer les adresses.
-• Ajout d’un modèle de texte court pour partager les plannings.
-• Le rechargement du site remplit à nouveau la première adresse de la région.
-• Présentation actualisée et traductions améliorées.
-• Amélioration de l’actualisation automatique des plannings.
-• Ajout d’indicateurs de chargement lors de la mise à jour des horaires et de l’enregistrement des adresses.
-• Correction des cas où les modifications d’adresse n’étaient pas transmises au site DTEK et où un avertissement de groupe de coupures non confirmé restait affiché après l’enregistrement.
-• La connexion à une page DTEK déjà ouverte est automatiquement rétablie après une mise à jour de l’extension.
+Nouveautés de la version 1.2.0 :
+• En cas de coupures d’urgence, les fiches d’adresse indiquent que les horaires sont suspendus. Vous pouvez partager cet avis sous forme de texte ou de code QR.
 
 Compatible avec DTEK à Kyiv et dans les régions de Kyiv, Dnipropetrovsk, Odesa et Donetsk. Saisissez les adresses en ukrainien, comme sur le site DTEK.
 

@@ -8,18 +8,8 @@ Med tillägget kan du:
 • Kopiera ett schema som text och överföra det till telefonen med en QR-kod.
 • Välja att stänga popupfönster på DTEK:s webbplatser som stör visningen.
 
-Nytt i 1.1.*:
-• Gränssnittet finns nu på 22 språk, inklusive krimtatariska, som webbläsaren inte stöder.
-• Det automatiska språkvalet tar hänsyn till alla användarens språk i webbläsarinställningarna. Om inget av dem har en översättning men ryska finns med, väljs ukrainska. I övriga fall väljs engelska.
-• Förbättrade formuleringar på startskärmen och i texten för delning av scheman.
-• En adressmeny har lagts till för att redigera, ändra ordning och ta bort adresser.
-• En kort textmall för delning av scheman har lagts till.
-• När webbplatsen läses in igen fylls regionens första adress i på nytt.
-• Uppdaterad utformning och förbättrade översättningar.
-• Förbättrad automatisk uppdatering av scheman.
-• Laddningsindikatorer har lagts till vid uppdatering av scheman och när adresser sparas.
-• Åtgärdat fall där adressändringar inte skickades till DTEK:s webbplats och en varning om en obekräftad avbrottsgrupp fanns kvar efter att adressen sparats.
-• Anslutningen till en redan öppen DTEK-sida återställs automatiskt efter en uppdatering av tillägget.
+Nytt i 1.2.0:
+• Vid nödbortkoppling visar adresskorten ett meddelande om att avbrottsschemat inte gäller. Du kan dela meddelandet som text eller via en QR-kod.
 
 Fungerar med DTEK i Kyiv och regionerna Kyiv, Dnipropetrovsk, Odesa och Donetsk. Ange adresser på ukrainska, som på DTEK:s webbplats.
 
