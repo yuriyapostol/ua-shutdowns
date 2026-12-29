@@ -13,6 +13,20 @@ const navigation = readFileSync(require.resolve('../address-navigation.js'), 'ut
 const url = 'https://www.dtek-krem.com.ua/ua/shutdowns';
 const sender = { frameId: 0, url, tab: { id: 7 } };
 
+test('stores the newest DTEK schedule status separately for each region', async () => {
+  const p = setup();
+  const notice = { type: 'dtek-schedule-status', status: 'emergency', observedAt: 100 };
+  assert.equal((await p.send(sender, notice)).ok, true);
+  await p.send({ ...sender, url: url.replace('-krem', '-kem') }, { ...notice, status: 'regular' });
+  await p.send(sender, { ...notice, status: 'regular', observedAt: 99 });
+  assert.deepEqual(p.data['dtek-schedule-status:krem'], { status: 'emergency', observedAt: 100 });
+  assert.deepEqual(p.data['dtek-schedule-status:kem'], { status: 'regular', observedAt: 100 });
+  assert.equal(await p.send({ ...sender, frameId: 1 }, { ...notice, status: 'regular', observedAt: 101 }), null);
+  assert.equal(p.data['dtek-schedule-status:krem'].status, 'emergency');
+  await p.send(sender, { ...notice, status: 'regular', observedAt: 102 });
+  assert.equal(p.data['dtek-schedule-status:krem'].status, 'regular');
+});
+
 test('refresh status belongs to its document and ignores completion from an older attempt', async () => {
   const p = setup();
   p.sessionData['address-for-tab:7'] = { id: 'fixture', region: 'krem', pageToken: 'page' };

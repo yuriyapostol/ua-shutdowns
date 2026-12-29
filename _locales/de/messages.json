@@ -627,6 +627,10 @@
     "message": "Zeitpläne konnten nicht aktualisiert werden. Öffnen Sie die Erweiterung erneut.",
     "description": "Bereich: Stromausfallpläne und Teilen. Fehlermeldung: „Zeitpläne konnten nicht aktualisiert werden. Öffnen Sie die Erweiterung erneut.“."
   },
+  "schedule_emergency_status": {
+    "message": "Notabschaltungen. Der Abschaltplan gilt nicht.",
+    "description": "Status bei einer DTEK-Meldung zur Aussetzung der Abschaltpläne wegen Notabschaltungen."
+  },
   "schedule_selected_date_not_received": {
     "message": "Zeitplan nicht empfangen",
     "description": "Bereich: Stromausfallpläne und Teilen. Bedienelement oder Hinweis: „Zeitplan nicht empfangen“."

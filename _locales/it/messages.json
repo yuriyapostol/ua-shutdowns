@@ -627,6 +627,10 @@
     "message": "Impossibile aggiornare i programmi. Riapri l’estensione.",
     "description": "Sezione: Programmi delle interruzioni e condivisione. Messaggio di errore: «Impossibile aggiornare i programmi. Riapri l’estensione.»."
   },
+  "schedule_emergency_status": {
+    "message": "Interruzioni di emergenza. Orari sospesi.",
+    "description": "Stato mostrato quando DTEK annuncia la sospensione degli orari a causa di interruzioni di emergenza."
+  },
   "schedule_selected_date_not_received": {
     "message": "Programma non ricevuto",
     "description": "Sezione: Programmi delle interruzioni e condivisione. Comando o indicazione: «Programma non ricevuto»."

@@ -50,7 +50,7 @@ const AutoRefresh = (() => {
   };
   const dueAt = (address, minutes, attempts = {}) => {
     const attempt = attemptFor(address, attempts);
-    if (attempt) return attempt.lastAt + (!attempt.missingField && attempt.count < 3 ? 1 : minutes) * 60000;
+    if (attempt) return attempt.lastAt + (!attempt.missingField && !attempt.emergency && attempt.count < 3 ? 1 : minutes) * 60000;
     const updated = DtekSchedule.lastUpdatedAt(address);
     if (address.lookupIssue && address.lookupIssue.revision === address.revision && Number.isFinite(address.lookupIssue.checkedAt)) {
       return Math.max(updated ?? 0, address.lookupIssue.checkedAt) + minutes * 60000;
@@ -60,7 +60,7 @@ const AutoRefresh = (() => {
   async function recordAttempt(address) {
     const attempts = (await chrome.storage.session.get(attemptsKey))[attemptsKey] || {};
     const previous = attemptFor(address, attempts);
-    attempts[address.id] = { count: previous && !previous.missingField && previous.count < 3 ? previous.count + 1 : 1,
+    attempts[address.id] = { count: previous && !previous.missingField && !previous.emergency && previous.count < 3 ? previous.count + 1 : 1,
       lastAt: Date.now(), observedAt: DtekSchedule.lastUpdatedAt(address), revision: address.revision };
     await chrome.storage.session.set({ [attemptsKey]: attempts });
   }
@@ -78,10 +78,14 @@ const AutoRefresh = (() => {
     await chrome.storage.session.set({ [attemptsKey]: attempts });
   }
   async function unavailable(address, result) {
-    if (!['city', 'street', 'house'].includes(result?.missingField)) return;
+    const emergency = result?.emergency === true;
+    if (!emergency && !['city', 'street', 'house'].includes(result?.missingField)) return;
     const attempts = (await chrome.storage.session.get(attemptsKey))[attemptsKey] || {};
     if (attempts[address.id]) {
-      attempts[address.id].missingField = result.missingField;
+      if (emergency) {
+        attempts[address.id].emergency = true;
+        await chrome.storage.session.remove(issueKey(address.id));
+      } else attempts[address.id].missingField = result.missingField;
       await chrome.storage.session.set({ [attemptsKey]: attempts });
     }
   }

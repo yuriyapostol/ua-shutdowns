@@ -1,7 +1,7 @@
 'use strict';
 
 const PopupSharing = {
-  create({ isBusy, show, status }) {
+  create({ isBusy, show, status, scheduleNotice, onUnavailable }) {
     const { byId, make } = PopupDom;
     let sharingText = '';
     let shareTemplates = [];
@@ -10,10 +10,24 @@ const PopupSharing = {
     let shareQrTimer;
     let shareCopyTimer;
     let shareCopyRequest = 0;
-    function shareSchedule(address, region, schedule) {
+    let sharedSchedule = null;
+    let currentNotice = '';
+    const drafts = new Map();
+
+    function templatesFor({ address, region, schedule, date }, notice) {
+      return drafts.get(notice) || [false, true].map(compact =>
+        DtekSchedule.toText(address, region, schedule, { compact, date, notice }));
+    }
+
+    function shareSchedule(address, region, schedule, date) {
       if (isBusy()) return;
+      const selection = { address, region, schedule, date };
+      const notice = scheduleNotice(region.id, date);
       try {
-        shareTemplates = [DtekSchedule.toText(address, region, schedule), DtekSchedule.toText(address, region, schedule, { compact: true })];
+        drafts.clear();
+        shareTemplates = templatesFor(selection, notice);
+        sharedSchedule = selection;
+        currentNotice = notice;
         shareTemplateIndex = 0;
         sharingText = shareTemplates[0];
       } catch {
@@ -118,12 +132,31 @@ const PopupSharing = {
       shareCopyRequest++;
       shareCopyStatus();
       if (view !== 'share') {
+        sharedSchedule = null;
+        drafts.clear();
         sharingText = '';
         shareRequest++;
         clearTimeout(shareQrTimer);
       }
     }
 
-    return { open: shareSchedule, viewChanged };
+    function refreshNotice() {
+      if (!sharedSchedule) return;
+      const notice = scheduleNotice(sharedSchedule.region.id, sharedSchedule.date);
+      if (notice === currentNotice) return;
+      if (!notice && !DtekSchedule.isValid(sharedSchedule.schedule)) { onUnavailable(); return; }
+      const input = byId('share-text');
+      shareTemplates[shareTemplateIndex] = input.value;
+      drafts.set(currentNotice, shareTemplates);
+      shareTemplates = templatesFor(sharedSchedule, notice);
+      currentNotice = notice;
+      input.value = shareTemplates[shareTemplateIndex];
+      shareCopyRequest++;
+      shareCopyStatus();
+      resizeShareText();
+      updateShareQr();
+    }
+
+    return { open: shareSchedule, viewChanged, refreshNotice };
   }
 };

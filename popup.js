@@ -14,6 +14,7 @@
   let pendingAddress = null;
   let addresses = [];
   let refreshIssues = {};
+  const scheduleStatuses = {};
   const requestingRefresh = new Set();
   let currentPage = null;
   let currentPageRead = 0;
@@ -42,7 +43,12 @@
   const isBusy = () => busy;
   const reloadAddresses = async () => { addresses = await AddressSettings.list(); };
   const calendar = PopupCalendar.create({ isBusy, onChange: render, clearStatus: () => status() });
-  const sharing = PopupSharing.create({ isBusy, show, status });
+  const sharing = PopupSharing.create({ isBusy, show, status, onUnavailable: home,
+    scheduleNotice(region, date) {
+      return scheduleStatuses[region]?.status === 'emergency' && date >= DtekSchedule.dateKey()
+        ? I18n.t('schedule_emergency_status') : '';
+    }
+  });
   const addressMenu = PopupAddressMenu.create({
     isBusy, getAddresses: () => addresses, onEdit: edit, onMove: moveAddress,
     onDelete: requestAddressDeletion, onOpen: () => calendar.close(false)
@@ -183,7 +189,7 @@
         if (value?.id) loadingAddresses.add(value.id);
       }
     }
-    addressList.render({ addresses, date: calendar.value, currentPage, refreshIssues, busy, loadingAddresses });
+    addressList.render({ addresses, date: calendar.value, currentPage, refreshIssues, scheduleStatuses, busy, loadingAddresses });
   }
   async function refreshCurrentAddress() {
     const request = ++currentPageRead;
@@ -333,7 +339,8 @@
         if (fieldIssues.house?.key === 'address_setup_not_found') delete fieldIssues.house;
         if (result?.notFound && !result?.missingField) setFieldIssue('house', 'address_setup_not_found', value);
         refreshFieldIssue();
-        siteNotice(result?.ok || result?.missingField || result?.notFound ? '' : I18n.t('address_setup_unavailable'),
+        if (result?.emergency) siteNotice(I18n.t('schedule_emergency_status'));
+        else siteNotice(result?.ok || result?.missingField || result?.notFound ? '' : I18n.t('address_setup_unavailable'),
           !result?.ok && !result?.missingField && !result?.notFound);
       }
     } catch (error) {
@@ -353,7 +360,8 @@
     try {
       const { tab, page } = await activeAddressPage();
       if (!editingForm() || epoch !== setupEpoch || fields.region.value !== region) return;
-      if (page?.region === region || addressSiteLoading(tab, region)) siteNotice();
+      if (page?.region === region && scheduleStatuses[region]?.status === 'emergency') siteNotice(I18n.t('schedule_emergency_status'));
+      else if (page?.region === region || addressSiteLoading(tab, region)) siteNotice();
       else if (addressSiteOpen(tab, region)) siteNotice(I18n.t('address_setup_unavailable'), true);
       else siteNotice(I18n.t('address_setup_open_hint', [I18n.t('dtek_region_' + region + '_name')]), true);
     } catch {
@@ -398,6 +406,8 @@
       // Opening the form only reads the site. Only user edits start a preview.
       if (fields.region.value && page?.region !== fields.region.value && !addressSiteLoading(tab, fields.region.value)) {
         siteNotice(I18n.t('address_setup_open_hint', [I18n.t('dtek_region_' + fields.region.value + '_name')]), true);
+      } else if (page && scheduleStatuses[page.region]?.status === 'emergency') {
+        siteNotice(I18n.t('schedule_emergency_status'));
       }
     } catch (error) {
       if (adding() && epoch === setupEpoch) {
@@ -657,10 +667,12 @@
       }
       // Opening the popup only reads saved data. Re-saving the page's existing
       // table would advance observedAt and postpone the automatic refresh.
-      const [saved, preferences, offer] = await Promise.all([
-        AddressSettings.list(), AddressSettings.loadPreferences(), AddressSettings.shouldOfferPopupClosing()
+      const [saved, preferences, offer, statuses] = await Promise.all([
+        AddressSettings.list(), AddressSettings.loadPreferences(), AddressSettings.shouldOfferPopupClosing(),
+        chrome.storage.local.get(DtekSites.regions.map(({ id }) => DtekSchedule.statusKey(id)))
       ]);
       addresses = saved;
+      for (const { id } of DtekSites.regions) scheduleStatuses[id] ??= statuses[DtekSchedule.statusKey(id)];
       refreshIssues = await chrome.storage.session.get(null);
       await refreshCurrentAddress();
       settings.populate(preferences);
@@ -682,6 +694,16 @@
     finally { setBusy(false); void notices.refresh(); }
   }
   chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local') {
+      for (const { id } of DtekSites.regions) {
+        const change = changes[DtekSchedule.statusKey(id)];
+        if (!change) continue;
+        scheduleStatuses[id] = change.newValue;
+        if (change.newValue?.status === change.oldValue?.status) continue;
+        if (!byId('home-view').hidden) render();
+        sharing.refreshNotice();
+      }
+    }
     const refreshStateKey = key => ['automatic-refresh-issue:', 'address-loading:', 'address-for-tab:'].some(prefix => key.startsWith(prefix));
     if (area === 'session' && Object.keys(changes).some(refreshStateKey)) {
       for (const [key, change] of Object.entries(changes)) {

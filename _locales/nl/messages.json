@@ -627,6 +627,10 @@
     "message": "De schema’s konden niet worden vernieuwd. Open de extensie opnieuw.",
     "description": "Fout bij het vernieuwen van getoonde schema’s vanuit de browseropslag."
   },
+  "schedule_emergency_status": {
+    "message": "Noodstroomonderbrekingen. Het schema geldt niet.",
+    "description": "Status die verschijnt als DTEK meldt dat de schema’s zijn opgeschort wegens noodstroomonderbrekingen."
+  },
   "schedule_selected_date_not_received": {
     "message": "Schema niet ontvangen",
     "description": "Melding als het schema voor de gekozen huidige of toekomstige datum nog niet is ontvangen."

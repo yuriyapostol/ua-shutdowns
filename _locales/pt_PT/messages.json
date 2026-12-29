@@ -627,6 +627,10 @@
     "message": "Não foi possível atualizar os horários. Tente abrir a extensão novamente.",
     "description": "Horário de cortes de eletricidade e respetivo armazenamento. Mensagem de erro ou de dados inválidos."
   },
+  "schedule_emergency_status": {
+    "message": "Cortes de emergência. Horário suspenso.",
+    "description": "Estado apresentado quando a DTEK anuncia a suspensão dos horários devido a cortes de emergência."
+  },
   "schedule_selected_date_not_received": {
     "message": "Horário não recebido",
     "description": "Horário de cortes de eletricidade e respetivo armazenamento. Texto apresentado neste contexto. A ausência de horário não significa ausência de cortes. Numa data passada, falta um horário guardado; numa data atual ou futura, ainda não foi recebido."

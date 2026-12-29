@@ -2,6 +2,11 @@
 
 **English** · [Українська](CHANGELOG.uk.md)
 
+## 1.2.0 — 2026-12-29
+
+- When DTEK suspends schedules, address cards in the affected region show the emergency outage status in place of outage times for today and future dates. You can share the status as text or via QR code.
+- The Chrome Web Store description sync script now matches regional language codes that differ between the package and the developer dashboard, such as `pt_PT` and `pt-PT` for Portuguese (Portugal).
+
 ## 1.1.3 — 2026-12-12
 
 - Reduced the release package size by omitting translator descriptions and placeholder examples, and compacting locale JSON files. Source catalogs retain all translation context.

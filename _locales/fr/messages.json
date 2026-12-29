@@ -627,6 +627,10 @@
     "message": "Impossible de mettre à jour les plannings. Rouvrez l’extension.",
     "description": "Section : Plannings des coupures et partage. Message d’erreur : « Impossible de mettre à jour les plannings. Rouvrez l’extension. »."
   },
+  "schedule_emergency_status": {
+    "message": "Coupures d’urgence. Horaires suspendus.",
+    "description": "État affiché quand DTEK annonce la suspension des horaires en raison de coupures d’urgence."
+  },
   "schedule_selected_date_not_received": {
     "message": "Planning non reçu",
     "description": "Section : Plannings des coupures et partage. Commande ou indication : « Planning non reçu »."

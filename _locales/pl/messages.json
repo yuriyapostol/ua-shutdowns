@@ -627,6 +627,10 @@
     "message": "Nie udało się zaktualizować harmonogramów. Otwórz rozszerzenie ponownie.",
     "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Komunikat błędu: „Nie udało się zaktualizować harmonogramów. Otwórz rozszerzenie ponownie.”."
   },
+  "schedule_emergency_status": {
+    "message": "Awaryjne wyłączenia. Harmonogram zawieszony.",
+    "description": "Status wyświetlany po komunikacie DTEK o zawieszeniu harmonogramów z powodu awaryjnych wyłączeń."
+  },
   "schedule_selected_date_not_received": {
     "message": "Harmonogram nieotrzymany",
     "description": "Sekcja: Harmonogramy wyłączeń i udostępnianie. Element sterujący lub wskazówka: „Harmonogram nieotrzymany”."

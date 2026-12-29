@@ -627,6 +627,10 @@
     "message": "Could not update schedules. Please reopen the extension.",
     "description": "Error when updating displayed schedules from browser storage fails."
   },
+  "schedule_emergency_status": {
+    "message": "Emergency outages. Schedule suspended.",
+    "description": "Status shown when the regional DTEK site last reported that emergency outages suspend its published schedules."
+  },
   "schedule_selected_date_not_received": {
     "message": "Schedule not received",
     "description": "Shown when a schedule has not been received for the selected current or future date."

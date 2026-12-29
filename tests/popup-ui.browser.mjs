@@ -42,6 +42,73 @@ test('popup screens retain behavior, typography and local QR generation', async 
   }
 });
 
+test('emergency status replaces suspended schedules in the cards and in shared text', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'ua-popup-emergency-'));
+  let browser;
+  try {
+    const file = join(directory, 'popup.html');
+    await writeFile(file, previewHtml({ history: true }));
+    browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true, args: ['--no-sandbox'] });
+    const page = await browser.newPage({ viewport: { width: 440, height: 620 } });
+    await page.goto(pathToFileURL(file).href);
+    const kyivRegion = page.locator('.address-group').filter({ hasText: 'Обухів' });
+    const odesaRegion = page.locator('.address-group').filter({ hasText: 'Одеса' });
+    const shareText = page.locator('#share-text');
+    const notice = 'Екстрені відключення. Графік не діє.';
+    await kyivRegion.locator('.share-schedule:enabled').first().click();
+    const editedText = (await shareText.inputValue()) + '\nМоя примітка';
+    await shareText.fill(editedText);
+    const setStatus = (status, region = 'krem') => page.evaluate(({ status, region }) => chrome.storage.local.set({
+      ['dtek-schedule-status:' + region]: { status, observedAt: Date.now() }
+    }), { status, region });
+    await setStatus('emergency');
+    assert.equal(await shareText.isVisible(), true);
+    assert.ok((await shareText.inputValue()).endsWith(notice));
+    assert.doesNotMatch(await shareText.inputValue(), /\d\d:\d\d|Моя примітка/);
+    await page.locator('#share-template-next').click();
+    const compactText = await shareText.inputValue();
+    assert.ok(compactText.endsWith(notice));
+    assert.doesNotMatch(compactText, /\d\d:\d\d/);
+    await page.locator('#share-qr svg').waitFor();
+    await page.locator('#copy-shared-schedule').click();
+    assert.equal(await page.evaluate(() => window.copiedSchedules.at(-1)), compactText);
+    await setStatus('regular');
+    await page.locator('#share-template-previous').click();
+    assert.equal(await shareText.inputValue(), editedText);
+    await setStatus('emergency');
+    await page.locator('#nav-back').click();
+    assert.equal(await kyivRegion.locator('.address-card [role="status"]').count(), 2);
+    assert.equal(await kyivRegion.locator(':scope > [role="status"]').count(), 0);
+    assert.equal(await kyivRegion.locator('.share-schedule:enabled').count(), 2);
+    assert.equal(await kyivRegion.locator('.outage-interval').count(), 0);
+    assert.equal(await odesaRegion.getByRole('status').count(), 0);
+    assert.equal(await odesaRegion.locator('.share-schedule:enabled').count(), 0);
+    await setStatus('emergency', 'oem');
+    await odesaRegion.locator('.share-schedule:enabled').click();
+    assert.ok((await shareText.inputValue()).endsWith(notice));
+    await page.locator('#nav-back').click();
+    await page.locator('#date-tomorrow').click();
+    assert.equal(await kyivRegion.locator('.share-schedule:enabled').count(), 2);
+    assert.equal(await kyivRegion.locator('.address-card [role="status"]').count(), 2);
+    await page.locator('#date-today').click();
+    await page.locator('#date-previous').click();
+    assert.equal(await kyivRegion.getByRole('status').count(), 0);
+    assert.equal(await kyivRegion.locator('.outage-interval').count(), 1);
+    await page.locator('#date-today').click();
+    await kyivRegion.locator('.share-schedule:enabled').first().click();
+    assert.ok((await shareText.inputValue()).endsWith(notice));
+    await setStatus('regular');
+    assert.doesNotMatch(await shareText.inputValue(), /Екстрені відключення/);
+    await page.locator('#nav-back').click();
+    assert.equal(await kyivRegion.getByRole('status').count(), 0);
+    assert.ok(await kyivRegion.locator('.outage-interval').count());
+    assert.deepEqual(await page.evaluate(() => window.previewErrors), []);
+  } finally {
+    await browser?.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 test('all translations render settings, calendar, address hints and both sharing templates', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'ua-popup-locales-'));
   const catalogs = readCatalogs();

@@ -627,6 +627,10 @@
     "message": "No se pudieron actualizar los horarios. Vuelva a abrir la extensión.",
     "description": "Sección: Horarios de cortes y uso compartido. Mensaje de error: «No se pudieron actualizar los horarios. Vuelva a abrir la extensión.»."
   },
+  "schedule_emergency_status": {
+    "message": "Cortes de emergencia. Horario suspendido.",
+    "description": "Estado que se muestra cuando DTEK anuncia que los horarios quedan suspendidos por cortes de emergencia."
+  },
   "schedule_selected_date_not_received": {
     "message": "Horario no recibido",
     "description": "Sección: Horarios de cortes y uso compartido. Control o indicación: «Horario no recibido»."

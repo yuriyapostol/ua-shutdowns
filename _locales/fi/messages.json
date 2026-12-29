@@ -627,6 +627,10 @@
     "message": "Aikataulujen päivittäminen epäonnistui. Yritä avata laajennus uudelleen.",
     "description": "Sähkökatkoaikataulu ja sen tallentaminen. Virheilmoitus tai ilmoitus virheellisistä tiedoista."
   },
+  "schedule_emergency_status": {
+    "message": "Sähkön hätäkatkot. Aikataulu ei ole voimassa.",
+    "description": "Tila, joka näkyy, kun DTEK on ilmoittanut aikataulujen keskeytyksestä sähköjen hätäkatkojen vuoksi."
+  },
   "schedule_selected_date_not_received": {
     "message": "Aikataulua ei ole haettu",
     "description": "Sähkökatkoaikataulu ja sen tallentaminen. Tässä yhteydessä näytettävä teksti. Puuttuva aikataulu ei tarkoita sähkökatkojen puuttumista. Menneelle päivälle ei ole tallennettua aikataulua; nykyiselle tai tulevalle päivälle sitä ei ole haettu."

@@ -627,6 +627,10 @@
     "message": "Kunne ikke oppdatere planene. Prøv å åpne utvidelsen igjen.",
     "description": "Plan for strømbrudd og lagring av den. Feilmelding eller melding om ugyldige opplysninger."
   },
+  "schedule_emergency_status": {
+    "message": "Nødutkoblinger. Planen gjelder ikke.",
+    "description": "Status som vises når DTEK melder at planene er satt på pause på grunn av nødutkoblinger."
+  },
   "schedule_selected_date_not_received": {
     "message": "Planen er ikke hentet",
     "description": "Plan for strømbrudd og lagring av den. Tekst som vises i denne sammenhengen. Manglende plan betyr ikke at det ikke blir strømbrudd. For en tidligere dato mangler en lagret plan; for dagens eller en fremtidig dato er planen ikke hentet."

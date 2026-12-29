@@ -5,6 +5,7 @@ importScripts('i18n-catalogs.js', 'i18n.js', 'dtek-sites.js', 'dtek-schedule.js'
 // Serialize detections from multiple modals/tabs, including while openPopup waits.
 let offerQueue = Promise.resolve();
 let navigationQueue = Promise.resolve();
+let statusQueue = Promise.resolve();
 
 async function offerPopupClosing(sender) {
   // Recheck at handling time in case the user switched tabs after detection.
@@ -134,6 +135,22 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
   if (sender.frameId !== 0 || !sender.tab || !DtekSites.forUrl(sender.url) ||
       !new URL(sender.url).pathname.startsWith('/ua/shutdowns')) return;
+
+  if (message?.type === 'dtek-schedule-status') {
+    statusQueue = statusQueue.then(async () => {
+      const { status, observedAt } = message;
+      if (!['emergency', 'regular'].includes(status) || !Number.isFinite(observedAt)) {
+        sendResponse({ ok: false }); return;
+      }
+      const key = DtekSchedule.statusKey(DtekSites.forUrl(sender.url).id);
+      const previous = (await chrome.storage.local.get(key))[key];
+      if (!previous || observedAt >= previous.observedAt) {
+        await chrome.storage.local.set({ [key]: { status, observedAt } });
+      }
+      sendResponse({ ok: true });
+    }).catch(() => sendResponse({ ok: false }));
+    return true;
+  }
 
   if (message?.type === 'resume-auto-refresh' || message?.type === 'cancel-auto-refresh') {
     const operation = message.type === 'resume-auto-refresh' ? AutoRefresh.resume(sender.tab.id) : AutoRefresh.cancel(sender.tab.id);

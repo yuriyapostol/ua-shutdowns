@@ -627,6 +627,10 @@
     "message": "Planerne kunne ikke opdateres. Prøv at åbne udvidelsen igen.",
     "description": "Plan for strømafbrydelser og lagring af den. Fejlmeddelelse eller meddelelse om ugyldige oplysninger."
   },
+  "schedule_emergency_status": {
+    "message": "Nødafbrydelser. Tidsplanen gælder ikke.",
+    "description": "Status, når DTEK har meldt, at tidsplanerne er suspenderet på grund af nødafbrydelser."
+  },
   "schedule_selected_date_not_received": {
     "message": "Planen er ikke hentet",
     "description": "Plan for strømafbrydelser og lagring af den. Tekst vist i denne sammenhæng. Manglende plan betyder ikke, at der ingen afbrydelser er. For en tidligere dato mangler en gemt plan; for dags dato eller en fremtidig dato er planen ikke hentet."

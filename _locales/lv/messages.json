@@ -627,6 +627,10 @@
     "message": "Neizdevās atjaunināt grafikus. Mēģiniet atvērt paplašinājumu vēlreiz.",
     "description": "Elektrības atslēgumu grafiks un tā glabāšana. Kļūdas vai nederīgu datu paziņojums."
   },
+  "schedule_emergency_status": {
+    "message": "Ārkārtas atslēgumi. Grafiks nav spēkā.",
+    "description": "Statuss, ko rāda, kad DTEK paziņo par grafiku apturēšanu ārkārtas atslēgumu dēļ."
+  },
   "schedule_selected_date_not_received": {
     "message": "Grafiks nav saņemts",
     "description": "Elektrības atslēgumu grafiks un tā glabāšana. Šajā kontekstā parādītais teksts. Grafika neesamība nenozīmē, ka atslēgumu nav. Pagātnes datumam nav saglabāta grafika; pašreizējam vai nākotnes datumam grafiks vēl nav saņemts."

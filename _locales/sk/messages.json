@@ -627,6 +627,10 @@
     "message": "Rozvrhy sa nepodarilo aktualizovať. Otvorte rozšírenie znova.",
     "description": "Chyba aktualizácie zobrazených rozvrhov z úložiska prehliadača."
   },
+  "schedule_emergency_status": {
+    "message": "Núdzové odstávky. Harmonogram neplatí.",
+    "description": "Stav zobrazený po oznámení DTEK o pozastavení harmonogramov pre núdzové odstávky."
+  },
   "schedule_selected_date_not_received": {
     "message": "Rozvrh nebol prijatý",
     "description": "Správa, ak rozvrh pre dnešný alebo budúci zvolený dátum ešte nebol prijatý."

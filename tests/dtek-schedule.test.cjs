@@ -6,6 +6,18 @@ const vm = require('node:vm');
 const source = readFileSync(require.resolve('../dtek-schedule.js'), 'utf8');
 const api = vm.runInNewContext(i18nFixtureSource() + '\n' + source + '\nDtekSchedule;', { Intl, Date });
 const plain = value => JSON.parse(JSON.stringify(value));
+
+test('distinguishes suspended schedules, a normal lookup form and an incomplete page', () => {
+  const page = (textContent, house) => ({
+    querySelectorAll: selector => selector === '.m-attention__text' && textContent ? [{ textContent }] : [],
+    querySelector: selector => selector === '.discon-input-wrapper #house_num' && house ? {} : null
+  });
+  assert.equal(api.pageStatus(page('Введені екстрені\u00a0відключення електроенергії.Графіки відключень при цьому не діють.', true)), 'emergency');
+  assert.equal(api.pageStatus(page('Ми проводимо технічні роботи, деякі сервіси тимчасово недоступні.', true)), 'regular');
+  assert.equal(api.pageStatus(page('Ми проводимо технічні роботи, деякі сервіси тимчасово недоступні.', false)), null);
+  assert.equal(api.pageStatus(page('', false)), null);
+});
+
 test('compact sharing uses the requested date without place, queue or year and retains all supply lines', () => {
   const address = { city: 'Обухів', queue: '4.2' };
   const region = { name: 'Київська область' };

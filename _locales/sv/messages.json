@@ -627,6 +627,10 @@
     "message": "Det gick inte att uppdatera schemana. Försök öppna tillägget igen.",
     "description": "Schema för strömavbrott och lagring av det. Felmeddelande eller meddelande om ogiltiga uppgifter."
   },
+  "schedule_emergency_status": {
+    "message": "Nödbortkoppling. Avbrottsschemat gäller inte.",
+    "description": "Status som visas när DTEK meddelar att avbrottsschemana har pausats på grund av nödstopp."
+  },
   "schedule_selected_date_not_received": {
     "message": "Schemat har inte hämtats",
     "description": "Schema för strömavbrott och lagring av det. Text som visas i detta sammanhang. Saknat schema betyder inte att strömavbrott saknas. För tidigare datum saknas ett sparat schema; för dagens eller framtida datum har schemat inte hämtats."

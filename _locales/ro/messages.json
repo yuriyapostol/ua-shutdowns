@@ -627,6 +627,10 @@
     "message": "Nu s-au putut actualiza programele. Deschide din nou extensia.",
     "description": "Eroare la actualizarea programelor afișate din stocarea browserului."
   },
+  "schedule_emergency_status": {
+    "message": "Întreruperi de urgență. Program suspendat.",
+    "description": "Stare afișată când DTEK anunță suspendarea programelor din cauza întreruperilor de urgență."
+  },
   "schedule_selected_date_not_received": {
     "message": "Program neprimit",
     "description": "Mesajul afișat când programul pentru data curentă sau viitoare selectată nu a fost primit."

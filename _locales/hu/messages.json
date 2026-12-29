@@ -627,6 +627,10 @@
     "message": "Nem sikerült frissíteni az ütemterveket. Próbálja újra megnyitni a bővítményt.",
     "description": "Áramszüneti ütemterv és annak tárolása. Hiba vagy érvénytelen adatok üzenete."
   },
+  "schedule_emergency_status": {
+    "message": "Rendkívüli áramszünet. A menetrend nem érvényes.",
+    "description": "Akkor megjelenő állapotjelzés, amikor a DTEK rendkívüli áramszünetek miatt felfüggeszti a menetrendeket."
+  },
   "schedule_selected_date_not_received": {
     "message": "Az ütemterv nem érkezett meg",
     "description": "Áramszüneti ütemterv és annak tárolása. Az adott környezetben megjelenő szöveg. A hiányzó ütemterv nem jelenti az áramszünetek hiányát. Múltbeli dátumnál nincs mentett, mai vagy jövőbeli dátumnál nincs lekért ütemterv."

@@ -627,6 +627,10 @@
     "message": "Cedvellerni yañartıp olamadıq. Uzantını qaytadan açmağa deñeñiz.",
     "description": "Elektrik kesintileri cedveli ve onı saqlav. Hata ya da doğru olmağan malümat aqqında bildiri."
   },
+  "schedule_emergency_status": {
+    "message": "Acil elektrik kesintileri. Cedvel amel etmey.",
+    "description": "DTEK acil kesintiler sebebinden cedveller toqtatılğanını bildirse, kösterilgen vaziyet."
+  },
   "schedule_selected_date_not_received": {
     "message": "Cedvel alınmağan",
     "description": "Elektrik kesintileri cedveli ve onı saqlav. Bu yerde kösterilgen metin. Cedvelniñ yoqluğı kesintilerniñ yoqluğı degil. Keçken tarih içün cedvel saqlanmağan; bugünki ya da kelecek tarih içün daa alınmağan."

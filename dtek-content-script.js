@@ -7,6 +7,15 @@
   let refreshSequence = 0;
   let lastInteraction = -Infinity;
   const ownership = new PageOwnership(() => attempt?.cancel());
+  const scheduleStatus = DtekSchedule.pageStatus(document);
+  const statusReported = reportScheduleStatus();
+
+  async function reportScheduleStatus() {
+    if (!scheduleStatus) return;
+    try {
+      await chrome.runtime.sendMessage({ type: 'dtek-schedule-status', status: scheduleStatus, observedAt: Date.now() });
+    } catch { /* The extension may have been disabled. */ }
+  }
 
   function start(force = false, draft = null, options = {}) {
     if (force && !ownership.claim()) return Promise.resolve({ ok: false });
@@ -80,7 +89,7 @@
           ['city', 'street', 'house'].some(key => typeof address[key] !== 'string' || !address[key].trim() || address[key].length > 300)) {
         sendResponse({ ok: false }); return;
       }
-      if (scope === 'region') {
+      if (scope === 'region' || scheduleStatus === 'emergency') {
         attempt?.cancel();
         sendResponse({ ok: true }); return;
       }
@@ -467,6 +476,7 @@
 
     async function setAddress() {
       try {
+        await statusReported;
         await I18n.init();
         const url = new URL(location.href);
         const fragment = new URLSearchParams(url.hash.slice(1));
@@ -489,6 +499,10 @@
         if (signal.aborted) return { ok: false };
         if (response.takeOwnership) ownership.claim();
         if (!await ownership.acquire(signal) || signal.aborted) return { ok: false };
+        if (scheduleStatus === 'emergency') {
+          if (response.showAddresses) await chrome.runtime.sendMessage({ type: 'address-schedule-ready', addressId });
+          return { ok: options.viewOnly === true, emergency: true };
+        }
         if (addressId && !options.viewOnly) {
           reportingRefresh = true;
           try { void chrome.runtime.sendMessage({ type: 'address-refresh-state', addressId, pageToken: ownership.token, refreshToken, loading: true }).catch(() => {}); }
@@ -612,7 +626,7 @@
       addressId: () => addressId,
       queue: () => selectedFields?.every(([id, value]) => document.getElementById(id)?.value === value) ? selectedQueue : '',
       endBackground() { options.background = false; watcher?.visibility(); },
-      refresh: () => watcher?.update()
+      refresh: () => scheduleStatus === 'emergency' ? { ok: false, emergency: true } : watcher?.update()
     };
   }
 

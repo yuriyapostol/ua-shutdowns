@@ -627,6 +627,10 @@
     "message": "Nepavyko atnaujinti grafikų. Bandykite iš naujo atverti plėtinį.",
     "description": "Elektros atjungimų grafikas ir jo saugojimas. Klaidos arba netinkamų duomenų pranešimas."
   },
+  "schedule_emergency_status": {
+    "message": "Avariniai atjungimai. Tvarkaraštis negalioja.",
+    "description": "Būsena, rodoma DTEK pranešus, kad dėl avarinių atjungimų sustabdyti tvarkaraščiai."
+  },
   "schedule_selected_date_not_received": {
     "message": "Grafikas negautas",
     "description": "Elektros atjungimų grafikas ir jo saugojimas. Šiame kontekste rodomas tekstas. Grafiko nebuvimas nereiškia, kad nėra atjungimų. Praeities datai nėra išsaugoto grafiko; dabartinei arba būsimai datai jis dar negautas."

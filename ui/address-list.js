@@ -15,11 +15,12 @@ const PopupAddressList = {
         addressRows.get(addressId)?.feedback?.remove();
       }, 3000);
     }
-    function render({ addresses, date, currentPage, refreshIssues, busy, loadingAddresses = new Set() }) {
+    function render({ addresses, date, currentPage, refreshIssues, scheduleStatuses, busy, loadingAddresses = new Set() }) {
       const container = byId('address-list');
       container.replaceChildren();
       addressRows.clear();
       const groups = [...DtekSites.regions, { id: '', name: I18n.t('address_list_unassigned_region_heading') }];
+      const today = DtekSchedule.dateKey();
       for (const region of groups) {
         const items = addresses.filter(address => address.region === region.id);
         if (!items.length) continue;
@@ -37,6 +38,8 @@ const PopupAddressList = {
         } else heading.textContent = regionName;
         section.append(heading);
         if (!region.id) section.append(make('p', 'address-lookup-issue region-assignment-issue', I18n.t('address_list_unassigned_region_hint')));
+        const emergency = scheduleStatuses[region.id]?.status === 'emergency';
+        const suspended = emergency && date >= today;
         let refreshNoticeShown = false;
         for (const address of items) {
           const schedule = DtekSchedule.forDate(address, date);
@@ -106,7 +109,11 @@ const PopupAddressList = {
           const outages = make('div', 'address-outages');
           outages.setAttribute('aria-label', I18n.t('schedule_date_accessible_label', [I18n.formatDate(date)]));
           const available = DtekSchedule.isValid(schedule);
-          if (available) {
+          if (suspended) {
+            const notice = make('span', 'outage-note', I18n.t('schedule_emergency_status'));
+            notice.setAttribute('role', 'status');
+            outages.append(notice);
+          } else if (available) {
             schedule.lines.forEach((line, index) => {
               if (schedule.lines.length > 1) outages.append(make('span', 'outage-line', I18n.t('schedule_supply_line_label', [String(index + 1)])));
               if (!line.length) outages.append(make('span', 'outage-note', I18n.t('schedule_no_outages')));
@@ -114,18 +121,21 @@ const PopupAddressList = {
                 outages.append(make('span', 'outage-interval', `${DtekSchedule.format(start)} – ${DtekSchedule.format(end)}`));
               }
             });
-          } else outages.append(make('span', 'outage-note', date < DtekSchedule.dateKey() ? I18n.t('schedule_history_date_missing') : I18n.t('schedule_selected_date_not_received')));
-          if (available && !address.queueVerified) outages.append(make('span', 'outage-note', I18n.t('schedule_unverified_address')));
+            if (!address.queueVerified) outages.append(make('span', 'outage-note', I18n.t('schedule_unverified_address')));
+          } else {
+            outages.append(make('span', 'outage-note', I18n.t(date < today ? 'schedule_history_date_missing' : 'schedule_selected_date_not_received')));
+          }
           const actions = make('div', 'address-actions');
           const share = make('button', 'share-schedule');
           share.type = 'button';
-          share.dataset.available = String(available === true);
-          share.disabled = busy || !available;
-          share.title = available ? I18n.t('schedule_share_screen_title') : I18n.t('schedule_share_unavailable_tooltip');
+          const canShare = suspended || available;
+          share.dataset.available = String(canShare);
+          share.disabled = busy || !canShare;
+          share.title = canShare ? I18n.t('schedule_share_screen_title') : I18n.t('schedule_share_unavailable_tooltip');
           share.setAttribute('aria-label', I18n.t('schedule_share_address_accessible_label', [I18n.formatDate(date), `${address.city}, ${address.street}, ${address.house}`]));
           const shareIcon = makeIcon('share');
           share.append(shareIcon);
-          share.addEventListener('click', () => { void onShare(address, region, schedule); });
+          share.addEventListener('click', () => { void onShare(address, region, schedule, date); });
           actions.append(share, button);
           row.append(info, outages, actions);
           addressRows.set(address.id, { row, address });
@@ -141,7 +151,7 @@ const PopupAddressList = {
             addressRows.get(address.id).feedback = notice;
           }
           const refreshIssue = refreshIssues['automatic-refresh-issue:' + address.id];
-          if (!refreshNoticeShown && refreshIssue && refreshIssue.revision === address.revision &&
+          if (!emergency && !refreshNoticeShown && refreshIssue && refreshIssue.revision === address.revision &&
               refreshIssue.observedAt === DtekSchedule.lastUpdatedAt(address) && byId('auto-refresh-enabled').checked) {
             refreshNoticeShown = true;
             const notice = make('div', 'address-lookup-issue address-refresh-issue');

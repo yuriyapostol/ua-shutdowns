@@ -627,6 +627,10 @@
     "message": "Ajakavade uuendamine ebaõnnestus. Proovi laiendus uuesti avada.",
     "description": "Elektrikatkestuste ajakava ja selle salvestamine. Veateade või teade vigaste andmete kohta."
   },
+  "schedule_emergency_status": {
+    "message": "Erakorralised elektrikatkestused. Ajakava ei kehti.",
+    "description": "Olek, mida kuvatakse, kui DTEK teatab ajakavade peatamisest erakorraliste katkestuste tõttu."
+  },
   "schedule_selected_date_not_received": {
     "message": "Ajakava saamata",
     "description": "Elektrikatkestuste ajakava ja selle salvestamine. Selles kontekstis kuvatav tekst. Ajakava puudumine ei tähenda katkestuste puudumist. Mineviku kuupäeval puudub salvestatud ajakava; praeguse või tulevase kuupäeva oma pole veel saadud."

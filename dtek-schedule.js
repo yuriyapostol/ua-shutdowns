@@ -1,6 +1,19 @@
 'use strict';
 
 const DtekSchedule = (() => {
+  const statusKey = region => `dtek-schedule-status:${region}`;
+
+  function pageStatus(root) {
+    // The notice remains on the page after the visitor dismisses the modal.
+    const notices = root.querySelectorAll?.('.m-attention__text') || [];
+    for (const notice of notices) {
+      const text = notice.textContent.replace(/\s+/g, ' ').toLocaleLowerCase('uk');
+      if (/екстрен(?:і|их) відключен/.test(text) && /графіки(?: відключень)? (?:при цьому )?не діють/.test(text)) return 'emergency';
+    }
+    // Other banners and incomplete pages do not establish a schedule status.
+    return root.querySelector?.('.discon-input-wrapper #house_num') ? 'regular' : null;
+  }
+
   function dateKey(value = Date.now()) {
     const parts = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'Europe/Kyiv', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -118,14 +131,17 @@ const DtekSchedule = (() => {
     return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
   }
 
-  function toText(address, region, schedule = address.schedule || forDate(address, dateKey()), { compact = false } = {}) {
-    if (!isValid(schedule) || !region) throw new Error(I18n.t('schedule_share_schedule_missing_error'));
+  function toText(address, region, schedule = address.schedule || forDate(address, dateKey()),
+    { compact = false, notice = '', date = schedule?.date } = {}) {
+    if (!region || (notice ? !validDate(date) : !isValid(schedule))) throw new Error(I18n.t('schedule_share_schedule_missing_error'));
     const regionName = region.id ? I18n.t('dtek_region_' + region.id + '_short') : region.name.replace(/ область$/, ' обл.');
     const place = [...new Set([regionName, address.city])].join(', ');
-    const queue = schedule.queue === undefined ? address.queue : schedule.queue;
+    const queue = schedule?.queue === undefined ? address.queue : schedule.queue;
+    const displayDate = notice ? date : schedule.date;
     const header = compact
-      ? I18n.t('schedule_share_short_text_header', [I18n.sharedDate(schedule.date, true)])
-      : I18n.t('schedule_share_text_header', [I18n.sharedDate(schedule.date), place, queue || '—']);
+      ? I18n.t('schedule_share_short_text_header', [I18n.sharedDate(displayDate, true)])
+      : I18n.t('schedule_share_text_header', [I18n.sharedDate(displayDate), place, queue || '—']);
+    if (notice) return `${header}\n${notice}`;
     const rows = [header];
     schedule.lines.forEach((line, index) => {
       if (schedule.lines.length > 1) rows.push(I18n.t('schedule_supply_line_label', [String(index + 1)]) + ':');
@@ -135,5 +151,5 @@ const DtekSchedule = (() => {
     return rows.join('\n');
   }
 
-  return { dateKey, validDate, shiftDate, intervals, read, readAll, forDate, lastUpdatedAt, isValid, format, toText };
+  return { statusKey, pageStatus, dateKey, validDate, shiftDate, intervals, read, readAll, forDate, lastUpdatedAt, isValid, format, toText };
 })();

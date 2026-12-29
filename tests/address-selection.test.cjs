@@ -17,6 +17,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
   hostname = 'www.dtek-krem.com.ua', fragment = '', savedAddresses, selectedId = null, queue = 'GPV1.1',
   preferredOwner = null, navigationIntent = false, automaticNavigation = false, showAddresses = false, watch = false, scheduleDays = [], rootReady = true, saveDelay = 0, failFirstSave = false,
   initialFields = null, clearDependentFields = false, houseQueues = null, inputQueueAttribute = true, viewScope = null, viewQueue = '',
+  emergencyNotice = false,
   address = { city: 'Обухів', street: 'Миру', house: '17 А' } } = {}) {
   let now = watch ? Date.UTC(2026, 10, 15, 12) : 0;
   let houseChoicesReadyAt = Infinity;
@@ -98,6 +99,9 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
     documentElement: { getAttribute: name => attributes.get(name) ?? null, setAttribute: (name, value) => attributes.set(name, value) },
     dispatchEvent: event => coordination.dispatchEvent(event),
     visibilityState: 'visible',
+    querySelectorAll: selector => emergencyNotice && selector === '.m-attention__text' ? [{
+      textContent: 'Введені екстрені відключення електроенергії. Графіки відключень при цьому не діють.'
+    }] : [],
     getElementById(id) {
       if (id === 'discon-fact') return watch ? scheduleRoot : null;
       if (now < readyAt) return null;
@@ -129,6 +133,7 @@ function page({ cities = ['м. Обухів'], streets = ['вул. Миру'],
       async sendMessage(message) {
       if (['page-owner-alive', 'resume-auto-refresh', 'cancel-auto-refresh', 'address-refresh-state'].includes(message.type)) { controls.push(message); return { ok: true }; }
       messages.push(message);
+      if (message.type === 'dtek-schedule-status') return { ok: true };
       if (message.type === 'address-selection-result') return { ok: true };
       if (message.type === 'address-schedule-ready') return { ok: true };
       if (message.type === 'save-address-queue') {
@@ -281,6 +286,15 @@ test('does not search or change fields when no address has been saved', async ()
   assert.deepEqual(p.inputs.map(input => input.value), ['', '', '']);
   assert.equal(p.warnings.length, 0);
   assert.equal(p.listeners.size, 0);
+});
+
+test('reports an emergency notice without attempting address selection or saving a schedule', async () => {
+  const p = page({ emergencyNotice: true, hostname: 'www.dtek-dnem.com.ua', automaticNavigation: true });
+  await p.finish();
+  assert.deepEqual(p.messages.map(message => message.type), ['dtek-schedule-status', 'get-page-address']);
+  assert.equal(p.messages[0].status, 'emergency');
+  assert.deepEqual(p.searches, []);
+  assert.equal((await p.refresh()).emergency, true);
 });
 
 for (const hostname of ['www.dtek-krem.com.ua', 'www.dtek-dnem.com.ua', 'www.dtek-oem.com.ua', 'www.dtek-dem.com.ua']) {

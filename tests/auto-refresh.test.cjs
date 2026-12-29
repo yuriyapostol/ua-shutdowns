@@ -228,6 +228,16 @@ test('successfully loaded lists with a missing address part do not trigger minut
   }
 });
 
+test('rechecks a confirmed emergency at the normal interval', async () => {
+  const f = fixture({ minutes: 30, addresses: [address('22')], refresh: async () => ({ ok: false, emergency: true }) });
+  await f.api.run();
+  assert.equal(f.alarms.get(f.api.alarmName).scheduledTime, now + 30 * 60000);
+  f.advance(60000); await f.worker().run();
+  assert.equal(f.refreshed().length, 1);
+  f.advance(29 * 60000); await f.worker().run();
+  assert.equal(f.refreshed().length, 2);
+});
+
 test('uses each address own tab before borrowing other tabs in the same region', async () => {
   const items = [address('1'), address('2')];
   const f = fixture({ addresses: items, tabs: [tab(7), tab(8)], states: { 7: { fields: items[1] }, 8: { fields: items[0] } } });
